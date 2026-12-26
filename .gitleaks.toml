@@ -1,0 +1,13 @@
+# Used by scripts/gitleaks.sh. Every default rule of gitleaks stays on.
+title = "koder"
+
+[extend]
+useDefault = true
+
+# Both conditions must match, so a real credential in these files is still found.
+[[allowlists]]
+description = "Short content hashes, which are not credentials"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)\.koder/harness\.json$''', '''(^|/)test/unit/privacy\.test\.ts$''']
+regexes = ['''^[0-9a-f]{12}$''', '''^[0-9a-f]{16}$''']

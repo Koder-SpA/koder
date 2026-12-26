@@ -38,10 +38,18 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "lint": "oxlint --deny-warnings src test",
+    "lint": "oxlint --deny-warnings src test scripts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run test/unit",
+    "docs:agents": "tsx scripts/agent-docs.ts",
+    "docs:agents:check": "tsx scripts/agent-docs.ts --check",
+    "examples": "tsx scripts/examples.ts",
+    "examples:check": "tsx scripts/examples.ts --check",
+    "badge": "tsx scripts/badge.ts",
+    "badge:check": "tsx scripts/badge.ts --check",
+    "generate": "pnpm docs:agents && pnpm examples && pnpm badge",
+    "secrets": "scripts/gitleaks.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "prepublishOnly": "pnpm check"
   },
@@ -54,8 +62,10 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
     "oxlint": "^1.99.0",
     "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },

@@ -1,0 +1,64 @@
+{
+  "koder": "0.1.0",
+  "project": "my-app",
+  "framework": "react",
+  "agents": [],
+  "score": 42,
+  "label": "Not ready",
+  "summary": {
+    "errors": 1,
+    "warnings": 4,
+    "infos": 1
+  },
+  "diagnostics": [
+    {
+      "rule": "instructions/missing",
+      "severity": "error",
+      "file": "AGENTS.md",
+      "line": null,
+      "message": "There is no AGENTS.md, so every session starts without knowing the project.",
+      "fix": "Run \"npx koder add\", or write an AGENTS.md with the commands, conventions and limits of the project."
+    },
+    {
+      "rule": "workflow/none",
+      "severity": "warning",
+      "file": null,
+      "line": null,
+      "message": "There are no subagents, commands or workflows, so each person prompts in their own way.",
+      "fix": "Run \"npx koder add\" to install a feature and a hotfix workflow."
+    },
+    {
+      "rule": "scripts/no-test",
+      "severity": "warning",
+      "file": "package.json",
+      "line": null,
+      "message": "There is no \"test\" script, so an agent cannot prove that a change works.",
+      "fix": "Add a test runner such as Vitest and a \"test\" script that runs once and exits."
+    },
+    {
+      "rule": "gitignore/env",
+      "severity": "warning",
+      "file": ".gitignore",
+      "line": null,
+      "message": "Git does not ignore .env and .env.local.",
+      "fix": "Add .env, .env.* and !.env.example to .gitignore."
+    },
+    {
+      "rule": "scripts/no-typecheck",
+      "severity": "warning",
+      "file": "package.json",
+      "line": null,
+      "message": "There is no \"typecheck\" script, so type errors show up only in the build.",
+      "fix": "Add \"typecheck\": \"tsc -b --noEmit\" to package.json."
+    },
+    {
+      "rule": "harness/not-installed",
+      "severity": "info",
+      "file": null,
+      "line": null,
+      "message": "This project does not use the koder harness.",
+      "fix": "Optional: run \"npx koder add --dry-run\" to see what it would add."
+    }
+  ],
+  "badge": "https://img.shields.io/badge/agent%20ready-42%2F100-e05d44"
+}

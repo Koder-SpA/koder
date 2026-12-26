@@ -1,0 +1,35 @@
+{
+  "koder": "0.1.0",
+  "project": "my-app",
+  "framework": "react",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "score": 90,
+  "label": "Ready",
+  "summary": {
+    "errors": 0,
+    "warnings": 2,
+    "infos": 0
+  },
+  "diagnostics": [
+    {
+      "rule": "scripts/no-test",
+      "severity": "warning",
+      "file": "package.json",
+      "line": null,
+      "message": "There is no \"test\" script, so an agent cannot prove that a change works.",
+      "fix": "Add a test runner such as Vitest and a \"test\" script that runs once and exits."
+    },
+    {
+      "rule": "instructions/placeholder",
+      "severity": "warning",
+      "file": "AGENTS.md",
+      "line": 5,
+      "message": "The section about the project still has the example text.",
+      "fix": "Say what the project does, who uses it and how the code is organized. Then remove the koder:todo marker."
+    }
+  ],
+  "badge": "https://img.shields.io/badge/agent%20ready-90%2F100-4c1"
+}

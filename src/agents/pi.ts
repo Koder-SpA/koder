@@ -14,6 +14,8 @@ export const pi: AgentAdapter = {
     'https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md',
     'https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/subagent/README.md',
   ],
+  verified: 'cli',
+  startsFeature: '/feature',
   detect: ['.pi'],
   skillsDir: '.agents/skills',
   roles: { dir: '.pi/agents', extension: '.md', required: ['name', 'description'] },

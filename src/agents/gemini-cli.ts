@@ -21,6 +21,8 @@ export const geminiCli: AgentAdapter = {
     'https://geminicli.com/docs/cli/custom-commands/',
     'https://geminicli.com/docs/tools/mcp-server/',
   ],
+  verified: 'cli',
+  startsFeature: '/feature',
   detect: ['.gemini', 'GEMINI.md'],
   skillsDir: '.agents/skills',
   roles: { dir: '.gemini/agents', extension: '.md', required: ['name', 'description'] },

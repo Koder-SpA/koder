@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Koder-SpA/koder/main/schemas/doctor-report.schema.json",
+  "title": "koder doctor report",
+  "description": "The output of koder doctor --json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["koder", "project", "framework", "agents", "score", "label", "summary", "diagnostics", "badge"],
+  "properties": {
+    "koder": { "type": "string", "minLength": 1, "description": "Version of koder that wrote the report." },
+    "project": { "type": "string", "description": "Name in package.json, or the name of the folder." },
+    "framework": { "$ref": "#/$defs/id", "description": "Framework of the project, or generic." },
+    "agents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "description": "Agents found in the project."
+    },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "label": { "enum": ["Ready", "Good", "Needs work", "Not ready"] },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["errors", "warnings", "infos"],
+      "description": "Number of diagnostics of each severity.",
+      "properties": {
+        "errors": { "$ref": "#/$defs/count" },
+        "warnings": { "$ref": "#/$defs/count" },
+        "infos": { "$ref": "#/$defs/count" }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/diagnostic" },
+      "description": "Every finding, from the most to the least severe."
+    },
+    "badge": { "type": "string", "pattern": "^https://img\\.shields\\.io/badge/", "description": "Address of a badge with the score." }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "severity", "file", "line", "message", "fix"],
+      "properties": {
+        "rule": { "type": "string", "pattern": "^[a-z]+/[a-z-]+$", "description": "One of the rules in docs/doctor.md. New versions can add rules." },
+        "severity": { "enum": ["error", "warning", "info"] },
+        "file": {
+          "anyOf": [{ "type": "string" }, { "type": "null" }],
+          "description": "Path inside the project, or null when the finding is about the whole project."
+        },
+        "line": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+        "message": { "type": "string", "minLength": 1 },
+        "fix": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

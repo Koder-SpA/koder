@@ -37,7 +37,6 @@ Some of these programs accept any model server. For them we used a local server 
 - Antigravity shares `.agents/` with other agents. koder detects it by its own files, such as `.agents/mcp_config.json`, and not by the folder.
 - Kiro CLI also reads `.agents/skills`, but the documentation of Kiro IDE and Kiro Web names only `.kiro/skills`. The workflows go there so that all of them find `/feature`.
 - **Mistral Vibe 3.2** was checked with the recording server: `AGENTS.md`, the list of roles, `/feature` and the MCP servers. The tools of each role were checked with the parser of Vibe itself, not in a running subagent.
-- **Continue CLI 1.5** was checked the same way: `AGENTS.md` and the skills. It ignores the MCP servers and the path rules of the project, which only the editor extensions read. `/feature some text` loads the skill but drops the text. The extensions were checked in their documentation and source. The repository of Continue is read-only since its 2.0.0 release.
 - **Zed** is an editor, so it was not run. Its formats come from its documentation, and its source confirms that `context_servers` works in project settings.
 - Zed is detected by the `agent` or `context_servers` keys in `.zed/settings.json`. Many teams keep only editor settings there.
 - Vibe declares MCP servers as a list, `[[mcp_servers]]`, so the TOML merge compares the `name` of each entry.
@@ -46,6 +45,10 @@ Some of these programs accept any model server. For them we used a local server 
 - Kimi Code also reads `.agents/agents`, where Antigravity keeps its roles. With both installed, the files in `.kimi-code/agents` win.
 - CodeBuddy ignores `AGENTS.md` when there is a `CODEBUDDY.md`. koder adds the import only in that case and never creates the file. CodeBuddy and Claude Code share `.mcp.json`, with the same format.
 - **Trae** is an editor, so it was not run. Its documentation shows no placeholder for the text after a command, so the workflow refers to the message of the user.
+
+### Agents that left the catalog
+
+**Continue** had an adapter that worked with its CLI 1.5. The README of its repository says that it is no longer maintained and is read-only, and the last version of the CLI is from June 2026. Nobody fixes the formats that koder would write, so an adapter would only get older. `--agent continue` still works like any other id of `npx skills`: the project gets `AGENTS.md` and the skills. The adapter can come back if the project does.
 
 ## Languages
 
@@ -128,6 +131,20 @@ Nuxt and Astro need `vue-tsc` and `@astrojs/check`, which their templates do not
 | `ignore` | Applies `.gitignore` rules the way Git does |
 
 Arguments are parsed with `node:util`.
+
+Two tools are only for development. `ajv` checks that the real output of the CLI follows the files in `schemas/`; it supports JSON Schema 2020-12, and writing a validator by hand would prove less. `tsx` runs the TypeScript files in `scripts/`, because Node.js alone does not resolve the `.js` imports of `src/` to their `.ts` files.
+
+## Generated files
+
+The agent guides, the examples and the badge come from the code, and a test fails when they are out of date. The guides run each adapter and sort what it writes, so they cannot promise a file that koder does not create. The examples run the CLI on a React project, because React has no official skills and `koder add` then needs no network.
+
+## Search for credentials
+
+CI runs [gitleaks](https://github.com/gitleaks/gitleaks) on the whole history. `gitleaks-action` needs a license in organizations, so `scripts/gitleaks.sh` downloads a fixed version of the program, which is MIT, and compares its checksum first. The allowlist covers only the short hashes of two files, and a test checks that a credential in those files is still found.
+
+## koder on its own repository
+
+CI runs `koder doctor --min-score 95` here. The score is 100 today. The margin allows one small warning, such as a harness file that is older than `harness/`, but not a real problem.
 
 ## Private names
 

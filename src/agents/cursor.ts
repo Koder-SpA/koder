@@ -13,6 +13,8 @@ export const cursor: AgentAdapter = {
     'https://docs.grok.com/build/agents-window/mcp',
     'https://docs.grok.com/build/agents-window/help/customization/skills',
   ],
+  verified: 'docs',
+  startsFeature: '/feature',
   detect: ['.cursor', '.cursorrules'],
   skillsDir: '.agents/skills',
   roles: { dir: '.cursor/agents', extension: '.md', required: ['description'] },

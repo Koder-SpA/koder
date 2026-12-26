@@ -50,4 +50,6 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `harness/customized` | info | 0 | The team edited a harness file. |
 | `harness/broken` | error | 5 | The harness cannot be compared with koder. |
 
+`koder doctor --json` prints the same findings in [a documented format](schemas.md).
+
 This file is generated from `src/doctor/rules.ts`. Run `pnpm test -u` to update it.

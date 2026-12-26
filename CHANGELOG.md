@@ -1,0 +1,27 @@
+# Changelog
+
+Every notable change of koder is in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - Unreleased
+
+The first version.
+
+### Added
+
+- `koder new` creates a project with the official generator of its framework, and then adds the harness.
+- `koder add` adds the harness to an existing project: `AGENTS.md`, four roles, the workflows `feature` and `hotfix`, path rules, MCP servers and, in frontend projects, `DESIGN.md`. It shows the plan first, never replaces a file of the user without a decision and a backup, and changes nothing when it runs again.
+- `koder skills`, or `--pick-skills` in `new` and `add`, chooses other skills from the official source of the framework.
+- `koder` without a command opens a menu that suggests what to do in the current folder.
+- `koder doctor` scores from 0 to 100 how ready a project is for agents, with 38 rules. It has output in text and JSON, a minimum score for CI and an SVG badge.
+- 14 frameworks: Next.js, NestJS, React (Vite), Angular, Nuxt, SvelteKit, Astro, Expo, Django, FastAPI, Go, Laravel, Ruby on Rails and Spring Boot.
+- The real commands of projects in 6 languages, also without a supported framework: JavaScript and TypeScript with Node.js, Python, PHP, Ruby, Java and Go.
+- 15 agents with their own formats: Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi, Hermes Agent, Antigravity CLI, Kiro, Qwen Code, Zed, Mistral Vibe, Kimi Code, Trae and CodeBuddy. Any other agent of `npx skills` gets `AGENTS.md` and the skills.
+- Skills only from the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish them.
+- JSON Schemas for `.koder/harness.json` and for `koder doctor --json`.
+
+### Security
+
+- koder has no telemetry and makes no network requests of its own. It runs only the official generators and `npx skills add`, and shows each command first.
+- `koder doctor` looks for credentials in the configuration of the agents and never prints them.
+
+[0.1.0]: https://github.com/Koder-SpA/koder/commits/main

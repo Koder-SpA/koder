@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The search for credentials reads every commit.
+          fetch-depth: 0
       - name: Lint workflows and scripts
         env:
           ACTIONLINT_VERSION: 1.7.12
@@ -55,6 +57,10 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Score this repository with its own doctor
+        run: node dist/cli.js doctor --min-score 95
+      - name: Look for credentials in the whole history
+        run: pnpm secrets
       # The build tools need Node 22+, but the published CLI supports Node 20.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

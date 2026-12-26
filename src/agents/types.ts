@@ -15,6 +15,10 @@ export type AgentAdapter = {
   name: string
   /** Official pages used to verify the formats below. */
   docs: string[]
+  /** `cli`: a generated project was opened with the real program. `docs`: only the documentation was checked. */
+  verified: 'cli' | 'docs'
+  /** What the user types to start the feature workflow. */
+  startsFeature: string
   /** Any of these paths means the project already uses the agent. */
   detect: string[]
   /** For agents whose files also have other uses, so finding them is not enough. */

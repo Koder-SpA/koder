@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Koder-SpA/koder/main/schemas/harness.schema.json",
+  "title": "koder harness manifest",
+  "description": "The file .koder/harness.json, which koder writes to know what it installed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "koder", "preset", "agents", "skills", "files"],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Version of this format, not of the harness content."
+    },
+    "koder": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version of koder that last wrote the harness."
+    },
+    "preset": {
+      "$ref": "#/$defs/id",
+      "description": "Framework of the project, or generic."
+    },
+    "agents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "description": "Agents chosen by the team, with the ids of npx skills."
+    },
+    "packageManager": {
+      "enum": ["npm", "pnpm", "yarn", "bun"],
+      "description": "Chosen in koder new. A lockfile or a declared package manager wins over it."
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["names", "agents"],
+      "description": "Skills installed with npx skills, and the agents that got them.",
+      "properties": {
+        "names": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "agents": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "chosen": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "Chosen with koder skills or --pick-skills. It replaces the list of koder, and can be empty."
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "description": "Path of each file or managed block, and the hash of the official content that was last accepted.",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{16}$" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+  }
+}

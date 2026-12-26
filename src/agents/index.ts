@@ -3,7 +3,6 @@ import { antigravityCli } from './antigravity-cli.js'
 import { claudeCode } from './claude-code.js'
 import { codebuddy } from './codebuddy.js'
 import { codex } from './codex.js'
-import { continueDev } from './continue.js'
 import { cursor } from './cursor.js'
 import { geminiCli } from './gemini-cli.js'
 import { hermesAgent } from './hermes-agent.js'
@@ -32,7 +31,6 @@ export const adapters: AgentAdapter[] = [
   kiroCli,
   qwenCode,
   zed,
-  continueDev,
   mistralVibe,
   kimiCodeCli,
   trae,

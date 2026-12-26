@@ -93,7 +93,6 @@ There is no CI, no lock-in and no runtime dependency. They are plain files in yo
 | Kiro | `kiro-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
 | Qwen Code | `qwen-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
 | Zed | `zed` | ✓ | | `/feature` | ✓ | ✓ | docs only |
-| Continue | `continue` | ✓ | | by name | in the editor | ✓ | real CLI |
 | Mistral Vibe | `mistral-vibe` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
 | Kimi Code | `kimi-code-cli` | ✓ | ✓ | `/skill:feature` | ✓ | ✓ | real CLI |
 | Trae | `trae` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
@@ -102,7 +101,9 @@ There is no CI, no lock-in and no runtime dependency. They are plain files in yo
 
 "Real CLI" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
 
-Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Trae needs three switches in its settings, which koder lists after `koder add`. Zed and Continue have no project files for subagents. Continue is no longer maintained, and its CLI drops the text after `/feature`, so ask for the skill by name.
+Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Trae needs three switches in its settings, which koder lists after `koder add`. Zed has no project files for subagents.
+
+Each agent has [its own guide](docs/agents/README.md), with every file that koder writes for it.
 
 ## Supported frameworks
 

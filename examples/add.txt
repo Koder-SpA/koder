@@ -1,0 +1,29 @@
+
+Framework  React (Vite)
+Agents     claude-code, codex
+
+  ~ add to      package.json
+  + create      AGENTS.md
+  + create      DESIGN.md
+  ~ add to      .gitignore
+  + create      CLAUDE.md
+  + create      .claude/agents/leader.md
+  + create      .claude/agents/spec-author.md
+  + create      .claude/agents/implementer.md
+  + create      .claude/agents/reviewer.md
+  + create      .claude/commands/feature.md
+  + create      .claude/commands/hotfix.md
+  + create      .claude/rules/testing.md
+  + create      .claude/rules/react.md
+  + create      .claude/settings.json
+  + create      .mcp.json
+  + create      .codex/agents/leader.toml
+  + create      .codex/agents/spec-author.toml
+  + create      .codex/agents/implementer.toml
+  + create      .codex/agents/reviewer.toml
+  + create      .agents/skills/feature/SKILL.md
+  + create      .agents/skills/hotfix/SKILL.md
+  + create      .codex/config.toml
+
+Done. 22 files written.
+Note: Codex reads .codex/ only in projects you have marked as trusted. Start a workflow with $feature or $hotfix.

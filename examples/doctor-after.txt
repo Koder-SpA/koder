@@ -1,0 +1,19 @@
+
+  koder doctor  my-app
+
+  90/100  ██████████████████░░  Ready
+  Agents found: claude-code, codex. Framework: react.
+
+  ▲ package.json  scripts/no-test
+    There is no "test" script, so an agent cannot prove that a change works.
+    Fix: Add a test runner such as Vitest and a "test" script that runs once and exits.
+
+  ▲ AGENTS.md:5  instructions/placeholder
+    The section about the project still has the example text.
+    Fix: Say what the project does, who uses it and how the code is organized. Then remove the koder:todo marker.
+
+  0 errors, 2 warnings, 0 notes
+
+  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-90%2F100-4c1)
+  This score is about agents, not code. For the health of your React code, run "npx react-doctor@latest".
+

@@ -1,0 +1,10 @@
+# Text files use LF on every system. The harness hashes and the generated files depend on it.
+* text=auto eol=lf
+
+# Hidden by default in pull requests
+pnpm-lock.yaml linguist-generated=true
+docs/agents/*.md linguist-generated=true
+docs/doctor.md linguist-generated=true
+examples/*.txt linguist-generated=true
+examples/*.json linguist-generated=true
+assets/badges/*.svg linguist-generated=true
