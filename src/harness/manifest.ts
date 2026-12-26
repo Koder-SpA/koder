@@ -1,0 +1,45 @@
+import { isObject, parseJsonc } from '../lib/json.js'
+import { KoderError } from '../lib/errors.js'
+import type { Project } from '../lib/project.js'
+
+export const MANIFEST_PATH = '.koder/harness.json'
+/** Version of the manifest format, not of the harness content. */
+const SCHEMA = 1
+
+export type Manifest = {
+  /** Version of koder that last wrote the harness. */
+  koder: string
+  preset: string
+  agents: string[]
+  /** Skills installed with `npx skills`, and the agents that got them. */
+  skills: { names: string[]; agents: string[] }
+  /** Hash of the official content last accepted for each file or managed block. */
+  files: Record<string, string>
+}
+
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+
+export function readManifest(project: Project): Manifest | null {
+  const text = project.read(MANIFEST_PATH)
+  if (text === null) return null
+  const { value, error } = parseJsonc(text)
+  if (error || !isObject(value)) throw new KoderError(`${MANIFEST_PATH} is not valid JSON. Restore it from Git, or delete it to start over.`)
+  if (typeof value.schema === 'number' && value.schema > SCHEMA) {
+    throw new KoderError('This harness was written by a newer version of koder. Run "npx koder@latest".')
+  }
+  const skills = isObject(value.skills) ? value.skills : {}
+  const files = isObject(value.files) ? value.files : {}
+  return {
+    koder: String(value.koder ?? ''),
+    preset: String(value.preset ?? ''),
+    agents: strings(value.agents),
+    skills: { names: strings(skills.names), agents: strings(skills.agents) },
+    files: Object.fromEntries(Object.entries(files).filter((entry): entry is [string, string] => typeof entry[1] === 'string')),
+  }
+}
+
+export function formatManifest(manifest: Manifest): string {
+  const files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => (a < b ? -1 : 1)))
+  return `${JSON.stringify({ schema: SCHEMA, ...manifest, files }, null, 2)}\n`
+}

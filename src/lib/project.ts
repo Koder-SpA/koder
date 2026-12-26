@@ -1,0 +1,71 @@
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
+import { isObject, parseJsonc } from './json.js'
+
+export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
+export const PACKAGE_MANAGERS: PackageManager[] = ['npm', 'pnpm', 'yarn', 'bun']
+
+export type Project = {
+  root: string
+  name: string
+  hasPackageJson: boolean
+  dependencies: Set<string>
+  scripts: Record<string, string>
+  packageManager: PackageManager
+  exists: (path: string) => boolean
+  /** File content, or null when it is missing or is not a file. */
+  read: (path: string) => string | null
+}
+
+const TYPECHECK_NAMES = ['typecheck', 'type-check', 'check-types', 'types:check', 'tsc']
+
+function detectPackageManager(exists: Project['exists'], declared: unknown): PackageManager {
+  if (typeof declared === 'string') {
+    const name = declared.split('@')[0]
+    const known = PACKAGE_MANAGERS.find((manager) => manager === name)
+    if (known) return known
+  }
+  if (exists('pnpm-lock.yaml')) return 'pnpm'
+  if (exists('yarn.lock')) return 'yarn'
+  if (exists('bun.lock') || exists('bun.lockb')) return 'bun'
+  return 'npm'
+}
+
+export function readProject(path: string): Project {
+  const root = resolve(path)
+  const exists = (file: string): boolean => existsSync(join(root, file))
+  const read = (file: string): string | null => {
+    const target = join(root, file)
+    return statSync(target, { throwIfNoEntry: false })?.isFile() ? readFileSync(target, 'utf8') : null
+  }
+  const text = read('package.json')
+  const parsed = text === null ? null : parseJsonc(text).value
+  const pkg = isObject(parsed) ? parsed : {}
+  const dependencies = [pkg.dependencies, pkg.devDependencies].flatMap((group) => (isObject(group) ? Object.keys(group) : []))
+  const scripts = isObject(pkg.scripts)
+    ? Object.fromEntries(Object.entries(pkg.scripts).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
+    : {}
+  return {
+    root,
+    name: typeof pkg.name === 'string' && pkg.name ? pkg.name : basename(root),
+    hasPackageJson: text !== null,
+    dependencies: new Set(dependencies),
+    scripts,
+    packageManager: detectPackageManager(exists, pkg.packageManager),
+    exists,
+    read,
+  }
+}
+
+export type CheckKind = 'test' | 'lint' | 'typecheck'
+
+/** Name of the script that runs a check, or null. The `npm init` placeholder is not a test. */
+export function checkScript(scripts: Record<string, string>, kind: CheckKind): string | null {
+  const names = kind === 'typecheck' ? TYPECHECK_NAMES : [kind]
+  return names.find((name) => scripts[name] && !scripts[name].includes('no test specified')) ?? null
+}
+
+export function runScript(manager: PackageManager, script: string): string {
+  if (manager === 'npm') return script === 'test' || script === 'start' ? `npm ${script}` : `npm run ${script}`
+  return manager === 'bun' ? `bun run ${script}` : `${manager} ${script}`
+}

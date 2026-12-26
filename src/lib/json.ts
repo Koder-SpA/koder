@@ -18,15 +18,17 @@ export function parseJsonc(text: string): { value: unknown; error: string | null
 
 type Addition = { path: (string | number)[]; value: Json; append: boolean }
 
-function additions(current: unknown, wanted: JsonObject, path: (string | number)[]): Addition[] {
+function additions(current: unknown, wanted: JsonObject, path: (string | number)[], entriesAt: string): Addition[] {
   const result: Addition[] = []
   for (const [key, value] of Object.entries(wanted)) {
     const existing = isObject(current) && Object.hasOwn(current, key) ? current[key] : undefined
     const at = [...path, key]
     if (existing === undefined) {
       result.push({ path: at, value, append: false })
+    } else if (path.length > 0 && path.join('.') === entriesAt) {
+      // The user already has an entry with this name. Mixing both would break it.
     } else if (isObject(existing) && isObject(value)) {
-      result.push(...additions(existing, value, at))
+      result.push(...additions(existing, value, at, entriesAt))
     } else if (Array.isArray(existing) && Array.isArray(value)) {
       for (const item of value) {
         if (!existing.some((other) => JSON.stringify(other) === JSON.stringify(item))) {
@@ -39,8 +41,11 @@ function additions(current: unknown, wanted: JsonObject, path: (string | number)
   return result
 }
 
-/** Adds what is missing. Existing values, comments and formatting are never changed. */
-export function mergeJson(text: string, wanted: JsonObject, file: string): string {
+/**
+ * Adds what is missing. Existing values, comments and formatting are never changed.
+ * `entriesAt` is the path of an object whose entries are added whole or not at all.
+ */
+export function mergeJson(text: string, wanted: JsonObject, file: string, entriesAt = ''): string {
   if (text.trim() === '') return `${JSON.stringify(wanted, null, 2)}\n`
   const { value, error } = parseJsonc(text)
   if (error || !isObject(value)) throw new KoderError(`${file} is not a valid JSON object (${error ?? 'unexpected type'}). Fix it and try again.`)
@@ -52,7 +57,7 @@ export function mergeJson(text: string, wanted: JsonObject, file: string): strin
     eol: text.includes('\r\n') ? '\r\n' : '\n',
   }
   let next = text
-  for (const addition of additions(value, wanted, [])) {
+  for (const addition of additions(value, wanted, [], entriesAt)) {
     const path = addition.append ? [...addition.path, -1] : addition.path
     next = applyEdits(next, modify(next, path, addition.value, { formattingOptions }))
   }
