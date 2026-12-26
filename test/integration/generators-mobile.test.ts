@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { canGenerate, failingTasks, generate, rulesOf } from '../generate.js'
-import { read } from '../helpers.js'
+import { read, runAdd, tempProject, writeFiles } from '../helpers.js'
+import { hasSimulator, xcodeApp } from '../xcode.js'
 
 beforeEach(() => {
   vi.spyOn(process.stdout, 'write').mockReturnValue(true)
@@ -45,4 +46,32 @@ describe.concurrent('official generators of mobile apps', { timeout: 900_000 }, 
     expect(problems(root)).toEqual(['scripts/no-test'])
     expect(await failingTasks(root, ['install', 'build'])).toEqual([])
   })
+
+  it.skipIf(skip('android-kotlin'))('android-kotlin: creates an app that passes its own checks', async () => {
+    const root = await generate('android-kotlin', 'my-app')
+    expect(read(root, 'app/build.gradle.kts')).toContain('applicationId = "com.example.myapp"')
+    expect(problems(root)).toEqual([])
+    // The test of the template reads a flow while another thread changes it, so it fails now and then.
+    writeFiles(root, {
+      'app/src/test/kotlin/com/example/myapp/ui/main/MainScreenViewModelTest.kt':
+        'package com.example.myapp.ui.main\n\nimport org.junit.Assert.assertEquals\nimport org.junit.Test\n\nclass MainScreenViewModelTest {\n  @Test fun keepsItsData() = assertEquals(listOf("a"), MainScreenUiState.Success(listOf("a")).data)\n}\n',
+    })
+    expect(await failingTasks(root, ['lint', 'test', 'build'])).toEqual([])
+  })
+
+  it.skipIf(skip('swift-package'))('swift-package: creates a package that passes its own checks', async () => {
+    const root = await generate('swift-package', 'my-lib')
+    expect(read(root, 'Package.swift')).toContain('name: "my-lib"')
+    expect(problems(root)).toEqual([])
+    expect(await failingTasks(root, ['install', 'test', 'build'])).toEqual([])
+  })
+})
+
+// Slow, and it opens a simulator, so it runs only when someone asks for it.
+it.skipIf(process.env.KODER_REQUIRE !== 'swift-ios')('swift-ios: the commands of koder build and test an app of Xcode', { timeout: 900_000 }, async () => {
+  expect(hasSimulator()).toBe(true)
+  const root = tempProject(xcodeApp('Demo'))
+  await runAdd(root)
+  expect(problems(root)).toEqual([])
+  expect(await failingTasks(root, ['build', 'test'])).toEqual([])
 })

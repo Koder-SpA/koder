@@ -7,6 +7,8 @@ on:
       - .github/workflows/mobile.yml
       - src/ecosystems/dart.ts
       - src/ecosystems/dotnet.ts
+      - src/ecosystems/kotlin.ts
+      - src/presets/android-kotlin.ts
       - src/presets/dotnet-maui.ts
       - src/presets/flutter.ts
       - src/presets/mobile.ts
@@ -33,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [flutter, dotnet-maui]
+        framework: [flutter, dotnet-maui, android-kotlin]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,8 +64,38 @@ jobs:
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
         run: dotnet workload install maui-android
+      # Google publishes only the latest version. This job has no secrets and cannot write to the repository.
+      - name: Install the Android CLI
+        if: matrix.framework == 'android-kotlin'
+        run: |
+          mkdir "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/bin/android" https://dl.google.com/android/cli/latest/linux_x86_64/android
+          chmod +x "$RUNNER_TEMP/bin/android"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       # The test skips a framework without its tools, so a missing one must fail here and not pass in silence.
       - name: Create a project and run its commands
         env:
           KODER_REQUIRE: ${{ matrix.framework }}
+        run: pnpm vitest run test/integration/generators-mobile.test.ts -t "$KODER_REQUIRE"
+
+  # macOS costs ten times more minutes than Linux in a private repository, so this one never runs in a pull request.
+  swift-ios:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Build and test an app of Xcode with the commands of koder
+        env:
+          KODER_REQUIRE: swift-ios
         run: pnpm vitest run test/integration/generators-mobile.test.ts -t "$KODER_REQUIRE"

@@ -20,6 +20,7 @@ const SCRIPTS = { start: 'react-native start', lint: 'eslint .', test: 'jest' }
 const FLUTTER = 'name: app\ndependencies:\n  flutter:\n    sdk: flutter\n'
 const MAUI = '<Project><PropertyGroup><UseMaui>true</UseMaui></PropertyGroup></Project>'
 const CATALOG = '[plugins]\nandroidApplication = { id = "com.android.application" }\n'
+const PBXPROJ = 'IPHONEOS_DEPLOYMENT_TARGET = 26.0; SWIFT_VERSION = 6.0; productType = "com.apple.product-type.bundle.unit-test";'
 const KMP = `${CATALOG}kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform" }\n`
 
 /** A healthy project of each framework, with the shape that its official template or wizard has. */
@@ -40,6 +41,14 @@ const EXAMPLES: Record<string, { files: Record<string, string>; commands: string
     files: { 'build.gradle.kts': 'plugins { alias(libs.plugins.kotlinMultiplatform) apply false }', 'gradle/libs.versions.toml': KMP, 'shared/build.gradle.kts': '', 'iosApp/iosApp.xcodeproj/project.pbxproj': '', gradlew: '' },
     commands: ['./gradlew lint', './gradlew allTests', './gradlew assembleDebug'],
   },
+  'android-kotlin': {
+    files: { 'settings.gradle.kts': 'include(":app")', 'build.gradle.kts': 'plugins { alias(libs.plugins.androidApplication) apply false }', 'gradle/libs.versions.toml': CATALOG, 'app/build.gradle.kts': '', gradlew: '' },
+    commands: ['./gradlew lint', './gradlew test', './gradlew assembleDebug'],
+  },
+  'swift-ios': {
+    files: { 'App.xcodeproj/project.pbxproj': PBXPROJ, 'App/ContentView.swift': '' },
+    commands: ['xcodebuild test -scheme App -destination "platform=iOS Simulator,name=iPhone 17"', 'xcodebuild build -scheme App -destination "generic/platform=iOS Simulator"'],
+  },
   'dotnet-maui': {
     files: { 'App.sln': '', 'src/App/App.csproj': MAUI, 'test/Tests/Tests.csproj': '<PackageReference Include="xunit" />' },
     commands: ['dotnet restore', 'dotnet format --verify-no-changes', 'dotnet test', 'dotnet build'],
@@ -48,7 +57,7 @@ const EXAMPLES: Record<string, { files: Record<string, string>; commands: string
 
 describe.each(Object.entries(EXAMPLES))('%s', (id, { files, commands }) => {
   it('is detected, with its real commands', () => {
-    expect(inspect(files)).toEqual({ id, commands })
+    expect(inspect(files)).toEqual({ id, commands: commands.map((command) => command.replaceAll('"', '')) })
   })
 
   it('gets the harness once, and doctor has nothing to say about it', async () => {
@@ -99,6 +108,12 @@ describe('detection', () => {
     ['generic', 'Dart without Flutter', { 'pubspec.yaml': 'name: x\ndependencies:\n  http: ^1.0.0\n' }],
     ['generic', 'Kotlin for the server', { 'build.gradle.kts': 'plugins { kotlin("jvm") }' }],
     ['spring-boot', 'Spring Boot with Kotlin', { 'build.gradle.kts': 'plugins { id("org.springframework.boot"); kotlin("jvm") }' }],
+    ['kotlin-multiplatform', 'a multiplatform project with an Android app', { 'build.gradle.kts': '', 'gradle/libs.versions.toml': KMP }],
+    ['android-kotlin', 'an older Android project', { 'build.gradle': "classpath 'com.android.tools.build:gradle:8.1.0'", 'app/build.gradle': '' }],
+    ['swift-package', 'a Swift package', { 'Package.swift': '' }],
+    ['generic', 'an npm package with native code in Swift', { 'package.json': pkg(['node-addon-api']), 'Package.swift': '' }],
+    ['generic', 'an app only for macOS', { 'App.xcodeproj/project.pbxproj': 'MACOSX_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 6.0;' }],
+    ['generic', 'an app in Objective-C', { 'App.xcodeproj/project.pbxproj': 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;' }],
     ['generic', '.NET without MAUI', { 'App.csproj': '<Project Sdk="Microsoft.NET.Sdk.Web"/>' }],
   ])('chooses %s for %s', (id, _, files) => {
     expect(detect(files)).toBe(id)
@@ -135,6 +150,18 @@ describe('koder new', () => {
     expect(run).not.toHaveBeenCalled()
   })
 
+  it('points to Xcode for an app of iOS', async () => {
+    await expect(create({ ...base, cwd: tempDir(), framework: 'ios' })).rejects.toThrow(/File > New > Project[\s\S]*koder add/)
+  })
+
+  it('does not take the old tool of the Android SDK for the Android CLI', async () => {
+    const run = vi.fn<(command: Command) => Promise<number>>()
+    for (const answer of [null, 'Error: Invalid command --version']) {
+      await expect(create({ ...base, cwd: tempDir(), framework: 'android', run, probe: () => answer })).rejects.toThrow(/Android CLI: https:\/\/developer\.android\.com/)
+    }
+    expect(run).not.toHaveBeenCalled()
+  })
+
   it('refuses a package manager that the generator does not support, and does not choose it by itself', async () => {
     const run = vi.fn<(command: Command) => Promise<number>>(async () => 1)
     await expect(create({ ...base, cwd: tempDir(), framework: 'rn', packageManager: 'pnpm', run })).rejects.toThrow(/does not support pnpm\. Use npm, yarn, bun/)
@@ -151,6 +178,8 @@ describe('koder new', () => {
       [findPreset(id)!.generator!({ name: 'my-app', cwd: '.', packageManager, skipInstall: true, agents: [] })].flat().map(formatCommand).join('\n')
     expect(command('react-native')).toContain('init MyApp --directory my-app --title my-app --package-name com.example.myapp')
     expect(command('flutter')).toBe('flutter --suppress-analytics create --org com.example --project-name my_app --platforms android,ios --no-pub my-app')
+    expect(command('android-kotlin')).toBe('android --no-metrics create --name=my-app --application-id=com.example.myapp --namespace=com.example.myapp --output=my-app empty-activity')
+    expect(command('swift-package')).toBe('swift package init --type library --name my-app')
     expect(command('dotnet-maui')).toMatch(/^DOTNET_CLI_TELEMETRY_OPTOUT=1 .*--name MyApp --output my-app/)
     expect(command('ionic-capacitor')).toMatch(/^CI=1 .*--no-interactive$/)
   })

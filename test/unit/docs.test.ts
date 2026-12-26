@@ -109,6 +109,8 @@ describe('the README', () => {
       go: ['c89d8c4a31dd4f64', 'c89d8c4a31dd4f64'],
       'spring-boot': ['8f9ccd66abde74dd', '8f9ccd66abde74dd'],
       'kotlin-multiplatform': ['08f81184eb1c2fc7', '08f81184eb1c2fc7'],
+      'swift-ios': ['5690f4c8ddd13c8c', '5690f4c8ddd13c8c'],
+      'swift-package': ['5690f4c8ddd13c8c', '5690f4c8ddd13c8c'],
       trae: ['49d523938a22af5a', '49d523938a22af5a'],
       codebuddy: ['149baa45b9f9370c', '149baa45b9f9370c'],
     }

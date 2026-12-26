@@ -56,7 +56,7 @@ describe('a .gitignore that hides the harness', () => {
 })
 
 /** Organizations of the frameworks. A new entry must be the publisher of the framework itself. */
-const OFFICIAL: Record<string, string> = { nextjs: 'vercel', nestjs: 'nestjs', angular: 'angular', sveltekit: 'sveltejs', expo: 'expo', fastapi: 'fastapi', laravel: 'laravel', flutter: 'flutter', 'kotlin-multiplatform': 'Kotlin', 'dotnet-maui': 'dotnet' }
+const OFFICIAL: Record<string, string> = { nextjs: 'vercel', nestjs: 'nestjs', angular: 'angular', sveltekit: 'sveltejs', expo: 'expo', fastapi: 'fastapi', laravel: 'laravel', flutter: 'flutter', 'android-kotlin': 'android', 'kotlin-multiplatform': 'Kotlin', 'dotnet-maui': 'dotnet' }
 
 it('installs skills only from the organization of each framework', () => {
   const publishers = presets.flatMap(({ id, skills }) => (skills ? [[id, skills.source.split('/')[0]]] : []))
