@@ -19,6 +19,8 @@ export type Manifest = {
    * `chosen` replaces the list of koder for this preset. It is missing until someone uses the selector.
    */
   skills: { names: string[]; agents: string[]; chosen?: string[] }
+  /** Servers that the team added from the catalog of koder, so that an agent added later gets them too. */
+  mcp?: string[]
   /** Hash of the official content last accepted for each file or managed block. */
   files: Record<string, string>
 }
@@ -37,6 +39,7 @@ export function readManifest(project: Project): Manifest | null {
   const skills = isObject(value.skills) ? value.skills : {}
   const files = isObject(value.files) ? value.files : {}
   const packageManager = PACKAGE_MANAGERS.find((manager) => manager === value.packageManager)
+  const mcp = strings(value.mcp)
   return {
     koder: String(value.koder ?? ''),
     preset: String(value.preset ?? ''),
@@ -47,6 +50,7 @@ export function readManifest(project: Project): Manifest | null {
       agents: strings(skills.agents),
       ...(Array.isArray(skills.chosen) ? { chosen: strings(skills.chosen) } : {}),
     },
+    ...(mcp.length > 0 ? { mcp } : {}),
     files: Object.fromEntries(Object.entries(files).filter((entry): entry is [string, string] => typeof entry[1] === 'string')),
   }
 }

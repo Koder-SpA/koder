@@ -190,6 +190,7 @@ Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và
 | `npx koder new` | Tạo dự án bằng trình tạo chính thức, rồi thêm harness |
 | `npx koder add` | Thêm harness vào dự án có sẵn |
 | `npx koder skills` | Cho bạn chọn các kỹ năng chính thức của framework |
+| `npx koder mcp` | Hiển thị các máy chủ MCP chính thức của dịch vụ và framework, và thêm những cái bạn chọn |
 | `npx koder doctor` | Chấm từ 0 đến 100 mức sẵn sàng của dự án cho tác nhân |
 
 <details>
@@ -492,6 +493,8 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 koder cũng cài các kỹ năng chính thức về những công cụ mà dự án JavaScript khai báo: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) với TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) với Playwright và [`nuxt/ui`](https://github.com/nuxt/ui) với Nuxt UI.
 
 Với Next.js, koder còn cung cấp kỹ năng của Vercel, công ty sở hữu nó. Chúng tắt cho đến khi bạn chọn trong `npx koder skills` hoặc bằng `--skills-from project,company,dependency`.
+
+[Danh mục máy chủ MCP](../mcp.md) có các máy chủ chính thức của những dịch vụ như Supabase, GitHub, Stripe hay Figma. Thêm chúng bằng `npx koder mcp add` hoặc `--mcp` trong `new` và `add`. koder không tự thêm máy chủ nào và không bao giờ hỏi khóa: tác nhân của bạn sẽ yêu cầu bạn đăng nhập.
 
 Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.
 

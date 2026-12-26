@@ -190,6 +190,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | `npx koder new` | 公式ジェネレーターでプロジェクトを作成し、ハーネスを追加します |
 | `npx koder add` | 既存のプロジェクトにハーネスを追加します |
 | `npx koder skills` | フレームワークの公式スキルを選べます |
+| `npx koder mcp` | サービスとフレームワークの公式 MCP サーバーを表示し、選んだものを追加します |
 | `npx koder doctor` | プロジェクトがエージェント向けにどれだけ準備できているかを 0 から 100 で採点します |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 koder は、JavaScript プロジェクトが宣言しているツールの公式スキルもインストールします。TypeScript なら [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)、Playwright なら [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)、Nuxt UI なら [`nuxt/ui`](https://github.com/nuxt/ui) です。
 
 Next.js では、koder は所有企業である Vercel のスキルも提供します。`npx koder skills` または `--skills-from project,company,dependency` で選ぶまでは無効です。
+
+[MCP サーバーのカタログ](../mcp.md)には、Supabase、GitHub、Stripe、Figma などのサービスの公式サーバーがあります。`npx koder mcp add`、または `new` と `add` の `--mcp` で追加します。koder が自動で追加することはなく、キーを求めることもありません。サインインはエージェントが求めます。
 
 対応フレームワークがなくても、koder は Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET、Go のプロジェクトの実際のコマンドを見つけます。
 

@@ -1,4 +1,5 @@
 import { readComposer } from '../ecosystems/php.js'
+import { catalogServers } from '../mcp/catalog.js'
 import type { Preset } from './types.js'
 
 export const laravel: Preset = {
@@ -17,7 +18,7 @@ export const laravel: Preset = {
   frontend: false,
   rules: ['testing', 'laravel'],
   // This one only searches the documentation. Laravel Boost has another MCP server, but it is a package that the team installs. Its own installer registers it.
-  mcp: [{ name: 'laravel-docs', url: 'https://laravel.com/mcp' }],
+  mcp: catalogServers('laravel-docs'),
   skills: [{ source: 'laravel/boost', names: ['laravel-best-practices'], pattern: /^(laravel|livewire|pest)(-|$)/ }],
   requires: [
     { name: 'PHP', version: ['php', '--version'], matches: /^PHP \d/m, install: 'https://laravel.com/docs/installation#installing-php' },

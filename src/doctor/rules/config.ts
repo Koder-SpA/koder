@@ -1,33 +1,10 @@
-import { parse as parseToml } from 'smol-toml'
 import { adapters } from '../../agents/index.js'
-import type { AgentAdapter } from '../../agents/types.js'
-import { isObject, parseJsonc } from '../../lib/json.js'
+import { parseConfig, serverEntries } from '../../agents/mcp-file.js'
+import { isObject } from '../../lib/json.js'
 import type { DoctorContext } from '../context.js'
 import { finding, type Finding } from '../rules.js'
 
 const SETTINGS = ['.claude/settings.json', '.claude/settings.local.json']
-
-function parseConfig(path: string, text: string): { value: unknown; error: string | null } {
-  if (!path.endsWith('.toml')) return parseJsonc(text)
-  try {
-    return { value: parseToml(text), error: null }
-  } catch (error) {
-    return { value: null, error: String((error as Error).message).split('\n')[0]! }
-  }
-}
-
-function serverEntries(config: Record<string, unknown>, format: NonNullable<AgentAdapter['mcp']>['servers']): unknown {
-  if (format === 'mcpServers' || format === 'context_servers') return config[format]
-  if (format === 'vibe') {
-    const list = config.mcp_servers
-    return Array.isArray(list) ? Object.fromEntries(list.map((entry, index) => [isObject(entry) ? String(entry.name ?? index) : index, entry])) : list
-  }
-  if (format === 'codex') return config.mcp_servers
-  if (!isObject(config.mcp)) return config.mcp
-  // OpenCode moved servers to `mcp.servers` and still accepts them directly under `mcp`.
-  const { servers, timeout: _timeout, ...legacy } = config.mcp
-  return isObject(servers) ? { ...legacy, ...servers } : legacy
-}
 
 function commandLine(server: Record<string, unknown>): string[] {
   const args = Array.isArray(server.args) ? server.args : []

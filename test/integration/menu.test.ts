@@ -59,7 +59,7 @@ function simulate(answers: MenuAction[], run: Partial<MenuIO['run']> = {}, inter
     },
     interrupted: () => interrupted,
     notify: () => {},
-    run: { new: track('new'), add: track('add'), doctor: track('doctor'), skills: track('skills'), supported: track('supported'), help: track('help') },
+    run: { new: track('new'), add: track('add'), doctor: track('doctor'), skills: track('skills'), mcp: track('mcp'), supported: track('supported'), help: track('help') },
   }
   return { seen, calls, done: runMenu(buildMenu(null), io) }
 }

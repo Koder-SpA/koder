@@ -9,6 +9,7 @@
 | `harness/` | The content that koder installs, in Markdown and independent of any agent |
 | `src/agents/` | One file per agent: where each piece goes and in which format |
 | `src/presets/` | One file per framework: detection, official generator, skills and rules |
+| `src/mcp/` | The catalog of official MCP servers, for `koder mcp` and for the presets |
 | `src/ecosystems/` | One file per language: the files that declare a project, its real commands and the checks it should have |
 | `src/harness/` | Builds the plan, applies it and keeps `.koder/harness.json` |
 | `src/doctor/` | The rules, the score and the reports |
@@ -23,7 +24,7 @@ Rules that are easy to break:
 - Nothing private goes into this repository. `test/unit/privacy.test.ts` checks it.
 - Check the format of an agent in its official documentation, and in its real CLI when possible, before changing its adapter.
 - `docs/doctor.md` is generated from `src/doctor/rules.ts`. Run `pnpm test -u` after changing a rule.
-- `docs/agents/`, `examples/` and `assets/badges/` are generated too. Run `pnpm generate` after changing an adapter, the harness, a message or the version.
+- `docs/agents/`, `docs/mcp.md`, `examples/` and `assets/badges/` are generated too. Run `pnpm generate` after changing an adapter, the catalog of MCP servers, the harness, a message or the version.
 - In `README.md`, edit only the text outside the `readme:` marks. Its tables, images and `docs/<language>/README.md` come from `pnpm readme`. When you change a sentence, change its entry in every file of `scripts/readme/translations/`.
 - `schemas/` describes `.koder/harness.json` and `koder doctor --json`. Change the schema together with the format.
 

@@ -1,3 +1,4 @@
+import { catalogServers } from '../mcp/catalog.js'
 import { NODE_SKILLS, NUXT_UI } from './skill-sources.js'
 import type { Preset } from './types.js'
 
@@ -7,7 +8,7 @@ export const nuxt: Preset = {
   detect: (project) => project.dependencies.has('nuxt') || ['js', 'mjs', 'ts', 'mts'].some((ext) => project.exists(`nuxt.config.${ext}`)),
   frontend: true,
   rules: ['testing', 'vue'],
-  mcp: [{ name: 'nuxt', url: 'https://nuxt.com/mcp' }],
+  mcp: catalogServers('nuxt'),
   // Nuxt publishes no skills for apps.
   skills: [NUXT_UI, ...NODE_SKILLS],
   typecheck: 'nuxt typecheck',

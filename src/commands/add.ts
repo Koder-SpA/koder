@@ -12,6 +12,7 @@ import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
+import { parseServers, printServers } from './mcp.js'
 import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected, skillsOfKinds } from './skills.js'
 
 export type AddOptions = {
@@ -29,6 +30,8 @@ export type AddOptions = {
   kinds?: SkillKind[]
   /** Already answered in `koder new`. */
   chosenSkills?: string[]
+  /** Names of MCP servers of the catalog. */
+  mcp?: string[]
   seedOverview?: boolean
   /** Chosen in `koder new`, for generators that leave no lockfile. */
   packageManager?: PackageManager
@@ -83,6 +86,7 @@ async function resolveConflicts(conflicts: Change[], options: AddOptions, ask: b
 
 export async function add(options: AddOptions): Promise<void> {
   const run = options.run ?? runCommand
+  const mcp = options.mcp ? parseServers(options.mcp) : []
   const found = readProject(options.path)
   const project = options.packageManager ? { ...found, packageManager: options.packageManager } : found
   if (!project.exists('.')) throw new KoderError(`${options.path} does not exist.`, 2)
@@ -106,13 +110,14 @@ export async function add(options: AddOptions): Promise<void> {
   print(`${paint('bold', 'Agents')}     ${agents.join(', ')}\n`)
 
   const packageManager = options.packageManager ?? manifest?.packageManager
-  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
+  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}), mcp })
   const sources = activeSources(project, preset)
   const before = chosenSkills(preset, manifest)
   const picked = options.chosenSkills ?? (options.kinds ? skillsOfKinds(preset, options.kinds) : options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
   const chosen = picked ?? before
   const skills = options.skills ? planSkills(project, sources, preset.skills, agents, manifest, chosen) : []
   printPlan(plan)
+  if (mcp.length > 0) printServers(project, preset, agents, mcp)
   for (const item of ignoredHarness(project, plan)) {
     const { message, fix } = explainIgnored(item)
     print(paint('yellow', `\nWarning: ${printable(`${message} ${fix}`)} koder does not change it.`))
@@ -126,7 +131,7 @@ export async function add(options: AddOptions): Promise<void> {
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
-  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}) }, resolutions)
+  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions)
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
   await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')

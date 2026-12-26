@@ -5,12 +5,13 @@ import { formatArgs } from '../lib/exec.js'
 import { parseFrontmatter } from '../lib/frontmatter.js'
 import { packageRoot } from '../lib/package-info.js'
 import { checkScript, type Project } from '../lib/project.js'
+import { catalogServers } from '../mcp/catalog.js'
 import type { Preset } from '../presets/index.js'
 import type { Access, Harness, McpServer, Role, Rule, Workflow } from './types.js'
 
 const ROLES = ['leader', 'spec-author', 'implementer', 'reviewer']
 const WORKFLOWS = ['feature', 'hotfix']
-const SHARED_MCP: McpServer[] = [{ name: 'context7', url: 'https://mcp.context7.com/mcp' }]
+const SHARED_MCP: McpServer[] = catalogServers('context7')
 
 function readContent(path: string): string {
   return readFileSync(join(packageRoot(), 'harness', path), 'utf8')
@@ -37,12 +38,14 @@ function readRule(name: string): Rule {
   return { name, description: String(data.description), paths: data.paths as string[], body }
 }
 
-export function loadHarness(preset: Preset): Harness {
+/** `extra` are the servers that the team added from the catalog. */
+export function loadHarness(preset: Preset, extra: McpServer[] = []): Harness {
+  const own = [...SHARED_MCP, ...preset.mcp]
   return {
     roles: ROLES.map(readRole),
     workflows: WORKFLOWS.map(readWorkflow),
     rules: preset.rules.map(readRule),
-    mcp: [...SHARED_MCP, ...preset.mcp],
+    mcp: [...own, ...extra.filter(({ name }) => !own.some((server) => server.name === name))],
     instructions: ['AGENTS.md', ...(preset.frontend ? ['DESIGN.md'] : [])],
   }
 }

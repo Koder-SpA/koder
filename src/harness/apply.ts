@@ -20,7 +20,7 @@ export function applyPlan(
   project: Project,
   plan: Change[],
   previous: Manifest | null,
-  next: Pick<Manifest, 'preset' | 'agents' | 'packageManager'> & { chosen?: string[] },
+  next: Pick<Manifest, 'preset' | 'agents' | 'packageManager' | 'mcp'> & { chosen?: string[] },
   resolutions: Map<string, Resolution>,
 ): { written: string[]; backups: string[]; manifest: Manifest } {
   const written: string[] = []
@@ -45,6 +45,7 @@ export function applyPlan(
     if (change.official) files[change.path] = change.official
   }
 
+  const mcp = [...new Set([...(previous?.mcp ?? []), ...(next.mcp ?? [])])].sort()
   const manifest: Manifest = {
     koder: koderVersion(),
     preset: next.preset,
@@ -55,10 +56,19 @@ export function applyPlan(
       agents: previous?.skills.agents ?? [],
       ...(next.chosen ? { chosen: next.chosen } : {}),
     },
+    ...(mcp.length > 0 ? { mcp } : {}),
     files,
   }
   saveManifest(project, manifest)
   return { written, backups, manifest }
+}
+
+/** Writes additions to files of the user, for a command that does not install the harness. */
+export function applyAdditions(project: Project, plan: Change[]): string[] {
+  const pending = plan.filter(({ action }) => action === 'create' || action === 'merge')
+  checkWritable(project.root, pending.map(({ path }) => path))
+  for (const { path, after } of pending) write(project.root, path, after)
+  return pending.map(({ path }) => path)
 }
 
 export function saveManifest(project: Project, manifest: Manifest): void {

@@ -1,3 +1,4 @@
+import { catalogServers } from '../mcp/catalog.js'
 import { launch } from './launch.js'
 import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
@@ -8,7 +9,7 @@ export const astro: Preset = {
   detect: (project) => project.dependencies.has('astro') || ['js', 'mjs', 'ts', 'mts'].some((ext) => project.exists(`astro.config.${ext}`)),
   frontend: true,
   rules: ['testing', 'astro'],
-  mcp: [{ name: 'astro-docs', url: 'https://mcp.docs.astro.build/mcp' }],
+  mcp: catalogServers('astro-docs'),
   // Astro has not published skills for apps yet: withastro/skills is empty.
   skills: NODE_SKILLS,
   typecheck: 'astro check',

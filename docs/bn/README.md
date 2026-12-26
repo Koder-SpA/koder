@@ -190,6 +190,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 | `npx koder new` | অফিসিয়াল জেনারেটর দিয়ে প্রজেক্ট তৈরি করে, তারপর harness যোগ করে |
 | `npx koder add` | বিদ্যমান প্রজেক্টে harness যোগ করে |
 | `npx koder skills` | আপনাকে ফ্রেমওয়ার্কের অফিসিয়াল স্কিল বেছে নিতে দেয় |
+| `npx koder mcp` | সার্ভিস ও ফ্রেমওয়ার্কের অফিসিয়াল MCP সার্ভার দেখায় এবং আপনার বাছাই করাগুলো যোগ করে |
 | `npx koder doctor` | একটি প্রজেক্ট এজেন্টদের জন্য কতটা প্রস্তুত তা 0 থেকে 100 স্কোরে জানায় |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 JavaScript প্রজেক্ট যেসব টুল ঘোষণা করে, koder সেগুলোর অফিসিয়াল স্কিলও ইনস্টল করে: TypeScript থাকলে [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright থাকলে [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) এবং Nuxt UI থাকলে [`nuxt/ui`](https://github.com/nuxt/ui)।
 
 Next.js-এর জন্য koder তার মালিক কোম্পানি Vercel-এর স্কিলও দেয়। `npx koder skills` দিয়ে বা `--skills-from project,company,dependency` দিয়ে বেছে না নেওয়া পর্যন্ত সেগুলো বন্ধ থাকে।
+
+[MCP সার্ভারের ক্যাটালগে](../mcp.md) Supabase, GitHub, Stripe বা Figma-এর মতো সার্ভিসের অফিসিয়াল সার্ভার আছে। `npx koder mcp add` দিয়ে, অথবা `new` ও `add`-এ `--mcp` দিয়ে যোগ করুন। koder নিজে থেকে কোনোটি যোগ করে না এবং কখনো কী চায় না: সাইন ইন করতে বলে আপনার এজেন্ট।
 
 সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
 

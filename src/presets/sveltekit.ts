@@ -1,3 +1,4 @@
+import { catalogServers } from '../mcp/catalog.js'
 import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
@@ -8,7 +9,7 @@ export const sveltekit: Preset = {
   detect: (project) => project.dependencies.has('@sveltejs/kit'),
   frontend: true,
   rules: ['testing', 'svelte'],
-  mcp: [{ name: 'svelte', url: 'https://mcp.svelte.dev/mcp' }],
+  mcp: catalogServers('svelte'),
   skills: [
     {
       source: 'sveltejs/ai-tools',

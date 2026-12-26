@@ -10,6 +10,7 @@ import { agentDocs } from '../../scripts/agent-docs.js'
 import { badge } from '../../scripts/badge.js'
 import { examples } from '../../scripts/examples.js'
 import { staleFiles } from '../../scripts/generated.js'
+import { mcpDocs } from '../../scripts/mcp-docs.js'
 import { readme, readmeProblems } from '../../scripts/readme.js'
 import { hero, logoPath, MODES, pill, readSession, timeline } from '../../scripts/readme/art.js'
 import { blocks, frameworks, hasLogo, logoLine, sources } from '../../scripts/readme/blocks.js'
@@ -46,7 +47,7 @@ it('documents every doctor rule', async () => {
   await expect(doctorDocs()).toMatchFileSnapshot(join(packageRoot(), 'docs/doctor.md'))
 })
 
-it.each([agentDocs, badge, examples, readme])('%o is up to date', (generate) => {
+it.each([agentDocs, mcpDocs, badge, examples, readme])('%o is up to date', (generate) => {
   const generated = generate()
   expect(staleFiles(generated), `Run "pnpm ${generated.command}"`).toEqual([])
 })

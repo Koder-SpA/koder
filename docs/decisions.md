@@ -144,11 +144,44 @@ koder configures the server of a framework only when its own authors publish it,
 - **Documentation, by URL**: Nuxt, SvelteKit, Astro, Laravel, .NET MAUI (Microsoft Learn), and Kotlin for Android and Kotlin Multiplatform.
 - **Libraries, by URL**: klibs.io, the catalog of JetBrains, for Kotlin Multiplatform. The documentation of Kotlin recommends the server.
 - **On the computer**: Next.js, Angular and Flutter.
-- **They need an account**: Expo, and services such as Vercel, Supabase, Figma, Stripe and GitHub. koder does not configure them.
-- **Go**: `gopls mcp` is experimental, and `gopls` is not part of the Go installation. Without it, every agent would show a server that fails. koder mentions it instead.
+- **They need an account**: Expo, and services such as Vercel, Supabase, Figma, Stripe and GitHub. koder adds them only when someone asks, with the catalog below.
+- **Go**: `gopls mcp` is experimental, and `gopls` is not part of the Go installation. Without it, every agent would show a server that fails. koder mentions it, and has it in the catalog.
 - **Android**: the Developer Knowledge server of Google covers developer.android.com. Google offers it without credentials to try it, and recommends a key for regular use.
 - **Laravel Boost and Spring Tools**: their servers come with a package or a plugin that the team installs.
 - NestJS, React, Django, FastAPI, Rails, React Native, Ionic and Swift have no public server for this that we could find.
+
+### The catalog of MCP servers
+
+`src/mcp/catalog.ts` has the official servers, and [mcp.md](mcp.md) shows them. The presets take theirs from it, so each address is written once. By default nothing else is added.
+
+How each one was checked, on December 26, 2026, without an account:
+
+- The page of its publisher documents that address or command. For Grafana, it is the official MCP registry, where the publisher proves its identity.
+- The remote ones answered, or asked for an account as expected. `pnpm mcp:ping` repeats this check. It is not in CI, because a service that is down is not a fault of koder.
+- Claude Code 2.1, Codex and OpenCode read the files that `koder add --mcp` wrote, in a temporary project. OpenCode connected to the ones without an account and asked to sign in to Supabase.
+- Playwright, Chrome DevTools, Firebase, Next.js and Angular were started on the computer. Dart, NuGet, Azure, gopls, Xcode and Laravel Boost were checked only in their documentation.
+
+What koder does with them:
+
+- koder writes the address and nothing else. The agent asks to sign in. koder has no option for a key, and it never asks for one.
+- GitHub, Render and Slack do not let an agent register itself, and Figma accepts only the agents of its catalog. koder says it before adding them, because the sign-in can need a step by hand. OpenCode, for example, does not connect to the one of GitHub.
+- An experimental server is shown with a warning, and never added by default. Stripe is one of them because it calls its server a public preview.
+- Chrome DevTools sends usage data and the addresses of pages to Google by default. koder adds it with `--no-usage-statistics --no-performance-crux`.
+- `.koder/harness.json` records the added servers, so an agent that is added later gets them too. In the agents that were already there, a server that the team deleted stays deleted.
+- `koder mcp add` works without the harness. Then it writes only the MCP files, and no manifest.
+- `koder doctor` checks the format of every server and never asks for one of the catalog.
+
+Left out:
+
+| Server | Reason |
+|---|---|
+| `@modelcontextprotocol/server-postgres` | Its authors deprecated it. The PostgreSQL project has no server |
+| MongoDB and Redis | The local ones need a connection string, which is a secret. The documentation of MongoDB does not describe the remote one |
+| Datadog and CircleCI | They have remote servers, but we could not find those addresses in their documentation |
+| Terraform | It needs Docker, and we could not try it |
+| Shopify | Its server sends usage data, and only an environment variable turns it off |
+| Storybook, Spring Tools and Compose Hot Reload | They work inside a package or a plugin that the project installs |
+| Vue DevTools and the server of React | The first is a release candidate, and the second is not published |
 
 ## Mobile apps
 
@@ -251,7 +284,7 @@ Two tools are only for development. `ajv` checks that the real output of the CLI
 
 ## Generated files
 
-The agent guides, the examples and the badge come from the code, and a test fails when they are out of date. The guides run each adapter and sort what it writes, so they cannot promise a file that koder does not create. The examples run the CLI on a React project, with `--no-skills`, so `koder add` needs no network.
+The agent guides, the catalog of MCP servers, the examples and the badge come from the code, and a test fails when they are out of date. The guides run each adapter and sort what it writes, so they cannot promise a file that koder does not create. The examples run the CLI on a React project, with `--no-skills`, so `koder add` needs no network.
 
 ## Search for credentials
 

@@ -3,16 +3,17 @@ import { join } from 'node:path'
 import { findAdapter } from '../agents/index.js'
 import { readBlock, withoutBlock, writeBlock } from '../lib/block.js'
 import { KoderError } from '../lib/errors.js'
-import { mergeJson } from '../lib/json.js'
+import { isObject, mergeJson, type JsonObject } from '../lib/json.js'
 import { safePath } from '../lib/paths.js'
 import type { Project } from '../lib/project.js'
 import { hash, matchEol, normalize } from '../lib/text.js'
 import { mergeTomlTables } from '../lib/toml.js'
+import { catalogServers, findEntry } from '../mcp/catalog.js'
 import type { Preset } from '../presets/index.js'
 import { privateFiles } from '../presets/mobile.js'
 import { agentsBlock, designFile, loadHarness, missingTypecheck, overview } from './content.js'
-import type { Manifest } from './manifest.js'
-import type { Output } from './types.js'
+import { hasHarness, type Manifest } from './manifest.js'
+import type { Harness, McpServer, Output } from './types.js'
 
 export type Action =
   | 'create'
@@ -41,6 +42,8 @@ export type PlanOptions = {
   manifest: Manifest | null
   /** Adds a section to AGENTS.md where the team describes the project. */
   seedOverview?: boolean
+  /** Ids of the catalog that someone asked for now. Every agent gets them. */
+  mcp?: string[]
 }
 
 function gitignoreLines(agents: string[], preset: Preset): string {
@@ -57,8 +60,13 @@ function gitignoreLines(agents: string[], preset: Preset): string {
   ].join('\n')
 }
 
-function collectOutputs(project: Project, { preset, agents, seedOverview }: PlanOptions): Output[] {
-  const harness = loadHarness(preset)
+/** Servers of the catalog, without the ones that this version of koder no longer has. */
+const known = (ids: string[]): McpServer[] => catalogServers(...ids.filter((id) => findEntry(id)))
+
+function collectOutputs(project: Project, { preset, agents, manifest, seedOverview, mcp = [] }: PlanOptions): Output[] {
+  // The recorded servers go only to an agent that is new here. In the others, a missing one is a decision of the team.
+  const isNew = (id: string): boolean => !hasHarness(manifest) || !manifest.agents.includes(id)
+  const harnessOf = (id: string): Harness => loadHarness(preset, known([...new Set([...mcp, ...(isNew(id) ? (manifest?.mcp ?? []) : [])])]))
   const typecheck = missingTypecheck(project, preset)
   // The new script must already appear in AGENTS.md, or a second run would change it.
   const documented: Project = typecheck ? { ...project, scripts: { ...project.scripts, typecheck } } : project
@@ -74,7 +82,7 @@ function collectOutputs(project: Project, { preset, agents, seedOverview }: Plan
     },
     ...(preset.frontend ? [{ kind: 'seed' as const, path: 'DESIGN.md', content: designFile() }] : []),
     { kind: 'block', path: '.gitignore', style: 'hash', content: gitignoreLines(agents, preset) },
-    ...agents.flatMap((id) => findAdapter(id)?.write(harness, project) ?? []),
+    ...agents.flatMap((id) => findAdapter(id)?.write(harnessOf(id), project) ?? []),
   ]
   // Several agents share `.agents/skills`, so the same output can appear more than once.
   return outputs.filter((output, index) => outputs.findIndex((other) => other.path === output.path) === index)
@@ -152,4 +160,27 @@ function planOutput(project: Project, output: Output, manifest: Manifest | null)
 /** Compares the harness with the project. Reads only: nothing is written here. */
 export function buildPlan(project: Project, options: PlanOptions): Change[] {
   return collectOutputs(project, options).flatMap((output) => planOutput(project, output, options.manifest) ?? [])
+}
+
+/** Keeps only the servers of a configuration, because an adapter can add other settings to the same file. */
+function onlyAt(value: JsonObject, path: string[]): JsonObject {
+  const [key, ...rest] = path
+  if (key === undefined) return value
+  const inner = value[key]
+  return isObject(inner) ? { [key]: onlyAt(inner, rest) } : {}
+}
+
+/** What `koder mcp add` changes: the MCP file of each agent, and nothing else of the harness. */
+export function planServers(project: Project, agents: string[], ids: string[]): Change[] {
+  const harness: Harness = { roles: [], workflows: [], rules: [], instructions: [], mcp: known(ids) }
+  const outputs = agents.flatMap((id): Output[] => {
+    const adapter = findAdapter(id)
+    const file = adapter?.mcp?.path(project)
+    return (adapter?.write(harness, project) ?? []).flatMap((output) => {
+      if (output.path !== file) return []
+      return output.kind === 'json' ? { ...output, value: onlyAt(output.value, output.entriesAt?.split('.') ?? []) } : output
+    })
+  })
+  // Two agents can read the same file.
+  return outputs.filter((output, index) => outputs.findIndex((other) => other.path === output.path) === index).flatMap((output) => planOutput(project, output, null) ?? [])
 }

@@ -20,6 +20,7 @@ The first version.
 - Official skills about the tools of a JavaScript project, only when `package.json` declares them: TypeScript, Playwright and Nuxt UI.
 - Skills by kind: the selector groups them by publisher, and `--skills-from project,company,dependency` does the same without a terminal. For Next.js, three skills of Vercel, the company that owns it, which are off by default.
 - The official MCP servers that need no account: Next.js, Angular, Nuxt, SvelteKit, Astro, Laravel, Flutter, .NET MAUI (Microsoft Learn), Kotlin for Android and Kotlin Multiplatform, and klibs.io for the libraries of Kotlin Multiplatform.
+- `koder mcp` shows a catalog of official MCP servers, of services and frameworks, and adds the ones you choose to every agent. `--mcp` does it in `new` and `add`. koder never asks for keys or tokens, and by default it adds nothing new.
 - JSON Schemas for `.koder/harness.json` and for `koder doctor --json`.
 
 ### Security

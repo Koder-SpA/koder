@@ -183,6 +183,7 @@ They are plain files in your repository. You can read, edit and delete all of th
 | `npx koder new` | Creates a project with the official generator, and then adds the harness |
 | `npx koder add` | Adds the harness to a project that exists |
 | `npx koder skills` | Lets you choose the official skills of your framework |
+| `npx koder mcp` | Shows the official MCP servers of services and frameworks, and adds the ones you choose |
 | `npx koder doctor` | Scores from 0 to 100 how ready a project is for agents |
 
 <details>
@@ -485,6 +486,8 @@ Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `A
 koder also installs official skills about the tools that a JavaScript project declares: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) with TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) with Playwright, and [`nuxt/ui`](https://github.com/nuxt/ui) with Nuxt UI.
 
 For Next.js, koder also offers skills of Vercel, the company that owns it. They are off until you choose them in `npx koder skills` or with `--skills-from project,company,dependency`.
+
+[The catalog of MCP servers](docs/mcp.md) has the official ones of services such as Supabase, GitHub, Stripe or Figma. Add them with `npx koder mcp add` or with `--mcp` in `new` and `add`. koder adds none of them on its own, and never asks for keys: your agent asks you to sign in.
 
 Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.
 

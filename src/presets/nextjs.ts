@@ -1,3 +1,4 @@
+import { catalogServers } from '../mcp/catalog.js'
 import { NODE_SKILLS, VERCEL_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
@@ -8,8 +9,7 @@ export const nextjs: Preset = {
     project.dependencies.has('next') || ['js', 'mjs', 'ts', 'mts'].some((ext) => project.exists(`next.config.${ext}`)),
   frontend: true,
   rules: ['testing', 'components'],
-  // Pinned so that a new release never runs on a developer machine without a review.
-  mcp: [{ name: 'next-devtools', command: 'npx', args: ['-y', 'next-devtools-mcp@0.4.2'] }],
+  mcp: catalogServers('next-devtools'),
   skills: [
     {
       source: 'vercel/next.js',
