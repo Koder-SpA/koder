@@ -70,7 +70,7 @@ export function checkConfig({ project }: DoctorContext): Finding[] {
         continue
       }
       const parts = commandLine(server)
-      const hasUrl = ['url', 'httpUrl'].some((key) => typeof server[key] === 'string')
+      const hasUrl = ['url', 'httpUrl', 'serverUrl'].some((key) => typeof server[key] === 'string')
       const keys = Object.keys(server)
       const onlyToggles = keys.length > 0 && keys.every((key) => ['enabled', 'disabled', 'exposure', 'toolExposure'].includes(key))
       if (parts.length === 0 && !hasUrl && !onlyToggles) {

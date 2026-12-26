@@ -64,7 +64,7 @@ koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your com
 ## What you get
 
 - **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
-- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI and Pi, only `implementer` can edit files.
+- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI, Pi and Qwen Code, only `implementer` can edit files.
 - **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
 - **Skills** for your framework, official when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
 - **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
@@ -74,16 +74,21 @@ There is no CI, no lock-in and no runtime dependency. They are plain files in yo
 
 ## Supported agents
 
-| Agent | Id | Instructions | Roles | Workflows | MCP | Skills |
-|---|---|:-:|:-:|:-:|:-:|:-:|
-| Claude Code | `claude-code` | ✓ | ✓ | `/feature` | ✓ | ✓ |
-| Codex | `codex` | ✓ | ✓ | `$feature` | ✓ | ✓ |
-| OpenCode | `opencode` | ✓ | ✓ | `/feature` | ✓ | ✓ |
-| Cursor | `cursor` | ✓ | ✓ | `/feature` | ✓ | ✓ |
-| Gemini CLI | `gemini-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ |
-| Pi | `pi` | ✓ | with an extension | `/feature` | ✓ | ✓ |
-| Hermes Agent | `hermes-agent` | ✓ | | `/feature` | by hand | ✓ |
-| Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ |
+| Agent | Id | Instructions | Roles | Workflows | MCP | Skills | Verified |
+|---|---|:-:|:-:|:-:|:-:|:-:|---|
+| Claude Code | `claude-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Codex | `codex` | ✓ | ✓ | `$feature` | ✓ | ✓ | real CLI |
+| OpenCode | `opencode` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Cursor | `cursor` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
+| Gemini CLI | `gemini-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Pi | `pi` | ✓ | with an extension | `/feature` | ✓ | ✓ | real CLI |
+| Hermes Agent | `hermes-agent` | ✓ | | `/feature` | by hand | ✓ | docs only |
+| Antigravity CLI | `antigravity-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
+| Kiro | `kiro-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
+| Qwen Code | `qwen-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ | |
+
+"Real CLI" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
 
 Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches.
 

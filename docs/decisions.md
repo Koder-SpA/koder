@@ -22,8 +22,20 @@ Formats were checked in the official documentation in December 2026. Codex 0.180
 - Codex agent files cannot restrict the sandbox. The limits of each role are only text there.
 - Codex and Cursor use skills instead of project commands. For them, and for Hermes, workflows are skills in `.agents/skills`.
 - Claude Code reads `AGENTS.md` by itself only when there is no `CLAUDE.md`. koder writes the import so that both cases work.
-- The Gemini CLI documentation says that Antigravity CLI replaced it in June 2026. koder keeps the `gemini-cli` adapter because the package still works. `antigravity-cli` gets `AGENTS.md` and skills until it has an adapter.
+- The Gemini CLI documentation says that Antigravity CLI replaced it in June 2026. koder keeps the `gemini-cli` adapter because the package still works.
 - In the frontmatter, `description: Use first: then stop` is not valid YAML. Pi and `npx skills` skip the file, while Claude Code, OpenCode and Gemini CLI repair it. That is why it is a warning and not an error.
+
+### Third wave of agents
+
+Agent discovery was guided by the public [ECC](https://github.com/affaan-m/ECC) repository (MIT); formats were verified against each agent's official documentation.
+
+Some of these programs accept any model server. For them we used a local server that records each request, so we could see which instructions, roles, tools and rules reach the model. "Real CLI" in the README has that meaning here.
+
+- **Qwen Code 0.31** was checked that way: `AGENTS.md`, the roles and the tools each one can use, `/feature`, the path rules and the MCP servers. It reads `AGENTS.md` next to `QWEN.md` by default.
+- **Antigravity CLI 1.6 and Kiro CLI 3.14** start, but they load nothing from a project before you sign in. Their formats come from the documentation only.
+- Antigravity warns that an unknown tool name can hang a subagent. The roles list only the tool names that its page about subagents shows, so `spec-author` can read files but has no search tool.
+- Antigravity shares `.agents/` with other agents. koder detects it by its own files, such as `.agents/mcp_config.json`, and not by the folder.
+- Kiro CLI also reads `.agents/skills`, but the documentation of Kiro IDE and Kiro Web names only `.kiro/skills`. The workflows go there so that all of them find `/feature`.
 
 ## Languages
 
