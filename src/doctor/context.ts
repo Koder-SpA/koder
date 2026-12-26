@@ -24,7 +24,7 @@ export type DoctorContext = {
 
 const INSTRUCTION_FILES = ['AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md', 'GEMINI.md', 'QWEN.md', '.hermes.md', 'HERMES.md', '.cursorrules', '.github/copilot-instructions.md']
 const CONFIG_FILES = ['.mcp.json', 'opencode.json', 'opencode.jsonc', 'CLAUDE.local.md', 'DESIGN.md']
-export const AGENT_DIRS = ['.agents', '.claude', '.codex', '.cursor', '.gemini', '.hermes', '.kiro', '.opencode', '.pi', '.qwen']
+export const AGENT_DIRS = ['.agents', '.claude', '.codex', '.continue', '.cursor', '.gemini', '.hermes', '.kiro', '.opencode', '.pi', '.qwen', '.vibe', '.zed']
 const SKIPPED_DIRS = new Set(['node_modules', '.git', 'worktrees'])
 const MAX_BYTES = 512 * 1024
 const MAX_FILES = 3000

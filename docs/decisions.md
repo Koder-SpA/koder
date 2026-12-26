@@ -36,6 +36,11 @@ Some of these programs accept any model server. For them we used a local server 
 - Antigravity warns that an unknown tool name can hang a subagent. The roles list only the tool names that its page about subagents shows, so `spec-author` can read files but has no search tool.
 - Antigravity shares `.agents/` with other agents. koder detects it by its own files, such as `.agents/mcp_config.json`, and not by the folder.
 - Kiro CLI also reads `.agents/skills`, but the documentation of Kiro IDE and Kiro Web names only `.kiro/skills`. The workflows go there so that all of them find `/feature`.
+- **Mistral Vibe 3.2** was checked with the recording server: `AGENTS.md`, the list of roles, `/feature` and the MCP servers. The tools of each role were checked with the parser of Vibe itself, not in a running subagent.
+- **Continue CLI 1.5** was checked the same way: `AGENTS.md` and the skills. It ignores the MCP servers and the path rules of the project, which only the editor extensions read. `/feature some text` loads the skill but drops the text. The extensions were checked in their documentation and source. The repository of Continue is read-only since its 2.0.0 release.
+- **Zed** is an editor, so it was not run. Its formats come from its documentation, and its source confirms that `context_servers` works in project settings.
+- Zed is detected by the `agent` or `context_servers` keys in `.zed/settings.json`. Many teams keep only editor settings there.
+- Vibe declares MCP servers as a list, `[[mcp_servers]]`, so the TOML merge compares the `name` of each entry.
 
 ## Languages
 

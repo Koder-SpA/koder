@@ -135,7 +135,7 @@ function planOutput(project: Project, output: Output, manifest: Manifest | null)
     case 'json':
       return merged(mergeJson(text, output.value, path, output.entriesAt))
     case 'toml':
-      return merged(mergeTomlTables(text, output.section, output.tables, path))
+      return merged(mergeTomlTables(text, output.section, output.tables, path, output.list))
   }
 }
 

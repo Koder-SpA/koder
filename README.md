@@ -86,11 +86,14 @@ There is no CI, no lock-in and no runtime dependency. They are plain files in yo
 | Antigravity CLI | `antigravity-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
 | Kiro | `kiro-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
 | Qwen Code | `qwen-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Zed | `zed` | ✓ | | `/feature` | ✓ | ✓ | docs only |
+| Continue | `continue` | ✓ | | by name | in the editor | ✓ | real CLI |
+| Mistral Vibe | `mistral-vibe` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
 | Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ | |
 
 "Real CLI" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
 
-Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches.
+Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Zed and Continue have no project files for subagents. Continue is no longer maintained, and its CLI drops the text after `/feature`, so ask for the skill by name.
 
 ## Supported frameworks
 

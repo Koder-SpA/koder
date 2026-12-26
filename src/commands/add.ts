@@ -63,7 +63,7 @@ export async function askAgents(initial: string[]): Promise<string[]> {
   )
   const extra = initial.filter((id) => !findAdapter(id))
   if (!chosen.includes(other)) return [...chosen, ...extra]
-  const ids = answer(await text({ message: 'Agent ids, separated by commas', placeholder: 'windsurf, zed', initialValue: extra.join(', ') }))
+  const ids = answer(await text({ message: 'Agent ids, separated by commas', placeholder: 'windsurf, goose', initialValue: extra.join(', ') }))
   return parseAgents([...chosen.filter((id) => id !== other), ...ids.split(',')])
 }
 
