@@ -2,6 +2,7 @@ import { parseArgs, type ParseArgsConfig } from 'node:util'
 import { add } from './commands/add.js'
 import { doctor } from './commands/doctor.js'
 import { create } from './commands/new.js'
+import { chooseSkills } from './commands/skills.js'
 import { KoderError } from './lib/errors.js'
 import { koderVersion } from './lib/package-info.js'
 import { print } from './lib/ui.js'
@@ -12,6 +13,7 @@ const HELP = `koder: create, equip and audit projects so coding agents can work 
 Usage
   koder new [framework] [name]   Create a project with the official generator, then add the harness
   koder add [path]               Add the harness to an existing project
+  koder skills [path]            Choose official skills of your framework
   koder doctor [path]            Score how ready a project is for agents, from 0 to 100
 
 Options for new and add
@@ -20,6 +22,7 @@ Options for new and add
   -y, --yes             Accept the plan without questions
       --dry-run         Show what would happen and change nothing
       --no-skills       Do not run "npx skills add"
+      --pick-skills     Choose the skills from the official source of the framework
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
@@ -33,6 +36,9 @@ Options for add
 
 Frameworks
   ${presets.map(({ id }) => id).join(', ')}
+
+Options for skills
+  -a, --agent, --framework and --dry-run, as above
 
 Options for doctor
       --json            Print the full report as JSON
@@ -55,6 +61,7 @@ const SHARED = {
   yes: { type: 'boolean', short: 'y' },
   'dry-run': { type: 'boolean' },
   'no-skills': { type: 'boolean' },
+  'pick-skills': { type: 'boolean' },
 } as const satisfies ParseArgsConfig['options']
 
 function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[], options: T, maxPositionals: number) {
@@ -69,9 +76,14 @@ function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[]
 
 const splitAgents = (values: string[] | undefined): string[] | undefined => values?.flatMap((value) => value.split(','))
 
+function checkSkillFlags(values: { 'no-skills'?: boolean | undefined; 'pick-skills'?: boolean | undefined }): void {
+  if (values['no-skills'] && values['pick-skills']) throw new KoderError('Use --no-skills or --pick-skills, not both.', 2)
+}
+
 async function runNew(args: string[]): Promise<void> {
   const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, install: { type: 'boolean' }, 'skip-install': { type: 'boolean' } } as const, 2)
   if (values.help) return print(HELP)
+  checkSkillFlags(values)
   const agents = splitAgents(values.agent)
   await create({
     ...(positionals[0] ? { framework: positionals[0] } : {}),
@@ -82,6 +94,7 @@ async function runNew(args: string[]): Promise<void> {
     yes: values.yes ?? false,
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
+    pickSkills: values['pick-skills'] ?? false,
     skipInstall: values['skip-install'] ?? false,
     install: values.install ?? false,
   })
@@ -94,6 +107,7 @@ async function runAdd(args: string[]): Promise<void> {
     1,
   )
   if (values.help) return print(HELP)
+  checkSkillFlags(values)
   if (values.keep && values.force) throw new KoderError('Use --keep or --force, not both.', 2)
   const agents = splitAgents(values.agent)
   await add({
@@ -104,6 +118,20 @@ async function runAdd(args: string[]): Promise<void> {
     yes: values.yes ?? false,
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
+    pickSkills: values['pick-skills'] ?? false,
+  })
+}
+
+async function runSkills(args: string[]): Promise<void> {
+  const { help, agent, 'dry-run': dryRun } = SHARED
+  const { values, positionals } = parse(args, { help, agent, 'dry-run': dryRun, framework: { type: 'string' } } as const, 1)
+  if (values.help) return print(HELP)
+  const agents = splitAgents(values.agent)
+  await chooseSkills({
+    path: positionals[0] ?? '.',
+    ...(agents ? { agents } : {}),
+    ...(values.framework ? { framework: values.framework } : {}),
+    dryRun: values['dry-run'] ?? false,
   })
 }
 
@@ -140,6 +168,8 @@ async function main([command, ...args]: string[]): Promise<void> {
       return runNew(args)
     case 'add':
       return runAdd(args)
+    case 'skills':
+      return runSkills(args)
     case 'doctor':
       return runDoctor(args)
     case '-v':

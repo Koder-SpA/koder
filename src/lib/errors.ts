@@ -8,3 +8,11 @@ export class KoderError extends Error {
     this.name = 'KoderError'
   }
 }
+
+/** The user closed a question with Esc or Ctrl+C. */
+export class Cancelled extends KoderError {
+  constructor() {
+    super('Cancelled. Nothing was changed.', 130)
+    this.name = 'Cancelled'
+  }
+}
