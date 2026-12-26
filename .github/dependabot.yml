@@ -7,7 +7,7 @@ updates:
     # Most malicious releases are found and removed in the first days.
     cooldown:
       default-days: 7
-    # These types must follow the oldest Node.js that koder supports (20.12), not the newest one.
+    # These types must follow the oldest Node.js that koder supports (22), not the newest one.
     ignore:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']

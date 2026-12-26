@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT লাইসেন্স" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm-এ সংস্করণ" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm থেকে ডাউনলোড" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 বা নতুনতর" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 বা নতুনতর" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="koder doctor-এ এই রিপোজিটরির স্কোর" /></a>
 </p>
 
@@ -131,7 +131,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>প্রয়োজনীয়তা</strong></summary>
 
-koder-এর জন্য আপনার কম্পিউটারে Node.js 20.12 বা নতুনতর লাগবে, **প্রজেক্টটি JavaScript না হলেও**। প্রজেক্টে নিজে থেকে কোনো Node.js ফাইল বা ডিপেন্ডেন্সি যোগ হয় না।
+koder-এর জন্য আপনার কম্পিউটারে Node.js 22.20 বা নতুনতর লাগবে, **প্রজেক্টটি JavaScript না হলেও**। প্রজেক্টে নিজে থেকে কোনো Node.js ফাইল বা ডিপেন্ডেন্সি যোগ হয় না।
 
 `koder new`-এর জন্য আপনার বেছে নেওয়া ফ্রেমওয়ার্কের টুলও লাগে, এবং কিছু জেনারেটর আরও নতুন Node.js চায়। কোনো টুল না থাকলে koder জানিয়ে দেয় সেটি কোথায় পাবেন এবং থেমে যায়। এটি কখনো আপনার হয়ে কোনো প্রোগ্রামিং ভাষা ইনস্টল করে না।
 

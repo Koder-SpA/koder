@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="Licença MIT" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Versão no npm" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads no npm" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 ou mais recente" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 ou mais recente" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Nota deste repositório no koder doctor" /></a>
 </p>
 
@@ -131,7 +131,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>Requisitos</strong></summary>
 
-O koder precisa do Node.js 20.12 ou mais recente no seu computador, **mesmo quando o projeto não é JavaScript**. O projeto em si não recebe arquivos nem dependências do Node.js.
+O koder precisa do Node.js 22.20 ou mais recente no seu computador, **mesmo quando o projeto não é JavaScript**. O projeto em si não recebe arquivos nem dependências do Node.js.
 
 `koder new` também precisa das ferramentas do framework que você escolher, e alguns geradores pedem um Node.js mais novo. Se faltar uma ferramenta, o koder diz onde obtê-la e para. Ele nunca instala uma linguagem por você.
 

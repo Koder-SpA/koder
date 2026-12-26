@@ -4,9 +4,13 @@ Each title is part of a real message. If yours is not here, [open an issue](http
 
 ## Node.js
 
+### `or newer is required, and this is`
+
+Your Node.js is older than 22.20. koder needs it, and so does `npx skills`, even when the project is not JavaScript. Check it with `node --version`, and install a newer one from [nodejs.org](https://nodejs.org) or with your version manager.
+
 ### `does not provide an export named 'styleText'`
 
-Your Node.js is older than 20.12. koder needs it even when the project is not JavaScript. Check it with `node --version`, and install a newer one from [nodejs.org](https://nodejs.org) or with your version manager.
+Your Node.js is older than 20.12, too old even to show the message above. The solution is the same.
 
 ### `EBADDEVENGINES`
 

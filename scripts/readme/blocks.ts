@@ -57,7 +57,7 @@ function badges(): string {
       ['LICENSE', shield('badge/license-MIT-2563eb'), 'MIT license'],
       ['https://www.npmjs.com/package/koder', shield('npm/v/koder?color=2563eb'), 'Version in npm'],
       ['https://www.npmjs.com/package/koder', shield('npm/dm/koder?color=2563eb'), 'Downloads from npm'],
-      ['#install', shield('badge/node-%E2%89%A5%2020.12-2563eb'), 'Node.js 20.12 or newer'],
+      ['#install', shield('badge/node-%E2%89%A5%2022.20-2563eb'), 'Node.js 22.20 or newer'],
       ['docs/doctor.md', 'assets/badges/doctor.svg', 'Score of this repository in koder doctor'],
     ],
     [
