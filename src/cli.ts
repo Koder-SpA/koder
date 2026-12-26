@@ -1,5 +1,6 @@
 import { parseArgs, type ParseArgsConfig } from 'node:util'
 import { add } from './commands/add.js'
+import { doctor } from './commands/doctor.js'
 import { create } from './commands/new.js'
 import { KoderError } from './lib/errors.js'
 import { koderVersion } from './lib/package-info.js'
@@ -10,6 +11,7 @@ const HELP = `koder: create, equip and audit projects so coding agents can work 
 Usage
   koder new [framework] [name]   Create a project with the official generator, then add the harness
   koder add [path]               Add the harness to an existing project
+  koder doctor [path]            Score how ready a project is for agents, from 0 to 100
 
 Options for new and add
   -a, --agent <ids>     Agents, separated by commas: claude-code,codex,opencode,cursor,
@@ -26,6 +28,13 @@ Options for add
       --framework <id>  nextjs, nestjs or generic, instead of detecting it
       --keep            On conflict, keep your file
       --force           On conflict, replace your file and save a backup in .koder/backup
+
+Options for doctor
+      --json            Print the full report as JSON
+      --score           Print only the number
+      --min-score <n>   Exit with code 1 when the score is lower
+      --badge <file>    Save an SVG badge
+      --code-health     Also run your linter and react-doctor, if they are installed
 
 General
   -h, --help            Show help
@@ -89,12 +98,41 @@ async function runAdd(args: string[]): Promise<void> {
   })
 }
 
+async function runDoctor(args: string[]): Promise<void> {
+  const { values, positionals } = parse(
+    args,
+    {
+      help: { type: 'boolean', short: 'h' },
+      json: { type: 'boolean' },
+      score: { type: 'boolean' },
+      'min-score': { type: 'string' },
+      badge: { type: 'string' },
+      'code-health': { type: 'boolean' },
+    } as const,
+    1,
+  )
+  if (values.help) return print(HELP)
+  if (values.json && values.score) throw new KoderError('Use --json or --score, not both.', 2)
+  if (values['code-health'] && (values.json || values.score)) throw new KoderError('--code-health prints the output of other tools, so it cannot be used with --json or --score.', 2)
+  const minimum = values['min-score']
+  if (minimum !== undefined && !/^(100|\d{1,2})$/.test(minimum)) throw new KoderError('--min-score needs a number from 0 to 100.', 2)
+  await doctor({
+    path: positionals[0] ?? '.',
+    format: values.json ? 'json' : values.score ? 'score' : 'text',
+    ...(values.badge ? { badge: values.badge } : {}),
+    ...(minimum === undefined ? {} : { minScore: Number(minimum) }),
+    codeHealth: values['code-health'] ?? false,
+  })
+}
+
 async function main([command, ...args]: string[]): Promise<void> {
   switch (command) {
     case 'new':
       return runNew(args)
     case 'add':
       return runAdd(args)
+    case 'doctor':
+      return runDoctor(args)
     case '-v':
     case '--version':
       return print(koderVersion())

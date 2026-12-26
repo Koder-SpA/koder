@@ -86,8 +86,11 @@ describe('frontmatter', () => {
     expect(parseFrontmatter(withFrontmatter(data, 'Body'))).toEqual({ data, body: '\nBody\n', error: null })
   })
 
-  it('reports invalid YAML', () => {
-    expect(parseFrontmatter('---\ndescription: Use first: then stop\n---\nBody').error).toBeTruthy()
+  it('tells repairable YAML from broken YAML', () => {
+    const loose = parseFrontmatter('---\nname: x\ndescription: Use first: then stop\n---\nBody')
+    expect(loose).toMatchObject({ data: { name: 'x', description: 'Use first: then stop' }, error: null })
+    expect(loose.loose).toMatch(/Nested mappings/)
+    expect(parseFrontmatter('---\ntools: [a\n---\nBody').error).toBeTruthy()
   })
 
   it('accepts files without frontmatter', () => {

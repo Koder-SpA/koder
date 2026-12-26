@@ -1,0 +1,102 @@
+import { realpathSync } from 'node:fs'
+import { join, posix } from 'node:path'
+import { TODO_MARKER } from '../../harness/content.js'
+import { isObject, parseJsonc } from '../../lib/json.js'
+import { runScript } from '../../lib/project.js'
+import type { DoctorContext, TextFile } from '../context.js'
+import { finding, type Finding } from '../rules.js'
+
+const CODEX_LIMIT = 32 * 1024
+const MAX_LINES = 200
+const MIN_CHARACTERS = 200
+
+function withoutCode(text: string): string {
+  return text.replace(/^(```|~~~)[\s\S]*?^\1/gm, (block) => block.replace(/[^\n]/g, '')).replace(/`[^`\n]*`/g, '')
+}
+
+type Import = { target: string; line: number }
+
+/** `@path` at the start of a line. Mentions inside a sentence are too ambiguous to judge. */
+function imports({ path, text }: TextFile): Import[] {
+  return withoutCode(text)
+    .split('\n')
+    .flatMap((content, index) => {
+      const match = /^\s*(?:[-*]\s+)?@((?:\.{1,2}\/)?[\w.-][\w./-]*\.\w+)\s*$/.exec(content)
+      return match ? [{ target: posix.normalize(posix.join(posix.dirname(path), match[1]!)), line: index + 1 }] : []
+    })
+}
+
+const importsAgents = (file: TextFile): boolean => imports(file).some(({ target }) => target === 'AGENTS.md')
+
+function meaningful(text: string): string {
+  return withoutCode(text).replace(/<!--[\s\S]*?-->/g, '').replace(/^#+.*$/gm, '').replace(/\s+/g, ' ').trim()
+}
+
+export function checkInstructions({ project, instructions, agents }: DoctorContext): Finding[] {
+  const find = (path: string): TextFile | undefined => instructions.find((file) => file.path === path)
+  const main = find('AGENTS.md')
+  if (!main && instructions.length === 0) {
+    return [finding('instructions/missing', 'AGENTS.md', 'There is no AGENTS.md, so every session starts without knowing the project.', 'Run "npx koder add", or write an AGENTS.md with the commands, conventions and limits of the project.')]
+  }
+
+  const findings: Finding[] = []
+  if (!main) {
+    findings.push(finding('instructions/no-agents-md', 'AGENTS.md', `Only ${instructions[0]!.path} exists. Most agents read AGENTS.md instead.`, 'Move the shared instructions to AGENTS.md and import it with "@AGENTS.md".'))
+  } else {
+    if (meaningful(main.text).length < MIN_CHARACTERS && imports(main).length === 0) {
+      findings.push(finding('instructions/empty', 'AGENTS.md', 'AGENTS.md has almost no content.', 'Describe the project, its commands, its conventions and what agents must not do.'))
+    }
+    const bytes = Buffer.byteLength(main.text)
+    if (bytes > CODEX_LIMIT) {
+      findings.push(finding('instructions/truncated', 'AGENTS.md', `AGENTS.md has ${Math.round(bytes / 1024)} KiB. Codex stops reading at 32 KiB by default.`, 'Move details to skills or to files that agents open only when needed.'))
+    }
+  }
+
+  const claude = find('CLAUDE.md') ?? find('.claude/CLAUDE.md')
+  if (main && claude) {
+    const same = realpathSync(join(project.root, claude.path)) === realpathSync(join(project.root, 'AGENTS.md'))
+    if (!same && !importsAgents(claude)) {
+      findings.push(finding('instructions/not-imported', claude.path, `${claude.path} does not import AGENTS.md. Claude Code reads only CLAUDE.md when both exist.`, 'Add a line with "@AGENTS.md" to CLAUDE.md.'))
+    }
+  }
+
+  if (main && agents.includes('gemini-cli')) {
+    const settings = parseJsonc(project.read('.gemini/settings.json') ?? '{}').value
+    const context = isObject(settings) && isObject(settings.context) ? settings.context.fileName : undefined
+    const names = Array.isArray(context) ? context : [context]
+    const gemini = find('GEMINI.md')
+    if (!names.includes('AGENTS.md') && !(gemini && importsAgents(gemini))) {
+      findings.push(finding('instructions/not-loaded', '.gemini/settings.json', 'Gemini CLI reads only GEMINI.md, so it never sees AGENTS.md.', 'Set "context": { "fileName": ["AGENTS.md", "GEMINI.md"] } in .gemini/settings.json.'))
+    }
+  }
+
+  for (const file of instructions) {
+    for (const { target, line } of imports(file)) {
+      if (!target.startsWith('..') && !project.exists(target)) {
+        findings.push(finding('instructions/broken-import', file.path, `${file.path} imports ${target}, which does not exist.`, `Create ${target} or remove the line.`, line))
+      }
+    }
+    const lines = file.text.trimEnd().split('\n').length
+    if (lines > MAX_LINES) {
+      findings.push(finding('instructions/too-long', file.path, `${file.path} has ${lines} lines and is loaded in every session.`, `Keep it under ${MAX_LINES} lines. Move topics to skills or path-scoped rules.`))
+    }
+    const marker = file.text.split('\n').findIndex((content) => content.trim() === TODO_MARKER)
+    if (marker >= 0) {
+      findings.push(finding('instructions/placeholder', file.path, 'The section about the project still has the example text.', 'Say what the project does, who uses it and how the code is organized. Then remove the koder:todo marker.', marker + 1))
+    }
+  }
+
+  const all = instructions.map((file) => file.text).join('\n')
+  const scripts = Object.keys(project.scripts)
+  if (scripts.length > 0 && !scripts.some((name) => mentionsScript(all, name))) {
+    findings.push(finding('instructions/generic', main ? 'AGENTS.md' : instructions[0]!.path, 'The instructions do not name any command of this project.', `List the real commands, for example \`${runScript(project.packageManager, scripts[0]!)}\`.`))
+  }
+  return findings
+}
+
+/** True when a text tells how to run a script, with any package manager. */
+export function mentionsScript(text: string, script: string): boolean {
+  const name = script.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`\\b(?:npm|pnpm|yarn|bun|npx|turbo|nx)(?: run)?(?: -[\\w-]+)* ${name}(?![\\w:-])|\`${name}\``).test(text)
+}
+

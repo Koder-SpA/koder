@@ -1,4 +1,4 @@
-import { cancel, confirm, intro, isCancel, multiselect, select, text } from '@clack/prompts'
+import { confirm, intro, isCancel, multiselect, select, text } from '@clack/prompts'
 import { adapters, detectAgents, findAdapter } from '../agents/index.js'
 import { applyPlan, saveManifest, type Resolution } from '../harness/apply.js'
 import { readManifest } from '../harness/manifest.js'
@@ -37,10 +37,7 @@ export function interactive(yes: boolean): boolean {
 }
 
 export function answer<T>(value: T): Exclude<T, symbol> {
-  if (isCancel(value)) {
-    cancel('Cancelled. Nothing else was changed.')
-    throw new KoderError('Cancelled.', 130)
-  }
+  if (isCancel(value)) throw new KoderError('Cancelled. Nothing was changed.', 130)
   return value as Exclude<T, symbol>
 }
 

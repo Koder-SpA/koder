@@ -15,8 +15,8 @@ function readContent(path: string): string {
 }
 
 function readPiece(path: string): { data: Record<string, unknown>; body: string } {
-  const { data, body, error } = parseFrontmatter(readContent(path))
-  if (!data || error) throw new Error(`Invalid harness file ${path}: ${error ?? 'no frontmatter'}`)
+  const { data, body, error, loose } = parseFrontmatter(readContent(path))
+  if (!data || loose) throw new Error(`Invalid harness file ${path}: ${error ?? loose ?? 'no frontmatter'}`)
   return { data, body: body.trim() }
 }
 
