@@ -62,3 +62,30 @@ it('installs skills only from the organization of each framework', () => {
   const publishers = presets.flatMap(({ id, skills }) => (skills ? [[id, skills.source.split('/')[0]]] : []))
   expect(Object.fromEntries(publishers)).toEqual(OFFICIAL)
 })
+
+describe('skills/none', () => {
+  const skillRules = (files: Record<string, string>): string[] =>
+    diagnose(tempProject(files)).findings.map(({ rule }) => rule).filter((rule) => rule.startsWith('skills/'))
+
+  it.each<[string, Record<string, string>]>([
+    ['django', { 'manage.py': 'import django\n' }],
+    ['go', { 'go.mod': 'module x\n' }],
+    ['rails', { 'config/application.rb': '', Gemfile: 'gem "rails"\n' }],
+    ['spring-boot', { 'pom.xml': '<groupId>org.springframework.boot</groupId>' }],
+    ['generic', {}],
+  ])('is not reported for %s, which has no official skill', (id, files) => {
+    expect(diagnose(tempProject(files)).framework).toBe(id)
+    expect(skillRules(files)).toEqual([])
+  })
+
+  it.each<[string, Record<string, string>]>([
+    ['nextjs', { 'package.json': '{"dependencies":{"next":"16"}}' }],
+    ['nestjs', { 'package.json': '{"dependencies":{"@nestjs/core":"12"}}' }],
+    ['fastapi', { 'requirements.txt': 'fastapi\n' }],
+    ['laravel', { artisan: '', 'composer.json': '{"require":{"laravel/framework":"^13"}}' }],
+  ])('is reported for %s when its official skill is missing', (id, files) => {
+    expect(diagnose(tempProject(files)).framework).toBe(id)
+    expect(skillRules(files)).toEqual(['skills/none'])
+    expect(skillRules({ ...files, '.agents/skills/mine/SKILL.md': '---\nname: mine\ndescription: Mine.\n---\n' })).toEqual(['skills/no-framework'])
+  })
+})

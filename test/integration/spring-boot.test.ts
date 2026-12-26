@@ -20,7 +20,7 @@ describe.skipIf(!canGenerate('spring-boot'))('real Spring Initializr', { timeout
     expect(output).toContain('$ curl -fsS https://start.spring.io/starter.tgz')
     expect(output).toContain('| tar -xzf -')
     expect(existsSync(join(root, 'src/main/java/com/example/my_shop/MyShopApplication.java'))).toBe(true)
-    expect(rulesOf(root)).toEqual(['skills/none', 'instructions/placeholder'])
+    expect(rulesOf(root)).toEqual(['instructions/placeholder'])
     // Creating the project does not need Java, but building it does.
     if (probe(['java', '-version']) !== null) expect(await failingTasks(root, ['test', 'build'])).toEqual([])
   })

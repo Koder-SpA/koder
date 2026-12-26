@@ -21,7 +21,7 @@ export const RULES = {
   'scripts/no-lint': { severity: 'warning', penalty: 4, summary: 'There is no lint command.' },
   'scripts/no-typecheck': { severity: 'warning', penalty: 4, summary: 'A TypeScript project has no typecheck script.' },
   'scripts/undocumented': { severity: 'warning', penalty: 3, summary: 'A check exists, but the instructions do not mention it.' },
-  'skills/none': { severity: 'warning', penalty: 8, summary: 'No skills are installed.' },
+  'skills/none': { severity: 'warning', penalty: 8, summary: 'No skills are installed, although the framework has official ones.' },
   'skills/no-framework': { severity: 'warning', penalty: 5, summary: 'No installed skill covers the framework.' },
   'skills/unrelated': { severity: 'info', penalty: 1, summary: 'A skill belongs to a framework this project does not use.' },
   'skills/invalid': { severity: 'error', penalty: 6, summary: 'A skill is broken or does not follow the Agent Skills format.' },

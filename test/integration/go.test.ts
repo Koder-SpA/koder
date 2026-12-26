@@ -48,7 +48,7 @@ describe('koder new go', () => {
 describe.skipIf(!canGenerate('go'))('real Go', { timeout: 180_000 }, () => {
   it('creates a module that passes the commands that koder documents', async () => {
     const root = await generate('go', 'my-tool')
-    expect(rulesOf(root)).toEqual(['skills/none', 'instructions/placeholder'])
+    expect(rulesOf(root)).toEqual(['instructions/placeholder'])
     expect(await failingTasks(root, ['install', 'dev', 'lint', 'test', 'build'])).toEqual([])
   })
 })

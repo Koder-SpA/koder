@@ -37,7 +37,7 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, FastAPI and Laravel publish theirs. Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` says how to look for a skill or write one.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, FastAPI and Laravel publish theirs. Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
 ## Harness files that Git ignores
 

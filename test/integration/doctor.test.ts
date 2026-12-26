@@ -119,7 +119,7 @@ describe('a bad project', () => {
 
 describe('false positives', () => {
   it('has nothing to say about an empty folder except the basics', () => {
-    expect(rules(tempProject()).sort()).toEqual(['harness/not-installed', 'instructions/missing', 'skills/none', 'workflow/none'])
+    expect(rules(tempProject()).sort()).toEqual(['harness/not-installed', 'instructions/missing', 'workflow/none'])
   })
 
   it('ignores example credentials and example paths', () => {
@@ -182,7 +182,7 @@ describe('koder doctor', () => {
   it('--json prints valid JSON without local paths', async () => {
     const root = tempProject()
     await doctor({ path: root, format: 'json', codeHealth: false })
-    expect(JSON.parse(output)).toMatchObject({ label: 'Not ready', summary: { errors: 1 }, diagnostics: expect.any(Array) })
+    expect(JSON.parse(output)).toMatchObject({ label: 'Needs work', summary: { errors: 1 }, diagnostics: expect.any(Array) })
     expect(output).not.toContain(join(root, '..'))
   })
 
