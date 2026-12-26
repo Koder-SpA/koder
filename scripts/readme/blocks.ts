@@ -64,6 +64,7 @@ function badges(): string {
       [`${REPOSITORY}/stargazers`, shield('github/stars/Koder-SpA/koder?color=52525b'), 'Stars in GitHub'],
       [`${REPOSITORY}/forks`, shield('github/forks/Koder-SpA/koder?color=52525b'), 'Forks in GitHub'],
       [`${REPOSITORY}/graphs/contributors`, shield('github/contributors/Koder-SpA/koder?color=52525b'), 'Contributors in GitHub'],
+      ['https://www.koderspa.com', shield('badge/website-koderspa.com-52525b'), 'Website of Koder SpA'],
     ],
   ]
   return rows.map((row) => `<p align="center">\n${row.map(([href, src, alt]) => `<a href="${href}"><img src="${src.replaceAll('&', '&amp;')}" alt="${alt}" /></a>`).join('\n')}\n</p>`).join('\n\n')
@@ -86,12 +87,13 @@ function table(cells: string[], columns: number): string {
 
 function cards(): string {
   const items: [Icon, string, string, string][] = [
-    ['docs', 'docs/agents/README.md', 'Documentation', 'A guide for each agent'],
-    ['contribute', 'CONTRIBUTING.md', 'Contribute', 'Add an agent, a framework or a rule'],
-    ['support', 'TROUBLESHOOTING.md', 'Get help', 'Common errors and how to fix them'],
+    ['docs', 'docs/agents/README.md', 'Documentation', '<sub>A guide for each agent</sub>'],
+    ['contribute', 'CONTRIBUTING.md', 'Contribute', '<sub>Add an agent, a framework or a rule</sub>'],
+    // scripts/launch.sh turns Discussions on when the repository becomes public.
+    ['support', `${REPOSITORY}/discussions`, 'Community', '<sub>Questions and ideas</sub><br />\n<a href="TROUBLESHOOTING.md"><sub>Common errors and how to fix them</sub></a>'],
   ]
   return table(
-    items.map(([name, href, title, text]) => `<td align="center" width="33%">\n<a href="${href}">${picture((mode) => iconPath(name, mode), 'height="32" alt=""')}<br /><strong>${title}</strong></a><br />\n<sub>${text}</sub>\n</td>`),
+    items.map(([name, href, title, text]) => `<td align="center" width="33%">\n<a href="${href}">${picture((mode) => iconPath(name, mode), 'height="32" alt=""')}<br /><strong>${title}</strong></a><br />\n${text}\n</td>`),
     3,
   )
 }
@@ -207,6 +209,15 @@ These have no logo in the README, because their rules do not clearly allow it.
 | Name | Id | Rules of the brand | Reason |
 |---|---|---|---|
 ${named.join('\n')}
+
+## Claude Code
+
+We asked Anthropic for permission to show the logo of Claude Code, and the request is in progress. Do not add it before a written approval. After that, follow the steps below with the id \`claude-code\`:
+
+- Use only the files that Anthropic sends, without changing their color, shape or proportion. If they do not send a version for dark backgrounds, ask for it.
+- Write the date and the conditions of the approval in \`notes\`.
+
+The logo then replaces the generic icon in every language, and this page lists it with the others.
 
 ## Add a logo
 

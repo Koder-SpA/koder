@@ -38,7 +38,7 @@ These have no logo in the README, because their rules do not clearly allow it.
 |---|---|---|---|
 | Go | `go` | <https://go.dev/brand> | To say that something is compatible, use plain text. The logo needs permission, also next to other logos. |
 | Spring Boot | `spring-boot` | <https://spring.io/trademarks> | The logos are reserved for Broadcom. Others may use only the words. |
-| Claude Code | `claude-code` | <https://www.anthropic.com/legal/trademark-guidelines> | Every use of the trademarks needs approval beforehand. |
+| Claude Code | `claude-code` | <https://www.anthropic.com/legal/trademark-guidelines> | Every use of the trademarks needs approval beforehand. Our request is in progress, so we use the name until Anthropic approves the logo. |
 | Codex | `codex` | <https://openai.com/brand/> | The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them. |
 | Gemini CLI | `gemini-cli` | <https://about.google/brand-resource-center/guidance/> | Without a request, Google allows its names in plain text and not its logos. |
 | Hermes Agent | `hermes-agent` | Not found | We found no public rules or press kit, so we use the name. |
@@ -48,6 +48,15 @@ These have no logo in the README, because their rules do not clearly allow it.
 | Mistral Vibe | `mistral-vibe` | <https://mistral.ai/brand/> | The page invites partners and collaborators. koder is neither, so we use the name. |
 | Trae | `trae` | Not found | We found no public rules that allow the logo, so we use the name. |
 | CodeBuddy | `codebuddy` | Not found | We found no public rules that allow the logo, so we use the name. |
+
+## Claude Code
+
+We asked Anthropic for permission to show the logo of Claude Code, and the request is in progress. Do not add it before a written approval. After that, follow the steps below with the id `claude-code`:
+
+- Use only the files that Anthropic sends, without changing their color, shape or proportion. If they do not send a version for dark backgrounds, ask for it.
+- Write the date and the conditions of the approval in `notes`.
+
+The logo then replaces the generic icon in every language, and this page lists it with the others.
 
 ## Add a logo
 

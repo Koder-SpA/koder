@@ -59,7 +59,9 @@ Code scanning runs from `codeql.yml`. Leave the "default setup" of GitHub off, b
 
 ## Launch
 
-`scripts/launch.sh --dry-run` checks the requirements and prints the commands. Without the option, it asks for a written confirmation, makes the repository public and protects it. If it stops halfway, run it again.
+`scripts/launch.sh --dry-run` checks the requirements and prints the commands. Without the option, it asks for a written confirmation, makes the repository public, protects it and turns on Discussions. If it stops halfway, run it again.
+
+The README and the form for new issues link to [Discussions](https://github.com/Koder-SpA/koder/discussions). Those links fail until the launch, and that is expected.
 
 ### Check after the launch
 
@@ -73,4 +75,5 @@ GitHub Free does not offer these features in a private repository, so they can o
 6. From another account, "Report a vulnerability" appears in the Security tab, and "New issue" shows the templates.
 7. Dependabot alerts are on, and its first pull requests pass `check` and `dco`.
 8. The badges of stars, forks and contributors in the README show numbers. The ones of npm need the first release. Then turn on the star history in `scripts/readme/blocks.ts`.
-9. In the first release, the job `publish` waits for the owner, and npm shows the provenance.
+9. The "Community" card of the README opens Discussions, and another account can start one.
+10. In the first release, the job `publish` waits for the owner, and npm shows the provenance.

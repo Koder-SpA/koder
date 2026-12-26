@@ -69,6 +69,7 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
       expect(protect()).toMatchObject({ status: 0, output: expect.stringContaining('Everything matches.') })
       expect(protect('--check').status).toBe(0)
       const applied = state()
+      expect(applied.repo.has_discussions).toBe(true)
       expect(applied.rulesets).toHaveLength(2)
       expect(applied.rulesets[0]).toMatchObject(json('.github/rulesets/main.json'))
       expect(applied.environment.protection_rules[0].reviewers).toEqual([{ type: 'User', reviewer: { id: 42, login: 'owner' } }])
@@ -84,15 +85,16 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
         value.rulesets[0].bypass_actors.push({ actor_id: 7, actor_type: 'User', bypass_mode: 'always' })
         value.rulesets[1].rules.pop()
         value.policies.push({ id: 9, name: 'main', type: 'branch' })
+        value.repo.has_discussions = false
       })
       const { status, output } = protect('--check')
       expect(status).toBe(1)
-      expect(output).toContain('3 settings differ')
+      expect(output).toContain('4 settings differ')
 
       writeFiles(fake, { 'writes.log': '' })
       expect(protect().status).toBe(0)
       expect(writes().map((line) => line.replace('repos/Koder-SpA/koder/', ''))).toEqual([
-        'PUT rulesets/1', 'PUT rulesets/2', 'DELETE environments/npm/deployment-branch-policies/9',
+        'PATCH repos/Koder-SpA/koder', 'PUT rulesets/1', 'PUT rulesets/2', 'DELETE environments/npm/deployment-branch-policies/9',
       ])
     })
 
@@ -151,6 +153,7 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
       expect(output).toContain('is public and protected')
       expect(status).toBe(0)
       expect(writes()[0]).toBe('repo edit Koder-SpA/koder --visibility public --accept-visibility-change-consequences')
+      expect(state().repo.has_discussions).toBe(true)
       expect(state().rulesets).toHaveLength(2)
     })
 
