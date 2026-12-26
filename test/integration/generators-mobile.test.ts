@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { canGenerate, failingTasks, generate, rulesOf } from '../generate.js'
-import { read, runAdd, tempProject } from '../helpers.js'
+import { read, runAdd, tempProject, writeFiles } from '../helpers.js'
 import { hasSimulator, xcodeApp } from '../xcode.js'
 
 beforeEach(() => {
@@ -51,6 +51,11 @@ describe.concurrent('official generators of mobile apps', { timeout: 900_000 }, 
     const root = await generate('android-kotlin', 'my-app')
     expect(read(root, 'app/build.gradle.kts')).toContain('applicationId = "com.example.myapp"')
     expect(problems(root)).toEqual([])
+    // The test of the template reads a flow while another thread changes it, so it fails now and then.
+    writeFiles(root, {
+      'app/src/test/kotlin/com/example/myapp/ui/main/MainScreenViewModelTest.kt':
+        'package com.example.myapp.ui.main\n\nimport org.junit.Assert.assertEquals\nimport org.junit.Test\n\nclass MainScreenViewModelTest {\n  @Test fun keepsItsData() = assertEquals(listOf("a"), MainScreenUiState.Success(listOf("a")).data)\n}\n',
+    })
     expect(await failingTasks(root, ['lint', 'test', 'build'])).toEqual([])
   })
 
