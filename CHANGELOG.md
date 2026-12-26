@@ -14,7 +14,7 @@ The first version.
 - `koder` without a command opens a menu that suggests what to do in the current folder.
 - `koder doctor` scores from 0 to 100 how ready a project is for agents, with 38 rules. It has output in text and JSON, a minimum score for CI and an SVG badge.
 - 14 frameworks: Next.js, NestJS, React (Vite), Angular, Nuxt, SvelteKit, Astro, Expo, Django, FastAPI, Go, Laravel, Ruby on Rails and Spring Boot.
-- The real commands of projects in 6 languages, also without a supported framework: JavaScript and TypeScript with Node.js, Python, PHP, Ruby, Java and Go.
+- The real commands of projects in 10 languages, also without a supported framework: JavaScript and TypeScript with Node.js, Python, PHP, Ruby, Java, Kotlin, Go, Dart, Swift and .NET.
 - 15 agents with their own formats: Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi, Hermes Agent, Antigravity CLI, Kiro, Qwen Code, Zed, Mistral Vibe, Kimi Code, Trae and CodeBuddy. Any other agent of `npx skills` gets `AGENTS.md` and the skills.
 - Skills only from the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish them.
 - JSON Schemas for `.koder/harness.json` and for `koder doctor --json`.

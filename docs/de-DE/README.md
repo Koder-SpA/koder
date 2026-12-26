@@ -159,7 +159,7 @@ Das Banner spielt diese Sitzung ab, und der ganze Text ist echte Ausgabe von kod
 |---|--:|---|
 | Agenten | 15 | Anweisungen, Rollen, Workflows und MCP-Server im Format jedes Agenten |
 | Frameworks | 14 | Der offizielle Generator, die Konventionen und die echten Befehle |
-| Sprachen | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Sprachen | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Regeln von `koder doctor` | 38 | Jedes Problem sagt genau, was zu ändern ist |
 | Offizielle Skills | 19 | Empfohlen für dein Framework und nur von dessen eigenen Autoren |
 | Rollen | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ Jeder andere Agent von [`npx skills`](https://github.com/vercel-labs/skills) bek
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Auch ohne unterstütztes Framework findet koder die echten Befehle von Projekten mit Node.js, Python, PHP, Ruby, Java und Go.
+Auch ohne unterstütztes Framework findet koder die echten Befehle von Projekten mit Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET und Go.
 
 </details>
 

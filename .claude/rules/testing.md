@@ -8,6 +8,8 @@ paths:
   - "**/tests/**"
   - "**/spec/**"
   - "**/src/test/**"
+  - "**/src/*Test/**"
+  - "**/*Tests/**"
 ---
 
 # Tests

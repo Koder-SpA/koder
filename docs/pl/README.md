@@ -159,7 +159,7 @@ Baner odtwarza tę sesję, a cały jego tekst to prawdziwe dane wyjściowe progr
 |---|--:|---|
 | Agenci | 15 | Instrukcje, role, przepływy pracy i serwery MCP w formacie każdego z nich |
 | Frameworki | 14 | Oficjalny generator, konwencje i prawdziwe polecenia |
-| Języki | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Języki | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Reguły `koder doctor` | 38 | Każdy problem mówi dokładnie, co zmienić |
 | Oficjalne umiejętności | 19 | Zalecane dla twojego frameworka i tylko od jego autorów |
 | Role | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ Każdy inny agent z [`npx skills`](https://github.com/vercel-labs/skills) dostaj
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Bez obsługiwanego frameworka koder i tak znajduje prawdziwe polecenia projektów Node.js, Python, PHP, Ruby, Java i Go.
+Bez obsługiwanego frameworka koder i tak znajduje prawdziwe polecenia projektów Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET i Go.
 
 </details>
 

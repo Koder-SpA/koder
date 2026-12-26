@@ -159,7 +159,7 @@ La bannière rejoue cette session, et tout son texte est une vraie sortie de kod
 |---|--:|---|
 | Agents | 15 | Instructions, rôles, workflows et serveurs MCP au format de chacun |
 | Frameworks | 14 | Son générateur officiel, ses conventions et ses vraies commandes |
-| Langages | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Langages | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Règles de `koder doctor` | 38 | Chaque problème dit exactement quoi changer |
 | Skills officiels | 19 | Recommandés pour votre framework, et seulement par ses propres auteurs |
 | Rôles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ Tout autre agent de [`npx skills`](https://github.com/vercel-labs/skills) reçoi
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Sans framework pris en charge, koder trouve quand même les vraies commandes des projets Node.js, Python, PHP, Ruby, Java et Go.
+Sans framework pris en charge, koder trouve quand même les vraies commandes des projets Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET et Go.
 
 </details>
 

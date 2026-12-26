@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { isObject, parseJsonc } from './json.js'
 
@@ -17,6 +17,8 @@ export type Project = {
   exists: (path: string) => boolean
   /** File content, or null when it is missing or is not a file. */
   read: (path: string) => string | null
+  /** Sorted names in a folder, with a slash after each folder. Empty when it does not exist. */
+  list: (path: string) => string[]
 }
 
 const TYPECHECK_NAMES = ['typecheck', 'type-check', 'check-types', 'types:check', 'tsc']
@@ -46,6 +48,11 @@ export function readProject(path: string): Project {
     const target = join(root, file)
     return statSync(target, { throwIfNoEntry: false })?.isFile() ? readFileSync(target, 'utf8') : null
   }
+  const list = (folder: string): string[] => {
+    const target = join(root, folder)
+    if (!statSync(target, { throwIfNoEntry: false })?.isDirectory()) return []
+    return readdirSync(target, { withFileTypes: true }).map((entry) => (entry.isDirectory() ? `${entry.name}/` : entry.name)).sort()
+  }
   const text = read('package.json')
   const parsed = text === null ? null : parseJsonc(text).value
   const pkg = isObject(parsed) ? parsed : {}
@@ -65,7 +72,29 @@ export function readProject(path: string): Project {
     blocksNpm: engines.length > 0 && !engines.includes('npm'),
     exists,
     read,
+    list,
   }
+}
+
+/** Dependencies and build output: big, and never written by the team. */
+const GENERATED_DIRS = new Set(['node_modules', 'build', 'dist', 'bin', 'obj', 'Pods', 'Carthage', 'DerivedData', 'vendor', 'target', 'coverage'])
+const MAX_FOLDERS = 2000
+
+/** Files whose name matches, up to `depth` folders below the root. Skips links, hidden folders and generated ones. */
+export function findFiles(project: Project, name: RegExp, depth = 3): string[] {
+  const found: string[] = []
+  const pending: { folder: string; level: number }[] = [{ folder: '', level: 0 }]
+  for (let index = 0; index < pending.length && index < MAX_FOLDERS; index++) {
+    const { folder, level } = pending[index]!
+    for (const entry of project.list(folder || '.')) {
+      if (!entry.endsWith('/')) {
+        if (name.test(entry)) found.push(`${folder}${entry}`)
+      } else if (level < depth && !entry.startsWith('.') && !GENERATED_DIRS.has(entry.slice(0, -1))) {
+        pending.push({ folder: `${folder}${entry}`, level: level + 1 })
+      }
+    }
+  }
+  return found
 }
 
 export type CheckKind = 'test' | 'lint' | 'typecheck'

@@ -159,7 +159,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 |---|--:|---|
 | 에이전트 | 15 | 각 형식에 맞춘 지침, 역할, 워크플로, MCP 서버 |
 | 프레임워크 | 14 | 공식 생성기, 규칙, 실제 명령 |
-| 언어 | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| 언어 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`의 규칙 | 38 | 문제마다 무엇을 바꿔야 하는지 정확히 알려 줍니다 |
 | 공식 스킬 | 19 | 프레임워크에 맞게 추천하며, 해당 프레임워크 제작자의 것만 사용합니다 |
 | 역할 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Go 프로젝트의 실제 명령을 찾습니다.
+지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.
 
 </details>
 

@@ -189,7 +189,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 |---|--:|---|
 | الوكلاء | 15 | تعليمات وأدوار ومسارات عمل وخوادم MCP بصيغة كل وكيل |
 | أطر العمل | 14 | المولّد الرسمي والاصطلاحات والأوامر الحقيقية |
-| اللغات | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| اللغات | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | قواعد `koder doctor` | 38 | كل مشكلة توضح بالضبط ما يجب تغييره |
 | المهارات الرسمية | 19 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
 | الأدوار | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -461,7 +461,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وGo.
+حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.
 
 </details>
 

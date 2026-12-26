@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**已验证**表示有测试用官方生成器创建项目，并为其添加 harness。",
   "Skills and MCP servers of each framework": "每个框架的技能和 MCP 服务器",
   "Framework": "框架",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "即使没有受支持的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java 和 Go 项目的真实命令。",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "即使没有受支持的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 项目的真实命令。",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "徽标是其各自所有者的商标，仅用于表示兼容性。请查看[每个徽标的来源](assets/logos/SOURCES.md)。",
   "Your files stay yours": "你的文件始终属于你",
   "koder shows the plan before it writes, and a second run changes nothing.": "koder 在写入之前会显示计划，再次运行不会改变任何内容。",

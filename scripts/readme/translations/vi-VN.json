@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**Đã kiểm chứng** nghĩa là có một bài kiểm thử tạo dự án bằng trình tạo chính thức và thêm harness vào đó.",
   "Skills and MCP servers of each framework": "Kỹ năng và máy chủ MCP của từng framework",
   "Framework": "Framework",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java và Go.",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "Các logo là nhãn hiệu của chủ sở hữu tương ứng, chỉ dùng để thể hiện tính tương thích. Xem [nguồn của từng logo](assets/logos/SOURCES.md).",
   "Your files stay yours": "Tệp của bạn vẫn là của bạn",
   "koder shows the plan before it writes, and a second run changes nothing.": "koder hiển thị kế hoạch trước khi ghi, và lần chạy thứ hai không thay đổi gì.",

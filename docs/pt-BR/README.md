@@ -159,7 +159,7 @@ O banner reproduz essa sessão, e todo o texto é saída real do koder. Há [mai
 |---|--:|---|
 | Agentes | 15 | Instruções, papéis, fluxos de trabalho e servidores MCP no formato de cada um |
 | Frameworks | 14 | O gerador oficial, as convenções e os comandos reais |
-| Linguagens | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Linguagens | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Regras do `koder doctor` | 38 | Cada problema diz exatamente o que mudar |
 | Skills oficiais | 19 | Recomendadas para o seu framework, e somente dos próprios autores |
 | Papéis | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ Qualquer outro agente do [`npx skills`](https://github.com/vercel-labs/skills) r
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java e Go.
+Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET e Go.
 
 </details>
 

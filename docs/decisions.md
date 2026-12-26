@@ -58,6 +58,11 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - The rules about agents (instructions, roles, skills, MCP, secrets and drift) are the same for every language. Only the `scripts/*` rules and the environment files change.
 - `koder doctor` asks for a test runner and a linter in Python, PHP and Ruby. It asks for nothing else in Go, where both are built in, or in Java, where the compiler checks the types and no linter is common to most projects. Static types are optional in Python, PHP and Ruby, so koder documents a type checker but does not ask for one.
 - Many projects in other languages have a `package.json` for their assets. A `go.mod`, `pom.xml`, `composer.json`, `pyproject.toml` or `manage.py` wins over it. A `Gemfile` or a `requirements.txt` does not, because Node.js projects have them too.
+- Dart, Swift and .NET ask only for tests, because their analyzer or compiler checks the types and the formatter comes with the SDK. Kotlin asks for nothing, like Java, whose Gradle commands it reuses.
+- `dotnet test` succeeds without a test project, and `flutter test` fails without a `test` folder. koder lists a test command only when there are tests to run.
+- Swift gets a linter only where the team configured one: `swift format`, which is part of the toolchain, or SwiftLint, which is not official but is the common choice.
+- An Xcode project gets `xcodebuild` with its shared scheme. The tests need the name of a simulator, and koder writes `iPhone 17` with a note about how to find another one. It does not run Xcode to look for it.
+- A `pubspec.yaml` or a .NET solution also wins over a `package.json`. A `Package.swift` does not, because many npm packages have one for their native part.
 - `koder new` runs the version command of a generator before using it, and reads the answer. Looking for the program is not enough: macOS ships `java` and `rails` stubs that only ask to install the real one.
 
 ## Official skills only

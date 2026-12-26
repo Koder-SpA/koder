@@ -159,7 +159,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 |---|--:|---|
 | エージェント | 15 | それぞれの形式に合わせた指示、ロール、ワークフロー、MCP サーバー |
 | フレームワーク | 14 | 公式ジェネレーター、規約、実際のコマンド |
-| 言語 | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| 言語 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` のルール | 38 | どの問題でも、何を変えればよいかを正確に示します |
 | 公式スキル | 19 | フレームワークに合わせて推奨され、その作者が公開したものだけです |
 | ロール | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-対応フレームワークがなくても、koder は Node.js、Python、PHP、Ruby、Java、Go のプロジェクトの実際のコマンドを見つけます。
+対応フレームワークがなくても、koder は Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET、Go のプロジェクトの実際のコマンドを見つけます。
 
 </details>
 
