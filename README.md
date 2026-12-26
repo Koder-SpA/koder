@@ -44,6 +44,9 @@ koder writes those files for you and tells you when they stop working.
 ## In 30 seconds
 
 ```bash
+# Open a menu that looks at the current folder and suggests what to do
+npx koder
+
 # Start a project with the official generator, plus the harness
 npx koder new nextjs my-app --agent claude-code,codex
 
