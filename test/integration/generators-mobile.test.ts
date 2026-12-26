@@ -1,0 +1,48 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { canGenerate, failingTasks, generate, rulesOf } from '../generate.js'
+import { read } from '../helpers.js'
+
+beforeEach(() => {
+  vi.spyOn(process.stdout, 'write').mockReturnValue(true)
+})
+
+/** What doctor says about a new project, apart from its description, which is for the team. */
+const problems = (root: string): string[] => rulesOf(root).filter((rule) => rule !== 'instructions/placeholder')
+
+// These run the real generators. The ones that need a big SDK run in .github/workflows/mobile.yml.
+// There, KODER_REQUIRE names the one that must run, so that a missing SDK is not a silent success.
+const skip = (framework: string): boolean => process.env.KODER_REQUIRE !== framework && !canGenerate(framework)
+
+describe.concurrent('official generators of mobile apps', { timeout: 900_000 }, () => {
+  it.skipIf(skip('react-native'))('react-native: creates a React Native app', async () => {
+    const root = await generate('react-native', 'my-app', true)
+    expect(read(root, 'app.json')).toContain('"MyApp"')
+    expect(read(root, 'android/app/build.gradle')).toContain('com.example.myapp')
+    expect(problems(root)).toEqual([])
+  })
+
+  it.skipIf(skip('ionic-capacitor'))('ionic-capacitor: creates an Ionic app with Capacitor', async () => {
+    const root = await generate('ionic-capacitor', 'my-app')
+    expect(read(root, 'capacitor.config.ts')).toContain("appId: 'com.example.myapp'")
+    expect(problems(root)).toEqual([])
+    expect(await failingTasks(root, ['typecheck', 'build'])).toEqual([])
+  })
+
+  it.skipIf(skip('flutter'))('flutter: creates a Flutter app that passes its own checks', async () => {
+    const root = await generate('flutter', 'my-app')
+    expect(read(root, 'pubspec.yaml')).toMatch(/^name: my_app$/m)
+    expect(existsSync(join(root, 'web'))).toBe(false)
+    expect(problems(root)).toEqual([])
+    expect(await failingTasks(root, ['install', 'lint', 'test'])).toEqual([])
+  })
+
+  it.skipIf(skip('dotnet-maui'))('dotnet-maui: creates a .NET MAUI app that builds', async () => {
+    const root = await generate('dotnet-maui', 'my-app')
+    expect(read(root, 'MyApp.csproj')).toContain('<ApplicationId>com.example.myapp</ApplicationId>')
+    // The template has no test project, and only the team can decide how to add one.
+    expect(problems(root)).toEqual(['scripts/no-test'])
+    expect(await failingTasks(root, ['install', 'build'])).toEqual([])
+  })
+})

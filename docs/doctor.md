@@ -39,9 +39,12 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `mcp/unpinned` | warning | 2 | An MCP server runs a package without a fixed version. |
 | `secrets/token` | error | 40 | A credential is written in the agent configuration. |
 | `secrets/env-file` | error | 25 | An environment file is inside an agent folder. |
+| `secrets/app-file` | error | 25 | Git does not ignore a key, a certificate or an environment file of a mobile app. |
 | `secrets/personal-path` | warning | 4 | The configuration contains a path of one computer. |
 | `gitignore/local-settings` | warning | 4 | Personal agent settings are not ignored by Git. |
 | `gitignore/env` | warning | 5 | Environment files are not ignored by Git. |
+| `gitignore/app-files` | warning | 4 | A mobile app does not ignore the files that sign it. |
+| `gitignore/firebase` | info | 0 | The Firebase configuration of the app is in the repository. |
 | `gitignore/harness` | warning | 4 | Git ignores harness files, so the team does not get them. |
 | `harness/not-installed` | info | 0 | The project does not use the koder harness. |
 | `harness/missing` | warning | 3 | A harness file was deleted. |

@@ -2,15 +2,20 @@ import type { Project } from '../lib/project.js'
 import { angular } from './angular.js'
 import { astro } from './astro.js'
 import { django } from './django.js'
+import { dotnetMaui } from './dotnet-maui.js'
 import { expo } from './expo.js'
 import { fastapi } from './fastapi.js'
+import { flutter } from './flutter.js'
 import { generic } from './generic.js'
 import { go } from './go.js'
+import { ionicCapacitor } from './ionic-capacitor.js'
+import { kotlinMultiplatform } from './kotlin-multiplatform.js'
 import { laravel } from './laravel.js'
 import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
 import { nuxt } from './nuxt.js'
 import { rails } from './rails.js'
+import { reactNative } from './react-native.js'
 import { react } from './react.js'
 import { springBoot } from './spring-boot.js'
 import { sveltekit } from './sveltekit.js'
@@ -25,14 +30,20 @@ export const presets: Preset[] = [
   rails,
   springBoot,
   django,
+  flutter,
+  kotlinMultiplatform,
   nextjs,
+  // Its starters are Angular, React and Vue projects.
+  ionicCapacitor,
   nestjs,
   angular,
   nuxt,
   sveltekit,
   astro,
   expo,
+  reactNative,
   react,
+  dotnetMaui,
   fastapi,
   go,
   generic,
@@ -43,7 +54,11 @@ const ALIASES: Record<string, string> = {
   nest: 'nestjs',
   ng: 'angular',
   svelte: 'sveltekit',
-  'react-native': 'expo',
+  rn: 'react-native',
+  ionic: 'ionic-capacitor',
+  capacitor: 'ionic-capacitor',
+  kmp: 'kotlin-multiplatform',
+  maui: 'dotnet-maui',
   vite: 'react',
   'react-vite': 'react',
   golang: 'go',

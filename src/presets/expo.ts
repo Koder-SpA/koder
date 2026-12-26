@@ -6,6 +6,7 @@ export const expo: Preset = {
   name: 'Expo (React Native)',
   detect: (project) => project.dependencies.has('expo'),
   frontend: true,
+  signs: ['android', 'ios'],
   rules: ['testing', 'native'],
   // The official MCP server needs an Expo account, so adding it stays a decision of the team.
   mcp: [],

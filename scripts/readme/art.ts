@@ -39,10 +39,13 @@ export function pill(name: string, mode: Mode, logo: { id: string; wordmark: boo
   if (logo) {
     const svg = readFileSync(join(packageRoot(), logoPath(logo.id, mode)), 'utf8').replace(/^[\s\S]*?(?=<svg)/, '').trim()
     const [root = ''] = /^<svg[^>]*>/.exec(svg) ?? []
-    const [, , boxWidth = 1, boxHeight = 1] = (/viewBox="([^"]+)"/.exec(root)?.[1] ?? '').split(/[\s,]+/).map(Number)
+    // Some official files have only a size. Without a viewBox, a smaller size would cut the drawing.
+    const side = (name: string): string => new RegExp(` ${name}="([\\d.]+)`).exec(root)?.[1] ?? '1'
+    const box = /viewBox="([^"]+)"/.exec(root)?.[1] ?? `0 0 ${side('width')} ${side('height')}`
+    const [, , boxWidth = 1, boxHeight = 1] = box.split(/[\s,]+/).map(Number)
     // Astro asks for 24 pixels at least.
     const width = round((24 * boxWidth) / boxHeight)
-    mark = svg.replace(root, root.replace(/ (width|height|x|y)="[^"]*"/g, '').replace('<svg', `<svg x="${left}" y="6" width="${width}" height="24"`))
+    mark = svg.replace(root, root.replace(/ (width|height|x|y|viewBox)="[^"]*"/g, '').replace('<svg', `<svg x="${left}" y="6" width="${width}" height="24" viewBox="${box}"`))
     left = round(left + width + 10)
   }
   const label = !logo?.wordmark

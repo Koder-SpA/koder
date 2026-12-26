@@ -26,6 +26,11 @@ Each one has a file for light backgrounds and another for dark ones. They are th
 | Laravel | `laravel` | <https://github.com/laravel/art/tree/master/logo-mark> | Trademark of Laravel | <https://laravel.com/legal/trademark> | Open source projects for Laravel may use the trademarks without commercial intent. Ask Laravel before any commercial use, or remove the two files. |
 | Ruby on Rails | `rails` | Simple Icons 16.41.0 (CC0-1.0) | Registered trademark of David Heinemeier Hansson, licensed to The Rails Foundation | <https://rubyonrails.org/trademarks> | The logo needs no permission to say that a product supports Ruby on Rails. |
 | Spring Boot | `spring-boot` | <https://spring.io/img/projects/spring-boot.svg> | Trademark of Broadcom Inc. | <https://spring.io/trademarks> | The logos are reserved for Broadcom. Others may use only the words. |
+| React Native | `react-native` | <https://reactnative.dev/img/header_logo.svg> | CC-BY-4.0, the license of its documentation | <https://www.linuxfoundation.org/legal/trademark-usage> | The logo may link to the home page of the project. The website uses the same file on light and dark backgrounds. |
+| Flutter | `flutter` | <https://flutter.dev/brand> (icon_flutter.svg) | Trademark of Google LLC | <https://docs.flutter.dev/brand> | Flutter and the related logo are trademarks of Google LLC. We are not endorsed by or affiliated with Google LLC. The logo may show support for Flutter if it is not the main element of the page. Do not change it. |
+| Ionic (Capacitor) | `ionic-capacitor` | <https://ionicframework.com/press>, through Simple Icons 16.41.0 (CC0-1.0) | Trademark of Ionic, an OutSystems company | Not found | We found no public rules. In the official blue, only to indicate compatibility. |
+| .NET MAUI | `dotnet-maui` | <https://github.com/dotnet/brand/blob/main/logo/dotnet-logo.svg> | Copyright of the .NET authors | <https://github.com/dotnet/brand> | The logo may represent .NET in related content. This is the logo of .NET, because MAUI has none of its own. At least 50 pixels, except in the small label at the top of the README. |
+| Kotlin Multiplatform | `kotlin-multiplatform` | <https://kotlinlang.org/docs/kotlin-brand-assets.html> (Kotlin Multiplatform icon.svg) | Trademark of the Kotlin Foundation | <https://kotlinfoundation.org/guidelines/> | To indicate compatibility, use the word. The logo needs approval. Do not change it or combine it with others. |
 | Claude Code | `claude-code` | <https://www.anthropic.com/press-kit> (Claude Code logo - Slate.svg and Claude Code logo - Ivory.svg) | Trademark of Anthropic, PBC | <https://www.anthropic.com/legal/trademark-guidelines> | Every use needs approval beforehand. No changes, and no hint of endorsement. |
 | Codex | `codex` | <https://openai.com/brand/> (OAI_Codex_Lockup_Black.svg and OAI_Codex_Lockup_White.svg) | Trademark of OpenAI | <https://openai.com/brand/> | The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them. Do not change them or cut the clear space of the file. |
 | OpenCode | `opencode` | <https://opencode.ai/brand/files/opencode-logo-light.svg> and opencode-logo-dark.svg | Trademark of Anomaly. The repository is MIT | <https://opencode.ai/brand> | Tools that work with OpenCode can say so. At least 16 by 20 pixels, in its official colors, and linked to opencode.ai. |
@@ -44,7 +49,7 @@ Each one has a file for light backgrounds and another for dark ones. They are th
 
 ## Shown without approval
 
-**The owners of these brands have not approved this use**: Go, Spring Boot, Claude Code, Codex, Gemini CLI, Antigravity CLI, Kiro, Qwen Code, Mistral Vibe. Their rules ask for permission, or allow only the name in text. The owner of koder decided on 2026-12-26 to show the logos anyway, only to say that koder works with each product.
+**The owners of these brands have not approved this use**: Go, Spring Boot, Kotlin Multiplatform, Claude Code, Codex, Gemini CLI, Antigravity CLI, Kiro, Qwen Code, Mistral Vibe. Their rules ask for permission, or allow only the name in text. The owner of koder decided on 2026-12-26 to show the logos anyway, only to say that koder works with each product.
 
 ## Remove a logo
 
@@ -70,21 +75,26 @@ If the owner of a brand asks for it, do it the same day:
 | Laravel | `laravel-light.svg`, `laravel-dark.svg` | 94 |
 | Ruby on Rails | `rails-light.svg`, `rails-dark.svg` | 100 |
 | Spring Boot | `spring-boot-light.svg`, `spring-boot-dark.svg` | 106 |
-| Claude Code | `claude-code-light.svg`, `claude-code-dark.svg` | 121 |
-| Codex | `codex-light.svg`, `codex-dark.svg` | 128 |
-| OpenCode | `opencode-light.svg`, `opencode-dark.svg` | 134 |
-| Cursor | `cursor-light.svg`, `cursor-dark.svg` | 140 |
-| Gemini CLI | `gemini-cli-light.png`, `gemini-cli-dark.png` | 146 |
-| Pi | `pi-light.svg`, `pi-dark.svg` | 152 |
-| Hermes Agent | `hermes-agent-light.svg`, `hermes-agent-dark.svg` | 158 |
-| Antigravity CLI | `antigravity-cli-light.svg`, `antigravity-cli-dark.svg` | 164 |
-| Kiro | `kiro-cli-light.svg`, `kiro-cli-dark.svg` | 170 |
-| Qwen Code | `qwen-code-light.svg`, `qwen-code-dark.svg` | 176 |
-| Zed | `zed-light.svg`, `zed-dark.svg` | 182 |
-| Mistral Vibe | `mistral-vibe-light.svg`, `mistral-vibe-dark.svg` | 188 |
-| Kimi Code | `kimi-code-cli-light.svg`, `kimi-code-cli-dark.svg` | 194 |
-| Trae | `trae-light.png`, `trae-dark.png` | 200 |
-| CodeBuddy | `codebuddy-light.svg`, `codebuddy-dark.svg` | 206 |
+| React Native | `react-native-light.svg`, `react-native-dark.svg` | 119 |
+| Flutter | `flutter-light.svg`, `flutter-dark.svg` | 125 |
+| Ionic (Capacitor) | `ionic-capacitor-light.svg`, `ionic-capacitor-dark.svg` | 131 |
+| .NET MAUI | `dotnet-maui-light.svg`, `dotnet-maui-dark.svg` | 143 |
+| Kotlin Multiplatform | `kotlin-multiplatform-light.svg`, `kotlin-multiplatform-dark.svg` | 137 |
+| Claude Code | `claude-code-light.svg`, `claude-code-dark.svg` | 152 |
+| Codex | `codex-light.svg`, `codex-dark.svg` | 159 |
+| OpenCode | `opencode-light.svg`, `opencode-dark.svg` | 165 |
+| Cursor | `cursor-light.svg`, `cursor-dark.svg` | 171 |
+| Gemini CLI | `gemini-cli-light.png`, `gemini-cli-dark.png` | 177 |
+| Pi | `pi-light.svg`, `pi-dark.svg` | 183 |
+| Hermes Agent | `hermes-agent-light.svg`, `hermes-agent-dark.svg` | 189 |
+| Antigravity CLI | `antigravity-cli-light.svg`, `antigravity-cli-dark.svg` | 195 |
+| Kiro | `kiro-cli-light.svg`, `kiro-cli-dark.svg` | 201 |
+| Qwen Code | `qwen-code-light.svg`, `qwen-code-dark.svg` | 207 |
+| Zed | `zed-light.svg`, `zed-dark.svg` | 213 |
+| Mistral Vibe | `mistral-vibe-light.svg`, `mistral-vibe-dark.svg` | 219 |
+| Kimi Code | `kimi-code-cli-light.svg`, `kimi-code-cli-dark.svg` | 225 |
+| Trae | `trae-light.png`, `trae-dark.png` | 231 |
+| CodeBuddy | `codebuddy-light.svg`, `codebuddy-dark.svg` | 237 |
 
 ## Add a logo
 

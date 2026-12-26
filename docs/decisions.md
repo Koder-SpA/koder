@@ -67,7 +67,28 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+
+## Mobile apps
+
+React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform and .NET MAUI. Checked in December 2026.
+
+- **React Native** uses the CLI of the community, which the official documentation describes for apps without Expo. The name of the app becomes a class, so `my-app` is created as `MyApp` in the folder `my-app`. The generator does not accept pnpm.
+- `react-native` used to be another name of the Expo preset. Now it is its own preset, and Expo is only `expo`.
+- **Flutter** gets only the folders of Android and iOS. `flutter create` adds the web and the desktop by default, and `--suppress-analytics` turns off its telemetry. The MCP server is part of the Dart SDK, so the installed Flutter pins its version.
+- **Ionic** creates an app with React, because `koder new` has no question for the type of project. `koder add` also works with Angular and Vue. `ionic start --confirm` answers yes to creating an Ionic account, so koder uses `--no-interactive`, which answers no. The CLI has no option against telemetry, but it sends none with `CI=1`.
+- **Kotlin Multiplatform** has no `koder new`. The stable wizard works in the browser and in the IDE. The command `kotlin new` belongs to the Kotlin Toolchain, which its own documentation calls alpha and which replaces Gradle. `gonew` was left out for the same reason. The preset detects Gradle projects only.
+- **.NET MAUI** is created without a test project, because the template has none. `koder doctor` points it out. The template needs the `maui` workload, which koder checks and never installs.
+- NativeScript was left out. It has an official generator and official skills, but nobody asked for it, and each preset has a cost. One file would add it.
+- The application id is `com.example.*`. The stores refuse it, so nobody publishes with a name that koder invented.
+
+The skills left out:
+
+- The React Native community publishes two, both about migrations. `npx skills` 1 also fails to read that repository.
+- The Capacitor team publishes four, about writing plugins, migrations and a service of OutSystems. None helps to build an app.
+- Kotlin publishes mostly migrations. koder installs only the one about slow builds for iOS.
+
+A mobile app is signed, and losing or leaking the key is hard to repair. koder adds keystores, certificates, provisioning profiles and `local.properties` to `.gitignore` in every mobile preset, also in Expo. `koder doctor` reports the ones that Git does not ignore, and an environment file only when it has what looks like a credential. It reads the `.gitignore` files of `android/` and `ios/` too. `debug.keystore` is public, so it is accepted. The files of Firebase have no secrets according to its documentation, so they are only a note without penalty.
 
 ## The menu
 

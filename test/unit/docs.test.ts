@@ -11,7 +11,7 @@ import { badge } from '../../scripts/badge.js'
 import { examples } from '../../scripts/examples.js'
 import { staleFiles } from '../../scripts/generated.js'
 import { readme, readmeProblems } from '../../scripts/readme.js'
-import { hero, logoPath, MODES } from '../../scripts/readme/art.js'
+import { hero, logoPath, MODES, pill } from '../../scripts/readme/art.js'
 import { blocks, frameworks, hasLogo, logoLine, sources } from '../../scripts/readme/blocks.js'
 import { BRANDS } from '../../scripts/readme/brands.js'
 import { pageProblems } from '../../scripts/readme/links.js'
@@ -108,6 +108,7 @@ describe('the README', () => {
       'mistral-vibe': ['66ceaf186f2075da', '66ceaf186f2075da'],
       go: ['c89d8c4a31dd4f64', 'c89d8c4a31dd4f64'],
       'spring-boot': ['8f9ccd66abde74dd', '8f9ccd66abde74dd'],
+      'kotlin-multiplatform': ['08f81184eb1c2fc7', '08f81184eb1c2fc7'],
       trae: ['49d523938a22af5a', '49d523938a22af5a'],
       codebuddy: ['149baa45b9f9370c', '149baa45b9f9370c'],
     }
@@ -129,11 +130,16 @@ describe('the README', () => {
     }
     try {
       delete brand.logo
-      expect(text()).not.toContain(`logos/${id}-`)
+      for (const mode of MODES) expect(text()).not.toContain(`logos/${id}-${mode}.`)
       expect(sources()).toContain('## Names in text')
     } finally {
       if (logo) brand.logo = logo
     }
+  })
+
+  it('scales a logo that has a size but no viewBox', () => {
+    expect(read(packageRoot(), logoPath('react-native', 'light'))).not.toContain('viewBox')
+    expect(pill('React Native', 'light', { id: 'react-native', wordmark: false })).toContain('height="24" viewBox="0 0 112 102"')
   })
 
   it('does not suggest that a brand supports koder', () => {

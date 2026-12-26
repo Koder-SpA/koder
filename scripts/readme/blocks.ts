@@ -19,6 +19,7 @@ export const TAGLINE = 'Create, equip and audit projects so coding agents can wo
 /** Frameworks whose official generator runs in test/integration. Add yours when its test does. */
 const TESTED = new Set([
   'nextjs', 'nestjs', 'react', 'angular', 'nuxt', 'sveltekit', 'astro', 'expo', 'django', 'fastapi', 'go', 'laravel', 'rails', 'spring-boot',
+  'react-native', 'flutter', 'ionic-capacitor', 'dotnet-maui',
 ])
 /** The order to show them. `presets` has the order to detect them. The ones that are not here go last. */
 const ORDER = [...TESTED]
