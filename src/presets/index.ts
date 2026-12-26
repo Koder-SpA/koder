@@ -2,6 +2,7 @@ import type { Project } from '../lib/project.js'
 import { angular } from './angular.js'
 import { astro } from './astro.js'
 import { django } from './django.js'
+import { expo } from './expo.js'
 import { fastapi } from './fastapi.js'
 import { generic } from './generic.js'
 import { go } from './go.js'
@@ -30,6 +31,7 @@ export const presets: Preset[] = [
   nuxt,
   sveltekit,
   astro,
+  expo,
   react,
   fastapi,
   go,
@@ -41,6 +43,7 @@ const ALIASES: Record<string, string> = {
   nest: 'nestjs',
   ng: 'angular',
   svelte: 'sveltekit',
+  'react-native': 'expo',
   vite: 'react',
   'react-vite': 'react',
   golang: 'go',

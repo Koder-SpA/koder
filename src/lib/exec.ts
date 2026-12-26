@@ -4,14 +4,17 @@ export type Command = {
   command: string
   args: string[]
   cwd: string
+  /** Added to the environment, for tools that have no option for something. It is shown with the command. */
+  env?: Record<string, string>
   /** Second program, which reads the output of the first one. */
   pipeTo?: string[]
 }
 export type RunCommand = (command: Command) => Promise<number>
 
 /** Shell-like rendering, used to show every command before it runs. */
-export function formatCommand({ command, args, pipeTo }: Omit<Command, 'cwd'>): string {
-  const text = [command, ...args].map((part) => (/^[\w@%+=:,./^~-]+$/.test(part) ? part : JSON.stringify(part))).join(' ')
+export function formatCommand({ command, args, env = {}, pipeTo }: Omit<Command, 'cwd'>): string {
+  const variables = Object.entries(env).map(([name, value]) => `${name}=${value}`)
+  const text = [...variables, command, ...args].map((part) => (/^[\w@%+=:,./^~-]+$/.test(part) ? part : JSON.stringify(part))).join(' ')
   return pipeTo ? `${text} | ${formatArgs(pipeTo)}` : text
 }
 
@@ -22,10 +25,10 @@ export const formatArgs = ([command = '', ...args]: string[]): string => formatC
  * Runs a command with inherited output and closed stdin, so nothing can prompt.
  * Windows needs a shell to start `npx`; callers must only pass validated arguments.
  */
-export const runCommand: RunCommand = ({ command, args, cwd, pipeTo }) =>
+export const runCommand: RunCommand = ({ command, args, cwd, env, pipeTo }) =>
   new Promise((resolve, reject) => {
     const shell = process.platform === 'win32'
-    const child = spawn(command, args, { cwd, stdio: ['ignore', pipeTo ? 'pipe' : 'inherit', 'inherit'], shell })
+    const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', pipeTo ? 'pipe' : 'inherit', 'inherit'], shell })
     child.on('error', reject)
     if (!pipeTo) return void child.on('close', (code) => resolve(code ?? 1))
 

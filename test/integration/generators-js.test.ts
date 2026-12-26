@@ -26,6 +26,12 @@ const CASES: Case[] = [
   { framework: 'nuxt', agents: ['claude-code', 'codex'], scripts: { dev: 'nuxt dev', build: 'nuxt build' } },
   { framework: 'sveltekit', agents: ['claude-code', 'codex'], scripts: { lint: 'eslint .', check: 'svelte-kit sync && svelte-check --tsconfig ./tsconfig.json' } },
   { framework: 'astro', agents: ['claude-code', 'codex'], scripts: { build: 'astro build' }, official: 'astro dev --background' },
+  {
+    framework: 'expo',
+    agents: ['claude-code', 'codex'],
+    scripts: { typecheck: 'expo customize tsconfig.json && tsc --noEmit', lint: 'expo lint' },
+    official: 'Expo has changed',
+  },
 ]
 
 beforeEach(() => {

@@ -29,6 +29,7 @@ describe('detection', () => {
     ['sveltekit', pkg(['@sveltejs/kit', 'svelte', 'vite'])],
     ['astro', pkg(['astro'])],
     ['astro', { 'astro.config.mjs': '' }],
+    ['expo', pkg(['expo', 'react', 'react-dom', 'react-native'])],
   ])('finds %s in %o', (id, files) => {
     expect(detect(files)).toBe(id)
   })
@@ -42,6 +43,7 @@ describe('detection', () => {
     ['generic', 'Vue with Vite', ['vue', 'vite']],
     ['astro', 'Astro with React components', ['astro', 'react', 'react-dom', '@vitejs/plugin-react', 'vite']],
     ['generic', 'Svelte without SvelteKit', ['svelte', 'vite']],
+    ['generic', 'React Native without Expo', ['react', 'react-native']],
     ['generic', 'only Vitest', ['vitest', 'vite']],
   ])('chooses %s for %s', (id, _, names) => {
     expect(detect(pkg(names))).toBe(id)
@@ -107,6 +109,12 @@ describe('typecheck', () => {
   })
 })
 
+describe('Expo', () => {
+  it('shows that telemetry is off', () => {
+    expect(command('expo', 'npm')).toMatch(/^EXPO_NO_TELEMETRY=1 npx --yes create-expo-app@latest app /)
+  })
+})
+
 describe('generators that install with whatever started them', () => {
   it.each<[PackageManager, string]>([
     ['npm', 'npx --yes create-astro@latest app'],
@@ -124,6 +132,10 @@ describe('skills of other frameworks', () => {
 
   it('does not report the React skills in Next.js', () => {
     expect(unrelated({ ...pkg(['next']), ...skill('vercel-react-best-practices'), ...skill('vercel-composition-patterns') })).toBe(0)
+  })
+
+  it('does not report React skills in Expo', () => {
+    expect(unrelated({ ...pkg(['expo']), ...skill('vercel-react-native-skills'), ...skill('vercel-react-best-practices') })).toBe(0)
   })
 
   it('reports a NestJS skill in Angular', () => {

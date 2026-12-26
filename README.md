@@ -98,6 +98,7 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 | Nuxt | ✓ | ✓ | ✓ | real generator |
 | SvelteKit | ✓ | ✓ | ✓ | real generator |
 | Astro | ✓ | ✓ | ✓ | real generator |
+| Expo (React Native) | ✓ | ✓ | ✓ | real generator |
 | Django | ✓ | ✓ | ✓ | real generator |
 | FastAPI | ✓ | ✓ | ✓ | real generator |
 | Go | ✓ | ✓ | ✓ | real generator |
