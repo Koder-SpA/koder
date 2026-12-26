@@ -55,7 +55,11 @@ npx koder add
 npx koder doctor
 ```
 
-koder needs Node 20.12 or newer. The Next.js and NestJS generators may ask for a newer version.
+### Requirements
+
+koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.
+
+`koder new` also needs the tools of the framework that you choose. The Next.js and NestJS generators may ask for a newer version of Node. For other languages, koder runs the version command of the generator before it starts. If it is missing, koder tells you where to get it and stops. It never installs a language for you.
 
 ## What you get
 
@@ -85,11 +89,15 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 
 ## Supported frameworks
 
-| Framework | `koder new` | `koder add` | `koder doctor` |
-|---|:-:|:-:|:-:|
-| Next.js | ✓ | ✓ | ✓ |
-| NestJS | ✓ | ✓ | ✓ |
-| Anything else | | general harness | general rules |
+| Framework | `koder new` | `koder add` | `koder doctor` | Verified |
+|---|:-:|:-:|:-:|---|
+| Next.js | ✓ | ✓ | ✓ | real generator |
+| NestJS | ✓ | ✓ | ✓ | real generator |
+| Anything else | | general harness | general rules | tests |
+
+"Real generator" means that a test creates a project with the official tool. "Docs only" means that we checked the official documentation but have not run it.
+
+Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects, and `koder doctor` never asks them for a `package.json`.
 
 React with Vite and Angular are next. A framework is [one file](src/presets), so contributions are welcome.
 

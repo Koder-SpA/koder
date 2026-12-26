@@ -1,14 +1,22 @@
+import type { EcosystemId, TaskOverrides } from '../ecosystems/types.js'
 import type { McpServer } from '../harness/types.js'
 import type { Command } from '../lib/exec.js'
 import type { PackageManager, Project } from '../lib/project.js'
 
 export type NewOptions = { name: string; cwd: string; packageManager: PackageManager; skipInstall: boolean }
 
+/** `version` runs before the generator, because some systems ship a stub that only asks to install the real program. */
+export type Requirement = { name: string; version: string[]; matches: RegExp; install: string }
+
 /** Everything koder knows about one framework. Add a framework by adding one of these. */
 export type Preset = {
   id: string
   name: string
   detect: (project: Project) => boolean
+  /** Language and package manager. Node.js when it is missing. `detect` reads the files of the project. */
+  ecosystem?: EcosystemId | 'detect'
+  /** Commands that the framework changes, such as its own test runner. */
+  tasks?: (project: Project) => TaskOverrides
   /** Adds DESIGN.md and loads it with the instructions. */
   frontend: boolean
   /** Files in `harness/rules`, without extension. */
@@ -16,8 +24,13 @@ export type Preset = {
   mcp: McpServer[]
   /** Official skills, installed with `npx skills add`. */
   skills: { source: string; names: string[]; pattern: RegExp } | null
-  /** Command for the `typecheck` script when a TypeScript project has none. */
-  typecheck: string
-  /** The official generator, or null when the preset only works with `koder add`. */
-  generator: ((options: NewOptions) => Command) | null
+  /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
+  typecheck?: string
+  /** Programs that the generator needs, besides Node.js. koder checks them and never installs them. */
+  requires?: Requirement[]
+  /**
+   * The official generator, or null when the preset only works with `koder add`.
+   * Several commands run in order. A `cwd` that does not exist yet is created.
+   */
+  generator: ((options: NewOptions) => Command | Command[]) | null
 }

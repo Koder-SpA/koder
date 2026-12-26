@@ -3,6 +3,11 @@ paths:
   - "**/*.test.*"
   - "**/*.spec.*"
   - "**/*.e2e-spec.*"
+  - "**/*_test.*"
+  - "**/test_*.py"
+  - "**/tests/**"
+  - "**/spec/**"
+  - "**/src/test/**"
 ---
 
 # Tests

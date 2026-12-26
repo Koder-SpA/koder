@@ -1,7 +1,10 @@
 import { realpathSync } from 'node:fs'
 import { join, posix } from 'node:path'
+import { projectTasks } from '../../ecosystems/index.js'
+import { mentionsScript } from '../../ecosystems/node.js'
 import { TODO_MARKER } from '../../harness/content.js'
 import { isObject, parseJsonc } from '../../lib/json.js'
+import { formatArgs } from '../../lib/exec.js'
 import { runScript } from '../../lib/project.js'
 import type { DoctorContext, TextFile } from '../context.js'
 import { finding, type Finding } from '../rules.js'
@@ -32,7 +35,7 @@ function meaningful(text: string): string {
   return withoutCode(text).replace(/<!--[\s\S]*?-->/g, '').replace(/^#+.*$/gm, '').replace(/\s+/g, ' ').trim()
 }
 
-export function checkInstructions({ project, instructions, agents }: DoctorContext): Finding[] {
+export function checkInstructions({ project, preset, instructions, agents }: DoctorContext): Finding[] {
   const find = (path: string): TextFile | undefined => instructions.find((file) => file.path === path)
   const main = find('AGENTS.md')
   if (!main && instructions.length === 0) {
@@ -88,15 +91,11 @@ export function checkInstructions({ project, instructions, agents }: DoctorConte
 
   const all = instructions.map((file) => file.text).join('\n')
   const scripts = Object.keys(project.scripts)
-  if (scripts.length > 0 && !scripts.some((name) => mentionsScript(all, name))) {
-    findings.push(finding('instructions/generic', main ? 'AGENTS.md' : instructions[0]!.path, 'The instructions do not name any command of this project.', `List the real commands, for example \`${runScript(project.packageManager, scripts[0]!)}\`.`))
+  // Installing says nothing about how to work in the project, so it does not count.
+  const commands = projectTasks(project, preset).filter(({ kind }) => kind !== 'install')
+  const example = commands[0] ? formatArgs(commands[0].command) : scripts[0] && runScript(project.packageManager, scripts[0])
+  if (example && !commands.some((task) => task.mentionedIn(all)) && !scripts.some((name) => mentionsScript(all, name))) {
+    findings.push(finding('instructions/generic', main ? 'AGENTS.md' : instructions[0]!.path, 'The instructions do not name any command of this project.', `List the real commands, for example \`${example}\`.`))
   }
   return findings
 }
-
-/** True when a text tells how to run a script, with any package manager. */
-export function mentionsScript(text: string, script: string): boolean {
-  const name = script.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`\\b(?:npm|pnpm|yarn|bun|npx|turbo|nx)(?: run)?(?: -[\\w-]+)* ${name}(?![\\w:-])|\`${name}\``).test(text)
-}
-

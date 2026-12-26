@@ -5,6 +5,7 @@ export const generic: Preset = {
   id: 'generic',
   name: 'No framework',
   detect: () => true,
+  ecosystem: 'detect',
   frontend: false,
   rules: ['testing'],
   mcp: [],

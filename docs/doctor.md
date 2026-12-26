@@ -21,8 +21,8 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `instructions/too-long` | warning | 5 | An instruction file is over 200 lines. |
 | `instructions/generic` | warning | 6 | The instructions name no command of this project. |
 | `instructions/placeholder` | warning | 4 | The project description was never filled in. |
-| `scripts/no-test` | warning | 6 | There is no test script, so agents cannot verify behavior. |
-| `scripts/no-lint` | warning | 4 | There is no lint script. |
+| `scripts/no-test` | warning | 6 | There is no test command, so agents cannot verify behavior. |
+| `scripts/no-lint` | warning | 4 | There is no lint command. |
 | `scripts/no-typecheck` | warning | 4 | A TypeScript project has no typecheck script. |
 | `scripts/undocumented` | warning | 3 | A check exists, but the instructions do not mention it. |
 | `skills/none` | warning | 8 | No skills are installed. |
