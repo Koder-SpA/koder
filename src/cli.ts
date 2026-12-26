@@ -23,6 +23,7 @@ Options for new and add
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
+      --install         Install dependencies when the generator does not, as in React (Vite)
       --skip-install    Do not install dependencies
 
 Options for add
@@ -69,7 +70,7 @@ function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[]
 const splitAgents = (values: string[] | undefined): string[] | undefined => values?.flatMap((value) => value.split(','))
 
 async function runNew(args: string[]): Promise<void> {
-  const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, 'skip-install': { type: 'boolean' } } as const, 2)
+  const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, install: { type: 'boolean' }, 'skip-install': { type: 'boolean' } } as const, 2)
   if (values.help) return print(HELP)
   const agents = splitAgents(values.agent)
   await create({
@@ -82,6 +83,7 @@ async function runNew(args: string[]): Promise<void> {
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
     skipInstall: values['skip-install'] ?? false,
+    install: values.install ?? false,
   })
 }
 

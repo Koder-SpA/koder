@@ -19,6 +19,8 @@ export type NewCommandOptions = {
   dryRun: boolean
   skills: boolean
   skipInstall: boolean
+  /** Installs the dependencies when the generator did not. */
+  install?: boolean
   run?: RunCommand
   probe?: Probe
 }
@@ -54,6 +56,7 @@ function describeCommand(command: Command, cwd: string): string {
 
 export async function create(options: NewCommandOptions): Promise<void> {
   const run = options.run ?? runCommand
+  if (options.install && options.skipInstall) throw new KoderError('Use --install or --skip-install, not both.', 2)
   const ask = interactive(options.yes)
   if (!ask && !options.yes && !options.dryRun) {
     throw new KoderError('There is no terminal to ask questions in. Use --yes with a framework and a name.', 2)
@@ -107,6 +110,14 @@ export async function create(options: NewCommandOptions): Promise<void> {
   }
 
   await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, ...(ecosystem.id === 'node' ? { packageManager } : {}), run })
-  const install = ecosystem.id !== 'node' || existsSync(join(root, 'node_modules')) ? '' : `  ${packageManager} install\n`
+  let pending = ecosystem.id === 'node' && !existsSync(join(root, 'node_modules'))
+  if (pending && options.install) {
+    const command = { command: packageManager, args: ['install'], cwd: root }
+    print(paint('dim', describeCommand(command, cwd)))
+    const code = await run(command)
+    if (code !== 0) throw new KoderError(`The project and its harness are in place, but "${packageManager} install" failed (exit code ${code}). Run it again inside ${name}.`)
+    pending = false
+  }
+  const install = pending ? `  ${packageManager} install\n` : ''
   print(`\nNext steps\n  cd ${name}\n${install}  Describe the project in AGENTS.md\n  npx koder doctor`)
 }

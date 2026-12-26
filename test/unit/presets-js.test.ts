@@ -1,10 +1,12 @@
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { create } from '../../src/commands/new.js'
 import { diagnose } from '../../src/doctor/index.js'
 import { skillsCommand } from '../../src/harness/skills.js'
-import { formatCommand } from '../../src/lib/exec.js'
+import { formatCommand, type Command } from '../../src/lib/exec.js'
 import { readProject, type PackageManager } from '../../src/lib/project.js'
 import { detectPreset, findPreset } from '../../src/presets/index.js'
-import { read, runAdd, tempProject } from '../helpers.js'
+import { read, runAdd, tempDir, tempProject, writeFiles } from '../helpers.js'
 
 const pkg = (names: string[], extra: Record<string, unknown> = {}): Record<string, string> => ({
   'package.json': JSON.stringify({ name: 'app', dependencies: Object.fromEntries(names.map((name) => [name, '*'])), ...extra }),
@@ -100,6 +102,37 @@ describe('a project that requires another package manager', () => {
     const args = (project: Record<string, string>): string[] => skillsCommand(readProject(tempProject(project)), findPreset('nextjs')!, ['codex'], null)!.args
     expect(args(files).slice(0, 3)).toEqual(['--yes', '--force', 'skills@1'])
     expect(args(pkg(['next']))).not.toContain('--force')
+  })
+})
+
+describe('--install', () => {
+  const start = async (options: { install?: boolean; skipInstall?: boolean }, code = 0): Promise<{ commands: string[]; root: string }> => {
+    const cwd = tempDir()
+    const root = join(cwd, 'web')
+    const commands: string[] = []
+    const run = async (item: Command): Promise<number> => {
+      commands.push(formatCommand(item))
+      if (item.command === 'npx') writeFiles(root, pkg(['react-dom', 'vite']))
+      return item.command === 'pnpm' ? code : 0
+    }
+    const created = create({ cwd, framework: 'react', name: 'web', packageManager: 'pnpm', yes: true, dryRun: false, skills: false, skipInstall: false, run, ...options })
+    if (code) await expect(created).rejects.toThrow(/harness are in place.*pnpm install/)
+    else await created
+    return { commands, root }
+  }
+
+  it('runs the install that create-vite leaves out, only when asked', async () => {
+    expect((await start({})).commands).toHaveLength(1)
+    expect((await start({ install: true })).commands[1]).toBe('pnpm install')
+  })
+
+  it('keeps the harness when the install fails', async () => {
+    const { root } = await start({ install: true }, 1)
+    expect(read(root, 'AGENTS.md')).toContain('koder:begin')
+  })
+
+  it('cannot be used with --skip-install', async () => {
+    await expect(start({ install: true, skipInstall: true })).rejects.toThrow(/not both/)
   })
 })
 
