@@ -140,6 +140,37 @@ describe('false positives', () => {
     expect(rules(root)).not.toContain('instructions/not-imported')
   })
 
+  // https://code.claude.com/docs/en/memory#import-additional-files, and checked with Claude Code 2.1.358.
+  it.each([
+    ['See @AGENTS.md for the rules.', true],
+    ['Follow the rules in @./AGENTS.md.', true],
+    ['Read **@AGENTS.md** first.', true],
+    ['Read `@AGENTS.md` first.', false],
+    ['Read "@AGENTS.md" first.', false],
+    ['Read (@AGENTS.md) first.', false],
+    ['Write to me@AGENTS.md or see @AGENTS.md.bak', false],
+    ['See @docs/AGENTS.md', false],
+    ['```md\nSee @AGENTS.md here\n```', false],
+    ['- Example:\n\n  ```md\n  See @AGENTS.md here\n  ```', false],
+  ])('knows if CLAUDE.md imports AGENTS.md: %j', (text, imported) => {
+    const found = rules(tempProject({ 'AGENTS.md': '# x\n', 'CLAUDE.md': `${text}\n` }))
+    expect(found.includes('instructions/not-imported')).toBe(!imported)
+    expect(found).not.toContain('instructions/broken-import')
+  })
+
+  // https://docs.astro.build/en/reference/cli-reference/#--background
+  it.each([
+    ['```\nastro dev --background\n```', true],
+    ['```bash\n$ astro dev # http://localhost:4321\n```', true],
+    ['```\nastro dev stop\n```', false],
+    ['```\nastro dev-tools\n```', false],
+    ['```\nastro\n```', false],
+    ['This block is written by `astro dev`.', false],
+  ])('knows if the instructions name the command of a script: %j', (text, named) => {
+    const root = tempProject({ 'package.json': '{"scripts":{"dev":"astro dev","astro":"astro"},"dependencies":{"astro":"^7.0.0"}}', 'AGENTS.md': `${text}\n` })
+    expect(rules(root).includes('instructions/generic')).toBe(!named)
+  })
+
   it('does not read imports inside code', () => {
     const root = tempProject({ 'AGENTS.md': '# x\n\n```md\n@docs/example.md\n```\n' })
     expect(rules(root)).not.toContain('instructions/broken-import')

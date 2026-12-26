@@ -1,15 +1,27 @@
 import { checkScript, runScript, type CheckKind, type Project } from '../lib/project.js'
 import type { Ecosystem, Expected, Task, TaskKind } from './types.js'
 
-/** True when a text tells how to run a script, with any package manager. */
-export function mentionsScript(text: string, script: string): boolean {
-  const name = script.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * True when a line of the text is the command that a script runs, with or without more flags. The AGENTS.md of
+ * Astro has `astro dev --background` in a code block (https://docs.astro.build/en/reference/cli-reference/#--background).
+ * Inside a sentence it can be only a mention: the one of Next.js says that a block "is written by `next dev`".
+ */
+function hasCommandLine(text: string, command: string): boolean {
+  return /\s/.test(command) && new RegExp(`^[ \\t]*(?:\\$ )?${escape(command)}(?:[ \\t]+-.*)?[ \\t]*(?:#.*)?$`, 'm').test(text)
+}
+
+/** True when a text tells how to run a script, with any package manager or by its own command. */
+export function mentionsScript(text: string, script: string, command = ''): boolean {
+  if (hasCommandLine(text, command.trim())) return true
+  const name = escape(script)
   return new RegExp(`\\b(?:npm|pnpm|yarn|bun|npx|turbo|nx)(?: run)?(?: -[\\w-]+)* ${name}(?![\\w:-])|\`${name}\``).test(text)
 }
 
 function tasks({ scripts, packageManager }: Project): Task[] {
   const script = (kind: TaskKind, name: string | null | undefined): Task[] =>
-    name && scripts[name] ? [{ kind, command: runScript(packageManager, name).split(' '), mentionedIn: (text) => mentionsScript(text, name) }] : []
+    name && scripts[name] ? [{ kind, command: runScript(packageManager, name).split(' '), mentionedIn: (text) => mentionsScript(text, name, scripts[name]) }] : []
   const install = [packageManager, 'install']
   return [
     { kind: 'install', command: install, mentionedIn: (text) => text.includes(install.join(' ')) },
