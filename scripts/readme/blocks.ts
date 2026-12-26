@@ -42,7 +42,7 @@ const heroPath = (mode: Mode): string => `assets/hero/banner-${mode}.svg`
 export const pillPath = (id: string, mode: Mode): string => `assets/pills/${id}-${mode}.svg`
 
 const banner = (): string =>
-  `<p align="center">\n${picture(heroPath, `width="100%" alt="A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up."`)}\n</p>`
+  `<p align="center">\n${picture(heroPath, `width="100%" alt="A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app."`)}\n</p>`
 
 /** `current` is the code of the language of the page, whose links start in the root of the repository. */
 export function languageBar(current: string): string {
@@ -147,8 +147,7 @@ function counts(): string {
 
 function scores(): string {
   const session = readSession()
-  const reports = session.steps.filter(({ command }) => command.endsWith(' doctor')).map(({ output }) => plain(output))
-  const [before, after] = reports.map((text) => {
+  const [before, after] = [session.reports.before, session.reports.after].map(plain).map((text) => {
     const [, score, label] = /(\d+\/100)\s+[█░]+\s+(.+)/.exec(text) ?? []
     const [, errors, warnings] = /(\d+) errors?, (\d+) warnings?/.exec(text) ?? []
     if (!score || !label || !errors || !warnings) throw new Error('assets/hero/session.json has no report. Run "pnpm hero".')

@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Một cửa sổ dòng lệnh: koder doctor chấm điểm một ứng dụng Next.js mới, koder add ghi các tệp còn thiếu và điểm tăng lên." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Một cửa sổ dòng lệnh: menu của koder tạo một ứng dụng Next.js và hỏi framework, tên và các tác nhân lập trình. Sau đó koder skills thêm một skill chính thức, và koder doctor chấm điểm ứng dụng." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ Một ứng dụng Next.js mới, vừa được trình tạo chính thức tạ
 | Sau | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Biểu ngữ phát lại phiên làm việc đó, và toàn bộ văn bản là kết quả thật của koder. Có [thêm kết quả thật](../../examples/README.md) trong phần ví dụ.
+Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và toàn bộ văn bản là kết quả thật của koder. Có [thêm kết quả thật](../../examples/README.md) trong phần ví dụ.
 
 ## Bạn nhận được gì
 

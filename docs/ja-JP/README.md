@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="ターミナル: koder doctor が新しい Next.js アプリを採点し、koder add が足りないファイルを書き込み、スコアが上がります。" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="ターミナル: koder のメニューが Next.js アプリを作成し、フレームワーク、名前、コーディングエージェントを尋ねます。続いて koder skills が公式スキルを追加し、koder doctor がアプリを採点します。" /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | 導入後 | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-バナーはこのセッションを再生したもので、テキストはすべて koder の実際の出力です。[ほかの実際の出力](../../examples/README.md)も例にあります。
+バナーはメニューからアプリを作成する別のセッションを再生したもので、テキストはすべて koder の実際の出力です。[ほかの実際の出力](../../examples/README.md)も例にあります。
 
 ## 得られるもの
 

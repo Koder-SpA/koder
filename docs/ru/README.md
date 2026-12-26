@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Терминал: koder doctor оценивает новое приложение Next.js, koder add записывает недостающие файлы, и оценка растёт." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Терминал: меню koder создаёт приложение Next.js и спрашивает фреймворк, имя и агентов для кода. Затем koder skills добавляет официальный навык, а koder doctor оценивает приложение." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ koder требует Node.js 22.20 или новее на вашем компь�
 | После | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Баннер воспроизводит этот сеанс, и весь его текст — настоящий вывод koder. В примерах есть [другие настоящие выводы](../../examples/README.md).
+Баннер воспроизводит другой сеанс, в котором приложение создаётся через меню, и весь его текст — настоящий вывод koder. В примерах есть [другие настоящие выводы](../../examples/README.md).
 
 ## Что вы получаете
 

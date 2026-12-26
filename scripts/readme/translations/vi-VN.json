@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Đây là bản dịch tự động. [README tiếng Anh](README.md) là nguồn chính thức.",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Một cửa sổ dòng lệnh: koder doctor chấm điểm một ứng dụng Next.js mới, koder add ghi các tệp còn thiếu và điểm tăng lên.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Một cửa sổ dòng lệnh: menu của koder tạo một ứng dụng Next.js và hỏi framework, tên và các tác nhân lập trình. Sau đó koder skills thêm một skill chính thức, và koder doctor chấm điểm ứng dụng.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder là công cụ dòng lệnh cung cấp cho kho mã các tệp mà tác nhân lập trình cần, theo định dạng của từng tác nhân, và báo cho bạn khi các tệp đó ngừng hoạt động.",
   "MIT license": "Giấy phép MIT",
   "Version in npm": "Phiên bản trên npm",
@@ -37,7 +37,7 @@
   "Warnings": "Cảnh báo",
   "Before": "Trước",
   "After": "Sau",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Biểu ngữ phát lại phiên làm việc đó, và toàn bộ văn bản là kết quả thật của koder. Có [thêm kết quả thật](examples/README.md) trong phần ví dụ.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và toàn bộ văn bản là kết quả thật của koder. Có [thêm kết quả thật](examples/README.md) trong phần ví dụ.",
   "What you get": "Bạn nhận được gì",
   "Included": "Bao gồm",
   "Count": "Số lượng",

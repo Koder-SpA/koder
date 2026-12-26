@@ -11,10 +11,11 @@ import { badge } from '../../scripts/badge.js'
 import { examples } from '../../scripts/examples.js'
 import { staleFiles } from '../../scripts/generated.js'
 import { readme, readmeProblems } from '../../scripts/readme.js'
-import { hero, logoPath, MODES, pill } from '../../scripts/readme/art.js'
+import { hero, logoPath, MODES, pill, readSession, timeline } from '../../scripts/readme/art.js'
 import { blocks, frameworks, hasLogo, logoLine, sources } from '../../scripts/readme/blocks.js'
 import { BRANDS } from '../../scripts/readme/brands.js'
 import { pageProblems } from '../../scripts/readme/links.js'
+import { COLUMNS, ROWS, Terminal } from '../../scripts/readme/terminal.js'
 import { catalogProblems, structure, texts, translated } from '../../scripts/readme/translate.js'
 import { read, tempProject } from '../helpers.js'
 
@@ -184,9 +185,40 @@ describe('the README', () => {
   })
 
   it('draws only text that the CLI printed', () => {
-    const session = { koder: '0.0.0', steps: ['doctor', 'add', 'doctor'].map((name) => ({ command: `npx koder ${name}`, output: `\n  \u001b[1m${name}\u001b[22m <ok>\n` })) }
+    const output = (name: string): string => `\n  \u001b[1m${name}\u001b[22m <ok>\n`
+    const session = {
+      koder: '0.0.0',
+      reports: { before: '', after: '' },
+      steps: ['doctor', 'add', 'doctor'].map((name) => ({ command: `npx koder ${name}`, frames: [{ key: '', output: output(name) }] })),
+    }
     const image = hero('dark', 'Tagline', session)
-    expect(image).toContain('<tspan font-weight="700">add</tspan> &lt;ok&gt;')
+    expect(image).toMatch(/<tspan x="[\d.]+" font-weight="700">add<\/tspan><tspan x="[\d.]+">&lt;ok&gt;<\/tspan>/)
     expect(image).toContain('prefers-reduced-motion')
+  })
+
+  it('leaves time to read each screen of the banner', () => {
+    const { scenes, seconds } = timeline(readSession())
+    const shots = scenes.flatMap((scene) => scene.shots.map((shot, index) => ({ ...shot, to: scene.shots[index + 1]?.from ?? scene.to })))
+    const texts = shots.map(({ lines }) => lines.map((line) => Array.from(line, (cell) => cell?.char ?? ' ').join('')).join('\n'))
+    for (const question of ['What do you want to do?', 'Which framework?', 'Which coding agents', 'Official skills of Next.js']) {
+      const on = shots.filter((_, index) => texts[index]!.includes(`◆  ${question}`))
+      expect(on.at(-1)!.to - on[0]!.from, question).toBeGreaterThan(3)
+    }
+    const last = shots.at(-1)!
+    expect(texts.at(-1)).toMatch(/\d+\/100/)
+    expect(last.lines.length, 'the last screen fits').toBeLessThanOrEqual(ROWS + 1)
+    expect(seconds - last.from).toBeGreaterThanOrEqual(8)
+  })
+
+  it('moves the cursor and wraps like a terminal', () => {
+    const terminal = new Terminal(0)
+    const text = (): string[] => terminal.lines.map((line) => Array.from(line, (cell) => cell?.char ?? ' ').join(''))
+    terminal.write('one\ntwo\nthree\n\u001b[999D\u001b[2A\u001b[J2\n')
+    expect(text()).toEqual(['one', '2', ''])
+    terminal.write('x'.repeat(COLUMNS + 1))
+    expect(text().slice(2)).toEqual(['x'.repeat(COLUMNS), 'x'])
+    terminal.write('\n'.repeat(ROWS))
+    expect(terminal.scroll).toBe(terminal.lines.length - ROWS)
+    expect(() => terminal.write('\u001b[2T')).toThrow('does not know')
   })
 })

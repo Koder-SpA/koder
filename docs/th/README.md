@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="เทอร์มินัล: koder doctor ให้คะแนนแอป Next.js ใหม่ จากนั้น koder add เขียนไฟล์ที่ขาด แล้วคะแนนก็สูงขึ้น" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="เทอร์มินัล: เมนูของ koder สร้างแอป Next.js โดยถามเฟรมเวิร์ก ชื่อ และเอเจนต์เขียนโค้ด จากนั้น koder skills เพิ่มสกิลทางการ และ koder doctor ให้คะแนนแอป" /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 | หลัง | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-แบนเนอร์เล่นเซสชันนั้น และข้อความทั้งหมดเป็นผลลัพธ์จริงของ koder ดู[ผลลัพธ์จริงเพิ่มเติม](../../examples/README.md)ได้ในตัวอย่าง
+แบนเนอร์เล่นอีกเซสชันหนึ่งซึ่งสร้างแอปด้วยเมนู และข้อความทั้งหมดเป็นผลลัพธ์จริงของ koder ดู[ผลลัพธ์จริงเพิ่มเติม](../../examples/README.md)ได้ในตัวอย่าง
 
 ## สิ่งที่คุณได้รับ
 

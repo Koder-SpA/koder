@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "這是自動翻譯。請以[英文 README](README.md) 為準。",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "終端機：koder doctor 為一個新的 Next.js 應用程式評分，koder add 寫入缺少的檔案，分數隨之上升。",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "終端機：koder 的選單建立一個 Next.js 應用程式，並詢問框架、名稱和程式代理。接著 koder skills 加入一個官方技能，koder doctor 為應用程式評分。",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder 是一個命令列工具，它依照每個代理程式的格式，為儲存庫提供程式開發代理所需的檔案，並在這些檔案失效時提醒你。",
   "MIT license": "MIT 授權條款",
   "Version in npm": "npm 上的版本",
@@ -37,7 +37,7 @@
   "Warnings": "警告",
   "Before": "之前",
   "After": "之後",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "橫幅播放的就是這個過程，其中所有文字都是 koder 的真實輸出。範例中還有[更多真實輸出](examples/README.md)。",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "橫幅播放的是另一個過程：用選單建立應用程式，其中所有文字都是 koder 的真實輸出。範例中還有[更多真實輸出](examples/README.md)。",
   "What you get": "你會得到什麼",
   "Included": "包含內容",
   "Count": "數量",

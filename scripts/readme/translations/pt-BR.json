@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Esta é uma tradução automática. A fonte oficial é o [README em inglês](README.md).",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Um terminal: koder doctor avalia um app novo de Next.js, koder add escreve os arquivos que faltam e a nota sobe.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Um terminal: o menu do koder cria um app Next.js e pergunta o framework, o nome e os agentes de código. Depois, koder skills adiciona uma skill oficial e koder doctor avalia o app.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder é uma ferramenta de linha de comando que dá a um repositório os arquivos de que os agentes de programação precisam, no formato de cada agente, e avisa quando esses arquivos param de funcionar.",
   "MIT license": "Licença MIT",
   "Version in npm": "Versão no npm",
@@ -37,7 +37,7 @@
   "Warnings": "Avisos",
   "Before": "Antes",
   "After": "Depois",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "O banner reproduz essa sessão, e todo o texto é saída real do koder. Há [mais saídas reais](examples/README.md) nos exemplos.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "O banner reproduz outra sessão, que cria um app com o menu, e todo o texto é saída real do koder. Há [mais saídas reais](examples/README.md) nos exemplos.",
   "What you get": "O que você recebe",
   "Included": "Incluído",
   "Count": "Quantidade",

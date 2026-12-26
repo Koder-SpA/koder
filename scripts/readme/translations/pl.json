@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "To jest tłumaczenie automatyczne. Źródłem prawdy jest [README po angielsku](README.md).",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Terminal: koder doctor ocenia nową aplikację Next.js, koder add zapisuje brakujące pliki, a wynik rośnie.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Terminal: menu programu koder tworzy aplikację Next.js i pyta o framework, nazwę i agentów kodujących. Potem koder skills dodaje oficjalny skill, a koder doctor ocenia aplikację.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder to narzędzie wiersza poleceń, które daje repozytorium pliki potrzebne agentom programistycznym, w formacie każdego agenta, i informuje, kiedy te pliki przestają działać.",
   "MIT license": "Licencja MIT",
   "Version in npm": "Wersja w npm",
@@ -37,7 +37,7 @@
   "Warnings": "Ostrzeżenia",
   "Before": "Przed",
   "After": "Po",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Baner odtwarza tę sesję, a cały jego tekst to prawdziwe dane wyjściowe programu koder. W przykładach jest [więcej prawdziwych wyników](examples/README.md).",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Baner odtwarza inną sesję, która tworzy aplikację za pomocą menu, a cały jego tekst to prawdziwe dane wyjściowe programu koder. W przykładach jest [więcej prawdziwych wyników](examples/README.md).",
   "What you get": "Co dostajesz",
   "Included": "Zawartość",
   "Count": "Liczba",

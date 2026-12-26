@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Ein Terminal: koder doctor bewertet eine neue Next.js-App, koder add schreibt die fehlenden Dateien, und die Punktzahl steigt." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Ein Terminal: Das Menü von koder erstellt eine Next.js-App und fragt nach Framework, Name und Coding-Agenten. Dann fügt koder skills einen offiziellen Skill hinzu, und koder doctor bewertet die App." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ Eine neue Next.js-App, direkt aus ihrem offiziellen Generator, und dieselbe App 
 | Nachher | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Das Banner spielt diese Sitzung ab, und der ganze Text ist echte Ausgabe von koder. In den Beispielen gibt es [weitere echte Ausgaben](../../examples/README.md).
+Das Banner spielt eine andere Sitzung ab, die eine App über das Menü erstellt, und der ganze Text ist echte Ausgabe von koder. In den Beispielen gibt es [weitere echte Ausgaben](../../examples/README.md).
 
 ## Was du bekommst
 

@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Um terminal: koder doctor avalia um app novo de Next.js, koder add escreve os arquivos que faltam e a nota sobe." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Um terminal: o menu do koder cria um app Next.js e pergunta o framework, o nome e os agentes de código. Depois, koder skills adiciona uma skill oficial e koder doctor avalia o app." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ Um app novo de Next.js, recém-saído do gerador oficial, e o mesmo app depois d
 | Depois | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-O banner reproduz essa sessão, e todo o texto é saída real do koder. Há [mais saídas reais](../../examples/README.md) nos exemplos.
+O banner reproduz outra sessão, que cria um app com o menu, e todo o texto é saída real do koder. Há [mais saídas reais](../../examples/README.md) nos exemplos.
 
 ## O que você recebe
 

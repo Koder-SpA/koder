@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "هذه ترجمة آلية. المرجع الأساسي هو [ملف README بالإنجليزية](README.md).",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "طرفية: يقيّم koder doctor تطبيق Next.js جديدًا، ثم يكتب koder add الملفات الناقصة فترتفع الدرجة.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "طرفية: تنشئ قائمة koder تطبيق Next.js وتسأل عن إطار العمل والاسم ووكلاء البرمجة. ثم يضيف koder skills مهارة رسمية، ويقيّم koder doctor التطبيق.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "أداة koder هي أداة سطر أوامر تمنح المستودع الملفات التي يحتاجها وكلاء البرمجة، بصيغة كل وكيل، وتخبرك عندما تتوقف تلك الملفات عن العمل.",
   "MIT license": "رخصة MIT",
   "Version in npm": "الإصدار على npm",
@@ -37,7 +37,7 @@
   "Warnings": "التحذيرات",
   "Before": "قبل",
   "After": "بعد",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "تعرض اللافتة تلك الجلسة، وكل نصها مخرجات حقيقية من koder. وتجد [مخرجات حقيقية أخرى](examples/README.md) في الأمثلة.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "تعرض اللافتة جلسة أخرى تنشئ تطبيقًا من القائمة، وكل نصها مخرجات حقيقية من koder. وتجد [مخرجات حقيقية أخرى](examples/README.md) في الأمثلة.",
   "What you get": "ما الذي تحصل عليه",
   "Included": "المحتوى",
   "Count": "العدد",

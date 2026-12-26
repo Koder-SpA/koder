@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Ceci est une traduction automatique. Le [README en anglais](README.md) fait référence.",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Un terminal : koder doctor note une nouvelle application Next.js, koder add écrit les fichiers manquants et la note monte.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Un terminal : le menu de koder crée une application Next.js et demande le framework, le nom et les agents de code. Ensuite, koder skills ajoute un skill officiel et koder doctor note l'application.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder est un outil en ligne de commande qui donne à un dépôt les fichiers dont les agents de programmation ont besoin, au format de chaque agent, et vous prévient quand ces fichiers cessent de fonctionner.",
   "MIT license": "Licence MIT",
   "Version in npm": "Version sur npm",
@@ -37,7 +37,7 @@
   "Warnings": "Avertissements",
   "Before": "Avant",
   "After": "Après",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "La bannière rejoue cette session, et tout son texte est une vraie sortie de koder. Il y a [d'autres sorties réelles](examples/README.md) dans les exemples.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "La bannière rejoue une autre session, qui crée une application avec le menu, et tout son texte est une vraie sortie de koder. Il y a [d'autres sorties réelles](examples/README.md) dans les exemples.",
   "What you get": "Ce que vous obtenez",
   "Included": "Inclus",
   "Count": "Nombre",
