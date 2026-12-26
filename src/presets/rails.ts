@@ -18,7 +18,7 @@ export const rails: Preset = {
   frontend: false,
   rules: ['testing', 'rails'],
   mcp: [],
-  // The Rails team publishes no skills, and no other set has a clear reference behind it.
+  // The Rails team publishes no skills.
   skills: null,
   requires: [
     {

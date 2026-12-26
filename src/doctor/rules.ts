@@ -38,6 +38,7 @@ export const RULES = {
   'secrets/personal-path': { severity: 'warning', penalty: 4, summary: 'The configuration contains a path of one computer.' },
   'gitignore/local-settings': { severity: 'warning', penalty: 4, summary: 'Personal agent settings are not ignored by Git.' },
   'gitignore/env': { severity: 'warning', penalty: 5, summary: 'Environment files are not ignored by Git.' },
+  'gitignore/harness': { severity: 'warning', penalty: 4, summary: 'Git ignores harness files, so the team does not get them.' },
   'harness/not-installed': { severity: 'info', penalty: 0, summary: 'The project does not use the koder harness.' },
   'harness/missing': { severity: 'warning', penalty: 3, summary: 'A harness file was deleted.' },
   'harness/outdated': { severity: 'warning', penalty: 3, summary: 'A harness file is older than the installed koder.' },

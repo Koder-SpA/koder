@@ -1,3 +1,4 @@
+import { explainIgnored, ignoredHarness } from '../../harness/ignored.js'
 import { readManifest } from '../../harness/manifest.js'
 import { buildPlan } from '../../harness/plan.js'
 import { KoderError } from '../../lib/errors.js'
@@ -24,7 +25,11 @@ export function checkHarness({ project, preset }: DoctorContext): Finding[] {
       return [finding('harness/customized', '.koder/harness.json', `The harness was written by koder ${manifest.koder}, which is newer than this one.`, 'Run "npx koder@latest doctor" to compare it.')]
     }
     const plan = buildPlan(project, { preset: findPreset(manifest.preset) ?? preset, agents: manifest.agents, manifest })
-    return plan.flatMap((change): Finding[] => {
+    const ignored = ignoredHarness(project, plan).map((item) => {
+      const { message, fix } = explainIgnored(item)
+      return finding('gitignore/harness', item.file, message, fix)
+    })
+    const drift = plan.flatMap((change): Finding[] => {
       switch (change.action) {
         case 'create':
           return [finding('harness/missing', change.path, 'This harness file no longer exists.', 'Run "npx koder add" to restore it.')]
@@ -41,6 +46,7 @@ export function checkHarness({ project, preset }: DoctorContext): Finding[] {
           return []
       }
     })
+    return [...ignored, ...drift]
   } catch (error) {
     if (!(error instanceof KoderError)) throw error
     return [finding('harness/broken', null, error.message, 'Fix the file, then run "npx koder add".')]

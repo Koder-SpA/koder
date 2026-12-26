@@ -22,8 +22,8 @@ export type Preset = {
   /** Files in `harness/rules`, without extension. */
   rules: string[]
   mcp: McpServer[]
-  /** Skills of the authors of the framework, installed with `npx skills add`. `community` marks another known publisher. */
-  skills: { source: string; names: string[]; pattern: RegExp; community?: boolean } | null
+  /** Official skills, installed with `npx skills add`. Only from the organization of the framework or language, or null. */
+  skills: { source: string; names: string[]; pattern: RegExp } | null
   /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
   typecheck?: string
   /** Programs that the generator needs, besides Node.js. koder checks them and never installs them. */

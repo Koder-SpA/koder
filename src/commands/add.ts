@@ -1,6 +1,7 @@
 import { confirm, intro, isCancel, multiselect, select, text } from '@clack/prompts'
 import { adapters, detectAgents, findAdapter } from '../agents/index.js'
 import { applyPlan, saveManifest, type Resolution } from '../harness/apply.js'
+import { explainIgnored, ignoredHarness } from '../harness/ignored.js'
 import { readManifest } from '../harness/manifest.js'
 import { buildPlan, type Action, type Change } from '../harness/plan.js'
 import { skillsCommand } from '../harness/skills.js'
@@ -134,6 +135,10 @@ export async function add(options: AddOptions): Promise<void> {
   const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
   const skills = options.skills ? skillsCommand(project, preset, agents, manifest) : null
   printPlan(plan)
+  for (const item of ignoredHarness(project, plan)) {
+    const { message, fix } = explainIgnored(item)
+    print(paint('yellow', `\nWarning: ${message} ${fix} koder does not change it.`))
+  }
   if (skills) print(`\n${paint('bold', 'Then runs')}  ${formatCommand(skills)}`)
   print()
 

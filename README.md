@@ -66,7 +66,7 @@ koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your com
 - **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
 - **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI and Pi, only `implementer` can edit files.
 - **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
-- **Skills** for your framework, official when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
+- **Official skills** for your framework, when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
 - **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
 - **`DESIGN.md`**, a template for your design decisions, in frontend projects.
 
@@ -112,6 +112,7 @@ React with Vite and Angular are next. A framework is [one file](src/presets), so
 - koder shows the plan before it writes, and a second run changes nothing.
 - In files that you own, it adds a block between `koder:begin` and `koder:end`, or the missing keys. Your text and your values stay as they are.
 - If a file already exists with other content, it asks. Without a terminal it stops, unless you choose `--keep` or `--force`. Replaced files are saved in `.koder/backup`.
+- If your `.gitignore` hides part of the harness, koder warns you and leaves the file as it is. The one of Laravel ignores `/.codex` and `/.cursor/`.
 - It has no telemetry. `add` and `new` run only the official generator and `npx skills add`, and they print each command first. Those tools have their own policies. koder turns off the telemetry of `npx skills`, which also turns off its security audit request.
 
 ## koder doctor

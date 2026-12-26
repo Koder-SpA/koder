@@ -62,7 +62,7 @@ describe.skipIf(!canGenerate('django')).concurrent('official generators', { time
     const root = await generate('django', 'my-shop', skipInstall)
     expect(existsSync(join(root, '.venv'))).toBe(!skipInstall)
     expect(read(root, 'AGENTS.md')).toContain('run `uv run python manage.py test`.')
-    expect(rulesOf(root)).toEqual(['instructions/placeholder', 'scripts/no-lint'])
+    expect(rulesOf(root)).toEqual(['skills/none', 'instructions/placeholder', 'scripts/no-lint'])
     expect(await failingTasks(root, ['install', 'test'])).toEqual([])
   })
 })

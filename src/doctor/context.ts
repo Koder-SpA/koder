@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { dirname, join, relative, sep } from 'node:path'
-import ignore from 'ignore'
+import { join, relative, sep } from 'node:path'
 import { detectAgents, findAdapter } from '../agents/index.js'
 import { readManifest } from '../harness/manifest.js'
 import { KoderError } from '../lib/errors.js'
+import { readGitignore } from '../lib/gitignore.js'
 import { readProject, type Project } from '../lib/project.js'
 import { normalize } from '../lib/text.js'
 import { detectPreset, type Preset } from '../presets/index.js'
@@ -56,29 +56,6 @@ function readText(root: string, path: string): TextFile[] {
   return text.includes('\0') ? [] : [{ path, text: normalize(text) }]
 }
 
-/** Reads the .gitignore files from the project up to the root of the repository. */
-function gitignore(root: string): (path: string) => boolean {
-  const levels: { dir: string; matcher: ReturnType<typeof ignore> }[] = []
-  const isRepo = (dir: string): boolean => existsSync(join(dir, '.git'))
-  let top = root
-  while (!isRepo(top) && dirname(top) !== top) top = dirname(top)
-  if (!isRepo(top)) top = root
-  for (let dir = root; ; dir = dirname(dir)) {
-    const file = join(dir, '.gitignore')
-    if (existsSync(file)) levels.push({ dir, matcher: ignore().add(readFileSync(file, 'utf8')) })
-    if (dir === top) break
-  }
-  return (path) => {
-    // The closest .gitignore with an opinion wins, as in Git.
-    for (const { dir, matcher } of levels) {
-      const result = matcher.test(relative(dir, join(root, path)).split(sep).join('/'))
-      if (result.ignored) return true
-      if (result.unignored) return false
-    }
-    return false
-  }
-}
-
 /** Agents chosen with `koder add`. Some, such as Hermes, leave no folder of their own. */
 function chosenAgents(project: Project): string[] {
   try {
@@ -92,6 +69,7 @@ function chosenAgents(project: Project): string[] {
 
 export function createContext(path: string): DoctorContext {
   const project = readProject(path)
+  const ignoredBy = readGitignore(project.root)
   const paths = [...INSTRUCTION_FILES, ...CONFIG_FILES, ...AGENT_DIRS.flatMap((dir) => listFiles(project.root, dir))]
   return {
     project,
@@ -99,6 +77,6 @@ export function createContext(path: string): DoctorContext {
     agents: [...new Set([...detectAgents(project), ...chosenAgents(project)])],
     instructions: INSTRUCTION_FILES.flatMap((file) => readText(project.root, file)),
     files: [...new Set(paths)].flatMap((file) => readText(project.root, file)),
-    isIgnored: gitignore(project.root),
+    isIgnored: (file) => ignoredBy(file) !== null,
   }
 }
