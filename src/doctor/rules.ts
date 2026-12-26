@@ -10,7 +10,7 @@ export const RULES = {
   'instructions/missing': { severity: 'error', penalty: 35, summary: 'The project has no instructions for agents.' },
   'instructions/empty': { severity: 'error', penalty: 25, summary: 'AGENTS.md says almost nothing.' },
   'instructions/no-agents-md': { severity: 'warning', penalty: 10, summary: 'Instructions exist, but only for one agent.' },
-  'instructions/not-imported': { severity: 'error', penalty: 12, summary: 'CLAUDE.md exists but does not import AGENTS.md, so Claude Code never reads it.' },
+  'instructions/not-imported': { severity: 'error', penalty: 12, summary: 'CLAUDE.md or CODEBUDDY.md exists but does not import AGENTS.md, so its agent never reads it.' },
   'instructions/not-loaded': { severity: 'error', penalty: 8, summary: 'Gemini CLI is configured but does not load AGENTS.md.' },
   'instructions/broken-import': { severity: 'error', penalty: 8, summary: 'An @import points to a file that does not exist.' },
   'instructions/truncated': { severity: 'error', penalty: 10, summary: 'AGENTS.md is over 32 KiB, the default limit of Codex.' },

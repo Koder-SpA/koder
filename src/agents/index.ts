@@ -1,16 +1,19 @@
 import type { Project } from '../lib/project.js'
 import { antigravityCli } from './antigravity-cli.js'
 import { claudeCode } from './claude-code.js'
+import { codebuddy } from './codebuddy.js'
 import { codex } from './codex.js'
 import { continueDev } from './continue.js'
 import { cursor } from './cursor.js'
 import { geminiCli } from './gemini-cli.js'
 import { hermesAgent } from './hermes-agent.js'
+import { kimiCodeCli } from './kimi-code-cli.js'
 import { kiroCli } from './kiro-cli.js'
 import { mistralVibe } from './mistral-vibe.js'
 import { opencode } from './opencode.js'
 import { pi } from './pi.js'
 import { qwenCode } from './qwen-code.js'
+import { trae } from './trae.js'
 import type { AgentAdapter } from './types.js'
 import { zed } from './zed.js'
 
@@ -31,6 +34,9 @@ export const adapters: AgentAdapter[] = [
   zed,
   continueDev,
   mistralVibe,
+  kimiCodeCli,
+  trae,
+  codebuddy,
 ]
 
 export function findAdapter(id: string): AgentAdapter | undefined {

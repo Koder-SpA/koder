@@ -64,7 +64,7 @@ koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your com
 ## What you get
 
 - **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
-- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI, Pi and Qwen Code, only `implementer` can edit files.
+- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI, Pi, Qwen Code, Kimi Code and CodeBuddy, only `implementer` can edit files.
 - **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
 - **Skills** for your framework, official when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
 - **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
@@ -89,11 +89,14 @@ There is no CI, no lock-in and no runtime dependency. They are plain files in yo
 | Zed | `zed` | ✓ | | `/feature` | ✓ | ✓ | docs only |
 | Continue | `continue` | ✓ | | by name | in the editor | ✓ | real CLI |
 | Mistral Vibe | `mistral-vibe` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
+| Kimi Code | `kimi-code-cli` | ✓ | ✓ | `/skill:feature` | ✓ | ✓ | real CLI |
+| Trae | `trae` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
+| CodeBuddy | `codebuddy` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
 | Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ | |
 
 "Real CLI" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
 
-Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Zed and Continue have no project files for subagents. Continue is no longer maintained, and its CLI drops the text after `/feature`, so ask for the skill by name.
+Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Trae needs three switches in its settings, which koder lists after `koder add`. Zed and Continue have no project files for subagents. Continue is no longer maintained, and its CLI drops the text after `/feature`, so ask for the skill by name.
 
 ## Supported frameworks
 

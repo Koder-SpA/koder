@@ -14,7 +14,7 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `instructions/missing` | error | 35 | The project has no instructions for agents. |
 | `instructions/empty` | error | 25 | AGENTS.md says almost nothing. |
 | `instructions/no-agents-md` | warning | 10 | Instructions exist, but only for one agent. |
-| `instructions/not-imported` | error | 12 | CLAUDE.md exists but does not import AGENTS.md, so Claude Code never reads it. |
+| `instructions/not-imported` | error | 12 | CLAUDE.md or CODEBUDDY.md exists but does not import AGENTS.md, so its agent never reads it. |
 | `instructions/not-loaded` | error | 8 | Gemini CLI is configured but does not load AGENTS.md. |
 | `instructions/broken-import` | error | 8 | An @import points to a file that does not exist. |
 | `instructions/truncated` | error | 10 | AGENTS.md is over 32 KiB, the default limit of Codex. |
