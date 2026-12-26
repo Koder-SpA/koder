@@ -59,7 +59,7 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
 ## Harness files that Git ignores
 
@@ -84,12 +84,14 @@ The `.gitignore` of a new Laravel application ignores `/.codex` and `/.cursor/`,
 - Astro installs with the package manager that started it, so koder runs `create-astro` with the chosen one, for example with `pnpm dlx`.
 - `sv create` adds ESLint and Vitest, but not Prettier. Its `lint` script would run Prettier on every file, and fail on the Markdown of skills and agents.
 - The generators of Nuxt and Astro create a Git repository even inside another one, so that step is off.
+- `create-expo-app` has no option to turn off its telemetry, so koder sets `EXPO_NO_TELEMETRY=1` for that command and shows it.
+- The MCP server of Expo needs an account, and its EAS skills use a hosted service. koder installs neither. The generator enables the official Expo plugin in `.claude/settings.json`, and koder keeps that setting.
 - The Angular MCP server has no fixed version, as in its documentation. npx runs the CLI in `node_modules`, which the lockfile already pins.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Typecheck
 
-Plain `tsc --noEmit` can pass without checking anything. The root `tsconfig.json` of Vite and Angular has only references, so React uses `tsc -b --noEmit`. Angular uses `ngc`, which also checks the templates.
+Plain `tsc --noEmit` can pass without checking anything. The root `tsconfig.json` of Vite and Angular has only references, so React uses `tsc -b --noEmit`. Angular uses `ngc`, which also checks the templates. Expo writes some of its types in a file that Git ignores, so its script creates that file first.
 
 Nuxt and Astro need `vue-tsc` and `@astrojs/check`, which their templates do not include. koder adds the script only when the package is there, because it never installs dependencies. SvelteKit already has a `check` script.
 
