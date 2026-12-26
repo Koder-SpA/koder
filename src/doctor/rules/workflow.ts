@@ -2,7 +2,7 @@ import { parse as parseToml } from 'smol-toml'
 import { adapters, type AgentAdapter } from '../../agents/index.js'
 import type { PieceFormat } from '../../agents/types.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
-import type { DoctorContext, TextFile } from '../context.js'
+import { AGENT_DIRS, type DoctorContext, type TextFile } from '../context.js'
 import { finding, type Finding } from '../rules.js'
 import { QUOTE_FIX, WORKFLOW_SKILLS } from './skills.js'
 
@@ -20,7 +20,7 @@ function parsePiece(file: TextFile, format: PieceFormat): { data: Record<string,
 
 export function checkWorkflow({ project, files }: DoctorContext): Finding[] {
   const findings: Finding[] = []
-  let count = WORKFLOW_SKILLS.filter((name) => project.exists(`.agents/skills/${name}/SKILL.md`)).length
+  let count = WORKFLOW_SKILLS.filter((name) => AGENT_DIRS.some((dir) => project.exists(`${dir}/skills/${name}/SKILL.md`))).length
 
   const check = (adapter: AgentAdapter, format: PieceFormat | undefined, rule: 'workflow/invalid-agent' | 'workflow/invalid-command'): void => {
     if (!format) return

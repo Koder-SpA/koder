@@ -7,13 +7,13 @@ export function withArguments(workflow: Workflow, placeholder: string): string {
 }
 
 /**
- * Agents without project commands of their own load skills from `.agents/skills`,
- * so each workflow becomes a skill there.
+ * Agents without project commands of their own load skills, most of them from
+ * `.agents/skills`, so each workflow becomes a skill there.
  */
-export function workflowSkills(harness: Harness): Output[] {
+export function workflowSkills(harness: Harness, dir = '.agents/skills'): Output[] {
   return harness.workflows.map((workflow) => ({
     kind: 'file',
-    path: `.agents/skills/${workflow.name}/SKILL.md`,
+    path: `${dir}/${workflow.name}/SKILL.md`,
     content: withFrontmatter(
       { name: workflow.name, description: workflow.description },
       withArguments(workflow, "the request in the user's message"),
