@@ -1,6 +1,6 @@
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero/banner-dark.svg" /><img src="assets/hero/banner-light.svg" width="100%" alt="A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero/banner-dark.svg" /><img src="assets/hero/banner-light.svg" width="100%" alt="A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -153,7 +153,7 @@ A new Next.js app, straight from its official generator, and the same app after 
 | After | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.
+The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.
 
 ## What you get
 

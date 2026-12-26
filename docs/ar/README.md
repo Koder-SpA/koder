@@ -4,7 +4,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="طرفية: يقيّم koder doctor تطبيق Next.js جديدًا، ثم يكتب koder add الملفات الناقصة فترتفع الدرجة." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="طرفية: تنشئ قائمة koder تطبيق Next.js وتسأل عن إطار العمل والاسم ووكلاء البرمجة. ثم يضيف koder skills مهارة رسمية، ويقيّم koder doctor التطبيق." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -190,7 +190,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | بعد | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-تعرض اللافتة تلك الجلسة، وكل نصها مخرجات حقيقية من koder. وتجد [مخرجات حقيقية أخرى](../../examples/README.md) في الأمثلة.
+تعرض اللافتة جلسة أخرى تنشئ تطبيقًا من القائمة، وكل نصها مخرجات حقيقية من koder. وتجد [مخرجات حقيقية أخرى](../../examples/README.md) في الأمثلة.
 
 ## ما الذي تحصل عليه
 

@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="터미널: koder doctor가 새 Next.js 앱을 채점하고, koder add가 빠진 파일을 작성하면 점수가 올라갑니다." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="터미널: koder 메뉴가 Next.js 앱을 만들면서 프레임워크, 이름, 코딩 에이전트를 묻습니다. 이어서 koder skills가 공식 스킬을 추가하고, koder doctor가 앱을 채점합니다." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | 후 | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-배너는 이 세션을 재생하며, 모든 텍스트는 koder의 실제 출력입니다. 예제에 [더 많은 실제 출력](../../examples/README.md)이 있습니다.
+배너는 메뉴로 앱을 만드는 다른 세션을 재생하며, 모든 텍스트는 koder의 실제 출력입니다. 예제에 [더 많은 실제 출력](../../examples/README.md)이 있습니다.
 
 ## 제공되는 것
 

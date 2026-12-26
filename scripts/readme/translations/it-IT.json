@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Questa è una traduzione automatica. Il [README in inglese](README.md) è la fonte di riferimento.",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Un terminale: koder doctor valuta una nuova app Next.js, koder add scrive i file mancanti e il punteggio sale.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Un terminale: il menu di koder crea un'app Next.js e chiede il framework, il nome e gli agenti di programmazione. Poi koder skills aggiunge una skill ufficiale e koder doctor valuta l'app.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder è uno strumento da riga di comando che dà a un repository i file di cui hanno bisogno gli agenti di programmazione, nel formato di ogni agente, e ti avvisa quando quei file smettono di funzionare.",
   "MIT license": "Licenza MIT",
   "Version in npm": "Versione su npm",
@@ -37,7 +37,7 @@
   "Warnings": "Avvisi",
   "Before": "Prima",
   "After": "Dopo",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Il banner riproduce quella sessione, e tutto il suo testo è output reale di koder. Ci sono [altri output reali](examples/README.md) negli esempi.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Il banner riproduce un'altra sessione, che crea un'app con il menu, e tutto il suo testo è output reale di koder. Ci sono [altri output reali](examples/README.md) negli esempi.",
   "What you get": "Che cosa ottieni",
   "Included": "Incluso",
   "Count": "Quantità",

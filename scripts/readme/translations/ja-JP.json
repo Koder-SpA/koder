@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "これは自動翻訳です。正式な内容は[英語の README](README.md) を参照してください。",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "ターミナル: koder doctor が新しい Next.js アプリを採点し、koder add が足りないファイルを書き込み、スコアが上がります。",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "ターミナル: koder のメニューが Next.js アプリを作成し、フレームワーク、名前、コーディングエージェントを尋ねます。続いて koder skills が公式スキルを追加し、koder doctor がアプリを採点します。",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder は、コーディングエージェントに必要なファイルを各エージェントの形式でリポジトリに追加し、それらのファイルが機能しなくなったときに知らせるコマンドラインツールです。",
   "MIT license": "MIT ライセンス",
   "Version in npm": "npm のバージョン",
@@ -37,7 +37,7 @@
   "Warnings": "警告",
   "Before": "導入前",
   "After": "導入後",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "バナーはこのセッションを再生したもので、テキストはすべて koder の実際の出力です。[ほかの実際の出力](examples/README.md)も例にあります。",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "バナーはメニューからアプリを作成する別のセッションを再生したもので、テキストはすべて koder の実際の出力です。[ほかの実際の出力](examples/README.md)も例にあります。",
   "What you get": "得られるもの",
   "Included": "内容",
   "Count": "数",

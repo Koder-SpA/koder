@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "이 문서는 자동 번역입니다. 기준 문서는 [영어 README](README.md)입니다.",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "터미널: koder doctor가 새 Next.js 앱을 채점하고, koder add가 빠진 파일을 작성하면 점수가 올라갑니다.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "터미널: koder 메뉴가 Next.js 앱을 만들면서 프레임워크, 이름, 코딩 에이전트를 묻습니다. 이어서 koder skills가 공식 스킬을 추가하고, koder doctor가 앱을 채점합니다.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder는 코딩 에이전트에 필요한 파일을 각 에이전트의 형식으로 저장소에 추가하고, 그 파일이 더 이상 작동하지 않을 때 알려 주는 명령줄 도구입니다.",
   "MIT license": "MIT 라이선스",
   "Version in npm": "npm 버전",
@@ -37,7 +37,7 @@
   "Warnings": "경고",
   "Before": "전",
   "After": "후",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "배너는 이 세션을 재생하며, 모든 텍스트는 koder의 실제 출력입니다. 예제에 [더 많은 실제 출력](examples/README.md)이 있습니다.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "배너는 메뉴로 앱을 만드는 다른 세션을 재생하며, 모든 텍스트는 koder의 실제 출력입니다. 예제에 [더 많은 실제 출력](examples/README.md)이 있습니다.",
   "What you get": "제공되는 것",
   "Included": "항목",
   "Count": "개수",

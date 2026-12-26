@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Bu otomatik bir çeviridir. Esas alınacak kaynak [İngilizce README](README.md) dosyasıdır.",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Bir terminal: koder doctor yeni bir Next.js uygulamasını puanlar, koder add eksik dosyaları yazar ve puan yükselir.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Bir terminal: koder menüsü bir Next.js uygulaması oluşturur ve framework'ü, adı ve kodlama ajanlarını sorar. Ardından koder skills resmi bir beceri ekler ve koder doctor uygulamayı puanlar.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder, bir depoya kodlama ajanlarının ihtiyaç duyduğu dosyaları her ajanın kendi biçiminde ekleyen ve bu dosyalar çalışmaz hale geldiğinde sana haber veren bir komut satırı aracıdır.",
   "MIT license": "MIT lisansı",
   "Version in npm": "npm sürümü",
@@ -37,7 +37,7 @@
   "Warnings": "Uyarılar",
   "Before": "Önce",
   "After": "Sonra",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Afiş bu oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örneklerde [daha fazla gerçek çıktı](examples/README.md) var.",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Afiş, menüyle uygulama oluşturan başka bir oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örneklerde [daha fazla gerçek çıktı](examples/README.md) var.",
   "What you get": "Neler elde edersin",
   "Included": "İçerik",
   "Count": "Sayı",

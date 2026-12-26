@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Это автоматический перевод. Основной источник — [README на английском](README.md).",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Терминал: koder doctor оценивает новое приложение Next.js, koder add записывает недостающие файлы, и оценка растёт.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Терминал: меню koder создаёт приложение Next.js и спрашивает фреймворк, имя и агентов для кода. Затем koder skills добавляет официальный навык, а koder doctor оценивает приложение.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder — это инструмент командной строки, который добавляет в репозиторий файлы, нужные агентам для программирования, в формате каждого агента и сообщает, когда эти файлы перестают работать.",
   "MIT license": "Лицензия MIT",
   "Version in npm": "Версия в npm",
@@ -37,7 +37,7 @@
   "Warnings": "Предупреждения",
   "Before": "До",
   "After": "После",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Баннер воспроизводит этот сеанс, и весь его текст — настоящий вывод koder. В примерах есть [другие настоящие выводы](examples/README.md).",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Баннер воспроизводит другой сеанс, в котором приложение создаётся через меню, и весь его текст — настоящий вывод koder. В примерах есть [другие настоящие выводы](examples/README.md).",
   "What you get": "Что вы получаете",
   "Included": "Включено",
   "Count": "Количество",

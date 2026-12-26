@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "এটি একটি স্বয়ংক্রিয় অনুবাদ। মূল উৎস হলো [ইংরেজি README](README.md)।",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "একটি টার্মিনাল: koder doctor একটি নতুন Next.js অ্যাপকে স্কোর দেয়, koder add অনুপস্থিত ফাইলগুলো লেখে, আর স্কোর বেড়ে যায়।",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "একটি টার্মিনাল: koder-এর মেনু একটি Next.js অ্যাপ তৈরি করে এবং ফ্রেমওয়ার্ক, নাম ও কোডিং এজেন্ট জিজ্ঞেস করে। তারপর koder skills একটি অফিসিয়াল স্কিল যোগ করে, আর koder doctor অ্যাপটিকে স্কোর দেয়।",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder একটি কমান্ড-লাইন টুল, যা কোডিং এজেন্টদের প্রয়োজনীয় ফাইল প্রতিটি এজেন্টের নিজস্ব ফরম্যাটে রিপোজিটরিতে যোগ করে এবং সেই ফাইলগুলো কাজ করা বন্ধ করলে আপনাকে জানায়।",
   "MIT license": "MIT লাইসেন্স",
   "Version in npm": "npm-এ সংস্করণ",
@@ -37,7 +37,7 @@
   "Warnings": "সতর্কতা",
   "Before": "আগে",
   "After": "পরে",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "ব্যানারটি সেই সেশনটিই চালায়, এবং এর সব লেখা koder-এর আসল আউটপুট। উদাহরণে [আরও আসল আউটপুট](examples/README.md) আছে।",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "ব্যানারটি আরেকটি সেশন চালায়, যা মেনু দিয়ে একটি অ্যাপ তৈরি করে, এবং এর সব লেখা koder-এর আসল আউটপুট। উদাহরণে [আরও আসল আউটপুট](examples/README.md) আছে।",
   "What you get": "আপনি যা পাবেন",
   "Included": "অন্তর্ভুক্ত",
   "Count": "সংখ্যা",

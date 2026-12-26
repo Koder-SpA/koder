@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Термінал: koder doctor оцінює новий застосунок Next.js, koder add записує відсутні файли, і оцінка зростає." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Термінал: меню koder створює застосунок Next.js і запитує фреймворк, назву та агентів для коду. Потім koder skills додає офіційну навичку, а koder doctor оцінює застосунок." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ koder потребує Node.js 22.20 або новішого на вашому �
 | Після | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Банер відтворює цей сеанс, і весь його текст — справжній вивід koder. У прикладах є [інші справжні виводи](../../examples/README.md).
+Банер відтворює інший сеанс, у якому застосунок створюють через меню, і весь його текст — справжній вивід koder. У прикладах є [інші справжні виводи](../../examples/README.md).
 
 ## Що ви отримуєте
 

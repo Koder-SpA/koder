@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="একটি টার্মিনাল: koder doctor একটি নতুন Next.js অ্যাপকে স্কোর দেয়, koder add অনুপস্থিত ফাইলগুলো লেখে, আর স্কোর বেড়ে যায়।" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="একটি টার্মিনাল: koder-এর মেনু একটি Next.js অ্যাপ তৈরি করে এবং ফ্রেমওয়ার্ক, নাম ও কোডিং এজেন্ট জিজ্ঞেস করে। তারপর koder skills একটি অফিসিয়াল স্কিল যোগ করে, আর koder doctor অ্যাপটিকে স্কোর দেয়।" /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 | পরে | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-ব্যানারটি সেই সেশনটিই চালায়, এবং এর সব লেখা koder-এর আসল আউটপুট। উদাহরণে [আরও আসল আউটপুট](../../examples/README.md) আছে।
+ব্যানারটি আরেকটি সেশন চালায়, যা মেনু দিয়ে একটি অ্যাপ তৈরি করে, এবং এর সব লেখা koder-এর আসল আউটপুট। উদাহরণে [আরও আসল আউটপুট](../../examples/README.md) আছে।
 
 ## আপনি যা পাবেন
 

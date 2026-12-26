@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "นี่คือคำแปลอัตโนมัติ โปรดยึด [README ภาษาอังกฤษ](README.md) เป็นหลัก",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "เทอร์มินัล: koder doctor ให้คะแนนแอป Next.js ใหม่ จากนั้น koder add เขียนไฟล์ที่ขาด แล้วคะแนนก็สูงขึ้น",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "เทอร์มินัล: เมนูของ koder สร้างแอป Next.js โดยถามเฟรมเวิร์ก ชื่อ และเอเจนต์เขียนโค้ด จากนั้น koder skills เพิ่มสกิลทางการ และ koder doctor ให้คะแนนแอป",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder เป็นเครื่องมือบรรทัดคำสั่งที่เพิ่มไฟล์ซึ่งเอเจนต์เขียนโค้ดต้องใช้ลงในที่เก็บโค้ด ตามรูปแบบของเอเจนต์แต่ละตัว และแจ้งให้คุณทราบเมื่อไฟล์เหล่านั้นใช้งานไม่ได้",
   "MIT license": "สัญญาอนุญาต MIT",
   "Version in npm": "เวอร์ชันบน npm",
@@ -37,7 +37,7 @@
   "Warnings": "คำเตือน",
   "Before": "ก่อน",
   "After": "หลัง",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "แบนเนอร์เล่นเซสชันนั้น และข้อความทั้งหมดเป็นผลลัพธ์จริงของ koder ดู[ผลลัพธ์จริงเพิ่มเติม](examples/README.md)ได้ในตัวอย่าง",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "แบนเนอร์เล่นอีกเซสชันหนึ่งซึ่งสร้างแอปด้วยเมนู และข้อความทั้งหมดเป็นผลลัพธ์จริงของ koder ดู[ผลลัพธ์จริงเพิ่มเติม](examples/README.md)ได้ในตัวอย่าง",
   "What you get": "สิ่งที่คุณได้รับ",
   "Included": "รายการ",
   "Count": "จำนวน",

@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="终端：koder doctor 为一个新的 Next.js 应用评分，koder add 写入缺少的文件，分数随之上升。" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="终端：koder 的菜单创建一个 Next.js 应用，并询问框架、名称和编码代理。然后 koder skills 添加一个官方技能，koder doctor 为应用评分。" /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 | 之后 | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-横幅播放的就是这个过程，其中所有文字都是 koder 的真实输出。示例中还有[更多真实输出](../../examples/README.md)。
+横幅播放的是另一个过程：用菜单创建应用，其中所有文字都是 koder 的真实输出。示例中还有[更多真实输出](../../examples/README.md)。
 
 ## 你会得到什么
 

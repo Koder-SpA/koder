@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Terminal: koder doctor ocenia nową aplikację Next.js, koder add zapisuje brakujące pliki, a wynik rośnie." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Terminal: menu programu koder tworzy aplikację Next.js i pyta o framework, nazwę i agentów kodujących. Potem koder skills dodaje oficjalny skill, a koder doctor ocenia aplikację." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ Nowa aplikacja Next.js prosto z oficjalnego generatora i ta sama aplikacja po `n
 | Po | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Baner odtwarza tę sesję, a cały jego tekst to prawdziwe dane wyjściowe programu koder. W przykładach jest [więcej prawdziwych wyników](../../examples/README.md).
+Baner odtwarza inną sesję, która tworzy aplikację za pomocą menu, a cały jego tekst to prawdziwe dane wyjściowe programu koder. W przykładach jest [więcej prawdziwych wyników](../../examples/README.md).
 
 ## Co dostajesz
 

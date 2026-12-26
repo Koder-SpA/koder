@@ -2,7 +2,7 @@
 
 <!-- readme:banner -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Bir terminal: koder doctor yeni bir Next.js uygulamasını puanlar, koder add eksik dosyaları yazar ve puan yükselir." /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Bir terminal: koder menüsü bir Next.js uygulaması oluşturur ve framework'ü, adı ve kodlama ajanlarını sorar. Ardından koder skills resmi bir beceri ekler ve koder doctor uygulamayı puanlar." /></picture>
 </p>
 <!-- /readme:banner -->
 
@@ -160,7 +160,7 @@ Resmi oluşturucusundan yeni çıkmış bir Next.js uygulaması ve aynı uygulam
 | Sonra | **94/100** | `Ready` | 0 | 1 |
 <!-- /readme:scores -->
 
-Afiş bu oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örneklerde [daha fazla gerçek çıktı](../../examples/README.md) var.
+Afiş, menüyle uygulama oluşturan başka bir oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örneklerde [daha fazla gerçek çıktı](../../examples/README.md) var.
 
 ## Neler elde edersin
 

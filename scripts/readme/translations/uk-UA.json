@@ -1,6 +1,6 @@
 {
   "This is an automatic translation. The [README in English](README.md) is the source of truth.": "Це автоматичний переклад. Основне джерело — [README англійською](README.md).",
-  "A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up.": "Термінал: koder doctor оцінює новий застосунок Next.js, koder add записує відсутні файли, і оцінка зростає.",
+  "A terminal: the menu of koder creates a Next.js app and asks for the framework, the name and the coding agents. Then koder skills adds an official skill, and koder doctor scores the app.": "Термінал: меню koder створює застосунок Next.js і запитує фреймворк, назву та агентів для коду. Потім koder skills додає офіційну навичку, а koder doctor оцінює застосунок.",
   "koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.": "koder — це інструмент командного рядка, який додає до репозиторію файли, потрібні агентам для програмування, у форматі кожного агента та повідомляє, коли ці файли перестають працювати.",
   "MIT license": "Ліцензія MIT",
   "Version in npm": "Версія в npm",
@@ -37,7 +37,7 @@
   "Warnings": "Попередження",
   "Before": "До",
   "After": "Після",
-  "The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Банер відтворює цей сеанс, і весь його текст — справжній вивід koder. У прикладах є [інші справжні виводи](examples/README.md).",
+  "The banner plays another session, which creates an app with the menu, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.": "Банер відтворює інший сеанс, у якому застосунок створюють через меню, і весь його текст — справжній вивід koder. У прикладах є [інші справжні виводи](examples/README.md).",
   "What you get": "Що ви отримуєте",
   "Included": "Включено",
   "Count": "Кількість",
