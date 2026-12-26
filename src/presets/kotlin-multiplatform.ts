@@ -19,7 +19,8 @@ export const kotlinMultiplatform: Preset = {
   frontend: true,
   signs: ['android', 'ios'],
   rules: ['testing', 'kotlin-multiplatform'],
-  mcp: [KOTLIN_DOCS],
+  // The search of klibs.io, the catalog of multiplatform libraries of JetBrains. It needs no account either.
+  mcp: [KOTLIN_DOCS, { name: 'klibs', url: 'https://api.klibs.io/mcp' }],
   skills: {
     source: 'Kotlin/kotlin-agent-skills',
     // The others are migrations, which are a decision of the team, or are not about apps.

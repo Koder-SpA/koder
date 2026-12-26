@@ -76,7 +76,7 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails, Swift and iOS do not, and the ones of Spring Boot, React Native and Ionic do not fit, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has none in koder.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go and Rails do not, the ones of Apple come inside Xcode, and the ones of Spring Boot, React Native and Ionic do not fit, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has none in koder.
 
 Every source was read again on December 26, 2026, with `npx skills add <source> --list --full-depth` and in the repositories of each organization:
 
@@ -97,6 +97,7 @@ Every source was read again on December 26, 2026, with `npx skills add <source> 
 koder configures the server of a framework only when its own authors publish it, it works without an account or a key, and it starts with what the project already needs. Each one was started or called on December 26, 2026, except the one of Flutter, which needs its SDK.
 
 - **Documentation, by URL**: Nuxt, SvelteKit, Astro, Laravel, .NET MAUI (Microsoft Learn), and Kotlin for Android and Kotlin Multiplatform.
+- **Libraries, by URL**: klibs.io, the catalog of JetBrains, for Kotlin Multiplatform. The documentation of Kotlin recommends the server.
 - **On the computer**: Next.js, Angular and Flutter.
 - **They need an account**: Expo, and services such as Vercel, Supabase, Figma, Stripe and GitHub. koder does not configure them.
 - **Go**: `gopls mcp` is experimental, and `gopls` is not part of the Go installation. Without it, every agent would show a server that fails. koder mentions it instead.
@@ -124,7 +125,9 @@ React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform, .NET MAUI, An
 The skills left out:
 
 - Android publishes 46. koder installs the ones that most apps need: its command-line tool, tests, navigation, screens of any size, edge to edge, performance of Compose and permissions.
-- Apple has no skills to build an app with SwiftUI. Some of its repositories have their own, such as the utilities of Foundation Models. Xcode exports its own with `xcrun mcpbridge run-agent skills export`, while it is open.
+- Apple ships its skills inside Xcode and not in a repository, so `npx skills` cannot install them. In [a session of WWDC26](https://developer.apple.com/videos/play/wwdc2026/269/) it presents two about SwiftUI for Xcode 27, and the command that exports them: `xcrun agent skills export`. In Xcode 26 the command is `xcrun mcpbridge run-agent skills export`, and Xcode must be open. koder writes both in the instructions of iOS and Swift packages, and never runs them.
+- We could not export those skills ourselves: the computer of this review has Xcode 26.6. There we only read the help of the command, so the one of Xcode 27 comes from Apple's session, and we have not seen the exported files.
+- Some repositories of Apple have skills about one framework, such as the utilities of Foundation Models. koder does not install them.
 - The React Native community publishes two, both about migrations. `npx skills` 1 also fails to read that repository.
 - The Capacitor team publishes four, about writing plugins, migrations and a service of OutSystems. None helps to build an app.
 - Kotlin publishes mostly migrations. koder installs only the one about slow builds for iOS.

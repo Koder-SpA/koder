@@ -16,4 +16,5 @@
 ---
 
 - Apple: https://developer.apple.com/documentation, and the Human Interface Guidelines in https://developer.apple.com/design/human-interface-guidelines. Xcode has an official MCP server, `xcrun mcpbridge`, that works while Xcode is open and allows it in its settings. Do not rely on memory, because APIs change between versions.
+- Xcode ships skills written by Apple, such as the one about SwiftUI. `xcrun agent skills export` in Xcode 27, or `xcrun mcpbridge run-agent skills export` in Xcode 26, copies them to a folder. Suggest it to the user instead of running it, because it can need Xcode open.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

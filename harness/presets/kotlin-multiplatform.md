@@ -14,5 +14,5 @@
 
 ---
 
-- Kotlin Multiplatform: https://kotlinlang.org/docs/multiplatform/get-started.html. The `kotlinlang` MCP server searches it. Search for libraries in https://klibs.io. Do not rely on memory, because APIs change between versions.
+- Kotlin Multiplatform: https://kotlinlang.org/docs/multiplatform/get-started.html. The `kotlinlang` MCP server searches it. The `klibs` MCP server finds the libraries of https://klibs.io, with their targets and their latest version. Do not rely on memory, because APIs change between versions.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.
