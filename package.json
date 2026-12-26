@@ -1,0 +1,63 @@
+{
+  "name": "koder",
+  "version": "0.1.0",
+  "description": "Create, equip and audit projects so coding agents can work in them.",
+  "keywords": [
+    "ai",
+    "agents",
+    "agents-md",
+    "claude-code",
+    "codex",
+    "opencode",
+    "cursor",
+    "gemini-cli",
+    "skills",
+    "nextjs",
+    "nestjs",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Koder SpA",
+  "homepage": "https://github.com/Koder-SpA/koder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Koder-SpA/koder.git"
+  },
+  "bugs": "https://github.com/Koder-SpA/koder/issues",
+  "type": "module",
+  "bin": {
+    "koder": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "harness"
+  ],
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "oxlint --deny-warnings src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm check"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "ignore": "^7.0.18",
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "oxlint": "^1.99.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.9.0"
+}
