@@ -141,7 +141,7 @@ function counts(): string {
     ['Frameworks', frameworks.length, 'Its official generator, its conventions and its real commands'],
     ['Languages', ecosystems.length, ecosystems.map(({ name }) => name).join(', ')],
     ['Rules of `koder doctor`', Object.keys(RULES).length, 'Each problem says exactly what to change'],
-    ['Official skills', new Set(presets.flatMap(({ skills }) => skills.flatMap(({ source, names }) => names.map((name) => `${source}/${name}`)))).size, 'Recommended for your framework, and only from its own authors'],
+    ['Official skills', new Set(presets.flatMap(({ skills }) => skills.flatMap(({ source, names, company }) => (company ? [] : names).map((name) => `${source}/${name}`)))).size, 'Recommended for your framework, and only from its own authors'],
     ['Roles', harness.roles.length, names(harness.roles)],
     ['Workflows', harness.workflows.length, names(harness.workflows)],
   ]

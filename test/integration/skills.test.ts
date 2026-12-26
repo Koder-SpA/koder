@@ -3,9 +3,9 @@ import { join } from 'node:path'
 import * as clack from '@clack/prompts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { create } from '../../src/commands/new.js'
-import { chooseSkills } from '../../src/commands/skills.js'
+import { chooseSkills, parseKinds } from '../../src/commands/skills.js'
 import { diagnose } from '../../src/doctor/index.js'
-import { listCommand, parseSkillList, sourceOf } from '../../src/harness/skills.js'
+import { kindOf, listCommand, parseSkillList, sourceOf } from '../../src/harness/skills.js'
 import { captureCommand, type Captured, type Command } from '../../src/lib/exec.js'
 import { packageRoot } from '../../src/lib/package-info.js'
 import { presets } from '../../src/presets/index.js'
@@ -17,6 +17,7 @@ vi.mock('@clack/prompts', async (original) => ({
   ...(await original<typeof clack>()),
   intro: vi.fn<typeof clack.intro>(),
   multiselect: vi.fn<typeof clack.multiselect>(),
+  groupMultiselect: vi.fn<typeof clack.groupMultiselect>(),
   confirm: vi.fn<typeof clack.confirm>(),
 }))
 
@@ -33,8 +34,10 @@ const runIn = (root: string) => async (command: Command): Promise<number> => {
   if (command.args.includes('skills@1')) fakeSkills(root, command.args)
   return 0
 }
-/** Answers the next list of checkboxes. */
-const pick = (names: string[]): void => void vi.mocked(clack.multiselect).mockResolvedValueOnce(names)
+/** Answers the next question about agents. */
+const pickAgents = (ids: string[]): void => void vi.mocked(clack.multiselect).mockResolvedValueOnce(ids)
+/** Answers the next list of skills. */
+const pick = (names: string[]): void => void vi.mocked(clack.groupMultiselect).mockResolvedValueOnce(names)
 const manifest = (root: string): { skills: unknown } => JSON.parse(read(root, '.koder/harness.json'))
 
 function terminal(value: boolean): void {
@@ -47,6 +50,7 @@ beforeEach(() => {
   commands = []
   terminal(true)
   vi.mocked(clack.multiselect).mockReset()
+  vi.mocked(clack.groupMultiselect).mockReset()
   vi.mocked(clack.confirm).mockReset().mockResolvedValue(true)
   vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
     output += String(chunk)
@@ -74,7 +78,7 @@ describe('koder skills', () => {
     const root = tempProject({ ...NEST, 'CLAUDE.md': 'x' })
     pick(['nestjs-auth', 'nestjs'])
     await chooseSkills({ path: root, dryRun: false, capture, run: runIn(root) })
-    const [question] = vi.mocked(clack.multiselect).mock.calls[0]!
+    const [question] = vi.mocked(clack.groupMultiselect).mock.calls[0]!
     expect(question.initialValues).toEqual(nestjs.skills[0]!.names)
     expect(commands).toHaveLength(1)
     expect(commands[0]!.args.join(' ')).toBe('--yes skills@1 add nestjs/agent-skills --skill nestjs nestjs-auth --agent claude-code --project --yes --no-telemetry')
@@ -87,7 +91,7 @@ describe('koder skills', () => {
     const before = snapshot(root)
     pick(['nestjs', 'nestjs-auth'])
     await chooseSkills({ path: root, dryRun: false, capture, run: runIn(root) })
-    expect(vi.mocked(clack.multiselect).mock.calls[1]![0].initialValues).toEqual(['nestjs', 'nestjs-auth'])
+    expect(vi.mocked(clack.groupMultiselect).mock.calls[1]![0].initialValues).toEqual(['nestjs', 'nestjs-auth'])
     expect(commands).toHaveLength(1)
     expect(snapshot(root)).toEqual(before)
 
@@ -106,7 +110,7 @@ describe('koder skills', () => {
     await chooseSkills(options)
     pick(['nestjs'])
     await chooseSkills({ ...options, dryRun: true })
-    vi.mocked(clack.multiselect).mockResolvedValueOnce(clack.CANCEL_SYMBOL)
+    vi.mocked(clack.groupMultiselect).mockResolvedValueOnce(clack.CANCEL_SYMBOL)
     await expect(chooseSkills(options)).rejects.toMatchObject({ exitCode: 130 })
     expect(commands).toEqual([])
     expect(snapshot(root)).toEqual(before)
@@ -115,7 +119,7 @@ describe('koder skills', () => {
   it('falls back to the list of koder without a connection, and says so', async () => {
     const root = tempProject({ ...NEST, 'CLAUDE.md': 'x' })
     await chooseSkills({ path: root, dryRun: false, capture: offline, run: runIn(root) })
-    expect(clack.multiselect).not.toHaveBeenCalled()
+    expect(clack.groupMultiselect).not.toHaveBeenCalled()
     expect(output).toContain('could not read nestjs/agent-skills')
     expect(commands[0]!.args).toEqual(expect.arrayContaining(nestjs.skills[0]!.names))
     expect(manifest(root).skills).not.toHaveProperty('chosen')
@@ -163,7 +167,7 @@ describe('koder skills', () => {
 describe('--pick-skills', () => {
   it('saves the choice together with the harness', async () => {
     const root = tempProject({ ...NEST, 'CLAUDE.md': 'x' })
-    pick(['claude-code'])
+    pickAgents(['claude-code'])
     pick([])
     await runAdd(root, { yes: false, skills: true, pickSkills: true, capture, run: runIn(root) })
     expect(commands).toEqual([])
@@ -181,7 +185,7 @@ describe('--pick-skills', () => {
     await create(options)
     expect(output).toContain('@nestjs/cli@latest new api')
     expect(output).toContain('--skill nestjs --agent claude-code')
-    vi.mocked(clack.multiselect).mockResolvedValueOnce(clack.CANCEL_SYMBOL)
+    vi.mocked(clack.groupMultiselect).mockResolvedValueOnce(clack.CANCEL_SYMBOL)
     await expect(create(options)).rejects.toMatchObject({ exitCode: 130 })
     expect(commands).toEqual([])
     expect(existsSync(join(cwd, 'api'))).toBe(false)
@@ -234,8 +238,8 @@ describe('several sources', () => {
     const root = tempProject(nest(['typescript', '@playwright/test']))
     pick(['nestjs-auth', 'typescript-strict'])
     await chooseSkills({ path: root, dryRun: false, capture: each, run: runIn(root) })
-    const [question] = vi.mocked(clack.multiselect).mock.calls[0]!
-    const values = question.options.map(({ value }) => value)
+    const [question] = vi.mocked(clack.groupMultiselect).mock.calls[0]!
+    const values = Object.values(question.options).flat().map(({ value }) => value)
     expect(values).toEqual(expect.arrayContaining(['nestjs', 'typescript-strict', 'playwright-cli']))
     // The first one maintains playwright-cli, and the others run packages of third parties.
     for (const name of ['dev', 'typescript-update', 'typescript-publish-types']) expect(values).not.toContain(name)
@@ -304,10 +308,93 @@ describe('several sources', () => {
   })
 })
 
+describe('kinds of skills', () => {
+  const NEXT = { 'package.json': JSON.stringify({ name: 'shop', dependencies: { next: '16' }, devDependencies: { typescript: '6' } }), 'CLAUDE.md': 'x' }
+  const VERCEL = ['vercel-composition-patterns', 'vercel-react-best-practices', 'vercel-react-view-transitions']
+  const PROJECT = ['next-bundle-optimizer', 'next-dev-loop', 'next-performance']
+  const list = (names: string[]): string => `Available Skills\n${names.map((name) => `│    ${name}\n│      Text.\n`).join('')}`
+  const LISTS: Record<string, string> = {
+    'vercel/next.js': list([...PROJECT, 'next-cache-components-adoption']),
+    'vercel-labs/agent-skills': list(['deploy-to-vercel', 'vercel-cli-with-tokens', 'vercel-optimize', 'vercel-react-native-skills', 'web-design-guidelines', 'writing-guidelines', ...VERCEL]),
+    'microsoft/typescript-skills': list(['typescript-strict', 'typescript-update']),
+  }
+  const each = async ({ args }: Command): Promise<Captured> => ({ code: 0, output: LISTS[args[args.indexOf('add') + 1]!] ?? '' })
+  const sourcesOf = (): string[] => commands.map(({ args }) => args[args.indexOf('add') + 1]!)
+
+  it('shows one group for each, with its publisher, and leaves the company off', async () => {
+    const root = tempProject(NEXT)
+    pick(PROJECT)
+    await chooseSkills({ path: root, dryRun: false, capture: each, run: runIn(root) })
+    const [{ options, initialValues }] = vi.mocked(clack.groupMultiselect).mock.calls[0]!
+    expect(Object.fromEntries(Object.entries(options).map(([title, items]) => [title, items.map(({ value }) => value).sort()]))).toEqual({
+      'Of the project itself (vercel/next.js)': [...PROJECT, 'next-cache-components-adoption'].sort(),
+      'Of Vercel, the company that owns Next.js (vercel-labs/agent-skills)': VERCEL,
+      'By dependency (microsoft/typescript-skills)': ['typescript-strict'],
+    })
+    expect([...(initialValues as string[])].sort()).toEqual([...PROJECT, 'typescript-strict'])
+  })
+
+  it('installs the skills of the company only when someone asks for them', async () => {
+    const root = tempProject(NEXT)
+    await runAdd(root, { skills: true, run: runIn(root) })
+    expect(sourcesOf()).toEqual(['vercel/next.js', 'microsoft/typescript-skills'])
+    expect(output).not.toContain('vercel-labs')
+
+    await runAdd(root, { skills: true, kinds: ['project', 'company', 'dependency'], run: runIn(root) })
+    expect(commands[2]!.args.join(' ')).toContain(`add vercel-labs/agent-skills --skill ${VERCEL.join(' ')} --agent`)
+    expect(output).toContain('https://github.com/vercel-labs/agent-skills, of Vercel, the company that owns Next.js')
+    // It is a choice like the one of the selector, so the next run follows it. The one of Playwright waits for its package.
+    expect(manifest(root).skills).toMatchObject({ chosen: [...PROJECT, 'playwright-cli', 'typescript-strict', ...VERCEL] })
+    await runAdd(root, { skills: true, run: runIn(root) })
+    expect(commands).toHaveLength(3)
+  })
+
+  it.each(presets.filter(({ id }) => id !== 'nextjs').map(({ id }) => id))('offers no skills of a company in %s', (id) => {
+    expect(presets.find((preset) => preset.id === id)!.skills.filter(({ company }) => company)).toEqual([])
+  })
+
+  it('needs no terminal in koder skills when the kinds and --yes are given', async () => {
+    terminal(false)
+    const root = tempProject(NEXT)
+    await chooseSkills({ path: root, dryRun: false, kinds: ['company'], yes: true, run: runIn(root) })
+    expect(sourcesOf()).toEqual(['vercel-labs/agent-skills'])
+    await expect(chooseSkills({ path: root, dryRun: false, kinds: ['company'], run: runIn(root) })).rejects.toThrow(/needs a terminal/)
+  })
+
+  it('shows them in koder new before the generator runs', async () => {
+    const options = { cwd: tempDir(), framework: 'nextjs', name: 'web', agents: ['claude-code'], yes: true, dryRun: true, skills: true, skipInstall: true }
+    await create(options)
+    expect(output).not.toContain('vercel-labs')
+    await create({ ...options, kinds: ['company'] })
+    expect(output).toMatch(/add vercel-labs\/agent-skills .*\(of Vercel, the company that owns Next\.js\)/)
+  })
+
+  it('stops at a kind that does not exist or has nothing', async () => {
+    expect(parseKinds(['company,project', 'project'])).toEqual(['project', 'company'])
+    expect(() => parseKinds(['official'])).toThrow(/does not accept "official". Use project, company, dependency/)
+    expect(() => parseKinds([''])).toThrow(/does not accept/)
+    const root = tempProject({ ...NEST })
+    const before = snapshot(root)
+    await expect(runAdd(root, { skills: true, kinds: ['company'], run: runIn(root) })).rejects.toThrow(/no skills of the kind company for NestJS/)
+    expect(snapshot(root)).toEqual(before)
+    await runAdd(root, { skills: true, kinds: ['project', 'company'], run: runIn(root) })
+    expect(output).toContain('Note: koder has no skills of the kind company for NestJS')
+  })
+
+  it('doctor names the source and does not lower the score', () => {
+    const report = (files: Record<string, string>): ReturnType<typeof diagnose> => diagnose(tempProject(files))
+    expect(report(NEXT).findings.find(({ rule }) => rule === 'skills/none')?.fix).toContain('Vercel has more in vercel-labs/agent-skills')
+    const skill = (name: string): Record<string, string> => ({ [`.claude/skills/${name}/SKILL.md`]: `---\nname: ${name}\ndescription: x\n---\n` })
+    const own = report({ ...NEXT, ...skill('next-dev-loop') })
+    expect(own.findings.filter(({ rule }) => rule.startsWith('skills/'))).toEqual([])
+    expect(report({ ...NEXT, ...skill('next-dev-loop'), ...skill(VERCEL[0]!) }).score).toBe(own.score)
+  })
+})
+
 describe('the sources of every preset', () => {
   it('own different names, so each skill has one source', () => {
     for (const { id, skills } of presets) {
-      expect(skills.filter(({ needs }) => !needs).length, id).toBeLessThanOrEqual(1)
+      expect(skills.filter((item) => kindOf(item) === 'project').length, id).toBeLessThanOrEqual(1)
       for (const item of skills) for (const name of item.names) expect(sourceOf(skills, name), `${id}: ${name}`).toBe(item)
     }
   })

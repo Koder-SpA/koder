@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder 也會為 JavaScript 專案宣告的工具安裝官方技能：使用 TypeScript 時安裝 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)，使用 Playwright 時安裝 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)，使用 Nuxt UI 時安裝 [`nuxt/ui`](https://github.com/nuxt/ui)。
 
+對於 Next.js，koder 也提供其所屬公司 Vercel 的技能。在你透過 `npx koder skills` 或 `--skills-from project,company,dependency` 選擇之前，它們預設關閉。
+
 即使沒有支援的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 專案的真實指令。
 
 </details>

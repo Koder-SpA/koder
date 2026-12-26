@@ -5,14 +5,14 @@ import { applyPlan, type Resolution } from '../harness/apply.js'
 import { explainIgnored, ignoredHarness } from '../harness/ignored.js'
 import { manifestPreset, readManifest } from '../harness/manifest.js'
 import { buildPlan, type Action, type Change } from '../harness/plan.js'
-import { activeSources, chosenSkills, planSkills } from '../harness/skills.js'
+import { activeSources, chosenSkills, planSkills, type SkillKind } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
-import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected } from './skills.js'
+import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected, skillsOfKinds } from './skills.js'
 
 export type AddOptions = {
   path: string
@@ -25,6 +25,8 @@ export type AddOptions = {
   skills: boolean
   /** Asks which official skills to install, instead of using the list of koder. */
   pickSkills?: boolean
+  /** Takes the skills of these kinds, instead of the list of koder. */
+  kinds?: SkillKind[]
   /** Already answered in `koder new`. */
   chosenSkills?: string[]
   seedOverview?: boolean
@@ -107,7 +109,7 @@ export async function add(options: AddOptions): Promise<void> {
   const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
   const sources = activeSources(project, preset)
   const before = chosenSkills(preset, manifest)
-  const picked = options.chosenSkills ?? (options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
+  const picked = options.chosenSkills ?? (options.kinds ? skillsOfKinds(preset, options.kinds) : options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
   const chosen = picked ?? before
   const skills = options.skills ? planSkills(project, sources, preset.skills, agents, manifest, chosen) : []
   printPlan(plan)

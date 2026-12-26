@@ -4,7 +4,7 @@ import { adapters, detectAgents, findAdapter } from '../agents/index.js'
 import { diagnose } from '../doctor/index.js'
 import { detectEcosystem } from '../ecosystems/index.js'
 import { hasHarness, MANIFEST_PATH, manifestPreset, readManifest } from '../harness/manifest.js'
-import { activeSources } from '../harness/skills.js'
+import { activeSources, sourceLabel } from '../harness/skills.js'
 import { Cancelled, KoderError } from '../lib/errors.js'
 import { koderVersion } from '../lib/package-info.js'
 import { readProject } from '../lib/project.js'
@@ -16,7 +16,7 @@ import { add } from './add.js'
 import { answer, interactive } from './ask.js'
 import { doctor } from './doctor.js'
 import { create } from './new.js'
-import { chooseSkills, condition } from './skills.js'
+import { chooseSkills } from './skills.js'
 
 export type MenuAction = 'new' | 'add' | 'doctor' | 'skills' | 'supported' | 'help' | 'exit'
 
@@ -110,7 +110,7 @@ export async function runMenu(menu: Menu, io: MenuIO): Promise<void> {
 
 /** The tools that every JavaScript project can have are listed once, below. */
 function skillsOf({ skills }: Preset): string {
-  const sources = skills.filter((item) => !NODE_SKILLS.includes(item)).map((item) => `${item.source}${item.needs ? ` ${condition(item)}` : ''}`)
+  const sources = skills.filter((item) => !NODE_SKILLS.includes(item)).map((item) => `${item.source}${item.needs || item.company ? ` (${sourceLabel(item)})` : ''}`)
   return sources.length > 0 ? `skills from ${sources.join(', ')}` : ''
 }
 
@@ -122,7 +122,7 @@ function printSupported(): void {
     if (preset.id !== 'generic') print(`  ${preset.name.padEnd(20)} ${preset.id.padEnd(12)} ${skillsOf(preset)}`.trimEnd())
   }
   print('  Any other project gets a general harness.\n\nSkills for the tools of a project')
-  for (const item of NODE_SKILLS) print(`  ${item.source.padEnd(33)} ${condition(item)}`)
+  for (const item of NODE_SKILLS) print(`  ${item.source.padEnd(33)} ${sourceLabel(item)}`)
   print()
 }
 

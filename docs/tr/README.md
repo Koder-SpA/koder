@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder, bir JavaScript projesinin bildirdiği araçlar için de resmi beceriler kurar: TypeScript ile [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright ile [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) ve Nuxt UI ile [`nuxt/ui`](https://github.com/nuxt/ui).
 
+Next.js için koder, sahibi olan Vercel şirketinin becerilerini de sunar. `npx koder skills` içinde veya `--skills-from project,company,dependency` ile seçene kadar kapalıdırlar.
+
 Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ve Go projelerinin gerçek komutlarını bulur.
 
 </details>

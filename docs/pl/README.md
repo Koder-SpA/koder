@@ -491,6 +491,8 @@ Każdy inny agent z [`npx skills`](https://github.com/vercel-labs/skills) dostaj
 
 koder instaluje też oficjalne umiejętności dotyczące narzędzi, które deklaruje projekt JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) z TypeScriptem, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) z Playwrightem i [`nuxt/ui`](https://github.com/nuxt/ui) z Nuxt UI.
 
+Dla Next.js koder oferuje też umiejętności od Vercel, firmy, która jest jego właścicielem. Są wyłączone, dopóki nie wybierzesz ich w `npx koder skills` lub przez `--skills-from project,company,dependency`.
+
 Bez obsługiwanego frameworka koder i tak znajduje prawdziwe polecenia projektów Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET i Go.
 
 </details>

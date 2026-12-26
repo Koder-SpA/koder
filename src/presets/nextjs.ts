@@ -1,4 +1,4 @@
-import { NODE_SKILLS } from './skill-sources.js'
+import { NODE_SKILLS, VERCEL_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const nextjs: Preset = {
@@ -17,6 +17,7 @@ export const nextjs: Preset = {
       names: ['next-dev-loop', 'next-performance', 'next-bundle-optimizer'],
       pattern: /^(next|nextjs|vercel-react|react)(-|$)/,
     },
+    VERCEL_SKILLS,
     ...NODE_SKILLS,
   ],
   typecheck: 'next typegen && tsc --noEmit',
