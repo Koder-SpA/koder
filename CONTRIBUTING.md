@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. You need Node 22.18 or newer and pnpm. The published CLI supports Node 20.12, but the build tools do not.
+Thank you for helping. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md). You need Node 22.18 or newer and pnpm. The published CLI supports Node 20.12, but the build tools do not.
 
 ```bash
 pnpm install
@@ -10,7 +10,7 @@ pnpm build && node dist/cli.js doctor path/to/a/project
 
 Some tests run the real `create-next-app` and `nest new`, so they need the network. Set `KODER_OFFLINE=1` to skip them.
 
-Before you open a pull request, run `pnpm check`. Use [conventional commits](https://www.conventionalcommits.org), such as `feat: add an adapter for Zed`.
+Before you open a pull request, run `pnpm check`. If it says that a generated file is out of date, run `pnpm generate`. Use [conventional commits](https://www.conventionalcommits.org), such as `feat: add an adapter for Zed`.
 
 ## Send a pull request
 

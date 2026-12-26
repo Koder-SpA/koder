@@ -13,7 +13,7 @@
 | `src/harness/` | Builds the plan, applies it and keeps `.koder/harness.json` |
 | `src/doctor/` | The rules, the score and the reports |
 | `src/lib/` | Safe merging of Markdown, JSON and TOML, plus paths and processes |
-| `scripts/` | Protection, launch and release checks of this repository. Only the owner runs `launch.sh` and `protect-repo.sh`, except with `--dry-run` or `--check` |
+| `scripts/` | Generators of documentation and examples, the search for credentials, and the protection, launch and release checks of this repository. Only the owner runs `launch.sh` and `protect-repo.sh`, except with `--dry-run` or `--check` |
 
 Rules that are easy to break:
 
@@ -23,6 +23,8 @@ Rules that are easy to break:
 - Nothing private goes into this repository. `test/unit/privacy.test.ts` checks it.
 - Check the format of an agent in its official documentation, and in its real CLI when possible, before changing its adapter.
 - `docs/doctor.md` is generated from `src/doctor/rules.ts`. Run `pnpm test -u` after changing a rule.
+- `docs/agents/`, `examples/` and `assets/badges/` are generated too. Run `pnpm generate` after changing an adapter, the harness, a message or the version.
+- `schemas/` describes `.koder/harness.json` and `koder doctor --json`. Change the schema together with the format.
 
 <!-- koder:begin -->
 ## Working agreement
