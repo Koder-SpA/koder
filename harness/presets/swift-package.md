@@ -11,4 +11,5 @@
 ---
 
 - Swift: https://docs.swift.org and the API Design Guidelines in https://www.swift.org/documentation/api-design-guidelines/. Package manager: https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/.
+- On macOS, Xcode ships skills written by Apple, such as the one that moves tests to Swift Testing. `xcrun agent skills export` in Xcode 27, or `xcrun mcpbridge run-agent skills export` in Xcode 26, copies them to a folder. Suggest it to the user instead of running it, because it can need Xcode open.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

@@ -10,7 +10,7 @@ export const swiftPackage: Preset = {
   frontend: false,
   rules: ['testing', 'swift'],
   mcp: [],
-  // The Swift project publishes no skills.
+  // The Swift project publishes no skills. The ones of Apple come with Xcode, and the instructions show how to export them.
   skills: null,
   requires: [{ name: 'Swift', version: ['swift', '--version'], matches: /Swift version \d/, install: 'https://www.swift.org/install/' }],
   generator: ({ name, cwd }) => ({ command: 'swift', args: ['package', 'init', '--type', 'library', '--name', name], cwd: join(cwd, name) }),
