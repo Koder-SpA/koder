@@ -1,0 +1,26 @@
+import { readPubspec } from '../ecosystems/dart.js'
+import { snakeName } from './mobile.js'
+import type { Preset } from './types.js'
+
+export const flutter: Preset = {
+  id: 'flutter',
+  name: 'Flutter',
+  detect: (project) => readPubspec(project).flutter,
+  ecosystem: 'dart',
+  frontend: true,
+  signs: ['android', 'ios'],
+  rules: ['testing', 'flutter'],
+  // Part of the Dart SDK, so the version of Flutter also pins it.
+  mcp: [{ name: 'dart', command: 'dart', args: ['mcp-server'] }],
+  skills: {
+    source: 'flutter/agent-plugins',
+    names: ['flutter-apply-architecture-best-practices', 'flutter-add-widget-test', 'flutter-add-integration-test', 'flutter-fix-layout-issues', 'dart-run-static-analysis'],
+    pattern: /^(flutter|dart)(-|$)/,
+  },
+  requires: [{ name: 'Flutter', version: ['flutter', '--suppress-analytics', '--version'], matches: /^Flutter \d/m, install: 'https://docs.flutter.dev/get-started' }],
+  generator: ({ name, cwd, skipInstall }) => ({
+    command: 'flutter',
+    args: ['--suppress-analytics', 'create', '--org', 'com.example', '--project-name', snakeName(name), '--platforms', 'android,ios', ...(skipInstall ? ['--no-pub'] : []), name],
+    cwd,
+  }),
+}

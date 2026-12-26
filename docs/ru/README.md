@@ -71,6 +71,11 @@
 <a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/laravel-dark.svg" /><img src="../../assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
 <a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/rails-dark.svg" /><img src="../../assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
 <a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/spring-boot-dark.svg" /><img src="../../assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+<a href="https://reactnative.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/react-native-dark.svg" /><img src="../../assets/pills/react-native-light.svg" height="32" alt="React Native" /></picture></a>
+<a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
+<a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
+<a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -158,10 +163,10 @@ koder требует Node.js 22.20 или новее на вашем компь�
 | Включено | Количество | Что это даёт |
 |---|--:|---|
 | Агенты | 15 | Инструкции, роли, рабочие процессы и серверы MCP в формате каждого из них |
-| Фреймворки | 14 | Официальный генератор, соглашения и настоящие команды |
+| Фреймворки | 19 | Официальный генератор, соглашения и настоящие команды |
 | Языки | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
-| Правила `koder doctor` | 38 | Каждая проблема точно указывает, что изменить |
-| Официальные навыки | 19 | Рекомендованы для вашего фреймворка и только от его авторов |
+| Правила `koder doctor` | 41 | Каждая проблема точно указывает, что изменить |
+| Официальные навыки | 31 | Рекомендованы для вашего фреймворка и только от его авторов |
 | Роли | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Рабочие процессы | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -398,6 +403,33 @@ npx koder doctor --badge badge.svg
 <strong>Spring Boot</strong><br />
 <sub>Проверено</sub>
 </td>
+<td align="center" width="20%">
+<a href="https://reactnative.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/react-native-dark.svg" /><img src="../../assets/logos/react-native-light.svg" height="40" alt="React Native" /></picture></a><br /><br />
+<strong>React Native</strong><br />
+<sub>Проверено</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/flutter-dark.svg" /><img src="../../assets/logos/flutter-light.svg" height="40" alt="Flutter" /></picture></a><br /><br />
+<strong>Flutter</strong><br />
+<sub>Проверено</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/ionic-capacitor-dark.svg" /><img src="../../assets/logos/ionic-capacitor-light.svg" height="40" alt="Ionic (Capacitor)" /></picture></a><br /><br />
+<strong>Ionic (Capacitor)</strong><br />
+<sub>Проверено</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/dotnet-maui-dark.svg" /><img src="../../assets/logos/dotnet-maui-light.svg" width="50" height="50" alt=".NET MAUI" /></picture></a><br /><br />
+<strong>.NET MAUI</strong><br />
+<sub>Проверено</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
+<strong>Kotlin Multiplatform</strong><br />
+<sub>Только документация</sub>
+</td>
 </tr>
 </table>
 </div>
@@ -425,6 +457,11 @@ npx koder doctor --badge badge.svg
 | Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
 | Ruby on Rails | `rails` | ✓ |  |  |
 | Spring Boot | `spring-boot` | ✓ |  |  |
+| React Native | `react-native` | ✓ |  |  |
+| Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
+| Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
+| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
 <!-- /readme:framework-table -->
 
 Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET и Go.

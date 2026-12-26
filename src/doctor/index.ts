@@ -1,5 +1,6 @@
 import { createContext } from './context.js'
 import type { Finding, Severity } from './rules.js'
+import { checkAppFiles } from './rules/app-files.js'
 import { checkConfig } from './rules/config.js'
 import { checkGitignore } from './rules/gitignore.js'
 import { checkHarness } from './rules/harness.js'
@@ -11,7 +12,7 @@ import { checkWorkflow } from './rules/workflow.js'
 import { RULES } from './rules.js'
 import { label, score, type Label } from './score.js'
 
-const CHECKS = [checkInstructions, checkScripts, checkSkills, checkWorkflow, checkConfig, checkSecrets, checkGitignore, checkHarness]
+const CHECKS = [checkInstructions, checkScripts, checkSkills, checkWorkflow, checkConfig, checkSecrets, checkAppFiles, checkGitignore, checkHarness]
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 }
 
 export type Report = {

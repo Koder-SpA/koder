@@ -9,6 +9,7 @@ import type { Project } from '../lib/project.js'
 import { hash, matchEol, normalize } from '../lib/text.js'
 import { mergeTomlTables } from '../lib/toml.js'
 import type { Preset } from '../presets/index.js'
+import { privateFiles } from '../presets/mobile.js'
 import { agentsBlock, designFile, loadHarness, missingTypecheck, overview } from './content.js'
 import type { Manifest } from './manifest.js'
 import type { Output } from './types.js'
@@ -42,9 +43,18 @@ export type PlanOptions = {
   seedOverview?: boolean
 }
 
-function gitignoreLines(agents: string[]): string {
+function gitignoreLines(agents: string[], preset: Preset): string {
   const local = agents.flatMap((id) => findAdapter(id)?.localFiles ?? [])
-  return ['# Secrets and personal agent settings', '.env', '.env.*', '!.env.example', '.koder/backup/', ...local].join('\n')
+  const app = privateFiles(preset.signs)
+  return [
+    '# Secrets and personal agent settings',
+    '.env',
+    '.env.*',
+    '!.env.example',
+    '.koder/backup/',
+    ...local,
+    ...(app.length ? ['# Keys that sign the app, and settings of one computer', ...app] : []),
+  ].join('\n')
 }
 
 function collectOutputs(project: Project, { preset, agents, seedOverview }: PlanOptions): Output[] {
@@ -63,7 +73,7 @@ function collectOutputs(project: Project, { preset, agents, seedOverview }: Plan
       ...(seedOverview || !project.exists('AGENTS.md') ? { intro: overview() } : {}),
     },
     ...(preset.frontend ? [{ kind: 'seed' as const, path: 'DESIGN.md', content: designFile() }] : []),
-    { kind: 'block', path: '.gitignore', style: 'hash', content: gitignoreLines(agents) },
+    { kind: 'block', path: '.gitignore', style: 'hash', content: gitignoreLines(agents, preset) },
     ...agents.flatMap((id) => findAdapter(id)?.write(harness, project) ?? []),
   ]
   // Several agents share `.agents/skills`, so the same output can appear more than once.

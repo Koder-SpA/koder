@@ -2,6 +2,7 @@ import type { EcosystemId, TaskOverrides } from '../ecosystems/types.js'
 import type { McpServer } from '../harness/types.js'
 import type { Command } from '../lib/exec.js'
 import type { PackageManager, Project } from '../lib/project.js'
+import type { MobilePlatform } from './mobile.js'
 
 export type NewOptions = { name: string; cwd: string; packageManager: PackageManager; skipInstall: boolean; agents: string[] }
 
@@ -19,6 +20,8 @@ export type Preset = {
   tasks?: (project: Project) => TaskOverrides
   /** Adds DESIGN.md and loads it with the instructions. */
   frontend: boolean
+  /** Stores where the app is signed. koder ignores their keys and certificates in Git, and doctor looks for them. */
+  signs?: MobilePlatform[]
   /** Files in `harness/rules`, without extension. */
   rules: string[]
   mcp: McpServer[]
@@ -30,6 +33,8 @@ export type Preset = {
   typecheckNeeds?: { met: (project: Project) => boolean; fix: string }
   /** Programs that the generator needs, besides Node.js. koder checks them and never installs them. */
   requires?: Requirement[]
+  /** The ones that the generator accepts, when it does not accept all. */
+  packageManagers?: PackageManager[]
   /** The generator has no way to leave the dependencies out, so `--skip-install` does nothing. */
   alwaysInstalls?: boolean
   /**
@@ -37,6 +42,8 @@ export type Preset = {
    * Several commands run in order. A `cwd` that does not exist yet is created.
    */
   generator: ((options: NewOptions) => Command | Command[]) | null
+  /** How to create a project by hand, when there is no generator for the terminal. */
+  manual?: string
   /** First files of the official tutorial, for a generator that creates no code. Never replaces a file. */
   starter?: Record<string, string>
 }

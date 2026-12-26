@@ -41,12 +41,14 @@ function nameProblem(name: string, cwd: string): string | undefined {
   return undefined
 }
 
-function choosePackageManager(requested: string | undefined): PackageManager {
+function choosePackageManager(requested: string | undefined, { name: framework, packageManagers = PACKAGE_MANAGERS }: Preset): PackageManager {
   // Package managers identify themselves here, for example "pnpm/11.9.0 npm/? node/...".
   const name = requested ?? process.env.npm_config_user_agent?.split('/')[0] ?? 'npm'
   const known = PACKAGE_MANAGERS.find((manager) => manager === name)
   if (requested && !known) throw new KoderError(`Unknown package manager "${requested}". Use ${PACKAGE_MANAGERS.join(', ')}.`, 2)
-  return known ?? 'npm'
+  if (known && packageManagers.includes(known)) return known
+  if (requested) throw new KoderError(`The ${framework} generator does not support ${requested}. Use ${packageManagers.join(', ')}.`, 2)
+  return 'npm'
 }
 
 /** koder never installs a language or its tools: it says what is missing and where to get it. */
@@ -79,7 +81,10 @@ export async function create(options: NewCommandOptions): Promise<void> {
     options.framework ??
     answer(await select({ message: 'Which framework?', options: available.map((preset) => ({ value: preset.id, label: preset.name })) }))
   const preset = resolvePreset(frameworkId)
-  if (!preset.generator) throw new KoderError(`koder cannot create projects for "${preset.id}". Use "koder add" in an existing one.`, 2)
+  if (!preset.generator) {
+    const how = preset.manual ? `${preset.manual}\nThen run "koder add" inside it.` : 'Use "koder add" in an existing one.'
+    throw new KoderError(`koder cannot create projects for "${preset.id}". ${how}`, 2)
+  }
 
   if (!options.name && !ask) throw new KoderError(`Give the project a name, for example "koder new ${preset.id} my-app --yes".`, 2)
   const name =
@@ -90,7 +95,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
   const agents = options.agents ? parseAgents(options.agents) : ask ? await askAgents(['claude-code']) : ['claude-code']
   const ecosystem = findEcosystem(preset.ecosystem === 'detect' ? undefined : preset.ecosystem)
   if (options.packageManager && ecosystem.id !== 'node') throw new KoderError(`--pm is only for JavaScript frameworks, and ${preset.name} uses ${ecosystem.name}.`, 2)
-  const packageManager = choosePackageManager(options.packageManager)
+  const packageManager = choosePackageManager(options.packageManager, preset)
   const cwd = resolve(options.cwd)
   const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall, agents })].flat()
   const root = join(cwd, name)

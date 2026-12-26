@@ -114,6 +114,37 @@ export const BRANDS: Record<string, Brand> = {
     guide: 'https://go.dev/brand',
     notes: 'To say that something is compatible, use plain text. The logo needs permission, also next to other logos.',
   },
+  'react-native': {
+    url: 'https://reactnative.dev',
+    logo: { source: 'https://reactnative.dev/img/header_logo.svg', license: 'CC-BY-4.0, the license of its documentation' },
+    guide: 'https://www.linuxfoundation.org/legal/trademark-usage',
+    notes: 'The logo may link to the home page of the project. The website uses the same file on light and dark backgrounds.',
+  },
+  flutter: {
+    url: 'https://flutter.dev',
+    logo: { source: 'https://flutter.dev/brand (icon_flutter.svg)', license: 'Trademark of Google LLC' },
+    guide: 'https://docs.flutter.dev/brand',
+    notes: 'Flutter and the related logo are trademarks of Google LLC. We are not endorsed by or affiliated with Google LLC. The logo may show support for Flutter if it is not the main element of the page. Do not change it.',
+  },
+  'ionic-capacitor': {
+    url: 'https://ionicframework.com',
+    logo: { source: `https://ionicframework.com/press, through ${SIMPLE_ICONS}`, license: 'Trademark of Ionic, an OutSystems company' },
+    guide: null,
+    notes: 'We found no public rules. In the official blue, only to indicate compatibility.',
+  },
+  'kotlin-multiplatform': {
+    url: 'https://kotlinlang.org/multiplatform/',
+    logo: { source: 'https://kotlinlang.org/docs/kotlin-brand-assets.html (Kotlin Multiplatform icon.svg)', license: 'Trademark of the Kotlin Foundation', withoutApproval: true },
+    guide: 'https://kotlinfoundation.org/guidelines/',
+    notes: 'To indicate compatibility, use the word. The logo needs approval. Do not change it or combine it with others.',
+  },
+  'dotnet-maui': {
+    url: 'https://dotnet.microsoft.com/apps/maui',
+    logo: { source: 'https://github.com/dotnet/brand/blob/main/logo/dotnet-logo.svg', license: 'Copyright of the .NET authors' },
+    size: { width: 50, height: 50 },
+    guide: 'https://github.com/dotnet/brand',
+    notes: 'The logo may represent .NET in related content. This is the logo of .NET, because MAUI has none of its own. At least 50 pixels, except in the small label at the top of the README.',
+  },
 
   // Agents
   'claude-code': {

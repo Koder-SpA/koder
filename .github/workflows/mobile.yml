@@ -1,0 +1,67 @@
+name: Mobile
+
+# These generators need SDKs of one or more gigabytes, so they do not run in every pull request.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/mobile.yml
+      - src/ecosystems/dart.ts
+      - src/ecosystems/dotnet.ts
+      - src/presets/dotnet-maui.ts
+      - src/presets/flutter.ts
+      - src/presets/mobile.ts
+      - test/integration/generators-mobile.test.ts
+  schedule:
+    # The first day of each month, to notice a change in a generator.
+    - cron: '17 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generators:
+    name: ${{ matrix.framework }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [flutter, dotnet-maui]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Install Flutter
+        if: matrix.framework == 'flutter'
+        env:
+          # Both come from https://docs.flutter.dev/install/archive
+          FLUTTER_VERSION: 3.50.4
+          FLUTTER_SHA256: 42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468
+        run: |
+          archive="$RUNNER_TEMP/flutter.tar.xz"
+          curl -fsSL --retry 3 -o "$archive" "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          echo "$FLUTTER_SHA256  $archive" | sha256sum --check
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --disable-analytics
+      - name: Install .NET MAUI
+        if: matrix.framework == 'dotnet-maui'
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+        run: dotnet workload install maui-android
+      # The test skips a framework without its tools, so a missing one must fail here and not pass in silence.
+      - name: Create a project and run its commands
+        env:
+          KODER_REQUIRE: ${{ matrix.framework }}
+        run: pnpm vitest run test/integration/generators-mobile.test.ts -t "$KODER_REQUIRE"

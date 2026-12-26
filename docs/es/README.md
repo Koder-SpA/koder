@@ -71,6 +71,11 @@
 <a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/laravel-dark.svg" /><img src="../../assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
 <a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/rails-dark.svg" /><img src="../../assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
 <a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/spring-boot-dark.svg" /><img src="../../assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+<a href="https://reactnative.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/react-native-dark.svg" /><img src="../../assets/pills/react-native-light.svg" height="32" alt="React Native" /></picture></a>
+<a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
+<a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
+<a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -158,10 +163,10 @@ El banner reproduce esa sesión, y todo su texto es salida real de koder. Hay [m
 | Incluye | Cantidad | Qué te aporta |
 |---|--:|---|
 | Agentes | 15 | Instrucciones, roles, flujos de trabajo y servidores MCP en el formato de cada uno |
-| Frameworks | 14 | Su generador oficial, sus convenciones y sus comandos reales |
+| Frameworks | 19 | Su generador oficial, sus convenciones y sus comandos reales |
 | Lenguajes | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
-| Reglas de `koder doctor` | 38 | Cada problema dice exactamente qué cambiar |
-| Skills oficiales | 19 | Recomendadas para tu framework, y solo de sus propios autores |
+| Reglas de `koder doctor` | 41 | Cada problema dice exactamente qué cambiar |
+| Skills oficiales | 31 | Recomendadas para tu framework, y solo de sus propios autores |
 | Roles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Flujos de trabajo | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -398,6 +403,33 @@ Cualquier otro agente de [`npx skills`](https://github.com/vercel-labs/skills) r
 <strong>Spring Boot</strong><br />
 <sub>Verificado</sub>
 </td>
+<td align="center" width="20%">
+<a href="https://reactnative.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/react-native-dark.svg" /><img src="../../assets/logos/react-native-light.svg" height="40" alt="React Native" /></picture></a><br /><br />
+<strong>React Native</strong><br />
+<sub>Verificado</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/flutter-dark.svg" /><img src="../../assets/logos/flutter-light.svg" height="40" alt="Flutter" /></picture></a><br /><br />
+<strong>Flutter</strong><br />
+<sub>Verificado</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/ionic-capacitor-dark.svg" /><img src="../../assets/logos/ionic-capacitor-light.svg" height="40" alt="Ionic (Capacitor)" /></picture></a><br /><br />
+<strong>Ionic (Capacitor)</strong><br />
+<sub>Verificado</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/dotnet-maui-dark.svg" /><img src="../../assets/logos/dotnet-maui-light.svg" width="50" height="50" alt=".NET MAUI" /></picture></a><br /><br />
+<strong>.NET MAUI</strong><br />
+<sub>Verificado</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
+<strong>Kotlin Multiplatform</strong><br />
+<sub>Solo documentación</sub>
+</td>
 </tr>
 </table>
 </div>
@@ -425,6 +457,11 @@ Cualquier otro agente de [`npx skills`](https://github.com/vercel-labs/skills) r
 | Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
 | Ruby on Rails | `rails` | ✓ |  |  |
 | Spring Boot | `spring-boot` | ✓ |  |  |
+| React Native | `react-native` | ✓ |  |  |
+| Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
+| Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
+| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
 <!-- /readme:framework-table -->
 
 Sin un framework compatible, koder igual encuentra los comandos reales de proyectos de Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET y Go.

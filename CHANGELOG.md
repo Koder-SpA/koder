@@ -12,16 +12,16 @@ The first version.
 - `koder add` adds the harness to an existing project: `AGENTS.md`, four roles, the workflows `feature` and `hotfix`, path rules, MCP servers and, in frontend projects, `DESIGN.md`. It shows the plan first, never replaces a file of the user without a decision and a backup, and changes nothing when it runs again.
 - `koder skills`, or `--pick-skills` in `new` and `add`, chooses other skills from the official source of the framework.
 - `koder` without a command opens a menu that suggests what to do in the current folder.
-- `koder doctor` scores from 0 to 100 how ready a project is for agents, with 38 rules. It has output in text and JSON, a minimum score for CI and an SVG badge.
-- 14 frameworks: Next.js, NestJS, React (Vite), Angular, Nuxt, SvelteKit, Astro, Expo, Django, FastAPI, Go, Laravel, Ruby on Rails and Spring Boot.
+- `koder doctor` scores from 0 to 100 how ready a project is for agents, with 41 rules. It has output in text and JSON, a minimum score for CI and an SVG badge.
+- 19 frameworks: Next.js, NestJS, React (Vite), Angular, Nuxt, SvelteKit, Astro, Expo, Django, FastAPI, Go, Laravel, Ruby on Rails, Spring Boot, React Native, Flutter, Ionic (Capacitor), Kotlin Multiplatform and .NET MAUI. All of them except Kotlin Multiplatform have a generator for `koder new`.
 - The real commands of projects in 10 languages, also without a supported framework: JavaScript and TypeScript with Node.js, Python, PHP, Ruby, Java, Kotlin, Go, Dart, Swift and .NET.
 - 15 agents with their own formats: Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi, Hermes Agent, Antigravity CLI, Kiro, Qwen Code, Zed, Mistral Vibe, Kimi Code, Trae and CodeBuddy. Any other agent of `npx skills` gets `AGENTS.md` and the skills.
-- Skills only from the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish them.
+- Skills only from the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Kotlin and .NET publish them.
 - JSON Schemas for `.koder/harness.json` and for `koder doctor --json`.
 
 ### Security
 
 - koder has no telemetry and makes no network requests of its own. It runs only the official generators and `npx skills add`, and shows each command first.
-- `koder doctor` looks for credentials in the configuration of the agents and never prints them.
+- `koder doctor` looks for credentials in the configuration of the agents and never prints them. In a mobile app, it also looks for signing keys, certificates and environment files that Git does not ignore, and reports only their names.
 
 [0.1.0]: https://github.com/Koder-SpA/koder/commits/main
