@@ -72,4 +72,5 @@ GitHub Free does not offer these features in a private repository, so they can o
 5. From another account, a pull request from a fork waits for approval to run its workflows. After that, `dco` fails without `Signed-off-by` and passes with it. That account cannot merge.
 6. From another account, "Report a vulnerability" appears in the Security tab, and "New issue" shows the templates.
 7. Dependabot alerts are on, and its first pull requests pass `check` and `dco`.
-8. In the first release, the job `publish` waits for the owner, and npm shows the provenance.
+8. The badges of stars, forks and contributors in the README show numbers. The ones of npm need the first release. Then turn on the star history in `scripts/readme/blocks.ts`.
+9. In the first release, the job `publish` waits for the owner, and npm shows the provenance.

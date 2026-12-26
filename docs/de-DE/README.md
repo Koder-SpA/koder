@@ -1,0 +1,470 @@
+<!-- Generated from README.md and scripts/readme/translations/de-DE.json by "pnpm readme". Do not edit. -->
+
+<!-- readme:banner -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Ein Terminal: koder doctor bewertet eine neue Next.js-App, koder add schreibt die fehlenden Dateien, und die Punktzahl steigt." /></picture>
+</p>
+<!-- /readme:banner -->
+
+<!-- readme:languages -->
+<p align="center">
+<a href="../../README.md">English</a> |
+<a href="../ar/README.md">العربية</a> |
+<a href="../pt-BR/README.md">Português (Brasil)</a> |
+<a href="../zh-CN/README.md">简体中文</a> |
+<a href="../zh-TW/README.md">繁體中文</a> |
+<a href="../ja-JP/README.md">日本語</a> |
+<a href="../ko-KR/README.md">한국어</a> |
+<a href="../tr/README.md">Türkçe</a> |
+<a href="../ru/README.md">Русский</a> |
+<a href="../vi-VN/README.md">Tiếng Việt</a> |
+<a href="../th/README.md">ไทย</a> |
+<strong>Deutsch</strong> |
+<a href="../es/README.md">Español</a> |
+<a href="../uk-UA/README.md">Українська</a> |
+<a href="../pl/README.md">Polski</a> |
+<a href="../bn/README.md">বাংলা</a> |
+<a href="../it-IT/README.md">Italiano</a> |
+<a href="../fr-FR/README.md">Français</a>
+</p>
+<!-- /readme:languages -->
+
+<!-- readme:notice -->
+> [!NOTE]
+> Dies ist eine automatische Übersetzung. Maßgeblich ist die [README auf Englisch](../../README.md).
+<!-- /readme:notice -->
+
+<h1 align="center">koder</h1>
+
+<p align="center">koder ist ein Kommandozeilenwerkzeug, das einem Repository die Dateien gibt, die Coding-Agenten brauchen, im Format jedes Agenten, und dir sagt, wenn diese Dateien nicht mehr funktionieren.</p>
+
+<!-- readme:badges -->
+<p align="center">
+<a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT-Lizenz" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Version auf npm" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads von npm" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 oder neuer" /></a>
+<a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Punktzahl dieses Repositorys in koder doctor" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Sterne auf GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Forks auf GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Mitwirkende auf GitHub" /></a>
+</p>
+<!-- /readme:badges -->
+
+<!-- readme:pills -->
+<p align="center">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nextjs-dark.svg" /><img src="../../assets/pills/nextjs-light.svg" height="32" alt="Next.js" /></picture></a>
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nestjs-dark.svg" /><img src="../../assets/pills/nestjs-light.svg" height="32" alt="NestJS" /></picture></a>
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/react-dark.svg" /><img src="../../assets/pills/react-light.svg" height="32" alt="React (Vite)" /></picture></a>
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/angular-dark.svg" /><img src="../../assets/pills/angular-light.svg" height="32" alt="Angular" /></picture></a>
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nuxt-dark.svg" /><img src="../../assets/pills/nuxt-light.svg" height="32" alt="Nuxt" /></picture></a>
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/sveltekit-dark.svg" /><img src="../../assets/pills/sveltekit-light.svg" height="32" alt="SvelteKit" /></picture></a>
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/astro-dark.svg" /><img src="../../assets/pills/astro-light.svg" height="32" alt="Astro" /></picture></a>
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/expo-dark.svg" /><img src="../../assets/pills/expo-light.svg" height="32" alt="Expo (React Native)" /></picture></a>
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/django-dark.svg" /><img src="../../assets/pills/django-light.svg" height="32" alt="Django" /></picture></a>
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/fastapi-dark.svg" /><img src="../../assets/pills/fastapi-light.svg" height="32" alt="FastAPI" /></picture></a>
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/go-dark.svg" /><img src="../../assets/pills/go-light.svg" height="32" alt="Go" /></picture></a>
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/laravel-dark.svg" /><img src="../../assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/rails-dark.svg" /><img src="../../assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/spring-boot-dark.svg" /><img src="../../assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+</p>
+<!-- /readme:pills -->
+
+<p align="center"><a href="#install">Zur Installation ↓</a></p>
+
+> [!IMPORTANT]
+> **Nur offizielle Quellen.** Installiere koder aus dem npm-Paket [`koder`](https://www.npmjs.com/package/koder) oder von [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Kopien oder Spiegel an anderen Orten prüft niemand, und sie können Schadsoftware enthalten.
+
+<!-- readme:cards -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="../agents/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/docs-dark.svg" /><img src="../../assets/icons/docs-light.svg" height="32" alt="" /></picture><br /><strong>Dokumentation</strong></a><br />
+<sub>Eine Anleitung für jeden Agenten</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/contribute-dark.svg" /><img src="../../assets/icons/contribute-light.svg" height="32" alt="" /></picture><br /><strong>Mitwirken</strong></a><br />
+<sub>Füge einen Agenten, ein Framework oder eine Regel hinzu</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>Hilfe bekommen</strong></a><br />
+<sub>Häufige Fehler und ihre Lösung</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:cards -->
+
+```text
+new -> add -> doctor
+```
+
+<a id="install"></a>
+
+## In 30 Sekunden starten
+
+Es gibt nichts zu installieren. Gehe in ein Projekt und frage nach seiner Punktzahl:
+
+```bash
+npx koder doctor
+```
+
+Sieh dir dann den Plan an und ergänze, was fehlt:
+
+```bash
+npx koder add --dry-run
+npx koder add
+```
+
+Oder starte ein neues Projekt mit dem offiziellen Generator seines Frameworks:
+
+```bash
+npx koder new nextjs my-app --agent claude-code,codex
+```
+
+<details>
+<summary><strong>Voraussetzungen</strong></summary>
+
+koder braucht Node.js 20.12 oder neuer auf deinem Computer, **auch wenn das Projekt kein JavaScript ist**. Das Projekt selbst bekommt keine Dateien oder Abhängigkeiten von Node.js.
+
+`koder new` braucht auch die Werkzeuge des gewählten Frameworks, und manche Generatoren verlangen ein neueres Node.js. Wenn ein Werkzeug fehlt, sagt koder dir, wo du es bekommst, und hält an. Es installiert nie eine Programmiersprache für dich.
+
+</details>
+
+## Vorher und nachher
+
+Eine neue Next.js-App, direkt aus ihrem offiziellen Generator, und dieselbe App nach `npx koder add`:
+
+<!-- readme:scores -->
+| | Punktzahl | Einstufung | Fehler | Warnungen |
+|---|--:|---|--:|--:|
+| Vorher | **65/100** | `Needs work` | 0 | 6 |
+| Nachher | **94/100** | `Ready` | 0 | 1 |
+<!-- /readme:scores -->
+
+Das Banner spielt diese Sitzung ab, und der ganze Text ist echte Ausgabe von koder. In den Beispielen gibt es [weitere echte Ausgaben](../../examples/README.md).
+
+## Was du bekommst
+
+<!-- readme:counts -->
+| Enthalten | Anzahl | Was es dir bringt |
+|---|--:|---|
+| Agenten | 15 | Anweisungen, Rollen, Workflows und MCP-Server im Format jedes Agenten |
+| Frameworks | 14 | Der offizielle Generator, die Konventionen und die echten Befehle |
+| Sprachen | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Regeln von `koder doctor` | 38 | Jedes Problem sagt genau, was zu ändern ist |
+| Offizielle Skills | 19 | Empfohlen für dein Framework und nur von dessen eigenen Autoren |
+| Rollen | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
+| Workflows | 2 | `feature`, `hotfix` |
+<!-- /readme:counts -->
+
+- **`AGENTS.md`** mit den echten Befehlen deines Projekts, seinen Konventionen, seinen Grenzen und dem Umgang mit nicht vertrauenswürdigen Inhalten. Agenten, die sie nicht von selbst lesen, werden so eingerichtet, dass sie sie laden.
+- **MCP-Server**: Context7 für Dokumentation und der offizielle Server deines Frameworks, wenn es einen öffentlichen gibt.
+- **`DESIGN.md`**, eine Vorlage für deine Designentscheidungen, in Frontend-Projekten.
+
+Es sind einfache Dateien in deinem Repository. Du kannst sie alle lesen, bearbeiten und löschen.
+
+## Befehle
+
+| Befehl | Was er tut |
+|---|---|
+| `npx koder` | Öffnet ein Menü, das den aktuellen Ordner ansieht und einen nächsten Schritt vorschlägt |
+| `npx koder new` | Erstellt ein Projekt mit dem offiziellen Generator und fügt dann das Harness hinzu |
+| `npx koder add` | Fügt das Harness zu einem bestehenden Projekt hinzu |
+| `npx koder skills` | Lässt dich die offiziellen Skills deines Frameworks auswählen |
+| `npx koder doctor` | Bewertet von 0 bis 100, wie bereit ein Projekt für Agenten ist |
+
+<details>
+<summary><strong>Die Punktzahl in der CI oder als Badge nutzen</strong></summary>
+
+```bash
+npx koder doctor --json
+npx koder doctor --min-score 80
+npx koder doctor --badge badge.svg
+```
+
+Der erste Befehl gibt den [vollständigen Bericht](../schemas.md) aus, der zweite schlägt unter 80 fehl, und der dritte speichert ein Badge für deine README. Die Punktzahl betrifft Agenten und beurteilt deinen Code nicht. Siehe [jede Regel und ihr Gewicht](../doctor.md).
+
+</details>
+
+## Agenten
+
+<!-- readme:agent-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Claude Code</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Codex</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
+<strong>OpenCode</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
+<strong>Cursor</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Gemini CLI</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
+<strong>Pi</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Hermes Agent</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Antigravity CLI</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Kiro</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Qwen Code</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
+<strong>Zed</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Mistral Vibe</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
+<strong>Kimi Code</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Trae</strong><br />
+<sub>Nur Dokumentation</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>CodeBuddy</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:agent-grid -->
+
+**Geprüft** heißt, dass wir ein erzeugtes Projekt mit dem echten Programm geöffnet haben. **Nur Dokumentation** heißt, dass wir die offizielle Dokumentation geprüft, das Programm aber nicht ausgeführt haben.
+
+<details>
+<summary><strong>Was koder für jeden Agenten schreibt</strong></summary>
+
+<!-- readme:agent-table -->
+| Agent | Id | Rollen | Workflow | Pfadregeln | MCP | Anleitung |
+|---|---|:-:|---|:-:|:-:|---|
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Geprüft](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/cursor.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Nur Dokumentation](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [Nur Dokumentation](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Geprüft](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/codebuddy.md) |
+<!-- /readme:agent-table -->
+
+Jeder andere Agent von [`npx skills`](https://github.com/vercel-labs/skills) bekommt `AGENTS.md` und die Skills.
+
+- Die Rollen von Pi brauchen dessen offizielle Erweiterung für Subagenten.
+- Hermes Agent speichert seine MCP-Server in deinem Home-Ordner, den koder nie anfasst.
+- Trae braucht einige Schalter in seinen Einstellungen. koder zeigt sie nach `koder add` an.
+
+</details>
+
+## Frameworks
+
+<!-- readme:framework-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nextjs-dark.svg" /><img src="../../assets/logos/nextjs-light.svg" height="40" alt="Next.js" /></picture></a><br /><br />
+<strong>Next.js</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nestjs-dark.svg" /><img src="../../assets/logos/nestjs-light.svg" height="40" alt="NestJS" /></picture></a><br /><br />
+<strong>NestJS</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/react-dark.svg" /><img src="../../assets/logos/react-light.svg" height="40" alt="React (Vite)" /></picture></a><br /><br />
+<strong>React (Vite)</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/angular-dark.svg" /><img src="../../assets/logos/angular-light.svg" height="40" alt="Angular" /></picture></a><br /><br />
+<strong>Angular</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nuxt-dark.svg" /><img src="../../assets/logos/nuxt-light.svg" height="40" alt="Nuxt" /></picture></a><br /><br />
+<strong>Nuxt</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/sveltekit-dark.svg" /><img src="../../assets/logos/sveltekit-light.svg" height="40" alt="SvelteKit" /></picture></a><br /><br />
+<strong>SvelteKit</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/astro-dark.svg" /><img src="../../assets/logos/astro-light.svg" height="40" alt="Astro" /></picture></a><br /><br />
+<strong>Astro</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/expo-dark.svg" /><img src="../../assets/logos/expo-light.svg" height="40" alt="Expo (React Native)" /></picture></a><br /><br />
+<strong>Expo (React Native)</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/django-dark.svg" /><img src="../../assets/logos/django-light.svg" height="40" alt="Django" /></picture></a><br /><br />
+<strong>Django</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/fastapi-dark.svg" /><img src="../../assets/logos/fastapi-light.svg" height="40" alt="FastAPI" /></picture></a><br /><br />
+<strong>FastAPI</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Go</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/laravel-dark.svg" /><img src="../../assets/logos/laravel-light.svg" height="40" alt="Laravel" /></picture></a><br /><br />
+<strong>Laravel</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/rails-dark.svg" /><img src="../../assets/logos/rails-light.svg" height="40" alt="Ruby on Rails" /></picture></a><br /><br />
+<strong>Ruby on Rails</strong><br />
+<sub>Geprüft</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Spring Boot</strong><br />
+<sub>Geprüft</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:framework-grid -->
+
+**Geprüft** heißt, dass ein Test ein Projekt mit dem offiziellen Generator erstellt und das Harness hinzufügt.
+
+<details>
+<summary><strong>Skills und MCP-Server jedes Frameworks</strong></summary>
+
+<!-- readme:framework-table -->
+| Framework | Id | `koder new` | Offizielle Skills | MCP |
+|---|---|:-:|---|---|
+| Next.js | `nextjs` | ✓ | [`vercel/next.js`](https://github.com/vercel/next.js) | `next-devtools` |
+| NestJS | `nestjs` | ✓ | [`nestjs/agent-skills`](https://github.com/nestjs/agent-skills) |  |
+| React (Vite) | `react` | ✓ |  |  |
+| Angular | `angular` | ✓ | [`angular/skills`](https://github.com/angular/skills) | `angular-cli` |
+| Nuxt | `nuxt` | ✓ |  | `nuxt` |
+| SvelteKit | `sveltekit` | ✓ | [`sveltejs/ai-tools`](https://github.com/sveltejs/ai-tools) | `svelte` |
+| Astro | `astro` | ✓ |  | `astro-docs` |
+| Expo (React Native) | `expo` | ✓ | [`expo/skills`](https://github.com/expo/skills) |  |
+| Django | `django` | ✓ |  |  |
+| FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
+| Go | `go` | ✓ |  |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Ruby on Rails | `rails` | ✓ |  |  |
+| Spring Boot | `spring-boot` | ✓ |  |  |
+<!-- /readme:framework-table -->
+
+Auch ohne unterstütztes Framework findet koder die echten Befehle von Projekten mit Node.js, Python, PHP, Ruby, Java und Go.
+
+</details>
+
+<sub>Logos sind Marken ihrer jeweiligen Inhaber und zeigen hier nur die Kompatibilität an. Siehe [die Quelle jedes Logos](../../assets/logos/SOURCES.md).</sub>
+
+## Deine Dateien bleiben deine
+
+- koder zeigt den Plan, bevor es schreibt, und ein zweiter Lauf ändert nichts.
+- In Dateien, die dir gehören, ergänzt es einen markierten Block oder die fehlenden Schlüssel. Dein Text und deine Werte bleiben, wie sie sind.
+- Wenn eine Datei schon mit anderem Inhalt existiert, fragt es nach. Ersetzte Dateien werden in `.koder/backup` gespeichert.
+
+## Vergleich
+
+[ECC](https://github.com/affaan-m/ECC) ist ein viel größeres Projekt mit einem anderen Ziel, und du kannst beide nutzen. Das stand im Dezember 2026 in seiner README:
+
+| | koder | ECC |
+|---|---|---|
+| Hauptziel | Ein Repository für die Agenten eines Teams vorbereiten | Deinen Agenten ein vollständiges Arbeitssystem geben |
+| Inhalt | Ein kleines Harness und die Skills, die jedes Framework veröffentlicht | Hunderte eigene Skills, Dutzende Agenten, Hooks, Regeln und Gedächtnis |
+| Wo es liegt | Einfache Dateien im Repository | Plugins, dein Home-Ordner oder das Projekt, je nach Agent |
+| Neue Projekte | Führt den offiziellen Generator des Frameworks aus | In seiner README nicht beschrieben |
+| `doctor` | Bewertet, wie bereit das Repository für Agenten ist | Prüft die von ECC installierten Dateien und kann sie reparieren |
+
+Wähle ECC, wenn du einen reichen Katalog, Hooks und Gedächtnis zwischen Sitzungen willst. Wähle koder, wenn du eine kleine Basis willst, die dein ganzes Team in Git teilt.
+
+## Datenschutz
+
+koder hat keine Telemetrie und stellt selbst keine Netzwerkanfragen. `new` und `add` führen nur den offiziellen Generator und `npx skills add` aus und zeigen jeden Befehl vorher an. Diese Werkzeuge haben eigene Richtlinien, und koder schaltet die Telemetrie von `npx skills` ab. `doctor` läuft auf deinem Computer und gibt nie Zugangsdaten aus.
+
+## Mitwirken
+
+Neue Agenten, Frameworks und Regeln helfen am meisten. Ein Agent oder ein Framework ist meistens eine einzige Datei. Beginne mit der [Anleitung zum Mitwirken](../../CONTRIBUTING.md) und dem [Verhaltenskodex](../../CODE_OF_CONDUCT.md). Um eine Schwachstelle zu melden, folge der [Sicherheitsrichtlinie](../../SECURITY.md).
+
+<!-- readme:star-history -->
+<!-- Uncomment in scripts/readme/blocks.ts when the repository is public.
+<p align="center">
+<a href="https://www.star-history.com/#Koder-SpA/koder&amp;Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date&amp;theme=dark" /><img src="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date" width="100%" alt="Star history of koder" /></picture></a>
+</p>
+-->
+<!-- /readme:star-history -->
+
+## Lizenz
+
+[MIT](../../LICENSE), von Koder SpA.

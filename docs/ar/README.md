@@ -1,0 +1,506 @@
+<!-- Generated from README.md and scripts/readme/translations/ar.json by "pnpm readme". Do not edit. -->
+
+<div dir="rtl">
+
+<!-- readme:banner -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="طرفية: يقيّم koder doctor تطبيق Next.js جديدًا، ثم يكتب koder add الملفات الناقصة فترتفع الدرجة." /></picture>
+</p>
+<!-- /readme:banner -->
+
+<!-- readme:languages -->
+<p align="center">
+<a href="../../README.md">English</a> |
+<strong>العربية</strong> |
+<a href="../pt-BR/README.md">Português (Brasil)</a> |
+<a href="../zh-CN/README.md">简体中文</a> |
+<a href="../zh-TW/README.md">繁體中文</a> |
+<a href="../ja-JP/README.md">日本語</a> |
+<a href="../ko-KR/README.md">한국어</a> |
+<a href="../tr/README.md">Türkçe</a> |
+<a href="../ru/README.md">Русский</a> |
+<a href="../vi-VN/README.md">Tiếng Việt</a> |
+<a href="../th/README.md">ไทย</a> |
+<a href="../de-DE/README.md">Deutsch</a> |
+<a href="../es/README.md">Español</a> |
+<a href="../uk-UA/README.md">Українська</a> |
+<a href="../pl/README.md">Polski</a> |
+<a href="../bn/README.md">বাংলা</a> |
+<a href="../it-IT/README.md">Italiano</a> |
+<a href="../fr-FR/README.md">Français</a>
+</p>
+<!-- /readme:languages -->
+
+<!-- readme:notice -->
+
+</div>
+
+> [!NOTE]
+> هذه ترجمة آلية. المرجع الأساسي هو [ملف README بالإنجليزية](../../README.md).
+
+<div dir="rtl">
+
+<!-- /readme:notice -->
+
+<h1 align="center">koder</h1>
+
+<p align="center">أداة koder هي أداة سطر أوامر تمنح المستودع الملفات التي يحتاجها وكلاء البرمجة، بصيغة كل وكيل، وتخبرك عندما تتوقف تلك الملفات عن العمل.</p>
+
+<!-- readme:badges -->
+<p align="center">
+<a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="رخصة MIT" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="الإصدار على npm" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="التنزيلات من npm" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="‏Node.js 20.12 أو أحدث" /></a>
+<a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="درجة هذا المستودع في koder doctor" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="النجوم على GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="التفرعات على GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="المساهمون على GitHub" /></a>
+</p>
+<!-- /readme:badges -->
+
+<!-- readme:pills -->
+<p align="center">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nextjs-dark.svg" /><img src="../../assets/pills/nextjs-light.svg" height="32" alt="Next.js" /></picture></a>
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nestjs-dark.svg" /><img src="../../assets/pills/nestjs-light.svg" height="32" alt="NestJS" /></picture></a>
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/react-dark.svg" /><img src="../../assets/pills/react-light.svg" height="32" alt="React (Vite)" /></picture></a>
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/angular-dark.svg" /><img src="../../assets/pills/angular-light.svg" height="32" alt="Angular" /></picture></a>
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nuxt-dark.svg" /><img src="../../assets/pills/nuxt-light.svg" height="32" alt="Nuxt" /></picture></a>
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/sveltekit-dark.svg" /><img src="../../assets/pills/sveltekit-light.svg" height="32" alt="SvelteKit" /></picture></a>
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/astro-dark.svg" /><img src="../../assets/pills/astro-light.svg" height="32" alt="Astro" /></picture></a>
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/expo-dark.svg" /><img src="../../assets/pills/expo-light.svg" height="32" alt="Expo (React Native)" /></picture></a>
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/django-dark.svg" /><img src="../../assets/pills/django-light.svg" height="32" alt="Django" /></picture></a>
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/fastapi-dark.svg" /><img src="../../assets/pills/fastapi-light.svg" height="32" alt="FastAPI" /></picture></a>
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/go-dark.svg" /><img src="../../assets/pills/go-light.svg" height="32" alt="Go" /></picture></a>
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/laravel-dark.svg" /><img src="../../assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/rails-dark.svg" /><img src="../../assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/spring-boot-dark.svg" /><img src="../../assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+</p>
+<!-- /readme:pills -->
+
+<p align="center"><a href="#install">انتقل إلى التثبيت ↓</a></p>
+
+
+</div>
+
+> [!IMPORTANT]
+> **المصادر الرسمية فقط.** ثبّت koder من حزمة npm [`koder`](https://www.npmjs.com/package/koder) أو من [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). لا أحد يراجع النسخ أو المرايا في أماكن أخرى، وقد تحتوي على برمجيات خبيثة.
+
+<div dir="rtl">
+
+
+<!-- readme:cards -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="../agents/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/docs-dark.svg" /><img src="../../assets/icons/docs-light.svg" height="32" alt="" /></picture><br /><strong>التوثيق</strong></a><br />
+<sub>دليل لكل وكيل</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/contribute-dark.svg" /><img src="../../assets/icons/contribute-light.svg" height="32" alt="" /></picture><br /><strong>ساهم</strong></a><br />
+<sub>أضف وكيلًا أو إطار عمل أو قاعدة</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>احصل على المساعدة</strong></a><br />
+<sub>الأخطاء الشائعة وكيفية حلها</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:cards -->
+
+<div dir="ltr">
+
+```text
+new -> add -> doctor
+```
+
+</div>
+
+<a id="install"></a>
+
+## ابدأ في 30 ثانية
+
+لا يوجد ما تثبّته. انتقل إلى مشروع واطلب درجته:
+
+<div dir="ltr">
+
+```bash
+npx koder doctor
+```
+
+</div>
+
+ثم راجع الخطة وأضف ما ينقص:
+
+<div dir="ltr">
+
+```bash
+npx koder add --dry-run
+npx koder add
+```
+
+</div>
+
+أو ابدأ مشروعًا جديدًا بالمولّد الرسمي لإطار العمل:
+
+<div dir="ltr">
+
+```bash
+npx koder new nextjs my-app --agent claude-code,codex
+```
+
+</div>
+
+<details>
+<summary><strong>المتطلبات</strong></summary>
+
+يحتاج koder إلى Node.js 20.12 أو أحدث على حاسوبك، **حتى لو لم يكن المشروع بلغة JavaScript**. ولا يضاف إلى المشروع نفسه أي ملفات أو اعتماديات خاصة بـ Node.js.
+
+يحتاج `koder new` أيضًا إلى أدوات إطار العمل الذي تختاره، وتطلب بعض المولّدات إصدارًا أحدث من Node.js. إذا نقصت أداة، يخبرك koder من أين تحصل عليها ثم يتوقف. وهو لا يثبّت أي لغة برمجة نيابة عنك.
+
+</details>
+
+## قبل وبعد
+
+تطبيق Next.js جديد خرج لتوه من مولّده الرسمي، والتطبيق نفسه بعد `npx koder add`:
+
+<!-- readme:scores -->
+| | الدرجة | التصنيف | الأخطاء | التحذيرات |
+|---|--:|---|--:|--:|
+| قبل | **65/100** | `Needs work` | 0 | 6 |
+| بعد | **94/100** | `Ready` | 0 | 1 |
+<!-- /readme:scores -->
+
+تعرض اللافتة تلك الجلسة، وكل نصها مخرجات حقيقية من koder. وتجد [مخرجات حقيقية أخرى](../../examples/README.md) في الأمثلة.
+
+## ما الذي تحصل عليه
+
+<!-- readme:counts -->
+| المحتوى | العدد | ما يقدمه لك |
+|---|--:|---|
+| الوكلاء | 15 | تعليمات وأدوار ومسارات عمل وخوادم MCP بصيغة كل وكيل |
+| أطر العمل | 14 | المولّد الرسمي والاصطلاحات والأوامر الحقيقية |
+| اللغات | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| قواعد `koder doctor` | 38 | كل مشكلة توضح بالضبط ما يجب تغييره |
+| المهارات الرسمية | 19 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
+| الأدوار | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
+| مسارات العمل | 2 | `feature`, `hotfix` |
+<!-- /readme:counts -->
+
+- **‏`AGENTS.md`** وفيه الأوامر الحقيقية لمشروعك واصطلاحاته وحدوده وكيفية التعامل مع المحتوى غير الموثوق. والوكلاء الذين لا يقرؤونه تلقائيًا يُضبطون لتحميله.
+- **خوادم MCP**: ‏Context7 للتوثيق، والخادم الرسمي لإطار عملك إن كان له خادم عام.
+- **‏`DESIGN.md`**، قالب لقرارات التصميم في مشاريع الواجهات الأمامية.
+
+إنها ملفات عادية في مستودعك. يمكنك قراءتها وتعديلها وحذفها كلها.
+
+## الأوامر
+
+| الأمر | ما يفعله |
+|---|---|
+| `npx koder` | يفتح قائمة تفحص المجلد الحالي وتقترح ما يمكن فعله |
+| `npx koder new` | ينشئ مشروعًا بالمولّد الرسمي ثم يضيف الـ harness |
+| `npx koder add` | يضيف الـ harness إلى مشروع موجود |
+| `npx koder skills` | يتيح لك اختيار المهارات الرسمية لإطار عملك |
+| `npx koder doctor` | يقيّم من 0 إلى 100 مدى جاهزية المشروع للوكلاء |
+
+<details>
+<summary><strong>استخدم الدرجة في CI أو في شارة</strong></summary>
+
+<div dir="ltr">
+
+```bash
+npx koder doctor --json
+npx koder doctor --min-score 80
+npx koder doctor --badge badge.svg
+```
+
+</div>
+
+يطبع الأمر الأول [التقرير الكامل](../schemas.md)، ويفشل الثاني إذا قلّت الدرجة عن 80، ويحفظ الثالث شارة لملف README لديك. تخص الدرجة الوكلاء ولا تحكم على شيفرتك. راجع [كل قاعدة ووزنها](../doctor.md).
+
+</details>
+
+## الوكلاء
+
+<!-- readme:agent-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Claude Code</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Codex</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
+<strong>OpenCode</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
+<strong>Cursor</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Gemini CLI</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
+<strong>Pi</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Hermes Agent</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Antigravity CLI</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Kiro</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Qwen Code</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
+<strong>Zed</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Mistral Vibe</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
+<strong>Kimi Code</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Trae</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>CodeBuddy</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:agent-grid -->
+
+**تم التحقق** تعني أننا فتحنا مشروعًا مولّدًا بالبرنامج الحقيقي. **التوثيق فقط** تعني أننا راجعنا التوثيق الرسمي لكننا لم نشغّل البرنامج.
+
+<details>
+<summary><strong>ما يكتبه koder لكل وكيل</strong></summary>
+
+<!-- readme:agent-table -->
+| الوكيل | Id | الأدوار | مسار العمل | قواعد المسارات | MCP | الدليل |
+|---|---|:-:|---|:-:|:-:|---|
+| Claude Code | `claude-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | <code dir="ltr">$feature</code> |  | ✓ | [تم التحقق](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/cursor.md) |
+| Gemini CLI | `gemini-cli` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | <code dir="ltr">/feature</code> |  |  | [التوثيق فقط](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/qwen-code.md) |
+| Zed | `zed` |  | <code dir="ltr">/feature</code> |  | ✓ | [التوثيق فقط](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | <code dir="ltr">/skill:feature</code> |  | ✓ | [تم التحقق](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/codebuddy.md) |
+<!-- /readme:agent-table -->
+
+أي وكيل آخر في [`npx skills`](https://github.com/vercel-labs/skills) يحصل على `AGENTS.md` والمهارات.
+
+- تحتاج أدوار Pi إلى إضافته الرسمية للوكلاء الفرعيين.
+- يحفظ Hermes Agent خوادم MCP في مجلدك الشخصي، ولا يلمسه koder أبدًا.
+- يحتاج Trae إلى تفعيل بعض الخيارات في إعداداته. ويعرضها koder بعد `koder add`.
+
+</details>
+
+## أطر العمل
+
+<!-- readme:framework-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nextjs-dark.svg" /><img src="../../assets/logos/nextjs-light.svg" height="40" alt="Next.js" /></picture></a><br /><br />
+<strong>Next.js</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nestjs-dark.svg" /><img src="../../assets/logos/nestjs-light.svg" height="40" alt="NestJS" /></picture></a><br /><br />
+<strong>NestJS</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/react-dark.svg" /><img src="../../assets/logos/react-light.svg" height="40" alt="React (Vite)" /></picture></a><br /><br />
+<strong>React (Vite)</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/angular-dark.svg" /><img src="../../assets/logos/angular-light.svg" height="40" alt="Angular" /></picture></a><br /><br />
+<strong>Angular</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nuxt-dark.svg" /><img src="../../assets/logos/nuxt-light.svg" height="40" alt="Nuxt" /></picture></a><br /><br />
+<strong>Nuxt</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/sveltekit-dark.svg" /><img src="../../assets/logos/sveltekit-light.svg" height="40" alt="SvelteKit" /></picture></a><br /><br />
+<strong>SvelteKit</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/astro-dark.svg" /><img src="../../assets/logos/astro-light.svg" height="40" alt="Astro" /></picture></a><br /><br />
+<strong>Astro</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/expo-dark.svg" /><img src="../../assets/logos/expo-light.svg" height="40" alt="Expo (React Native)" /></picture></a><br /><br />
+<strong>Expo (React Native)</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/django-dark.svg" /><img src="../../assets/logos/django-light.svg" height="40" alt="Django" /></picture></a><br /><br />
+<strong>Django</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/fastapi-dark.svg" /><img src="../../assets/logos/fastapi-light.svg" height="40" alt="FastAPI" /></picture></a><br /><br />
+<strong>FastAPI</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Go</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/laravel-dark.svg" /><img src="../../assets/logos/laravel-light.svg" height="40" alt="Laravel" /></picture></a><br /><br />
+<strong>Laravel</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/rails-dark.svg" /><img src="../../assets/logos/rails-light.svg" height="40" alt="Ruby on Rails" /></picture></a><br /><br />
+<strong>Ruby on Rails</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Spring Boot</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:framework-grid -->
+
+**تم التحقق** تعني أن اختبارًا ينشئ مشروعًا بالمولّد الرسمي ويضيف إليه الـ harness.
+
+<details>
+<summary><strong>مهارات كل إطار عمل وخوادم MCP الخاصة به</strong></summary>
+
+<!-- readme:framework-table -->
+| إطار العمل | Id | `koder new` | المهارات الرسمية | MCP |
+|---|---|:-:|---|---|
+| Next.js | `nextjs` | ✓ | [`vercel/next.js`](https://github.com/vercel/next.js) | `next-devtools` |
+| NestJS | `nestjs` | ✓ | [`nestjs/agent-skills`](https://github.com/nestjs/agent-skills) |  |
+| React (Vite) | `react` | ✓ |  |  |
+| Angular | `angular` | ✓ | [`angular/skills`](https://github.com/angular/skills) | `angular-cli` |
+| Nuxt | `nuxt` | ✓ |  | `nuxt` |
+| SvelteKit | `sveltekit` | ✓ | [`sveltejs/ai-tools`](https://github.com/sveltejs/ai-tools) | `svelte` |
+| Astro | `astro` | ✓ |  | `astro-docs` |
+| Expo (React Native) | `expo` | ✓ | [`expo/skills`](https://github.com/expo/skills) |  |
+| Django | `django` | ✓ |  |  |
+| FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
+| Go | `go` | ✓ |  |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Ruby on Rails | `rails` | ✓ |  |  |
+| Spring Boot | `spring-boot` | ✓ |  |  |
+<!-- /readme:framework-table -->
+
+حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وGo.
+
+</details>
+
+<sub>الشعارات علامات تجارية لأصحابها، وتُستخدم فقط للدلالة على التوافق. راجع [مصدر كل شعار](../../assets/logos/SOURCES.md).</sub>
+
+## ملفاتك تبقى ملكك
+
+- يعرض koder الخطة قبل الكتابة، ولا يغيّر التشغيل الثاني شيئًا.
+- في الملفات التي تملكها، يضيف كتلة مميزة أو المفاتيح الناقصة. ويبقى نصك وقيمك كما هي.
+- إذا كان الملف موجودًا بمحتوى آخر، فإنه يسألك. وتُحفظ الملفات المستبدلة في <code dir="ltr">.koder/backup</code>.
+
+## المقارنة
+
+‏[ECC](https://github.com/affaan-m/ECC) مشروع أكبر بكثير وله هدف مختلف، ويمكنك استخدام الاثنين معًا. هذا ما ورد في ملف README الخاص به في ديسمبر 2026:
+
+| | koder | ECC |
+|---|---|---|
+| الهدف الرئيسي | تجهيز مستودع واحد لوكلاء الفريق | منح وكلائك نظام عمل متكاملًا |
+| المحتوى | ‏harness صغير، إضافة إلى المهارات التي ينشرها كل إطار عمل | مئات المهارات الخاصة به وعشرات الوكلاء وخطافات وقواعد وذاكرة |
+| مكان وجوده | ملفات عادية في المستودع | إضافات أو مجلدك الشخصي أو المشروع، حسب الوكيل |
+| المشاريع الجديدة | يشغّل المولّد الرسمي لإطار العمل | غير مذكور في ملف README الخاص به |
+| `doctor` | يقيّم مدى جاهزية المستودع للوكلاء | يفحص الملفات التي ثبّتها ECC ويمكنه إصلاحها |
+
+اختر ECC إذا أردت فهرسًا غنيًا وخطافات وذاكرة بين الجلسات. واختر koder إذا أردت أساسًا صغيرًا يتشاركه فريقك كله في Git.
+
+## الخصوصية
+
+لا يجمع koder بيانات عن الاستخدام ولا يرسل طلبات شبكة من تلقاء نفسه. يشغّل `new` و`add` المولّد الرسمي و`npx skills add` فقط، ويعرضان كل أمر أولًا. لهذه الأدوات سياساتها الخاصة، ويعطّل koder جمع البيانات في `npx skills`. يعمل `doctor` على حاسوبك ولا يطبع بيانات الاعتماد أبدًا.
+
+## المساهمة
+
+أفضل طريقة للمساعدة هي إضافة وكلاء وأطر عمل وقواعد جديدة. وعادة ما يكون الوكيل أو إطار العمل ملفًا واحدًا. ابدأ بقراءة [دليل المساهمة](../../CONTRIBUTING.md) و[مدونة السلوك](../../CODE_OF_CONDUCT.md). للإبلاغ عن ثغرة، اتبع [سياسة الأمان](../../SECURITY.md).
+
+<!-- readme:star-history -->
+<!-- Uncomment in scripts/readme/blocks.ts when the repository is public.
+<p align="center">
+<a href="https://www.star-history.com/#Koder-SpA/koder&amp;Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date&amp;theme=dark" /><img src="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date" width="100%" alt="Star history of koder" /></picture></a>
+</p>
+-->
+<!-- /readme:star-history -->
+
+## الرخصة
+
+‏[MIT](../../LICENSE)، من Koder SpA.
+
+</div>

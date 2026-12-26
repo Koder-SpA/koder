@@ -31,7 +31,7 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
 
 ## Each release
 
-1. Change `version` in `package.json` in a pull request, and merge it.
+1. Change `version` in `package.json` in a pull request, and merge it. If the output of `koder add` or `koder doctor` changed, run `pnpm hero` and `pnpm readme` too.
 2. Create the tag on that commit of `main`:
 
    ```bash

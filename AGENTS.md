@@ -24,6 +24,7 @@ Rules that are easy to break:
 - Check the format of an agent in its official documentation, and in its real CLI when possible, before changing its adapter.
 - `docs/doctor.md` is generated from `src/doctor/rules.ts`. Run `pnpm test -u` after changing a rule.
 - `docs/agents/`, `examples/` and `assets/badges/` are generated too. Run `pnpm generate` after changing an adapter, the harness, a message or the version.
+- In `README.md`, edit only the text outside the `readme:` marks. Its tables, images and `docs/<language>/README.md` come from `pnpm readme`. When you change a sentence, change its entry in every file of `scripts/readme/translations/`.
 - `schemas/` describes `.koder/harness.json` and `koder doctor --json`. Change the schema together with the format.
 
 <!-- koder:begin -->

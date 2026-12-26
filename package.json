@@ -48,7 +48,10 @@
     "examples:check": "tsx scripts/examples.ts --check",
     "badge": "tsx scripts/badge.ts",
     "badge:check": "tsx scripts/badge.ts --check",
-    "generate": "pnpm docs:agents && pnpm examples && pnpm badge",
+    "readme": "tsx scripts/readme.ts",
+    "readme:check": "tsx scripts/readme.ts --check",
+    "hero": "tsx scripts/hero.ts",
+    "generate": "pnpm docs:agents && pnpm examples && pnpm badge && pnpm readme",
     "secrets": "scripts/gitleaks.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "prepublishOnly": "pnpm check"
