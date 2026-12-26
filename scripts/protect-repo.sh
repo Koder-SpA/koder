@@ -148,8 +148,8 @@ everything() {
   local expected policies current policy
 
   echo "Repository"
-  expected='{"allow_merge_commit":true,"allow_squash_merge":false,"allow_rebase_merge":false,"delete_branch_on_merge":true,"has_wiki":false,"has_discussions":false}'
-  setting "merge commits only, delete merged branches, no wiki, no discussions" "$expected" \
+  expected='{"allow_merge_commit":true,"allow_squash_merge":false,"allow_rebase_merge":false,"delete_branch_on_merge":true,"has_wiki":false,"has_discussions":true}'
+  setting "merge commits only, delete merged branches, no wiki, Discussions on" "$expected" \
     "$api" "with_entries(select(.key as \$key | $expected | has(\$key)))" PATCH "$api" "$expected"
   # A public repository always allows forks, so there is nothing to write.
   same "forks allowed" true "$(read_api "$api" | pick .allow_forking)" || true

@@ -51,6 +51,7 @@
 <a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Estrellas en GitHub" /></a>
 <a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Forks en GitHub" /></a>
 <a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Colaboradores en GitHub" /></a>
+<a href="https://www.koderspa.com"><img src="https://img.shields.io/badge/website-koderspa.com-52525b?style=flat&amp;labelColor=3f3f46" alt="Sitio web de Koder SpA" /></a>
 </p>
 <!-- /readme:badges -->
 
@@ -91,8 +92,9 @@
 <sub>Añade un agente, un framework o una regla</sub>
 </td>
 <td align="center" width="33%">
-<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>Obtener ayuda</strong></a><br />
-<sub>Errores comunes y cómo resolverlos</sub>
+<a href="https://github.com/Koder-SpA/koder/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>Comunidad</strong></a><br />
+<sub>Preguntas e ideas</sub><br />
+<a href="../../TROUBLESHOOTING.md"><sub>Errores comunes y cómo resolverlos</sub></a>
 </td>
 </tr>
 </table>

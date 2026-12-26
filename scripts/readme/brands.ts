@@ -104,7 +104,7 @@ export const BRANDS: Record<string, Brand> = {
   'claude-code': {
     url: 'https://code.claude.com',
     guide: 'https://www.anthropic.com/legal/trademark-guidelines',
-    notes: 'Every use of the trademarks needs approval beforehand.',
+    notes: 'Every use of the trademarks needs approval beforehand. Our request is in progress, so we use the name until Anthropic approves the logo.',
   },
   codex: {
     url: 'https://developers.openai.com/codex',

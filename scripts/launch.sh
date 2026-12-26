@@ -125,7 +125,7 @@ if [[ "$private" == true ]]; then
 fi
 
 echo
-echo "3. Protect it, and create the environment npm with its reviewer"
+echo "3. Protect it, turn on Discussions, and create the environment npm with its reviewer"
 if [[ "$dry_run" == true ]]; then
   echo "+ scripts/protect-repo.sh --repo $repo"
   bash scripts/protect-repo.sh --dry-run --repo "$repo"

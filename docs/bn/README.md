@@ -51,6 +51,7 @@
 <a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub-এ স্টার" /></a>
 <a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub-এ ফর্ক" /></a>
 <a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub-এ অবদানকারী" /></a>
+<a href="https://www.koderspa.com"><img src="https://img.shields.io/badge/website-koderspa.com-52525b?style=flat&amp;labelColor=3f3f46" alt="Koder SpA-এর ওয়েবসাইট" /></a>
 </p>
 <!-- /readme:badges -->
 
@@ -91,8 +92,9 @@
 <sub>একটি এজেন্ট, ফ্রেমওয়ার্ক বা নিয়ম যোগ করুন</sub>
 </td>
 <td align="center" width="33%">
-<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>সাহায্য নিন</strong></a><br />
-<sub>সাধারণ ত্রুটি ও সমাধান</sub>
+<a href="https://github.com/Koder-SpA/koder/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>কমিউনিটি</strong></a><br />
+<sub>প্রশ্ন ও ধারণা</sub><br />
+<a href="../../TROUBLESHOOTING.md"><sub>সাধারণ ত্রুটি ও সমাধান</sub></a>
 </td>
 </tr>
 </table>

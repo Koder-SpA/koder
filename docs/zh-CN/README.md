@@ -51,6 +51,7 @@
 <a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub 星标" /></a>
 <a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub 复刻" /></a>
 <a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub 贡献者" /></a>
+<a href="https://www.koderspa.com"><img src="https://img.shields.io/badge/website-koderspa.com-52525b?style=flat&amp;labelColor=3f3f46" alt="Koder SpA 网站" /></a>
 </p>
 <!-- /readme:badges -->
 
@@ -91,8 +92,9 @@
 <sub>添加智能体、框架或规则</sub>
 </td>
 <td align="center" width="33%">
-<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>获取帮助</strong></a><br />
-<sub>常见错误及解决方法</sub>
+<a href="https://github.com/Koder-SpA/koder/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>社区</strong></a><br />
+<sub>提问与想法</sub><br />
+<a href="../../TROUBLESHOOTING.md"><sub>常见错误及解决方法</sub></a>
 </td>
 </tr>
 </table>

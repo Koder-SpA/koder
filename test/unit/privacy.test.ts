@@ -23,6 +23,13 @@ const PRIVATE_WORDS = new Set([
 const OWNER_WORD = '3c707db52965'
 const OWNER_FILES = new Set(['.github/CODEOWNERS', '.github/dco-exempt-authors.txt'])
 
+/**
+ * The only exception: the public website of the company, which the README links. The name of the
+ * company stays forbidden anywhere else, and so do its email addresses and its other subdomains.
+ */
+const PUBLIC_DOMAIN = 'koderspa.com'
+const PUBLIC_SITE = new RegExp(`(?<![\\w@.])(?:www\\.)?${PUBLIC_DOMAIN.replace('.', '\\.')}(?!\\w|\\.\\w)`, 'g')
+
 const PATTERNS: [string, RegExp][] = [
   ['personal path', /(?:\/Users\/|\/home\/|C:\\Users\\)(?!me\b|you\b|user\b|alice\b)[A-Za-z0-9._-]+/],
   ['email address', /[\w.+-]+@(?!example\.)[\w-]+\.(?:com|cl|org|net|io|dev)\b/],
@@ -32,7 +39,7 @@ const PATTERNS: [string, RegExp][] = [
 const wordHash = (word: string): string => createHash('sha256').update(word).digest('hex').slice(0, 12)
 
 export function privateWords(text: string): string[] {
-  const plain = text.normalize('NFD').replace(/\p{M}/gu, '')
+  const plain = text.replace(PUBLIC_SITE, '').normalize('NFD').replace(/\p{M}/gu, '')
   // Split camelCase and punctuation, and also try each identifier as a whole.
   const words = plain.split(/[^A-Za-z0-9]+/).flatMap((word) => [word, ...word.split(/(?<=[a-z0-9])(?=[A-Z])/)])
   return [...new Set(words.map((word) => word.toLowerCase()))].filter((word) => word && PRIVATE_WORDS.has(wordHash(word)))
@@ -54,6 +61,13 @@ describe('nothing private is published', () => {
     const found = privateWords(`${file}\n${text}`).filter((word) => !(OWNER_FILES.has(file) && wordHash(word) === OWNER_WORD))
     expect(found).toEqual([])
     for (const [label, pattern] of PATTERNS) expect(pattern.exec(text)?.[0], label).toBeUndefined()
+  })
+
+  it('allows the website of the company, and nothing else of it', () => {
+    const [name] = PUBLIC_DOMAIN.split('.')
+    for (const text of [`https://www.${PUBLIC_DOMAIN}`, `(${PUBLIC_DOMAIN}).`, `website-${PUBLIC_DOMAIN}-52525b`]) expect(privateWords(text), text).toEqual([])
+    for (const text of [name!, `hello@${PUBLIC_DOMAIN}`, `internal.${PUBLIC_DOMAIN}`, `${PUBLIC_DOMAIN}.example`]) expect(privateWords(text), text).toEqual([name])
+    expect(PATTERNS.some(([, pattern]) => pattern.test(`hello@${PUBLIC_DOMAIN}`))).toBe(true)
   })
 
   it('has no ticket keys in the harness', () => {
