@@ -9,6 +9,18 @@ export type NewOptions = { name: string; cwd: string; packageManager: PackageMan
 /** `version` runs before the generator, because some systems ship a stub that only asks to install the real program. */
 export type Requirement = { name: string; version: string[]; matches: RegExp; install: string }
 
+/** One repository with official skills. Only from the organization of the framework, the language or the tool. */
+export type SkillSource = {
+  /** `owner/repository` in GitHub. */
+  source: string
+  /** The ones that koder recommends. */
+  names: string[]
+  /** Names of its skills. In a source with `needs`, it also decides which ones can be chosen, so it must not match skills of another source. */
+  pattern: RegExp
+  /** npm packages. The source counts only when `package.json` declares one of them. */
+  needs?: string[]
+}
+
 /** Everything koder knows about one framework. Add a framework by adding one of these. */
 export type Preset = {
   id: string
@@ -25,8 +37,8 @@ export type Preset = {
   /** Files in `harness/rules`, without extension. */
   rules: string[]
   mcp: McpServer[]
-  /** Official skills, installed with `npx skills add`. Only from the organization of the framework or language, or null. */
-  skills: { source: string; names: string[]; pattern: RegExp } | null
+  /** Official skills, installed with `npx skills add`. Empty when there are none. The first source without `needs` is the one of the framework. */
+  skills: SkillSource[]
   /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
   typecheck?: string
   /** What that command needs in the project. Without it, koder adds no script and doctor shows `fix`. */

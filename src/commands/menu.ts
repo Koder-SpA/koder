@@ -4,17 +4,19 @@ import { adapters, detectAgents, findAdapter } from '../agents/index.js'
 import { diagnose } from '../doctor/index.js'
 import { detectEcosystem } from '../ecosystems/index.js'
 import { hasHarness, MANIFEST_PATH, manifestPreset, readManifest } from '../harness/manifest.js'
+import { activeSources } from '../harness/skills.js'
 import { Cancelled, KoderError } from '../lib/errors.js'
 import { koderVersion } from '../lib/package-info.js'
 import { readProject } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { print } from '../lib/ui.js'
-import { presets } from '../presets/index.js'
+import { presets, type Preset } from '../presets/index.js'
+import { NODE_SKILLS } from '../presets/skill-sources.js'
 import { add } from './add.js'
 import { answer, interactive } from './ask.js'
 import { doctor } from './doctor.js'
 import { create } from './new.js'
-import { chooseSkills } from './skills.js'
+import { chooseSkills, condition } from './skills.js'
 
 export type MenuAction = 'new' | 'add' | 'doctor' | 'skills' | 'supported' | 'help' | 'exit'
 
@@ -62,7 +64,7 @@ export function readSituation(path: string): Situation | null {
     if (!(error instanceof KoderError)) throw error
   }
   const agents = detectAgents(project).map((id) => findAdapter(id)!.name)
-  return { name: project.name, framework: preset.name, officialSkills: preset.skills !== null, agents, harness, score, label }
+  return { name: project.name, framework: preset.name, officialSkills: activeSources(project, preset).length > 0, agents, harness, score, label }
 }
 
 export function buildMenu(situation: Situation | null): Menu {
@@ -106,14 +108,22 @@ export async function runMenu(menu: Menu, io: MenuIO): Promise<void> {
   }
 }
 
+/** The tools that every JavaScript project can have are listed once, below. */
+function skillsOf({ skills }: Preset): string {
+  const sources = skills.filter((item) => !NODE_SKILLS.includes(item)).map((item) => `${item.source}${item.needs ? ` ${condition(item)}` : ''}`)
+  return sources.length > 0 ? `skills from ${sources.join(', ')}` : ''
+}
+
 function printSupported(): void {
   print('\nAgents')
   for (const { id, name } of adapters) print(`  ${name.padEnd(20)} ${id}`)
   print('  Any other agent of "npx skills" gets AGENTS.md and skills.\n\nFrameworks')
   for (const preset of presets) {
-    if (preset.id !== 'generic') print(`  ${preset.name.padEnd(20)} ${preset.id.padEnd(12)} ${preset.skills ? `skills from ${preset.skills.source}` : ''}`.trimEnd())
+    if (preset.id !== 'generic') print(`  ${preset.name.padEnd(20)} ${preset.id.padEnd(12)} ${skillsOf(preset)}`.trimEnd())
   }
-  print('  Any other project gets a general harness.\n')
+  print('  Any other project gets a general harness.\n\nSkills for the tools of a project')
+  for (const item of NODE_SKILLS) print(`  ${item.source.padEnd(33)} ${condition(item)}`)
+  print()
 }
 
 /** The menu needs a person. Pipes, CI and --yes get the help instead. */

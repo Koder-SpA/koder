@@ -82,6 +82,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**تم التحقق** تعني أن اختبارًا ينشئ مشروعًا بالمولّد الرسمي ويضيف إليه الـ harness.",
   "Skills and MCP servers of each framework": "مهارات كل إطار عمل وخوادم MCP الخاصة به",
   "Framework": "إطار العمل",
+  "koder also installs official skills about the tools that a JavaScript project declares: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) with TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) with Playwright, and [`nuxt/ui`](https://github.com/nuxt/ui) with Nuxt UI.": "‏يثبّت koder أيضًا مهارات رسمية للأدوات التي يصرّح بها مشروع JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) مع TypeScript، و[`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) مع Playwright، و[`nuxt/ui`](https://github.com/nuxt/ui) مع Nuxt UI.",
   "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "الشعارات علامات تجارية لأصحابها، وتُستخدم فقط للدلالة على التوافق. راجع [مصدر كل شعار](assets/logos/SOURCES.md).",
   "Your files stay yours": "ملفاتك تبقى ملكك",

@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path'
 import { koder, runScript, type Generated } from './generated.js'
 
 /**
- * The project that the examples start from. React has no official skills, so
- * `koder add` needs no network here and the result is always the same.
+ * The project that the examples start from. `koder add` runs without the skills,
+ * so it needs no network here and the result is always the same.
  */
 const PROJECT = {
   'package.json': `${JSON.stringify(
@@ -34,7 +34,7 @@ export function examples(): Generated {
     const files = {
       'examples/doctor-before.txt': koder(['doctor'], root),
       'examples/doctor-before.json': koder(['doctor', '--json'], root),
-      'examples/add.txt': koder(['add', '--agent', 'claude-code,codex', '--yes'], root),
+      'examples/add.txt': koder(['add', '--agent', 'claude-code,codex', '--yes', '--no-skills'], root),
       'examples/doctor-after.txt': koder(['doctor'], root),
       'examples/doctor-after.json': koder(['doctor', '--json'], root),
     }

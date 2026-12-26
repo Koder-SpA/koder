@@ -171,7 +171,7 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 | เฟรมเวิร์ก | 22 | ตัวสร้างทางการ แบบแผน และคำสั่งจริง |
 | ภาษา | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | กฎของ `koder doctor` | 41 | ทุกปัญหาบอกอย่างชัดเจนว่าต้องเปลี่ยนอะไร |
-| สกิลทางการ | 47 | แนะนำสำหรับเฟรมเวิร์กของคุณ และมาจากผู้สร้างเฟรมเวิร์กเท่านั้น |
+| สกิลทางการ | 50 | แนะนำสำหรับเฟรมเวิร์กของคุณ และมาจากผู้สร้างเฟรมเวิร์กเท่านั้น |
 | บทบาท | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | เวิร์กโฟลว์ | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder ยังติดตั้งสกิลทางการของเครื่องมือที่โปรเจกต์ JavaScript ประกาศไว้ด้วย: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) เมื่อใช้ TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) เมื่อใช้ Playwright และ [`nuxt/ui`](https://github.com/nuxt/ui) เมื่อใช้ Nuxt UI
 
 แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้
 

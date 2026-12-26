@@ -171,7 +171,7 @@ Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và
 | Framework | 22 | Trình tạo chính thức, quy ước và các lệnh thật |
 | Ngôn ngữ | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Quy tắc của `koder doctor` | 41 | Mỗi vấn đề nói chính xác cần thay đổi gì |
-| Kỹ năng chính thức | 47 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
+| Kỹ năng chính thức | 50 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
 | Vai trò | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Quy trình | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder cũng cài các kỹ năng chính thức về những công cụ mà dự án JavaScript khai báo: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) với TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) với Playwright và [`nuxt/ui`](https://github.com/nuxt/ui) với Nuxt UI.
 
 Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.
 

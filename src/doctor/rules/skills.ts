@@ -1,5 +1,6 @@
 import { existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { activeSources, frameworkSource } from '../../harness/skills.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { isInside } from '../../lib/paths.js'
 import { presets } from '../../presets/index.js'
@@ -64,10 +65,13 @@ export function checkSkills({ project, preset, chosenSkills }: DoctorContext): F
 
   const knowledge = skills.filter((skill) => !WORKFLOW_SKILLS.includes(skill.name))
   const isChosen = ({ name }: Skill): boolean => chosenSkills?.includes(name) ?? false
-  // Without official skills there is nothing to install, so a missing skill is not a problem. Neither is choosing none.
-  if (preset.skills && chosenSkills?.length !== 0) {
-    const { source, pattern } = preset.skills
-    const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.`
+  const framework = frameworkSource(preset)
+  // A missing skill is a problem only when the framework has official ones and the team did not choose none.
+  if (framework && chosenSkills?.length !== 0) {
+    const { source, pattern } = framework
+    const others = activeSources(project, preset).filter((item) => item !== framework).map((item) => item.source)
+    const more = others.length > 0 ? ` This project can also use the ones of ${others.join(' and ')}. "koder add" installs what koder recommends from all of them.` : ''
+    const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.${more}`
     if (knowledge.length === 0) {
       findings.push(finding('skills/none', null, 'No skills are installed.', install))
     } else if (!knowledge.some((skill) => pattern.test(skill.name) || isChosen(skill))) {
@@ -75,10 +79,11 @@ export function checkSkills({ project, preset, chosenSkills }: DoctorContext): F
     }
   }
 
-  const others = presets.filter((other) => other.skills && other.id !== preset.id && !other.detect(project))
-  for (const skill of preset.skills ? knowledge.filter((item) => !isChosen(item)) : []) {
-    const owner = others.find((other) => other.skills!.pattern.test(skill.name))
-    if (owner && !preset.skills!.pattern.test(skill.name)) {
+  const others = presets.filter((other) => other.id !== preset.id && !other.detect(project))
+  const isKnown = ({ name }: Skill): boolean => (chosenSkills?.includes(name) ?? false) || preset.skills.some(({ pattern }) => pattern.test(name))
+  for (const skill of framework ? knowledge.filter((item) => !isKnown(item)) : []) {
+    const owner = others.find((other) => frameworkSource(other)?.pattern.test(skill.name))
+    if (owner) {
       findings.push(finding('skills/unrelated', skill.path, `This skill is for ${owner.name}, but the project uses ${preset.name}.`, `Remove it with "npx skills remove ${skill.name}".`))
     }
   }

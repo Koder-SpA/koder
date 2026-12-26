@@ -171,7 +171,7 @@ koder потребує Node.js 22.20 або новішого на вашому �
 | Фреймворки | 22 | Офіційний генератор, домовленості та справжні команди |
 | Мови | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Правила `koder doctor` | 41 | Кожна проблема точно вказує, що змінити |
-| Офіційні навички | 47 | Рекомендовані для вашого фреймворку і лише від його авторів |
+| Офіційні навички | 50 | Рекомендовані для вашого фреймворку і лише від його авторів |
 | Ролі | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Робочі процеси | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder також встановлює офіційні навички для інструментів, які оголошує проєкт JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) з TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) з Playwright і [`nuxt/ui`](https://github.com/nuxt/ui) з Nuxt UI.
 
 Навіть без підтримуваного фреймворку koder знаходить справжні команди проєктів на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET та Go.
 

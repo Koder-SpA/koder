@@ -171,7 +171,7 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 | 框架 | 22 | 官方生成器、约定和真实命令 |
 | 语言 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` 的规则 | 41 | 每个问题都会准确说明要改什么 |
-| 官方技能 | 47 | 为你的框架推荐，且只来自框架作者本人 |
+| 官方技能 | 50 | 为你的框架推荐，且只来自框架作者本人 |
 | 角色 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | 工作流 | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder 还会为 JavaScript 项目声明的工具安装官方技能：使用 TypeScript 时安装 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)，使用 Playwright 时安装 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)，使用 Nuxt UI 时安装 [`nuxt/ui`](https://github.com/nuxt/ui)。
 
 即使没有受支持的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 项目的真实命令。
 

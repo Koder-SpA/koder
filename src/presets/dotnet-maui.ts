@@ -16,20 +16,22 @@ export const dotnetMaui: Preset = {
   rules: ['testing', 'dotnet-maui'],
   // The public documentation server of Microsoft. It needs no account.
   mcp: [{ name: 'microsoft-learn', url: 'https://learn.microsoft.com/api/mcp' }],
-  skills: {
-    source: 'dotnet/skills',
-    names: [
-      'dotnet-maui-doctor',
-      'maui-app-lifecycle',
-      'maui-collectionview',
-      'maui-data-binding',
-      'maui-dependency-injection',
-      'maui-safe-area',
-      'maui-shell-navigation',
-      'maui-theming',
-    ],
-    pattern: /^(dotnet|maui)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'dotnet/skills',
+      names: [
+        'dotnet-maui-doctor',
+        'maui-app-lifecycle',
+        'maui-collectionview',
+        'maui-data-binding',
+        'maui-dependency-injection',
+        'maui-safe-area',
+        'maui-shell-navigation',
+        'maui-theming',
+      ],
+      pattern: /^(dotnet|maui)(-|$)/,
+    },
+  ],
   requires: [
     { name: '.NET SDK', version: ['dotnet', '--version'], matches: /^\d+\.\d+\.\d+/m, install: 'https://dotnet.microsoft.com/download' },
     // `maui` in macOS and Windows, and `maui-android` in Linux.

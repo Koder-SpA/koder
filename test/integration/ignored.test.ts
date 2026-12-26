@@ -55,12 +55,15 @@ describe('a .gitignore that hides the harness', () => {
   })
 })
 
-/** Organizations of the frameworks. A new entry must be the publisher of the framework itself. */
+/** Organizations of the frameworks and tools. A new entry must be the publisher of the framework or tool itself. */
 const OFFICIAL: Record<string, string> = { nextjs: 'vercel', nestjs: 'nestjs', angular: 'angular', sveltekit: 'sveltejs', expo: 'expo', fastapi: 'fastapi', laravel: 'laravel', flutter: 'flutter', 'android-kotlin': 'android', 'kotlin-multiplatform': 'Kotlin', 'dotnet-maui': 'dotnet' }
+const TOOLS: Record<string, string> = { 'microsoft/typescript-skills': 'typescript', 'microsoft/playwright-cli': '@playwright/test,playwright', 'nuxt/ui': '@nuxt/ui' }
 
-it('installs skills only from the organization of each framework', () => {
-  const publishers = presets.flatMap(({ id, skills }) => (skills ? [[id, skills.source.split('/')[0]]] : []))
+it('installs skills only from the organization of each framework or tool', () => {
+  const publishers = presets.flatMap(({ id, skills }) => skills.flatMap(({ source, needs }) => (needs ? [] : [[id, source.split('/')[0]]])))
   expect(Object.fromEntries(publishers)).toEqual(OFFICIAL)
+  const tools = presets.flatMap(({ skills }) => skills.flatMap(({ source, needs }) => (needs ? [[source, needs.join()]] : [])))
+  expect(Object.fromEntries(tools)).toEqual(TOOLS)
 })
 
 describe('skills/none', () => {

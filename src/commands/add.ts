@@ -5,14 +5,14 @@ import { applyPlan, type Resolution } from '../harness/apply.js'
 import { explainIgnored, ignoredHarness } from '../harness/ignored.js'
 import { manifestPreset, readManifest } from '../harness/manifest.js'
 import { buildPlan, type Action, type Change } from '../harness/plan.js'
-import { chosenSkills } from '../harness/skills.js'
+import { activeSources, chosenSkills, planSkills } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
-import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, planSkills, printSkillsPlan, printUnselected } from './skills.js'
+import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected } from './skills.js'
 
 export type AddOptions = {
   path: string
@@ -105,34 +105,35 @@ export async function add(options: AddOptions): Promise<void> {
 
   const packageManager = options.packageManager ?? manifest?.packageManager
   const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
+  const sources = activeSources(project, preset)
   const before = chosenSkills(preset, manifest)
-  const picked = options.chosenSkills ?? (options.pickSkills ? await pickSkills(project, preset, before, options.capture) : undefined)
+  const picked = options.chosenSkills ?? (options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
   const chosen = picked ?? before
-  const skills = options.skills ? planSkills(project, preset, agents, manifest, chosen) : null
+  const skills = options.skills ? planSkills(project, sources, preset.skills, agents, manifest, chosen) : []
   printPlan(plan)
   for (const item of ignoredHarness(project, plan)) {
     const { message, fix } = explainIgnored(item)
     print(paint('yellow', `\nWarning: ${printable(`${message} ${fix}`)} koder does not change it.`))
   }
-  if (skills) printSkillsPlan(skills)
+  printSkillsPlan(skills)
   print()
 
   if (options.dryRun) return print('Dry run: nothing was changed.')
 
-  const pending = plan.some((change) => !['unchanged', 'customized'].includes(change.action)) || Boolean(skills?.command) || String(chosen) !== String(before)
+  const pending = plan.some((change) => !['unchanged', 'customized'].includes(change.action)) || skills.some(({ command }) => command) || String(chosen) !== String(before)
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
   const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}) }, resolutions)
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
-  if (skills) await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')
+  await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')
 
   print(pending ? paint('green', `Done. ${result.written.length} files written.`) : 'Everything is up to date.')
   const notes = agents.flatMap((id) => {
     const adapter = findAdapter(id)
     return adapter ? (adapter.notes ?? []) : [`${id} gets AGENTS.md and skills. koder has no adapter for its subagents, commands or MCP yet.`]
   })
-  if (skills) printUnselected(project, manifest, agents, picked)
+  if (options.skills) printUnselected(project, manifest, agents, picked)
   if (pending) for (const note of notes) print(paint('dim', `Note: ${note}`))
 }

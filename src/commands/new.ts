@@ -2,7 +2,7 @@ import { confirm, intro, select, text } from '@clack/prompts'
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findEcosystem, manifestOf } from '../ecosystems/index.js'
-import { skillsCommand } from '../harness/skills.js'
+import { planSkills } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { formatCommand, INTERRUPTED, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
 import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
@@ -10,7 +10,7 @@ import { paint, print } from '../lib/ui.js'
 import { presets, type Preset } from '../presets/index.js'
 import { add } from './add.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
-import { PICK_NEEDS_TERMINAL, pickSkills } from './skills.js'
+import { condition, PICK_NEEDS_TERMINAL, pickSkills } from './skills.js'
 
 export type NewCommandOptions = {
   framework?: string
@@ -99,15 +99,17 @@ export async function create(options: NewCommandOptions): Promise<void> {
   const cwd = resolve(options.cwd)
   const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall, agents })].flat()
   const root = join(cwd, name)
-  // Asked before the generator runs, so that cancelling leaves nothing behind.
-  const chosen = options.pickSkills ? await pickSkills({ root: cwd, blocksNpm: false }, preset, undefined, options.capture) : undefined
+  // Asked before the generator runs, so that cancelling leaves nothing behind. Nobody knows its dependencies yet, so every source is offered.
+  const chosen = options.pickSkills ? await pickSkills({ root: cwd, blocksNpm: false }, preset, preset.skills, undefined, options.capture) : undefined
 
   print()
   if (options.dryRun || ask) {
     for (const command of commands) print(paint('dim', describeCommand(command, cwd)))
     for (const file of Object.keys(preset.starter ?? {})) print(paint('dim', `+ ${name}/${file}`))
-    const skills = options.skills ? skillsCommand(readProject(root), preset, chosen ?? preset.skills?.names ?? [], agents, null) : null
-    if (skills) print(paint('dim', describeCommand(skills, cwd)))
+    for (const { source, command } of options.skills ? planSkills(readProject(root), preset.skills, preset.skills, agents, null, chosen) : []) {
+      const item = preset.skills.find((other) => other.source === source)!
+      if (command) print(paint('dim', `${describeCommand(command, cwd)}${item.needs ? `   (only ${condition(item)})` : ''}`))
+    }
     print(`Then koder adds its harness for ${agents.join(', ')}.`)
     if (options.dryRun) return print('Dry run: nothing was changed.')
   }

@@ -200,17 +200,19 @@ describe('skills', () => {
     const options = { agents: ['claude-code', 'codex', 'windsurf'], skills: true, run }
     await runAdd(root, options)
     await runAdd(root, options)
-    expect(commands).toHaveLength(1)
+    // One for Next.js and one for TypeScript, which the project declares.
+    expect(commands).toHaveLength(2)
     expect(commands[0]!.command).toBe('npx')
     expect(commands[0]!.args.join(' ')).toContain('--agent claude-code codex windsurf --project --yes --no-telemetry')
 
     rmSync(join(root, '.claude/skills/next-dev-loop'), { recursive: true })
     await runAdd(root, options)
-    expect(commands[1]!.args.join(' ')).toContain('--skill next-dev-loop --agent claude-code --project')
+    expect(commands).toHaveLength(3)
+    expect(commands[2]!.args.join(' ')).toContain('--skill next-dev-loop --agent claude-code --project')
   })
 
   it('reports a failed install', async () => {
-    await expect(runAdd(tempProject(NEXT), { skills: true, run: async () => 3 })).rejects.toThrow(/skills failed \(exit code 3\)/)
+    await expect(runAdd(tempProject(NEXT), { skills: true, run: async () => 3 })).rejects.toThrow(/skills failed: vercel\/next\.js \(exit code 3\), microsoft\/typescript-skills \(exit code 3\)/)
   })
 
   it('refuses agent ids that could be read as command options', async () => {

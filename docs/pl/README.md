@@ -171,7 +171,7 @@ Baner odtwarza inną sesję, która tworzy aplikację za pomocą menu, a cały j
 | Frameworki | 22 | Oficjalny generator, konwencje i prawdziwe polecenia |
 | Języki | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Reguły `koder doctor` | 41 | Każdy problem mówi dokładnie, co zmienić |
-| Oficjalne umiejętności | 47 | Zalecane dla twojego frameworka i tylko od jego autorów |
+| Oficjalne umiejętności | 50 | Zalecane dla twojego frameworka i tylko od jego autorów |
 | Role | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Przepływy pracy | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ Każdy inny agent z [`npx skills`](https://github.com/vercel-labs/skills) dostaj
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder instaluje też oficjalne umiejętności dotyczące narzędzi, które deklaruje projekt JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) z TypeScriptem, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) z Playwrightem i [`nuxt/ui`](https://github.com/nuxt/ui) z Nuxt UI.
 
 Bez obsługiwanego frameworka koder i tak znajduje prawdziwe polecenia projektów Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET i Go.
 

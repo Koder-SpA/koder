@@ -2,12 +2,12 @@ import { confirm, intro, multiselect } from '@clack/prompts'
 import { detectAgents, findAdapter } from '../agents/index.js'
 import { applyPlan, saveManifest } from '../harness/apply.js'
 import { hasHarness, manifestPreset, readManifest, type Manifest } from '../harness/manifest.js'
-import { chosenSkills, listCommand, listSkills, skillsCommand, userSkills, type SkillInfo } from '../harness/skills.js'
+import { activeSources, chosenSkills, listCommand, listSkills, planSkills, sourceOf, type SkillInfo, type SkillStep } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
-import { captureCommand, formatCommand, runCommand, type CaptureCommand, type Command, type RunCommand } from '../lib/exec.js'
+import { captureCommand, formatCommand, INTERRUPTED, runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type Project } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
-import type { Preset } from '../presets/index.js'
+import type { Preset, SkillSource } from '../presets/index.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
 
 export type SkillsOptions = {
@@ -28,79 +28,96 @@ function shorten(text: string, name: string): string {
   return text.length > room ? `${text.slice(0, room - 1).trimEnd()}…` : text
 }
 
+const nothingToChoose = (preset: Preset): void => print(`${preset.name} has no official skills for what this project uses, so there is nothing to choose.`)
+
+/** For people, for example "with typescript". */
+export const condition = ({ needs = [] }: SkillSource): string => `with ${needs.join(' or ')}`
+
 /**
- * Asks which skills of the official source to install. Undefined means that nothing was chosen,
- * because there is no official source or it cannot be read now.
+ * Asks which skills of the official sources to install. Undefined means that nothing was chosen,
+ * because there is no official source or none can be read now.
  */
 export async function pickSkills(
   project: Pick<Project, 'root' | 'blocksNpm'>,
   preset: Preset,
+  sources: SkillSource[],
   current: string[] | undefined,
   capture: CaptureCommand = captureCommand,
 ): Promise<string[] | undefined> {
-  if (!preset.skills) {
-    print(`${preset.name} has no official skills, so there is nothing to choose.`)
+  if (sources.length === 0) {
+    nothingToChoose(preset)
     return undefined
   }
-  const { source, names: recommended } = preset.skills
-  const command = listCommand(source, project.root, project.blocksNpm)
-  print(`Reading the skills of ${source}. This can take a minute.`)
-  print(paint('dim', `$ ${formatCommand(command)}`))
-  const available = await listSkills(command, capture)
-  const selected = current ?? recommended
-  if (!available) {
-    print(paint('yellow', `koder could not read ${source}. Check your connection. It keeps ${current ? 'your last choice' : 'its own list'}: ${selected.join(', ') || 'none'}.\n`))
-    return undefined
-  }
+  print(`Reading the skills of ${sources.map(({ source }) => source).join(', ')}. This can take a minute.`)
+  const readings = sources.map((item) => ({ item, command: listCommand(item.source, project.root, project.blocksNpm) }))
+  for (const { command } of readings) print(paint('dim', `$ ${formatCommand(command)}`))
+  const lists = await Promise.all(readings.map(async ({ item, command }) => ({ item, published: await listSkills(command, capture) })))
 
-  const published = (name: string): boolean => available.some((skill) => skill.name === name)
-  const gone = selected.filter((name) => !published(name))
-  if (gone.length > 0) print(paint('yellow', `${source} no longer publishes ${gone.join(', ')}.`))
-  const option = ({ name, description }: SkillInfo): { value: string; label: string; hint: string } => ({
-    value: name,
-    label: name,
-    hint: shorten(recommended.includes(name) ? `recommended · ${description}` : description, name),
+  // The ones of a source that the project cannot use now stay in the choice, in case it uses it later.
+  const kept = (current ?? []).filter((name) => {
+    const owner = sourceOf(preset.skills, name)
+    return owner !== undefined && !sources.includes(owner)
   })
-  return answer(
-    await multiselect({
-      message: `Official skills of ${preset.name}, from ${source}`,
-      options: [...available.filter(({ name }) => recommended.includes(name)), ...available.filter(({ name }) => !recommended.includes(name))].map(option),
-      initialValues: selected.filter(published),
-      required: false,
-    }),
-  ).sort()
+  const selected: string[] = []
+  const options: { value: string; label: string; hint: string }[] = []
+  for (const { item, published } of lists) {
+    const { source, names: recommended } = item
+    const mine = current ? current.filter((name) => sourceOf(preset.skills, name) === item) : recommended
+    if (!published) {
+      print(paint('yellow', `koder could not read ${source}. Check your connection. It keeps ${current ? 'your last choice' : 'its own list'}: ${mine.join(', ') || 'none'}.\n`))
+      kept.push(...mine)
+      continue
+    }
+    // A source about a tool can also have skills to maintain that tool.
+    const available = published.filter(({ name }) => sourceOf(preset.skills, name) === item)
+    const gone = mine.filter((name) => !available.some((skill) => skill.name === name))
+    if (gone.length > 0) print(paint('yellow', `${source} no longer publishes ${gone.join(', ')}.`))
+    selected.push(...mine.filter((name) => !gone.includes(name)))
+    const option = ({ name, description }: SkillInfo): (typeof options)[number] => {
+      const hints = [...(recommended.includes(name) ? ['recommended'] : []), ...(item.needs ? [condition(item)] : []), description]
+      return { value: name, label: name, hint: shorten(hints.join(' · '), name) }
+    }
+    options.push(...[...available.filter(({ name }) => recommended.includes(name)), ...available.filter(({ name }) => !recommended.includes(name))].map(option))
+  }
+  if (options.length === 0) return undefined
+  const read = lists.filter(({ published }) => published).map(({ item }) => item.source)
+  const picked = answer(
+    await multiselect({ message: `Official skills of ${preset.name}, from ${read.join(', ')}`, options, initialValues: selected, required: false }),
+  )
+  return [...picked, ...kept].sort()
 }
 
-export type SkillsPlan = { command: Command | null; wanted: string[]; own: string[]; source: string }
-
-export function planSkills(project: Project, preset: Preset, agents: string[], manifest: Manifest | null, chosen: string[] | undefined): SkillsPlan | null {
-  if (!preset.skills) return null
-  const wanted = chosen ?? preset.skills.names
-  return {
-    command: skillsCommand(project, preset, wanted, agents, manifest),
-    wanted,
-    own: userSkills(project, preset, wanted, agents, manifest),
-    source: preset.skills.source,
+export function printSkillsPlan(steps: SkillStep[]): void {
+  for (const { command, source, own } of steps) {
+    if (command) {
+      print(`\n${paint('bold', 'Then runs')}  ${formatCommand(command)}`)
+      print(paint('dim', `           Official source: https://github.com/${source}`))
+    }
+    if (own.length > 0) print(paint('dim', `\nKept: ${own.join(', ')}. You already have ${own.length === 1 ? 'a skill' : 'skills'} with that name that did not come from ${source}.`))
   }
 }
 
-export function printSkillsPlan({ command, own, source }: SkillsPlan): void {
-  if (command) {
-    print(`\n${paint('bold', 'Then runs')}  ${formatCommand(command)}`)
-    print(paint('dim', `           Official source: https://github.com/${source}`))
+/**
+ * Installs what is missing and records it. The manifest is already saved, so a failure can be retried.
+ * A source that fails does not stop the others.
+ */
+export async function installSkills(project: Project, manifest: Manifest, steps: SkillStep[], agents: string[], run: RunCommand, retry: string): Promise<void> {
+  const pending = steps.flatMap(({ command, ...step }) => (command ? [{ ...step, command }] : []))
+  if (pending.length === 0) return
+  const names = new Set(manifest.skills.names)
+  const failed: { source: string; code: number }[] = []
+  for (const { source, command, names: official } of pending) {
+    print(paint('dim', `$ ${formatCommand(command)}`))
+    const code = await run(command)
+    if (code === 0) for (const name of official) names.add(name)
+    else failed.push({ source, code })
+    if (code === INTERRUPTED) break
   }
-  if (own.length > 0) print(paint('dim', `\nKept: ${own.join(', ')}. You already have ${own.length === 1 ? 'a skill' : 'skills'} with that name that did not come from ${source}.`))
-}
-
-/** Installs what is missing and records it. The manifest is already saved, so a failure can be retried. */
-export async function installSkills(project: Project, manifest: Manifest, plan: SkillsPlan, agents: string[], run: RunCommand, retry: string): Promise<void> {
-  if (!plan.command) return
-  print(paint('dim', `$ ${formatCommand(plan.command)}`))
-  const code = await run(plan.command)
-  if (code !== 0) throw new KoderError(`Installing the skills failed (exit code ${code}). ${retry}`)
-  const official = plan.wanted.filter((name) => !plan.own.includes(name))
-  const names = [...new Set([...manifest.skills.names, ...official])].sort()
-  saveManifest(project, { ...manifest, skills: { ...manifest.skills, names, agents } })
+  // The agents count only when every source worked. Otherwise the next run would skip the ones without a known folder.
+  saveManifest(project, { ...manifest, skills: { ...manifest.skills, names: [...names].sort(), agents: failed.length > 0 ? manifest.skills.agents : agents } })
+  if (failed.length === 0) return
+  const list = failed.map(({ source, code }) => `${source} (exit code ${code})`).join(', ')
+  throw new KoderError(`Installing the skills failed: ${list}. ${retry}`, failed.some(({ code }) => code === INTERRUPTED) ? INTERRUPTED : 1)
 }
 
 /** koder never deletes a skill, so it says how to do it. */
@@ -123,23 +140,24 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
   if (hasHarness(manifest) && manifest.preset !== preset.id) {
     throw new KoderError(`The harness of this project is for "${manifest.preset}". Run "koder add --framework ${preset.id}" to change it first.`, 2)
   }
-  if (!preset.skills) return print(`${preset.name} has no official skills, so there is nothing to choose.`)
+  const sources = activeSources(project, preset)
+  if (sources.length === 0) return nothingToChoose(preset)
 
   const known = parseAgents([...(manifest?.agents ?? []), ...(hasHarness(manifest) ? [] : detectAgents(project)), ...(options.agents ?? [])])
   const agents = known.length > 0 ? known : await askAgents(['claude-code'])
   if (agents.length === 0) throw new KoderError('Choose at least one agent.', 2)
 
   const before = chosenSkills(preset, manifest)
-  const picked = await pickSkills(project, preset, before, options.capture)
+  const picked = await pickSkills(project, preset, sources, before, options.capture)
   const chosen = picked ?? before
-  const plan = planSkills(project, preset, agents, manifest, chosen)!
+  const plan = planSkills(project, sources, preset.skills, agents, manifest, chosen)
   printSkillsPlan(plan)
   print(`\n${paint('bold', 'Agents')}     ${agents.join(', ')}`)
   print()
   if (options.dryRun) return print('Dry run: nothing was changed.')
 
   const changed = String(chosen) !== String(before)
-  if (!plan.command && !changed) {
+  if (!plan.some(({ command }) => command) && !changed) {
     printUnselected(project, manifest, agents, chosen)
     return print('Everything is up to date.')
   }

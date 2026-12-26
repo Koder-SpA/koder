@@ -24,7 +24,7 @@ import { swiftIos } from './swift-ios.js'
 import { swiftPackage } from './swift-package.js'
 import type { Preset } from './types.js'
 
-export type { NewOptions, Preset, Requirement } from './types.js'
+export type { NewOptions, Preset, Requirement, SkillSource } from './types.js'
 
 /** The first match wins, so a preset goes before the ones that it can be confused with. */
 export const presets: Preset[] = [
