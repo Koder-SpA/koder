@@ -1,0 +1,20 @@
+# The last matching line wins. The owner reviews everything.
+# scripts/protect-repo.sh reads the owner from the line that starts with *.
+* @FranciscoYuster
+
+# These paths need extra care: koder writes them into other people's repositories,
+# or runs them on other people's computers. They are listed so that a broader
+# owner in the first line never covers them by accident.
+/harness/ @FranciscoYuster
+/src/harness/ @FranciscoYuster
+/src/agents/ @FranciscoYuster
+/src/presets/ @FranciscoYuster
+/src/ecosystems/ @FranciscoYuster
+/src/lib/exec.ts @FranciscoYuster
+/package.json @FranciscoYuster
+/pnpm-lock.yaml @FranciscoYuster
+/pnpm-workspace.yaml @FranciscoYuster
+/.github/ @FranciscoYuster
+/scripts/ @FranciscoYuster
+/SECURITY.md @FranciscoYuster
+/LICENSE @FranciscoYuster
