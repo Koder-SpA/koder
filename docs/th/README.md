@@ -75,7 +75,10 @@
 <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
 <a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
 <a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/android-kotlin-dark.svg" /><img src="../../assets/pills/android-kotlin-light.svg" height="32" alt="Android (Kotlin)" /></picture></a>
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-package-dark.svg" /><img src="../../assets/pills/swift-package-light.svg" height="32" alt="Swift Package" /></picture></a>
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-ios-dark.svg" /><img src="../../assets/pills/swift-ios-light.svg" height="32" alt="iOS (SwiftUI)" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -163,10 +166,10 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 | รายการ | จำนวน | สิ่งที่ให้คุณ |
 |---|--:|---|
 | เอเจนต์ | 15 | คำแนะนำ บทบาท เวิร์กโฟลว์ และเซิร์ฟเวอร์ MCP ในรูปแบบของแต่ละตัว |
-| เฟรมเวิร์ก | 19 | ตัวสร้างทางการ แบบแผน และคำสั่งจริง |
+| เฟรมเวิร์ก | 22 | ตัวสร้างทางการ แบบแผน และคำสั่งจริง |
 | ภาษา | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | กฎของ `koder doctor` | 41 | ทุกปัญหาบอกอย่างชัดเจนว่าต้องเปลี่ยนอะไร |
-| สกิลทางการ | 31 | แนะนำสำหรับเฟรมเวิร์กของคุณ และมาจากผู้สร้างเฟรมเวิร์กเท่านั้น |
+| สกิลทางการ | 36 | แนะนำสำหรับเฟรมเวิร์กของคุณ และมาจากผู้สร้างเฟรมเวิร์กเท่านั้น |
 | บทบาท | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | เวิร์กโฟลว์ | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -426,8 +429,25 @@ npx koder doctor --badge badge.svg
 <sub>ตรวจสอบแล้ว</sub>
 </td>
 <td align="center" width="20%">
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/android-kotlin-dark.svg" /><img src="../../assets/logos/android-kotlin-light.svg" height="40" alt="Android (Kotlin)" /></picture></a><br /><br />
+<strong>Android (Kotlin)</strong><br />
+<sub>ตรวจสอบแล้ว</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-package-dark.svg" /><img src="../../assets/logos/swift-package-light.svg" height="40" alt="Swift Package" /></picture></a><br /><br />
+<strong>Swift Package</strong><br />
+<sub>ตรวจสอบแล้ว</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
 <strong>Kotlin Multiplatform</strong><br />
+<sub>เฉพาะเอกสาร</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-ios-dark.svg" /><img src="../../assets/logos/swift-ios-light.svg" height="40" alt="iOS (SwiftUI)" /></picture></a><br /><br />
+<strong>iOS (SwiftUI)</strong><br />
 <sub>เฉพาะเอกสาร</sub>
 </td>
 </tr>
@@ -461,7 +481,10 @@ npx koder doctor --badge badge.svg
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
 | .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| Swift Package | `swift-package` | ✓ |  |  |
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 
 แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้

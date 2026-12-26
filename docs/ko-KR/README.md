@@ -75,7 +75,10 @@
 <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
 <a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
 <a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/android-kotlin-dark.svg" /><img src="../../assets/pills/android-kotlin-light.svg" height="32" alt="Android (Kotlin)" /></picture></a>
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-package-dark.svg" /><img src="../../assets/pills/swift-package-light.svg" height="32" alt="Swift Package" /></picture></a>
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-ios-dark.svg" /><img src="../../assets/pills/swift-ios-light.svg" height="32" alt="iOS (SwiftUI)" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -163,10 +166,10 @@ npx koder new nextjs my-app --agent claude-code,codex
 | 항목 | 개수 | 설명 |
 |---|--:|---|
 | 에이전트 | 15 | 각 형식에 맞춘 지침, 역할, 워크플로, MCP 서버 |
-| 프레임워크 | 19 | 공식 생성기, 규칙, 실제 명령 |
+| 프레임워크 | 22 | 공식 생성기, 규칙, 실제 명령 |
 | 언어 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`의 규칙 | 41 | 문제마다 무엇을 바꿔야 하는지 정확히 알려 줍니다 |
-| 공식 스킬 | 31 | 프레임워크에 맞게 추천하며, 해당 프레임워크 제작자의 것만 사용합니다 |
+| 공식 스킬 | 36 | 프레임워크에 맞게 추천하며, 해당 프레임워크 제작자의 것만 사용합니다 |
 | 역할 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | 워크플로 | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -426,8 +429,25 @@ npx koder doctor --badge badge.svg
 <sub>검증됨</sub>
 </td>
 <td align="center" width="20%">
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/android-kotlin-dark.svg" /><img src="../../assets/logos/android-kotlin-light.svg" height="40" alt="Android (Kotlin)" /></picture></a><br /><br />
+<strong>Android (Kotlin)</strong><br />
+<sub>검증됨</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-package-dark.svg" /><img src="../../assets/logos/swift-package-light.svg" height="40" alt="Swift Package" /></picture></a><br /><br />
+<strong>Swift Package</strong><br />
+<sub>검증됨</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
 <strong>Kotlin Multiplatform</strong><br />
+<sub>문서만 확인</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-ios-dark.svg" /><img src="../../assets/logos/swift-ios-light.svg" height="40" alt="iOS (SwiftUI)" /></picture></a><br /><br />
+<strong>iOS (SwiftUI)</strong><br />
 <sub>문서만 확인</sub>
 </td>
 </tr>
@@ -461,7 +481,10 @@ npx koder doctor --badge badge.svg
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
 | .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| Swift Package | `swift-package` | ✓ |  |  |
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 
 지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.

@@ -1,4 +1,5 @@
 import type { Project } from '../lib/project.js'
+import { androidKotlin } from './android-kotlin.js'
 import { angular } from './angular.js'
 import { astro } from './astro.js'
 import { django } from './django.js'
@@ -19,6 +20,8 @@ import { reactNative } from './react-native.js'
 import { react } from './react.js'
 import { springBoot } from './spring-boot.js'
 import { sveltekit } from './sveltekit.js'
+import { swiftIos } from './swift-ios.js'
+import { swiftPackage } from './swift-package.js'
 import type { Preset } from './types.js'
 
 export type { NewOptions, Preset, Requirement } from './types.js'
@@ -31,7 +34,9 @@ export const presets: Preset[] = [
   springBoot,
   django,
   flutter,
+  // It often has an Android module too.
   kotlinMultiplatform,
+  androidKotlin,
   nextjs,
   // Its starters are Angular, React and Vue projects.
   ionicCapacitor,
@@ -44,8 +49,10 @@ export const presets: Preset[] = [
   reactNative,
   react,
   dotnetMaui,
+  swiftIos,
   fastapi,
   go,
+  swiftPackage,
   generic,
 ]
 const ALIASES: Record<string, string> = {
@@ -59,6 +66,10 @@ const ALIASES: Record<string, string> = {
   capacitor: 'ionic-capacitor',
   kmp: 'kotlin-multiplatform',
   maui: 'dotnet-maui',
+  android: 'android-kotlin',
+  ios: 'swift-ios',
+  swiftui: 'swift-ios',
+  spm: 'swift-package',
   vite: 'react',
   'react-vite': 'react',
   golang: 'go',

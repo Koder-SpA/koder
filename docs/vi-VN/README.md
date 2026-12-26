@@ -75,7 +75,10 @@
 <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
 <a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
 <a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/android-kotlin-dark.svg" /><img src="../../assets/pills/android-kotlin-light.svg" height="32" alt="Android (Kotlin)" /></picture></a>
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-package-dark.svg" /><img src="../../assets/pills/swift-package-light.svg" height="32" alt="Swift Package" /></picture></a>
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-ios-dark.svg" /><img src="../../assets/pills/swift-ios-light.svg" height="32" alt="iOS (SwiftUI)" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -163,10 +166,10 @@ Biểu ngữ phát lại phiên làm việc đó, và toàn bộ văn bản là 
 | Bao gồm | Số lượng | Mang lại cho bạn |
 |---|--:|---|
 | Tác nhân | 15 | Chỉ dẫn, vai trò, quy trình và máy chủ MCP theo định dạng của từng tác nhân |
-| Framework | 19 | Trình tạo chính thức, quy ước và các lệnh thật |
+| Framework | 22 | Trình tạo chính thức, quy ước và các lệnh thật |
 | Ngôn ngữ | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Quy tắc của `koder doctor` | 41 | Mỗi vấn đề nói chính xác cần thay đổi gì |
-| Kỹ năng chính thức | 31 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
+| Kỹ năng chính thức | 36 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
 | Vai trò | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Quy trình | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -426,8 +429,25 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 <sub>Đã kiểm chứng</sub>
 </td>
 <td align="center" width="20%">
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/android-kotlin-dark.svg" /><img src="../../assets/logos/android-kotlin-light.svg" height="40" alt="Android (Kotlin)" /></picture></a><br /><br />
+<strong>Android (Kotlin)</strong><br />
+<sub>Đã kiểm chứng</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-package-dark.svg" /><img src="../../assets/logos/swift-package-light.svg" height="40" alt="Swift Package" /></picture></a><br /><br />
+<strong>Swift Package</strong><br />
+<sub>Đã kiểm chứng</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
 <strong>Kotlin Multiplatform</strong><br />
+<sub>Chỉ tài liệu</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-ios-dark.svg" /><img src="../../assets/logos/swift-ios-light.svg" height="40" alt="iOS (SwiftUI)" /></picture></a><br /><br />
+<strong>iOS (SwiftUI)</strong><br />
 <sub>Chỉ tài liệu</sub>
 </td>
 </tr>
@@ -461,7 +481,10 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
 | .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| Swift Package | `swift-package` | ✓ |  |  |
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 
 Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.

@@ -83,7 +83,10 @@
 <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
 <a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
 <a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/android-kotlin-dark.svg" /><img src="../../assets/pills/android-kotlin-light.svg" height="32" alt="Android (Kotlin)" /></picture></a>
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-package-dark.svg" /><img src="../../assets/pills/swift-package-light.svg" height="32" alt="Swift Package" /></picture></a>
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-ios-dark.svg" /><img src="../../assets/pills/swift-ios-light.svg" height="32" alt="iOS (SwiftUI)" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -193,10 +196,10 @@ npx koder new nextjs my-app --agent claude-code,codex
 | المحتوى | العدد | ما يقدمه لك |
 |---|--:|---|
 | الوكلاء | 15 | تعليمات وأدوار ومسارات عمل وخوادم MCP بصيغة كل وكيل |
-| أطر العمل | 19 | المولّد الرسمي والاصطلاحات والأوامر الحقيقية |
+| أطر العمل | 22 | المولّد الرسمي والاصطلاحات والأوامر الحقيقية |
 | اللغات | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | قواعد `koder doctor` | 41 | كل مشكلة توضح بالضبط ما يجب تغييره |
-| المهارات الرسمية | 31 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
+| المهارات الرسمية | 36 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
 | الأدوار | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | مسارات العمل | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -460,8 +463,25 @@ npx koder doctor --badge badge.svg
 <sub>تم التحقق</sub>
 </td>
 <td align="center" width="20%">
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/android-kotlin-dark.svg" /><img src="../../assets/logos/android-kotlin-light.svg" height="40" alt="Android (Kotlin)" /></picture></a><br /><br />
+<strong>Android (Kotlin)</strong><br />
+<sub>تم التحقق</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-package-dark.svg" /><img src="../../assets/logos/swift-package-light.svg" height="40" alt="Swift Package" /></picture></a><br /><br />
+<strong>Swift Package</strong><br />
+<sub>تم التحقق</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
 <strong>Kotlin Multiplatform</strong><br />
+<sub>التوثيق فقط</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-ios-dark.svg" /><img src="../../assets/logos/swift-ios-light.svg" height="40" alt="iOS (SwiftUI)" /></picture></a><br /><br />
+<strong>iOS (SwiftUI)</strong><br />
 <sub>التوثيق فقط</sub>
 </td>
 </tr>
@@ -495,7 +515,10 @@ npx koder doctor --badge badge.svg
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
 | .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| Swift Package | `swift-package` | ✓ |  |  |
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 
 حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.

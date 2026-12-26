@@ -145,6 +145,24 @@ export const BRANDS: Record<string, Brand> = {
     guide: 'https://github.com/dotnet/brand',
     notes: 'The logo may represent .NET in related content. This is the logo of .NET, because MAUI has none of its own. At least 50 pixels, except in the small label at the top of the README.',
   },
+  'swift-ios': {
+    url: 'https://developer.apple.com/swiftui/',
+    logo: { source: 'https://developer.apple.com/swift/resources/ (Swift_logo_color.svg)', license: 'Trademark of Apple Inc.', withoutApproval: true },
+    guide: 'https://developer.apple.com/swift/resources/',
+    notes: 'The Swift logo is a trademark of Apple Inc. Its rules allow it in teaching and technical publications, and for members of the Apple Developer Program. They do not mention compatibility. Do not change it.',
+  },
+  'swift-package': {
+    url: 'https://www.swift.org',
+    logo: { source: 'https://developer.apple.com/swift/resources/ (Swift_logo_color.svg)', license: 'Trademark of Apple Inc.', withoutApproval: true },
+    guide: 'https://developer.apple.com/swift/resources/',
+    notes: 'The Swift logo is a trademark of Apple Inc. Its rules allow it in teaching and technical publications, and for members of the Apple Developer Program. They do not mention compatibility. Do not change it.',
+  },
+  'android-kotlin': {
+    url: 'https://developer.android.com',
+    logo: { source: 'https://developer.android.com/distribute/marketing-tools/brand-guidelines (android-head_flat.svg)', license: 'CC-BY-3.0. Android is a trademark of Google LLC' },
+    guide: 'https://developer.android.com/distribute/marketing-tools/brand-guidelines',
+    notes: 'The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.',
+  },
 
   // Agents
   'claude-code': {

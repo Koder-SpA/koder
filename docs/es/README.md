@@ -75,7 +75,10 @@
 <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/flutter-dark.svg" /><img src="../../assets/pills/flutter-light.svg" height="32" alt="Flutter" /></picture></a>
 <a href="https://ionicframework.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/ionic-capacitor-dark.svg" /><img src="../../assets/pills/ionic-capacitor-light.svg" height="32" alt="Ionic (Capacitor)" /></picture></a>
 <a href="https://dotnet.microsoft.com/apps/maui"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/dotnet-maui-dark.svg" /><img src="../../assets/pills/dotnet-maui-light.svg" height="32" alt=".NET MAUI" /></picture></a>
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/android-kotlin-dark.svg" /><img src="../../assets/pills/android-kotlin-light.svg" height="32" alt="Android (Kotlin)" /></picture></a>
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-package-dark.svg" /><img src="../../assets/pills/swift-package-light.svg" height="32" alt="Swift Package" /></picture></a>
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/kotlin-multiplatform-dark.svg" /><img src="../../assets/pills/kotlin-multiplatform-light.svg" height="32" alt="Kotlin Multiplatform" /></picture></a>
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/swift-ios-dark.svg" /><img src="../../assets/pills/swift-ios-light.svg" height="32" alt="iOS (SwiftUI)" /></picture></a>
 </p>
 <!-- /readme:pills -->
 
@@ -163,10 +166,10 @@ El banner reproduce esa sesión, y todo su texto es salida real de koder. Hay [m
 | Incluye | Cantidad | Qué te aporta |
 |---|--:|---|
 | Agentes | 15 | Instrucciones, roles, flujos de trabajo y servidores MCP en el formato de cada uno |
-| Frameworks | 19 | Su generador oficial, sus convenciones y sus comandos reales |
+| Frameworks | 22 | Su generador oficial, sus convenciones y sus comandos reales |
 | Lenguajes | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Reglas de `koder doctor` | 41 | Cada problema dice exactamente qué cambiar |
-| Skills oficiales | 31 | Recomendadas para tu framework, y solo de sus propios autores |
+| Skills oficiales | 36 | Recomendadas para tu framework, y solo de sus propios autores |
 | Roles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Flujos de trabajo | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -426,8 +429,25 @@ Cualquier otro agente de [`npx skills`](https://github.com/vercel-labs/skills) r
 <sub>Verificado</sub>
 </td>
 <td align="center" width="20%">
+<a href="https://developer.android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/android-kotlin-dark.svg" /><img src="../../assets/logos/android-kotlin-light.svg" height="40" alt="Android (Kotlin)" /></picture></a><br /><br />
+<strong>Android (Kotlin)</strong><br />
+<sub>Verificado</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.swift.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-package-dark.svg" /><img src="../../assets/logos/swift-package-light.svg" height="40" alt="Swift Package" /></picture></a><br /><br />
+<strong>Swift Package</strong><br />
+<sub>Verificado</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
 <a href="https://kotlinlang.org/multiplatform/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kotlin-multiplatform-dark.svg" /><img src="../../assets/logos/kotlin-multiplatform-light.svg" height="40" alt="Kotlin Multiplatform" /></picture></a><br /><br />
 <strong>Kotlin Multiplatform</strong><br />
+<sub>Solo documentación</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developer.apple.com/swiftui/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/swift-ios-dark.svg" /><img src="../../assets/logos/swift-ios-light.svg" height="40" alt="iOS (SwiftUI)" /></picture></a><br /><br />
+<strong>iOS (SwiftUI)</strong><br />
 <sub>Solo documentación</sub>
 </td>
 </tr>
@@ -461,7 +481,10 @@ Cualquier otro agente de [`npx skills`](https://github.com/vercel-labs/skills) r
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
 | .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| Swift Package | `swift-package` | ✓ |  |  |
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 
 Sin un framework compatible, koder igual encuentra los comandos reales de proyectos de Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET y Go.

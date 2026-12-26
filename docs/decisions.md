@@ -67,11 +67,11 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails, Spring Boot, Swift and iOS do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
 ## Mobile apps
 
-React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform and .NET MAUI. Checked in December 2026.
+React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform, .NET MAUI, Android, iOS and Swift packages. Checked in December 2026.
 
 - **React Native** uses the CLI of the community, which the official documentation describes for apps without Expo. The name of the app becomes a class, so `my-app` is created as `MyApp` in the folder `my-app`. The generator does not accept pnpm.
 - `react-native` used to be another name of the Expo preset. Now it is its own preset, and Expo is only `expo`.
@@ -79,11 +79,17 @@ React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform and .NET MAUI.
 - **Ionic** creates an app with React, because `koder new` has no question for the type of project. `koder add` also works with Angular and Vue. `ionic start --confirm` answers yes to creating an Ionic account, so koder uses `--no-interactive`, which answers no. The CLI has no option against telemetry, but it sends none with `CI=1`.
 - **Kotlin Multiplatform** has no `koder new`. The stable wizard works in the browser and in the IDE. The command `kotlin new` belongs to the Kotlin Toolchain, which its own documentation calls alpha and which replaces Gradle. `gonew` was left out for the same reason. The preset detects Gradle projects only.
 - **.NET MAUI** is created without a test project, because the template has none. `koder doctor` points it out. The template needs the `maui` workload, which koder checks and never installs.
+- **Android** uses `android create` from the Android CLI of Google, stable since version 1. `--no-metrics` turns off its telemetry. It can also download the parts of the Android SDK that the template needs, and it writes `local.properties`, which Git ignores.
+- **iOS** has no `koder new`. `xcodebuild` cannot create a project, and tools such as XcodeGen and Tuist are not from Apple. koder explains the steps in Xcode, and `koder add` works with the result. A project of Xcode only for macOS, or without Swift, gets its commands but not these conventions.
+- **Swift Package** uses `swift package init`. A `Package.swift` next to a `package.json` is the native part of an npm package, so it does not count.
+- Xcode has an official MCP server, `xcrun mcpbridge`. It answers only while Xcode is open and allows it in its settings, so koder mentions it and does not configure it. Android has none: its command-line tool does that work.
 - NativeScript was left out. It has an official generator and official skills, but nobody asked for it, and each preset has a cost. One file would add it.
 - The application id is `com.example.*`. The stores refuse it, so nobody publishes with a name that koder invented.
 
 The skills left out:
 
+- Android publishes 46. koder installs the ones that most apps need: its command-line tool, tests, edge to edge, performance of Compose and permissions.
+- Apple has no repository of skills. Xcode exports its own with `xcrun mcpbridge run-agent skills export`, while it is open.
 - The React Native community publishes two, both about migrations. `npx skills` 1 also fails to read that repository.
 - The Capacitor team publishes four, about writing plugins, migrations and a service of OutSystems. None helps to build an app.
 - Kotlin publishes mostly migrations. koder installs only the one about slow builds for iOS.
