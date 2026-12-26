@@ -1,0 +1,10 @@
+# Author addresses that do not need a Signed-off-by line, one per line.
+# Anyone can write any address in a commit, so scripts/check-dco.sh reads this list only
+# when the branch lives in this repository, where only people with write access can push.
+# Use GitHub noreply addresses only: this file is public.
+
+# The owner, and the coding agents that work with the account of the owner
+165569039+FranciscoYuster@users.noreply.github.com
+
+# Dependabot
+49699333+dependabot[bot]@users.noreply.github.com
