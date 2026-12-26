@@ -1,6 +1,6 @@
 import { existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { activeSources, frameworkSource } from '../../harness/skills.js'
+import { activeSources, frameworkSource, kindOf } from '../../harness/skills.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { isInside } from '../../lib/paths.js'
 import { presets } from '../../presets/index.js'
@@ -69,9 +69,11 @@ export function checkSkills({ project, preset, chosenSkills }: DoctorContext): F
   // A missing skill is a problem only when the framework has official ones and the team did not choose none.
   if (framework && chosenSkills?.length !== 0) {
     const { source, pattern } = framework
-    const others = activeSources(project, preset).filter((item) => item !== framework).map((item) => item.source)
+    const active = activeSources(project, preset)
+    const others = active.filter((item) => kindOf(item) === 'dependency').map((item) => item.source)
+    const optional = active.flatMap(({ source: other, company }) => (company ? ` ${company.name} has more in ${other}, only if you choose them with "koder skills".` : '')).join('')
     const more = others.length > 0 ? ` This project can also use the ones of ${others.join(' and ')}. "koder add" installs what koder recommends from all of them.` : ''
-    const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.${more}`
+    const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.${more}${optional}`
     if (knowledge.length === 0) {
       findings.push(finding('skills/none', null, 'No skills are installed.', install))
     } else if (!knowledge.some((skill) => pattern.test(skill.name) || isChosen(skill))) {

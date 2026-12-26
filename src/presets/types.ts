@@ -15,10 +15,15 @@ export type SkillSource = {
   source: string
   /** The ones that koder recommends. */
   names: string[]
-  /** Names of its skills. In a source with `needs`, it also decides which ones can be chosen, so it must not match skills of another source. */
+  /** Names of its skills. In a source with `needs` or `company`, it also decides which ones can be chosen, so it must not match skills of another source. */
   pattern: RegExp
   /** npm packages. The source counts only when `package.json` declares one of them. */
   needs?: string[]
+  /**
+   * Set when the publisher is the company that owns the framework, and not the project itself.
+   * koder offers these skills and never installs them unless someone chooses them.
+   */
+  company?: { name: string; owns: string }
 }
 
 /** Everything koder knows about one framework. Add a framework by adding one of these. */
@@ -37,7 +42,7 @@ export type Preset = {
   /** Files in `harness/rules`, without extension. */
   rules: string[]
   mcp: McpServer[]
-  /** Official skills, installed with `npx skills add`. Empty when there are none. The first source without `needs` is the one of the framework. */
+  /** Official skills, installed with `npx skills add`. Empty when there are none. One source at most, without `needs` or `company`, is the one of the framework. */
   skills: SkillSource[]
   /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
   typecheck?: string

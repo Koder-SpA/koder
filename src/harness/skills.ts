@@ -21,15 +21,34 @@ export function activeSources(project: Pick<Project, 'dependencies'>, preset: Pr
   return preset.skills.filter(({ needs }) => !needs || needs.some((name) => project.dependencies.has(name)))
 }
 
+/** Who publishes a skill, or why koder recommends it. The names are the values of `--skills-from`. */
+export const SKILL_KINDS = ['project', 'company', 'dependency'] as const
+export type SkillKind = (typeof SKILL_KINDS)[number]
+
+export const kindOf = ({ needs, company }: SkillSource): SkillKind => (company ? 'company' : needs ? 'dependency' : 'project')
+
+/** Says where a source comes from, next to its name. */
+export function sourceLabel({ needs = [], company }: SkillSource): string {
+  if (company) return `of ${company.name}, the company that owns ${company.owns}`
+  return needs.length > 0 ? `only with ${needs.join(' or ')}` : 'of the project itself'
+}
+
 /** The source of the framework itself, if it has one. */
-export const frameworkSource = (preset: Preset): SkillSource | undefined => preset.skills.find(({ needs }) => !needs)
+export const frameworkSource = (preset: Preset): SkillSource | undefined => preset.skills.find((item) => kindOf(item) === 'project')
+
+/** What koder installs when nobody chose. The skills of a company wait until someone asks for them. */
+export const recommendedNames = (item: SkillSource): string[] => (item.company ? [] : item.names)
+
+/** The skills of koder for some kinds, as if someone had chosen them. Those of a package that is not there yet wait for it. */
+export const namesOfKinds = (preset: Preset, kinds: SkillKind[]): string[] =>
+  preset.skills.filter((item) => kinds.includes(kindOf(item))).flatMap(({ names }) => names).sort()
 
 /**
- * Where a skill comes from. The manifest keeps only names, so a source with `needs` owns the names
- * of its pattern, and the source of the framework owns the rest.
+ * Where a skill comes from. The manifest keeps only names, so the source of the framework owns
+ * every name that is not in the pattern of another source.
  */
 export function sourceOf(sources: SkillSource[], name: string): SkillSource | undefined {
-  return sources.find(({ needs, pattern }) => needs && pattern.test(name)) ?? sources.find(({ needs }) => !needs)
+  return sources.find((item) => kindOf(item) !== 'project' && item.pattern.test(name)) ?? sources.find((item) => kindOf(item) === 'project')
 }
 
 /** What the team chose for this framework, or undefined when it follows the list of koder. */
@@ -51,9 +70,11 @@ function userSkills(project: Project, source: string, names: string[], agents: s
 }
 
 /** What one source adds to the project. `command` is null when nothing is missing. */
-export type SkillStep = { source: string; command: Command | null; names: string[]; own: string[] }
+export type SkillStep = { source: string; label: string; command: Command | null; names: string[]; own: string[] }
 
-function planSource(project: Project, source: string, wanted: string[], agents: string[], manifest: Manifest | null): SkillStep {
+function planSource(project: Project, item: SkillSource, wanted: string[], agents: string[], manifest: Manifest | null): SkillStep {
+  const { source } = item
+  const label = sourceLabel(item)
   const own = userSkills(project, source, wanted, agents, manifest)
   const names = wanted.filter((name) => !own.includes(name))
   const has = (agent: string, name: string): boolean => {
@@ -64,12 +85,12 @@ function planSource(project: Project, source: string, wanted: string[], agents: 
   }
   const missingNames = names.filter((name) => agents.some((agent) => !has(agent, name)))
   const missingAgents = agents.filter((agent) => names.some((name) => !has(agent, name)))
-  if (missingNames.length === 0) return { source, command: null, names, own }
+  if (missingNames.length === 0) return { source, label, command: null, names, own }
   const command = {
     ...npxSkills(project.blocksNpm, ['add', source, '--skill', ...missingNames, '--agent', ...missingAgents, '--project', '--yes', '--no-telemetry']),
     cwd: project.root,
   }
-  return { source, command, names, own }
+  return { source, label, command, names, own }
 }
 
 /**
@@ -78,8 +99,8 @@ function planSource(project: Project, source: string, wanted: string[], agents: 
  */
 export function planSkills(project: Project, sources: SkillSource[], all: SkillSource[], agents: string[], manifest: Manifest | null, chosen: string[] | undefined): SkillStep[] {
   return sources.flatMap((item) => {
-    const wanted = chosen ? chosen.filter((name) => sourceOf(all, name) === item) : item.names
-    return wanted.length > 0 ? [planSource(project, item.source, wanted, agents, manifest)] : []
+    const wanted = chosen ? chosen.filter((name) => sourceOf(all, name) === item) : recommendedNames(item)
+    return wanted.length > 0 ? [planSource(project, item, wanted, agents, manifest)] : []
   })
 }
 

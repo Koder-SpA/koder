@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder는 JavaScript 프로젝트가 선언한 도구의 공식 스킬도 설치합니다. TypeScript가 있으면 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright가 있으면 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli), Nuxt UI가 있으면 [`nuxt/ui`](https://github.com/nuxt/ui)입니다.
 
+Next.js의 경우 koder는 소유 회사인 Vercel의 스킬도 제공합니다. `npx koder skills` 또는 `--skills-from project,company,dependency`(으)로 선택하기 전까지는 꺼져 있습니다.
+
 지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.
 
 </details>

@@ -48,7 +48,8 @@ const SCRIPT: { command: string; folder: string; args: string[]; ready: string; 
     args: ['skills'],
     ready: 'to navigate',
     presses: [
-      // Only the skill under the cursor shows its description. The first three are the recommended ones.
+      // Only the skill under the cursor shows its description. The first line is the title of the group, and the next three are the recommended ones.
+      ['down', '('],
       ['down', '('],
       ['down', '('],
       ['down', '('],
@@ -84,8 +85,8 @@ function pieces(output: string): string[] {
     const asks = text[index - 1]?.startsWith('Reading the skills')
     const next = text.findIndex((line, other) => other > index && (asks ? /^│$/ : /^(\$ npx |\$ cd |Then koder adds|Framework {2}|Done\. )/).test(line))
     if (next < 0) throw new Error(`koder printed nothing after "${text[index]}"`)
-    // A list of what koder is going to run, and not something that is running.
-    if (/^(\$|Then)/.test(text[next]!)) continue
+    // A list of what koder is going to run, and not something that is running: nothing is printed between its lines.
+    if (/^(\$|Then)/.test(text[next]!) && text.slice(index + 1, next).every((line) => !line.trim())) continue
     result.push(`${kept.join('\n')}\n`)
     kept = text[next]!.startsWith('│') ? [] : ['']
     index = next - 1

@@ -4,7 +4,7 @@ import { takeAgentWords } from './commands/agent-words.js'
 import { doctor } from './commands/doctor.js'
 import { canOpenMenu, openMenu } from './commands/menu.js'
 import { create } from './commands/new.js'
-import { chooseSkills } from './commands/skills.js'
+import { chooseSkills, parseKinds } from './commands/skills.js'
 import { KoderError } from './lib/errors.js'
 import { koderVersion, nodeProblem } from './lib/package-info.js'
 import { print } from './lib/ui.js'
@@ -27,6 +27,10 @@ Options for new and add
       --dry-run         Show what would happen and change nothing
       --no-skills       Do not run "npx skills add"
       --pick-skills     Choose the skills from the official sources
+      --skills-from <kinds>
+                        Take the skills by kind instead, separated by commas: project (the
+                        framework itself), company (its owner, such as Vercel for Next.js)
+                        and dependency (tools in package.json). By default: project,dependency
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
@@ -39,7 +43,7 @@ Options for add
       --force           On conflict, replace your file and save a backup in .koder/backup
 
 Options for skills
-  -a, --agent, --framework and --dry-run, as above
+  -a, --agent, --framework, --dry-run, --skills-from and --yes, as above
 
 Options for doctor
       --json            Print the full report as JSON
@@ -63,6 +67,7 @@ const SHARED = {
   'dry-run': { type: 'boolean' },
   'no-skills': { type: 'boolean' },
   'pick-skills': { type: 'boolean' },
+  'skills-from': { type: 'string', multiple: true },
 } as const satisfies ParseArgsConfig['options']
 
 function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[], options: T, maxPositionals: number) {
@@ -89,8 +94,11 @@ function parseWithAgents<T extends NonNullable<ParseArgsConfig['options']>>(args
   return { values, positionals, agents: given && [...given, ...agents] }
 }
 
-function checkSkillFlags(values: { 'no-skills'?: boolean | undefined; 'pick-skills'?: boolean | undefined }): void {
-  if (values['no-skills'] && values['pick-skills']) throw new KoderError('Use --no-skills or --pick-skills, not both.', 2)
+type SkillFlags = { 'no-skills'?: boolean | undefined; 'pick-skills'?: boolean | undefined; 'skills-from'?: string[] | undefined }
+
+function checkSkillFlags(values: SkillFlags): void {
+  const given = (['no-skills', 'pick-skills', 'skills-from'] as const).filter((name) => values[name])
+  if (given.length > 1) throw new KoderError(`Use --${given[0]} or --${given[1]}, not both.`, 2)
 }
 
 async function runNew(args: string[]): Promise<void> {
@@ -107,6 +115,7 @@ async function runNew(args: string[]): Promise<void> {
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
     pickSkills: values['pick-skills'] ?? false,
+    ...(values['skills-from'] ? { kinds: parseKinds(values['skills-from']) } : {}),
     skipInstall: values['skip-install'] ?? false,
     install: values.install ?? false,
   })
@@ -131,17 +140,20 @@ async function runAdd(args: string[]): Promise<void> {
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
     pickSkills: values['pick-skills'] ?? false,
+    ...(values['skills-from'] ? { kinds: parseKinds(values['skills-from']) } : {}),
   })
 }
 
 async function runSkills(args: string[]): Promise<void> {
-  const { help, agent, 'dry-run': dryRun } = SHARED
-  const { values, positionals, agents } = parseWithAgents(args, { help, agent, 'dry-run': dryRun, framework: { type: 'string' } } as const, 1, 'project')
+  const { help, agent, yes, 'dry-run': dryRun, 'skills-from': skillsFrom } = SHARED
+  const { values, positionals, agents } = parseWithAgents(args, { help, agent, yes, 'dry-run': dryRun, 'skills-from': skillsFrom, framework: { type: 'string' } } as const, 1, 'project')
   if (values.help) return print(HELP)
   await chooseSkills({
     path: positionals[0] ?? '.',
     ...(agents ? { agents } : {}),
     ...(values.framework ? { framework: values.framework } : {}),
+    ...(values['skills-from'] ? { kinds: parseKinds(values['skills-from']) } : {}),
+    yes: values.yes ?? false,
     dryRun: values['dry-run'] ?? false,
   })
 }

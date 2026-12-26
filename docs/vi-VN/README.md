@@ -491,6 +491,8 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 
 koder cũng cài các kỹ năng chính thức về những công cụ mà dự án JavaScript khai báo: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) với TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) với Playwright và [`nuxt/ui`](https://github.com/nuxt/ui) với Nuxt UI.
 
+Với Next.js, koder còn cung cấp kỹ năng của Vercel, công ty sở hữu nó. Chúng tắt cho đến khi bạn chọn trong `npx koder skills` hoặc bằng `--skills-from project,company,dependency`.
+
 Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.
 
 </details>

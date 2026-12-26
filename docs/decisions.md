@@ -90,7 +90,7 @@ Every source was read again on December 26, 2026, with `npx skills add <source> 
 - **React and Django**: their organizations only have skills to maintain their own repositories.
 - **Nuxt**: only some modules have one, such as Nuxt UI, and an application may not use them.
 
-`vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder does not recommend them there. The ones of uv, Ruff, ty and Gradle come from their own authors, and nobody has decided yet if koder should recommend them.
+`vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder offers three of them only in Next.js, which is of Vercel. The ones of uv, Ruff, ty and Gradle come from their own authors, and nobody has decided yet if koder should recommend them.
 
 ### Several sources for one project
 
@@ -112,6 +112,30 @@ A preset has a list of sources. One of them can be of the framework, and applies
 - **`typescript-update` was left out.** It is a skill of Microsoft, but its first step runs `npx -y @sanders_n/check-ts7@0.1`, a package in the personal npm account of a member of the team. koder accepts only official skills that do not run code of third parties. It can be reviewed again if that package moves to an official organization, such as `@typescript` or `@microsoft`.
 - For the same reason, the selector does not offer `typescript-build-references` or `typescript-publish-types`, which run other packages with `npx --yes`. It does not offer `typescript-project-setup` and `typescript-report-issue` either: a generator already creates the project, and the other one is to report bugs of TypeScript. `typescript-strict` uses only the compiler of the project.
 - One test reads every real source. A source that does not answer is reported as skipped, because the fault is not of koder. It fails if the repository is gone, if it has no valid skills, if a recommended name is missing, or if Git and npm work and no source can be read.
+
+### Kinds of skills
+
+Each source has a kind, which the selector shows as a group and `--skills-from` accepts:
+
+| Kind | Who publishes it | By default |
+|---|---|---|
+| `project` | The framework itself | On |
+| `company` | The company that owns the framework | Off |
+| `dependency` | The authors of a tool in `package.json` | On |
+
+- The only `company` source is `vercel-labs/agent-skills`, and only in Next.js. The owner of koder decided it. React and React Native do not get it, because Vercel does not own them.
+- Choosing the title of a group chooses all its skills, also the ones that koder does not recommend, and each one can still be changed.
+- `--skills-from` takes the list of koder for those kinds, and not everything that the source publishes. It is saved like a choice of the selector, so later runs follow it. A kind that the framework does not have gives a note, and it is an error when nothing is left.
+- There is no kind for skills about agents in general, such as `anthropics/skills`, because koder has no source of that kind.
+- `koder doctor` names the source of the company and never asks for it.
+
+**What a skill may run.** A skill is left out when its own steps run a package of a third party, by default and by themselves: `typescript-update` starts with one from a personal account. A skill can stay when it only mentions a known tool as an option. One of the 70 rules of `vercel-react-best-practices`, of low impact, suggests `npx svgo --precision=1 --multipass icon.svg` to make an SVG smaller. If a later version of a skill of Vercel runs packages of third parties in its steps, koder will leave it out.
+
+The skills of `vercel-labs/agent-skills` that koder does not offer, read on December 26, 2026:
+
+- `deploy-to-vercel`, `vercel-cli-with-tokens` and `vercel-optimize` need an account of Vercel.
+- `writing-guidelines` loads its rules from the network each time, so they can change without a review.
+- `vercel-react-native-skills` is about React Native, and `web-design-guidelines` is about any interface.
 
 ## Official MCP servers only
 

@@ -60,8 +60,11 @@ const OFFICIAL: Record<string, string> = { nextjs: 'vercel', nestjs: 'nestjs', a
 const TOOLS: Record<string, string> = { 'microsoft/typescript-skills': 'typescript', 'microsoft/playwright-cli': '@playwright/test,playwright', 'nuxt/ui': '@nuxt/ui' }
 
 it('installs skills only from the organization of each framework or tool', () => {
-  const publishers = presets.flatMap(({ id, skills }) => skills.flatMap(({ source, needs }) => (needs ? [] : [[id, source.split('/')[0]]])))
+  const publishers = presets.flatMap(({ id, skills }) => skills.flatMap(({ source, needs, company }) => (needs || company ? [] : [[id, source.split('/')[0]]])))
   expect(Object.fromEntries(publishers)).toEqual(OFFICIAL)
+  // The company that owns the framework, and only in that framework. The owner of koder decided each one.
+  const companies = presets.flatMap(({ id, skills }) => skills.flatMap(({ source, company }) => (company ? [[id, source, company.name]] : [])))
+  expect(companies).toEqual([['nextjs', 'vercel-labs/agent-skills', 'Vercel']])
   const tools = presets.flatMap(({ skills }) => skills.flatMap(({ source, needs }) => (needs ? [[source, needs.join()]] : [])))
   expect(Object.fromEntries(tools)).toEqual(TOOLS)
 })

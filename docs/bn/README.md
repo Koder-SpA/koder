@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 JavaScript প্রজেক্ট যেসব টুল ঘোষণা করে, koder সেগুলোর অফিসিয়াল স্কিলও ইনস্টল করে: TypeScript থাকলে [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright থাকলে [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) এবং Nuxt UI থাকলে [`nuxt/ui`](https://github.com/nuxt/ui)।
 
+Next.js-এর জন্য koder তার মালিক কোম্পানি Vercel-এর স্কিলও দেয়। `npx koder skills` দিয়ে বা `--skills-from project,company,dependency` দিয়ে বেছে না নেওয়া পর্যন্ত সেগুলো বন্ধ থাকে।
+
 সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
 
 </details>

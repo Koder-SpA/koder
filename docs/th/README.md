@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder ยังติดตั้งสกิลทางการของเครื่องมือที่โปรเจกต์ JavaScript ประกาศไว้ด้วย: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) เมื่อใช้ TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) เมื่อใช้ Playwright และ [`nuxt/ui`](https://github.com/nuxt/ui) เมื่อใช้ Nuxt UI
 
+สำหรับ Next.js koder ยังมีสกิลของ Vercel ซึ่งเป็นบริษัทเจ้าของด้วย สกิลเหล่านี้จะปิดอยู่จนกว่าคุณจะเลือกใน `npx koder skills` หรือด้วย `--skills-from project,company,dependency`
+
 แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้
 
 </details>

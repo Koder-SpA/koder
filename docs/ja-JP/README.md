@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder は、JavaScript プロジェクトが宣言しているツールの公式スキルもインストールします。TypeScript なら [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)、Playwright なら [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)、Nuxt UI なら [`nuxt/ui`](https://github.com/nuxt/ui) です。
 
+Next.js では、koder は所有企業である Vercel のスキルも提供します。`npx koder skills` または `--skills-from project,company,dependency` で選ぶまでは無効です。
+
 対応フレームワークがなくても、koder は Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET、Go のプロジェクトの実際のコマンドを見つけます。
 
 </details>

@@ -491,6 +491,8 @@ npx koder doctor --badge badge.svg
 
 koder також встановлює офіційні навички для інструментів, які оголошує проєкт JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) з TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) з Playwright і [`nuxt/ui`](https://github.com/nuxt/ui) з Nuxt UI.
 
+Для Next.js koder також пропонує навички від Vercel, компанії-власника. Вони вимкнені, доки ви не виберете їх у `npx koder skills` або за допомогою `--skills-from project,company,dependency`.
+
 Навіть без підтримуваного фреймворку koder знаходить справжні команди проєктів на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET та Go.
 
 </details>
