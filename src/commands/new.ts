@@ -79,7 +79,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
   if (options.packageManager && ecosystem.id !== 'node') throw new KoderError(`--pm is only for JavaScript frameworks, and ${preset.name} uses ${ecosystem.name}.`, 2)
   const packageManager = choosePackageManager(options.packageManager)
   const cwd = resolve(options.cwd)
-  const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall })].flat()
+  const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall, agents })].flat()
 
   print()
   if (options.dryRun) {
@@ -106,6 +106,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
     writeFileSync(join(root, file), content)
   }
 
-  await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, run })
-  print(`\nNext steps\n  cd ${name}\n  Describe the project in AGENTS.md\n  npx koder doctor`)
+  await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, ...(ecosystem.id === 'node' ? { packageManager } : {}), run })
+  const install = ecosystem.id !== 'node' || existsSync(join(root, 'node_modules')) ? '' : `  ${packageManager} install\n`
+  print(`\nNext steps\n  cd ${name}\n${install}  Describe the project in AGENTS.md\n  npx koder doctor`)
 }

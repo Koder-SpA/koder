@@ -1,6 +1,6 @@
 import { isObject, parseJsonc } from '../lib/json.js'
 import { KoderError } from '../lib/errors.js'
-import type { Project } from '../lib/project.js'
+import { PACKAGE_MANAGERS, type PackageManager, type Project } from '../lib/project.js'
 
 export const MANIFEST_PATH = '.koder/harness.json'
 /** Version of the manifest format, not of the harness content. */
@@ -11,6 +11,8 @@ export type Manifest = {
   koder: string
   preset: string
   agents: string[]
+  /** Chosen in `koder new`. A lockfile or a declared package manager wins over it. */
+  packageManager?: PackageManager
   /** Skills installed with `npx skills`, and the agents that got them. */
   skills: { names: string[]; agents: string[] }
   /** Hash of the official content last accepted for each file or managed block. */
@@ -30,10 +32,12 @@ export function readManifest(project: Project): Manifest | null {
   }
   const skills = isObject(value.skills) ? value.skills : {}
   const files = isObject(value.files) ? value.files : {}
+  const packageManager = PACKAGE_MANAGERS.find((manager) => manager === value.packageManager)
   return {
     koder: String(value.koder ?? ''),
     preset: String(value.preset ?? ''),
     agents: strings(value.agents),
+    ...(packageManager ? { packageManager } : {}),
     skills: { names: strings(skills.names), agents: strings(skills.agents) },
     files: Object.fromEntries(Object.entries(files).filter((entry): entry is [string, string] => typeof entry[1] === 'string')),
   }

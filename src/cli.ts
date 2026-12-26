@@ -26,7 +26,7 @@ Options for new
       --skip-install    Do not install dependencies
 
 Options for add
-      --framework <id>  Use this framework instead of detecting it
+      --framework <id>  One of the frameworks below, or generic, instead of detecting it
       --keep            On conflict, keep your file
       --force           On conflict, replace your file and save a backup in .koder/backup
 
@@ -39,6 +39,9 @@ Options for doctor
       --min-score <n>   Exit with code 1 when the score is lower
       --badge <file>    Save an SVG badge
       --code-health     Also run your linter and react-doctor, if they are installed
+
+Frameworks
+  ${presets.flatMap(({ id }) => (id === 'generic' ? [] : id)).join(', ')}
 
 General
   -h, --help            Show help

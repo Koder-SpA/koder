@@ -23,7 +23,8 @@ A framework is one file in `src/presets/`, plus its conventions in `harness/pres
 - `detect` must not match projects of other frameworks.
 - `generator` runs the official generator without questions and without telemetry or paid services.
 - `skills` points only to skills published by the organization of the framework or language. If there are none, leave it as `null`. Community skills are not accepted. Never list a skill that you have not installed and read.
-- MCP packages need an exact version.
+- MCP packages need an exact version, unless the project itself depends on the package. Then npx runs the installed copy.
+- `typecheck` must really check the code of a new project. Set `typecheckNeeds` when it needs a file or a package that some projects do not have.
 - `ecosystem` says which language it uses, when it is not Node.js. `tasks` changes the commands that the framework replaces, and `requires` lists the programs that its generator needs.
 
 Register it in `src/presets/index.ts` before `generic`, and add a test in `test/integration/new.test.ts`.

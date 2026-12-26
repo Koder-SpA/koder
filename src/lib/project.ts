@@ -19,7 +19,7 @@ export type Project = {
 
 const TYPECHECK_NAMES = ['typecheck', 'type-check', 'check-types', 'types:check', 'tsc']
 
-function detectPackageManager(exists: Project['exists'], declared: unknown): PackageManager {
+function detectPackageManager(exists: Project['exists'], read: Project['read'], declared: unknown): PackageManager {
   if (typeof declared === 'string') {
     const name = declared.split('@')[0]
     const known = PACKAGE_MANAGERS.find((manager) => manager === name)
@@ -28,7 +28,9 @@ function detectPackageManager(exists: Project['exists'], declared: unknown): Pac
   if (exists('pnpm-lock.yaml')) return 'pnpm'
   if (exists('yarn.lock')) return 'yarn'
   if (exists('bun.lock') || exists('bun.lockb')) return 'bun'
-  return 'npm'
+  // `koder new` records the choice, because a project without an install has no lockfile yet.
+  const recorded = parseJsonc(read('.koder/harness.json') ?? '{}').value
+  return PACKAGE_MANAGERS.find((manager) => isObject(recorded) && manager === recorded.packageManager) ?? 'npm'
 }
 
 export function readProject(path: string): Project {
@@ -51,7 +53,7 @@ export function readProject(path: string): Project {
     hasPackageJson: text !== null,
     dependencies: new Set(dependencies),
     scripts,
-    packageManager: detectPackageManager(exists, pkg.packageManager),
+    packageManager: detectPackageManager(exists, read, pkg.packageManager),
     exists,
     read,
   }

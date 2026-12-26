@@ -36,7 +36,10 @@ export const node: Ecosystem = {
     if (project.dependencies.has('typescript')) {
       expected.typecheck = {
         message: 'There is no "typecheck" script, so type errors show up only in the build.',
-        fix: `Add "typecheck": "${preset.typecheck ?? 'tsc --noEmit'}" to package.json.`,
+        fix:
+          preset.typecheckNeeds && !preset.typecheckNeeds.met(project)
+            ? preset.typecheckNeeds.fix
+            : `Add "typecheck": "${preset.typecheck ?? 'tsc --noEmit'}" to package.json.`,
       }
     }
     return expected

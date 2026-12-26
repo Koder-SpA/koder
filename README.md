@@ -67,7 +67,7 @@ koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your com
 - **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI and Pi, only `implementer` can edit files.
 - **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
 - **Official skills** for your framework, when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
-- **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
+- **MCP servers**: Context7 for documentation, and the official server of your framework when it has a public one.
 - **`DESIGN.md`**, a template for your design decisions, in frontend projects.
 
 There is no CI, no lock-in and no runtime dependency. They are plain files in your repository, and you can edit all of them.
@@ -93,6 +93,8 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 |---|:-:|:-:|:-:|---|
 | Next.js | ✓ | ✓ | ✓ | real generator |
 | NestJS | ✓ | ✓ | ✓ | real generator |
+| React (Vite) | ✓ | ✓ | ✓ | real generator |
+| Angular | ✓ | ✓ | ✓ | real generator |
 | Django | ✓ | ✓ | ✓ | real generator |
 | FastAPI | ✓ | ✓ | ✓ | real generator |
 | Go | ✓ | ✓ | ✓ | real generator |
@@ -105,7 +107,7 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 
 Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects, and `koder doctor` never asks them for a `package.json`.
 
-React with Vite and Angular are next. A framework is [one file](src/presets), so contributions are welcome.
+A framework is [one file](src/presets), so contributions are welcome.
 
 ## Your files stay yours
 

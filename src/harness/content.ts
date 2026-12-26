@@ -51,6 +51,7 @@ export function loadHarness(preset: Preset): Harness {
 export function missingTypecheck(project: Project, preset: Preset): string | null {
   // A Laravel or Rails app can use TypeScript for its assets, but its checks are not npm scripts.
   if (ecosystemOf(project, preset)?.id !== 'node' || !project.dependencies.has('typescript')) return null
+  if (preset.typecheckNeeds && !preset.typecheckNeeds.met(project)) return null
   return checkScript(project.scripts, 'typecheck') ? null : (preset.typecheck ?? 'tsc --noEmit')
 }
 
