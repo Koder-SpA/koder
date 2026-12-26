@@ -4,9 +4,10 @@ import { parse as parseToml } from 'smol-toml'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adapters, detectAgents, findAdapter } from '../../src/agents/index.js'
 import { diagnose } from '../../src/doctor/index.js'
+import type { Command } from '../../src/lib/exec.js'
 import { parseFrontmatter } from '../../src/lib/frontmatter.js'
 import { readProject } from '../../src/lib/project.js'
-import { read, runAdd, snapshot, tempProject } from '../helpers.js'
+import { fakeSkills, read, runAdd, snapshot, tempProject } from '../helpers.js'
 
 // A Next.js project gets every kind of piece: roles, workflows, path rules and both types of MCP server.
 const NEXT = { 'package.json': '{"name":"shop","scripts":{"test":"vitest run"},"dependencies":{"next":"16.0.0"}}' }
@@ -43,6 +44,25 @@ describe.each(adapters.map((adapter) => adapter.id))('%s', (id) => {
     const root = await equip(id, { [path]: '{"mcpServers":{"context7":{"command":"mine"}}}' })
     expect(json(root, path).mcpServers.context7).toEqual({ command: 'mine' })
     expect(json(root, path).mcpServers).toHaveProperty('next-devtools')
+  })
+})
+
+describe('an agent without an adapter', () => {
+  // Continue had one until its project was abandoned. See docs/decisions.md.
+  it.each(['continue', 'windsurf'])('%s gets AGENTS.md and the official skills', async (id) => {
+    expect(findAdapter(id)).toBeUndefined()
+    const root = tempProject(NEXT)
+    const commands: Command[] = []
+    const run = async (command: Command): Promise<number> => (commands.push(command), fakeSkills(root, command.args), 0)
+    await runAdd(root, { agents: [id], skills: true, run })
+    expect(commands.map(({ args }) => args.join(' '))).toEqual([expect.stringContaining(`--agent ${id} --project`)])
+    const own = Object.keys(snapshot(root)).filter((path) => !path.startsWith('.agents/skills/next-'))
+    expect(own.sort()).toEqual(['.gitignore', '.koder/harness.json', 'AGENTS.md', 'DESIGN.md', 'package.json'])
+
+    const before = snapshot(root)
+    await runAdd(root, { skills: true, run })
+    expect(snapshot(root)).toEqual(before)
+    expect(commands).toHaveLength(1)
   })
 })
 
@@ -88,13 +108,6 @@ describe('formats', () => {
     expect(detected({ '.zed/settings.json': '{ "tab_size": 2 }' })).toEqual([])
     expect(detected({ '.zed/settings.json': '{ "agent": {}, }' })).toEqual(['zed'])
     expect(detected({ '.zed/settings.json': '[' })).toEqual([])
-  })
-
-  it('continue', async () => {
-    const root = await equip('continue')
-    expect(frontmatter(root, '.continue/skills/feature/SKILL.md')?.name).toBe('feature')
-    expect(frontmatter(root, '.continue/rules/testing.md')).toMatchObject({ alwaysApply: false, globs: expect.arrayContaining(['**/*.test.*']) })
-    expect(json(root, '.continue/mcpServers/mcp.json').mcpServers.context7).toEqual({ type: 'http', url: CONTEXT7 })
   })
 
   it('mistral-vibe', async () => {

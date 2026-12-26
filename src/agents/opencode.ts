@@ -32,6 +32,8 @@ export const opencode: AgentAdapter = {
     'https://opencode.ai/docs/mcp-servers/',
     'https://opencode.ai/config.json',
   ],
+  verified: 'cli',
+  startsFeature: '/feature',
   detect: ['.opencode', 'opencode.json', 'opencode.jsonc'],
   skillsDir: '.agents/skills',
   roles: { dir: '.opencode/agents', extension: '.md', required: ['description'] },

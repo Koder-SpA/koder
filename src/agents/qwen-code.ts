@@ -16,6 +16,8 @@ export const qwenCode: AgentAdapter = {
     'https://qwenlm.github.io/qwen-code-docs/en/users/features/rules/',
     'https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/',
   ],
+  verified: 'cli',
+  startsFeature: '/feature',
   detect: ['.qwen', 'QWEN.md'],
   skillsDir: '.agents/skills',
   roles: { dir: '.qwen/agents', extension: '.md', required: ['name', 'description'] },

@@ -15,6 +15,8 @@ export const codex: AgentAdapter = {
     'https://learn.chatgpt.com/docs/build-skills',
     'https://learn.chatgpt.com/docs/extend/mcp',
   ],
+  verified: 'cli',
+  startsFeature: '$feature',
   detect: ['.codex'],
   skillsDir: '.agents/skills',
   roles: { dir: '.codex/agents', extension: '.toml', required: ['name', 'description', 'developer_instructions'] },

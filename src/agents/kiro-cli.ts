@@ -15,6 +15,8 @@ export const kiroCli: AgentAdapter = {
     'https://kiro.dev/docs/skills',
     'https://kiro.dev/docs/mcp/configuration',
   ],
+  verified: 'docs',
+  startsFeature: '/feature',
   detect: ['.kiro'],
   skillsDir: '.agents/skills',
   // The name comes from the file when it is missing.

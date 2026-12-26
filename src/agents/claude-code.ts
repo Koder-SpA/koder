@@ -18,6 +18,8 @@ export const claudeCode: AgentAdapter = {
     'https://code.claude.com/docs/en/skills',
     'https://code.claude.com/docs/en/mcp',
   ],
+  verified: 'cli',
+  startsFeature: '/feature',
   detect: ['.claude', 'CLAUDE.md', 'CLAUDE.local.md'],
   skillsDir: '.claude/skills',
   roles: { dir: '.claude/agents', extension: '.md', required: ['name', 'description'] },
