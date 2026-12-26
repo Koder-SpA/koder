@@ -1,4 +1,5 @@
 import { readProjects } from '../ecosystems/dotnet.js'
+import { catalogServers } from '../mcp/catalog.js'
 import { applicationId, typeName } from './mobile.js'
 import type { Preset } from './types.js'
 
@@ -15,7 +16,7 @@ export const dotnetMaui: Preset = {
   signs: ['android', 'ios'],
   rules: ['testing', 'dotnet-maui'],
   // The public documentation server of Microsoft. It needs no account.
-  mcp: [{ name: 'microsoft-learn', url: 'https://learn.microsoft.com/api/mcp' }],
+  mcp: catalogServers('microsoft-learn'),
   skills: [
     {
       source: 'dotnet/skills',

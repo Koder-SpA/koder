@@ -1,3 +1,4 @@
+import { catalogServers } from '../mcp/catalog.js'
 import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
@@ -21,7 +22,7 @@ export const angular: Preset = {
   frontend: true,
   rules: ['testing', 'angular'],
   // No version, as in the official setup: npx runs the CLI that the project already has installed.
-  mcp: [{ name: 'angular-cli', command: 'npx', args: ['-y', '@angular/cli', 'mcp'] }],
+  mcp: catalogServers('angular-cli'),
   skills: [
     {
       source: 'angular/skills',

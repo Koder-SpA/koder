@@ -46,6 +46,12 @@
         }
       }
     },
+    "mcp": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "description": "MCP servers added from the catalog of koder. An agent added later gets them too."
+    },
     "files": {
       "type": "object",
       "description": "Path of each file or managed block, and the hash of the official content that was last accepted.",

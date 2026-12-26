@@ -9,7 +9,7 @@ koder writes two JSON formats that other programs can read. Each one has a [JSON
 
 ## `.koder/harness.json`
 
-koder writes this file and you commit it. It records the framework, the agents, the skills and a hash of each official file, so that a later `koder add` can tell an outdated file from one that your team edited. Do not edit it by hand.
+koder writes this file and you commit it. It records the framework, the agents, the skills, the MCP servers added from the catalog and a hash of each official file, so that a later `koder add` can tell an outdated file from one that your team edited. Do not edit it by hand.
 
 `schema` is the version of the format. koder stops when it finds a higher one than it knows.
 

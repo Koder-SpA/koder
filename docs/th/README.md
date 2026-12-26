@@ -190,6 +190,7 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 | `npx koder new` | สร้างโปรเจกต์ด้วยตัวสร้างทางการ แล้วเพิ่ม harness |
 | `npx koder add` | เพิ่ม harness ลงในโปรเจกต์ที่มีอยู่ |
 | `npx koder skills` | ให้คุณเลือกสกิลทางการของเฟรมเวิร์ก |
+| `npx koder mcp` | แสดงเซิร์ฟเวอร์ MCP ทางการของบริการและเฟรมเวิร์ก และเพิ่มตัวที่คุณเลือก |
 | `npx koder doctor` | ให้คะแนน 0 ถึง 100 ว่าโปรเจกต์พร้อมสำหรับเอเจนต์แค่ไหน |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 koder ยังติดตั้งสกิลทางการของเครื่องมือที่โปรเจกต์ JavaScript ประกาศไว้ด้วย: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) เมื่อใช้ TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) เมื่อใช้ Playwright และ [`nuxt/ui`](https://github.com/nuxt/ui) เมื่อใช้ Nuxt UI
 
 สำหรับ Next.js koder ยังมีสกิลของ Vercel ซึ่งเป็นบริษัทเจ้าของด้วย สกิลเหล่านี้จะปิดอยู่จนกว่าคุณจะเลือกใน `npx koder skills` หรือด้วย `--skills-from project,company,dependency`
+
+[แคตตาล็อกเซิร์ฟเวอร์ MCP](../mcp.md) มีเซิร์ฟเวอร์ทางการของบริการอย่าง Supabase, GitHub, Stripe หรือ Figma เพิ่มได้ด้วย `npx koder mcp add` หรือ `--mcp` ใน `new` และ `add` koder จะไม่เพิ่มตัวใดเองและไม่เคยขอคีย์ เอเจนต์ของคุณจะเป็นผู้ขอให้คุณลงชื่อเข้าใช้
 
 แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้
 

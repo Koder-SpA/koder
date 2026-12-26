@@ -1,10 +1,7 @@
 import { buildCommand } from '../ecosystems/java.js'
 import { isAndroid, isMultiplatform } from '../ecosystems/kotlin.js'
-import type { McpServer } from '../harness/types.js'
+import { catalogServers } from '../mcp/catalog.js'
 import type { Preset } from './types.js'
-
-/** The documentation of the language, published by its team. It needs no account. */
-export const KOTLIN_DOCS: McpServer = { name: 'kotlinlang', url: 'https://mcp.kotlinlang.org/mcp' }
 
 export const kotlinMultiplatform: Preset = {
   id: 'kotlin-multiplatform',
@@ -19,8 +16,7 @@ export const kotlinMultiplatform: Preset = {
   frontend: true,
   signs: ['android', 'ios'],
   rules: ['testing', 'kotlin-multiplatform'],
-  // The search of klibs.io, the catalog of multiplatform libraries of JetBrains. It needs no account either.
-  mcp: [KOTLIN_DOCS, { name: 'klibs', url: 'https://api.klibs.io/mcp' }],
+  mcp: catalogServers('kotlinlang', 'klibs'),
   skills: [
     {
       source: 'Kotlin/kotlin-agent-skills',

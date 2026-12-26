@@ -15,10 +15,11 @@ import { NODE_SKILLS } from '../presets/skill-sources.js'
 import { add } from './add.js'
 import { answer, interactive } from './ask.js'
 import { doctor } from './doctor.js'
+import { addServers } from './mcp.js'
 import { create } from './new.js'
 import { chooseSkills } from './skills.js'
 
-export type MenuAction = 'new' | 'add' | 'doctor' | 'skills' | 'supported' | 'help' | 'exit'
+export type MenuAction = 'new' | 'add' | 'doctor' | 'skills' | 'mcp' | 'supported' | 'help' | 'exit'
 
 /** What koder knows about the current folder before asking anything. */
 export type Situation = {
@@ -82,6 +83,7 @@ export function buildMenu(situation: Situation | null): Menu {
       { value: 'add', label: situation?.harness ? 'Update the harness of this project' : 'Add the harness to this project', hint: 'koder add' },
       { value: 'doctor', label: 'Check how ready this project is for agents', hint: 'koder doctor' },
       { value: 'skills', label: 'Choose skills', hint: `koder skills · ${skillsHint}` },
+      { value: 'mcp', label: 'Add MCP servers', hint: 'koder mcp · official ones, of services and frameworks' },
       { value: 'supported', label: 'See the supported agents and frameworks' },
       { value: 'help', label: 'Help' },
       { value: 'exit', label: 'Exit' },
@@ -153,6 +155,7 @@ export async function openMenu(help: string): Promise<void> {
         add: () => add({ path: cwd, yes: false, dryRun: false, skills: true }),
         doctor: () => doctor({ path: cwd, format: 'text', codeHealth: false }),
         skills: () => chooseSkills({ path: cwd, dryRun: false }),
+        mcp: () => addServers({ path: cwd, yes: false, dryRun: false }),
         supported: async () => printSupported(),
         help: async () => print(`\n${help}`),
       },

@@ -220,6 +220,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | `npx koder new` | ينشئ مشروعًا بالمولّد الرسمي ثم يضيف الـ harness |
 | `npx koder add` | يضيف الـ harness إلى مشروع موجود |
 | `npx koder skills` | يتيح لك اختيار المهارات الرسمية لإطار عملك |
+| `npx koder mcp` | يعرض خوادم MCP الرسمية للخدمات وأطر العمل، ويضيف ما تختاره منها |
 | `npx koder doctor` | يقيّم من 0 إلى 100 مدى جاهزية المشروع للوكلاء |
 
 <details>
@@ -526,6 +527,8 @@ npx koder doctor --badge badge.svg
 ‏يثبّت koder أيضًا مهارات رسمية للأدوات التي يصرّح بها مشروع JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) مع TypeScript، و[`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) مع Playwright، و[`nuxt/ui`](https://github.com/nuxt/ui) مع Nuxt UI.
 
 بالنسبة إلى Next.js، يعرض koder أيضًا مهارات من Vercel، الشركة المالكة له. وهي معطّلة إلى أن تختارها في `npx koder skills` أو باستخدام <code dir="ltr">--skills-from project,company,dependency</code>.
+
+[كتالوج خوادم MCP](../mcp.md) يضم الخوادم الرسمية لخدمات مثل Supabase وGitHub وStripe وFigma. أضفها باستخدام `npx koder mcp add` أو <code dir="ltr">--mcp</code> في `new` و`add`. لا يضيف koder أيًا منها من تلقاء نفسه، ولا يطلب مفاتيح أبدًا: وكيلك هو من يطلب منك تسجيل الدخول.
 
 حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.
 

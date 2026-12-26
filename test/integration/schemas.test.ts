@@ -45,7 +45,7 @@ describe('schemas follow the real output of the CLI', () => {
   })
 
   it('accepts what a team chooses in koder new and koder skills', () => {
-    const manifest: Manifest = { koder: '0.1.0', preset: 'nextjs', agents: ['codex'], packageManager: 'pnpm', skills: { names: [], agents: [], chosen: [] }, files: {} }
+    const manifest: Manifest = { koder: '0.1.0', preset: 'nextjs', agents: ['codex'], packageManager: 'pnpm', skills: { names: [], agents: [], chosen: [] }, mcp: ['supabase'], files: {} }
     expect(errors(isManifest, formatManifest(manifest))).toEqual([])
   })
 

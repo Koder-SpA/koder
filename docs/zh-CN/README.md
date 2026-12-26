@@ -190,6 +190,7 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 | `npx koder new` | 用官方生成器创建项目，然后添加 harness |
 | `npx koder add` | 为现有项目添加 harness |
 | `npx koder skills` | 让你选择框架的官方技能 |
+| `npx koder mcp` | 显示服务和框架的官方 MCP 服务器，并添加你选择的那些 |
 | `npx koder doctor` | 从 0 到 100 评估项目为智能体做好了多少准备 |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 koder 还会为 JavaScript 项目声明的工具安装官方技能：使用 TypeScript 时安装 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)，使用 Playwright 时安装 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)，使用 Nuxt UI 时安装 [`nuxt/ui`](https://github.com/nuxt/ui)。
 
 对于 Next.js，koder 还提供其所属公司 Vercel 的技能。在你通过 `npx koder skills` 或 `--skills-from project,company,dependency` 选择之前，它们默认关闭。
+
+[MCP 服务器目录](../mcp.md)收录了 Supabase、GitHub、Stripe、Figma 等服务的官方服务器。用 `npx koder mcp add` 添加，或在 `new` 和 `add` 中使用 `--mcp`。koder 不会自行添加任何一个，也从不索要密钥：由你的智能体请你登录。
 
 即使没有受支持的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 项目的真实命令。
 

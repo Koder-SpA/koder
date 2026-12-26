@@ -1,4 +1,5 @@
 import { readPubspec } from '../ecosystems/dart.js'
+import { catalogServers } from '../mcp/catalog.js'
 import { snakeName } from './mobile.js'
 import type { Preset } from './types.js'
 
@@ -11,7 +12,7 @@ export const flutter: Preset = {
   signs: ['android', 'ios'],
   rules: ['testing', 'flutter'],
   // Part of the Dart SDK, so the version of Flutter also pins it.
-  mcp: [{ name: 'dart', command: 'dart', args: ['mcp-server'] }],
+  mcp: catalogServers('dart'),
   skills: [
     {
       source: 'flutter/agent-plugins',

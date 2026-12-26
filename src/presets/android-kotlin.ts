@@ -1,6 +1,6 @@
 import { buildCommand } from '../ecosystems/java.js'
 import { isAndroid } from '../ecosystems/kotlin.js'
-import { KOTLIN_DOCS } from './kotlin-multiplatform.js'
+import { catalogServers } from '../mcp/catalog.js'
 import { applicationId } from './mobile.js'
 import type { Preset } from './types.js'
 
@@ -14,7 +14,7 @@ export const androidKotlin: Preset = {
   frontend: true,
   signs: ['android'],
   rules: ['testing', 'android'],
-  mcp: [KOTLIN_DOCS],
+  mcp: catalogServers('kotlinlang'),
   skills: [
     {
       source: 'android/skills',

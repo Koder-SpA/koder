@@ -190,6 +190,7 @@ São arquivos simples no seu repositório. Você pode ler, editar e apagar todos
 | `npx koder new` | Cria um projeto com o gerador oficial e depois adiciona o harness |
 | `npx koder add` | Adiciona o harness a um projeto que já existe |
 | `npx koder skills` | Permite escolher as skills oficiais do seu framework |
+| `npx koder mcp` | Mostra os servidores MCP oficiais de serviços e frameworks, e adiciona os que você escolher |
 | `npx koder doctor` | Avalia de 0 a 100 o quanto um projeto está pronto para agentes |
 
 <details>
@@ -492,6 +493,8 @@ Qualquer outro agente do [`npx skills`](https://github.com/vercel-labs/skills) r
 O koder também instala skills oficiais sobre as ferramentas que um projeto JavaScript declara: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) com TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) com Playwright e [`nuxt/ui`](https://github.com/nuxt/ui) com Nuxt UI.
 
 Para o Next.js, o koder também oferece skills da Vercel, a empresa dona dele. Elas ficam desativadas até você escolhê-las em `npx koder skills` ou com `--skills-from project,company,dependency`.
+
+[O catálogo de servidores MCP](../mcp.md) tem os oficiais de serviços como Supabase, GitHub, Stripe ou Figma. Adicione-os com `npx koder mcp add` ou com `--mcp` em `new` e `add`. O koder não adiciona nenhum por conta própria e nunca pede chaves: é o seu agente que pede o login.
 
 Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET e Go.
 

@@ -190,6 +190,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | `npx koder new` | 공식 생성기로 프로젝트를 만든 다음 하네스를 추가합니다 |
 | `npx koder add` | 기존 프로젝트에 하네스를 추가합니다 |
 | `npx koder skills` | 프레임워크의 공식 스킬을 선택할 수 있습니다 |
+| `npx koder mcp` | 서비스와 프레임워크의 공식 MCP 서버를 보여 주고, 선택한 것을 추가합니다 |
 | `npx koder doctor` | 프로젝트가 에이전트를 위해 얼마나 준비되었는지 0에서 100까지 채점합니다 |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 koder는 JavaScript 프로젝트가 선언한 도구의 공식 스킬도 설치합니다. TypeScript가 있으면 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright가 있으면 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli), Nuxt UI가 있으면 [`nuxt/ui`](https://github.com/nuxt/ui)입니다.
 
 Next.js의 경우 koder는 소유 회사인 Vercel의 스킬도 제공합니다. `npx koder skills` 또는 `--skills-from project,company,dependency`(으)로 선택하기 전까지는 꺼져 있습니다.
+
+[MCP 서버 카탈로그](../mcp.md)에는 Supabase, GitHub, Stripe, Figma 같은 서비스의 공식 서버가 있습니다. `npx koder mcp add` 또는 `new`와 `add`의 `--mcp`로 추가하세요. koder는 스스로 추가하지 않으며 키를 요구하지도 않습니다. 로그인은 에이전트가 요청합니다.
 
 지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.
 

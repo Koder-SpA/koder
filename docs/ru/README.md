@@ -190,6 +190,7 @@ koder требует Node.js 22.20 или новее на вашем компь�
 | `npx koder new` | Создаёт проект официальным генератором, а затем добавляет harness |
 | `npx koder add` | Добавляет harness в существующий проект |
 | `npx koder skills` | Позволяет выбрать официальные навыки вашего фреймворка |
+| `npx koder mcp` | Показывает официальные серверы MCP сервисов и фреймворков и добавляет выбранные |
 | `npx koder doctor` | Оценивает от 0 до 100, насколько проект готов к работе агентов |
 
 <details>
@@ -492,6 +493,8 @@ npx koder doctor --badge badge.svg
 koder также устанавливает официальные навыки для инструментов, которые указаны в проекте JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) с TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) с Playwright и [`nuxt/ui`](https://github.com/nuxt/ui) с Nuxt UI.
 
 Для Next.js koder также предлагает навыки от Vercel, компании-владельца. Они отключены, пока вы не выберете их в `npx koder skills` или с помощью `--skills-from project,company,dependency`.
+
+[Каталог серверов MCP](../mcp.md) содержит официальные серверы таких сервисов, как Supabase, GitHub, Stripe или Figma. Добавляйте их через `npx koder mcp add` или с помощью `--mcp` в `new` и `add`. koder сам ничего из них не добавляет и никогда не просит ключи: войти просит ваш агент.
 
 Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET и Go.
 

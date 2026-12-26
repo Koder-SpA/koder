@@ -68,6 +68,9 @@
     "test:unit": "vitest run test/unit",
     "docs:agents": "tsx scripts/agent-docs.ts",
     "docs:agents:check": "tsx scripts/agent-docs.ts --check",
+    "docs:mcp": "tsx scripts/mcp-docs.ts",
+    "docs:mcp:check": "tsx scripts/mcp-docs.ts --check",
+    "mcp:ping": "tsx scripts/mcp-ping.ts",
     "examples": "tsx scripts/examples.ts",
     "examples:check": "tsx scripts/examples.ts --check",
     "badge": "tsx scripts/badge.ts",
@@ -75,7 +78,7 @@
     "readme": "tsx scripts/readme.ts",
     "readme:check": "tsx scripts/readme.ts --check",
     "hero": "tsx scripts/hero.ts",
-    "generate": "pnpm docs:agents && pnpm examples && pnpm badge && pnpm readme",
+    "generate": "pnpm docs:agents && pnpm docs:mcp && pnpm examples && pnpm badge && pnpm readme",
     "secrets": "scripts/gitleaks.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "prepublishOnly": "pnpm check"
