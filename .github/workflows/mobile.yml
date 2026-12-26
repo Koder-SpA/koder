@@ -28,6 +28,8 @@ jobs:
     name: ${{ matrix.framework }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:

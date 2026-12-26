@@ -41,7 +41,9 @@ describe('rulesets', () => {
   })
 
   it('requires checks that exist and run in every pull request', () => {
-    const jobs = workflowFiles.map(workflow).filter(({ on }) => 'pull_request' in on).flatMap(({ jobs }) => Object.entries(jobs))
+    // A workflow with a filter of paths does not run in every pull request, so requiring it would block the others.
+    const always = ({ on }: Workflow): boolean => 'pull_request' in on && !Object.hasOwn(on.pull_request ?? {}, 'paths')
+    const jobs = workflowFiles.map(workflow).filter(always).flatMap(({ jobs }) => Object.entries(jobs))
     const names = jobs.map(([id, job]) => job.name ?? id)
     const required = rule('required_status_checks').parameters.required_status_checks
     expect(required.map((check: { context: string }) => check.context).sort()).toEqual(names.sort())

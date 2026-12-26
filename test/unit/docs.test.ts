@@ -108,6 +108,7 @@ describe('the README', () => {
       'mistral-vibe': ['66ceaf186f2075da', '66ceaf186f2075da'],
       go: ['c89d8c4a31dd4f64', 'c89d8c4a31dd4f64'],
       'spring-boot': ['8f9ccd66abde74dd', '8f9ccd66abde74dd'],
+      'kotlin-multiplatform': ['08f81184eb1c2fc7', '08f81184eb1c2fc7'],
       trae: ['49d523938a22af5a', '49d523938a22af5a'],
       codebuddy: ['149baa45b9f9370c', '149baa45b9f9370c'],
     }
@@ -129,7 +130,7 @@ describe('the README', () => {
     }
     try {
       delete brand.logo
-      expect(text()).not.toContain(`logos/${id}-`)
+      for (const mode of MODES) expect(text()).not.toContain(`logos/${id}-${mode}.`)
       expect(sources()).toContain('## Names in text')
     } finally {
       if (logo) brand.logo = logo
