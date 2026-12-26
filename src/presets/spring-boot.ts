@@ -10,8 +10,8 @@ export const springBoot: Preset = {
   frontend: false,
   rules: ['testing', 'spring-boot'],
   mcp: [],
-  // The Spring team publishes no skills. This one is in the community collection that GitHub maintains.
-  skills: { source: 'github/awesome-copilot', names: ['java-springboot'], pattern: /^(java|spring)(-|$)/, community: true },
+  // The Spring team publishes no skills.
+  skills: null,
   requires: [
     { name: 'curl', version: ['curl', '--version'], matches: /^curl \d/, install: 'https://curl.se/download.html' },
     { name: 'tar', version: ['tar', '--version'], matches: /tar/, install: 'the package manager of your system' },

@@ -9,7 +9,7 @@ beforeEach(() => {
 describe.skipIf(!canGenerate('rails'))('real Rails', { timeout: 240_000 }, () => {
   it('creates an application that passes the commands that koder documents', async () => {
     const root = await generate('rails', 'my-shop')
-    expect(rulesOf(root)).toEqual(['skills/none', 'instructions/placeholder'])
+    expect(rulesOf(root)).toEqual(['instructions/placeholder'])
     expect(await failingTasks(root, ['install', 'lint', 'test'])).toEqual([])
   })
 })

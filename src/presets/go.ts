@@ -19,13 +19,8 @@ export const go: Preset = {
   frontend: false,
   rules: ['testing', 'go'],
   mcp: [],
-  // The Go team publishes no skills. The author of this set maintains well-known Go libraries.
-  skills: {
-    source: 'samber/cc-skills-golang',
-    names: ['golang-code-style', 'golang-error-handling', 'golang-concurrency', 'golang-testing'],
-    pattern: /^(go|golang)(-|$)/,
-    community: true,
-  },
+  // The Go team publishes no skills.
+  skills: null,
   requires: [{ name: 'Go', version: ['go', 'version'], matches: /^go version go\d/, install: 'https://go.dev/doc/install' }],
   generator: ({ name, cwd }) => ({ command: 'go', args: ['mod', 'init', name], cwd: join(cwd, name) }),
   starter: { 'main.go': MAIN },

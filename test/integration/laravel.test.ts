@@ -11,7 +11,8 @@ describe.skipIf(!canGenerate('laravel'))('real Laravel', { timeout: 240_000 }, (
   it('creates an application that passes the commands that koder documents', async () => {
     const root = await generate('laravel', 'my-shop')
     expect(read(root, 'AGENTS.md')).toContain('`vendor/bin/pint --test`, `composer test`')
-    expect(rulesOf(root)).toEqual(['instructions/placeholder'])
+    // The template ignores /.codex, where koder writes the roles of Codex.
+    expect(rulesOf(root)).toEqual(['gitignore/harness', 'instructions/placeholder'])
     expect(await failingTasks(root, ['install', 'lint', 'test'])).toEqual([])
   })
 })

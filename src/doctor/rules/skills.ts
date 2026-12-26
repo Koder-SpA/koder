@@ -63,11 +63,15 @@ export function checkSkills({ project, preset }: DoctorContext): Finding[] {
   }
 
   const knowledge = skills.filter((skill) => !WORKFLOW_SKILLS.includes(skill.name))
-  const install = preset.skills ? `Run "npx skills add ${preset.skills.source}", ${preset.skills.community ? `skills for ${preset.name} from the community` : `the official skills of ${preset.name}`}.` : 'Look for one with "npx skills find", or write one with "npx skills init".'
-  if (knowledge.length === 0) {
-    findings.push(finding('skills/none', null, 'No skills are installed.', install))
-  } else if (preset.skills && !knowledge.some((skill) => preset.skills!.pattern.test(skill.name))) {
-    findings.push(finding('skills/no-framework', null, `None of the ${knowledge.length} installed skills covers ${preset.name}.`, install))
+  // Without official skills there is nothing to install, so a missing skill is not a problem.
+  if (preset.skills) {
+    const { source, pattern } = preset.skills
+    const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.`
+    if (knowledge.length === 0) {
+      findings.push(finding('skills/none', null, 'No skills are installed.', install))
+    } else if (!knowledge.some((skill) => pattern.test(skill.name))) {
+      findings.push(finding('skills/no-framework', null, `None of the ${knowledge.length} installed skills covers ${preset.name}.`, install))
+    }
   }
 
   const others = presets.filter((other) => other.skills && other.id !== preset.id && !other.detect(project))

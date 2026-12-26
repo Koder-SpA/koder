@@ -25,7 +25,7 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `scripts/no-lint` | warning | 4 | There is no lint command. |
 | `scripts/no-typecheck` | warning | 4 | A TypeScript project has no typecheck script. |
 | `scripts/undocumented` | warning | 3 | A check exists, but the instructions do not mention it. |
-| `skills/none` | warning | 8 | No skills are installed. |
+| `skills/none` | warning | 8 | No skills are installed, although the framework has official ones. |
 | `skills/no-framework` | warning | 5 | No installed skill covers the framework. |
 | `skills/unrelated` | info | 1 | A skill belongs to a framework this project does not use. |
 | `skills/invalid` | error | 6 | A skill is broken or does not follow the Agent Skills format. |
@@ -42,6 +42,7 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 | `secrets/personal-path` | warning | 4 | The configuration contains a path of one computer. |
 | `gitignore/local-settings` | warning | 4 | Personal agent settings are not ignored by Git. |
 | `gitignore/env` | warning | 5 | Environment files are not ignored by Git. |
+| `gitignore/harness` | warning | 4 | Git ignores harness files, so the team does not get them. |
 | `harness/not-installed` | info | 0 | The project does not use the koder harness. |
 | `harness/missing` | warning | 3 | A harness file was deleted. |
 | `harness/outdated` | warning | 3 | A harness file is older than the installed koder. |

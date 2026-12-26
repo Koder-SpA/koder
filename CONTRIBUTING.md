@@ -22,7 +22,7 @@ A framework is one file in `src/presets/`, plus its conventions in `harness/pres
 
 - `detect` must not match projects of other frameworks.
 - `generator` runs the official generator without questions and without telemetry or paid services.
-- `skills` points to skills published by the authors of the framework. If there are none, use a well-known publisher and set `community`, or leave it as `null`. Never list a skill that you have not installed and read.
+- `skills` points only to skills published by the organization of the framework or language. If there are none, leave it as `null`. Community skills are not accepted. Never list a skill that you have not installed and read.
 - MCP packages need an exact version.
 - `ecosystem` says which language it uses, when it is not Node.js. `tasks` changes the commands that the framework replaces, and `requires` lists the programs that its generator needs.
 

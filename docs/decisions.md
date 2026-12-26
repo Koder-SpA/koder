@@ -57,6 +57,14 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - Many projects in other languages have a `package.json` for their assets. A `go.mod`, `pom.xml`, `composer.json`, `pyproject.toml` or `manage.py` wins over it. A `Gemfile` or a `requirements.txt` does not, because Node.js projects have them too.
 - `koder new` runs the version command of a generator before using it, and reads the answer. Looking for the program is not enough: macOS ships `java` and `rails` stubs that only ask to install the real one.
 
+## Official skills only
+
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, FastAPI and Laravel publish theirs. Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+
+## Harness files that Git ignores
+
+The `.gitignore` of a new Laravel application ignores `/.codex` and `/.cursor/`, which Laravel Boost can generate again on each computer. The roles that koder writes there would never reach the team. `koder add`, `koder new` and `koder doctor` say which line does it. They do not change it, since the file belongs to the user and ignoring those folders can be on purpose.
+
 ## Generators
 
 - `nest new` runs with `--no-observe`, because that option adds a hosted telemetry service. It also runs with `--skip-skills`, since koder installs the same skills for every chosen agent.
@@ -65,14 +73,11 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - FastAPI uses `fastapi-new`, from the FastAPI organization. It runs the steps of the official tutorial (`uv init --bare` and `uv add "fastapi[standard]"`) and adds the first `main.py`. It always installs the dependencies.
 - Django uses `django-admin startproject`, and then `uv init` and `uv add`, because the official command creates no list of dependencies. The project package is called `config`, since a name such as `my-app` is not a valid Python module.
 - Neither of them sets up a linter, and FastAPI sets up no tests. koder does not add them, and `koder doctor` points it out.
-- Django publishes no skills. koder installs two read-only reviews that Sentry maintains, for access control and for queries.
 - Go has no project generator and no dominant framework, so the preset covers any module. `koder new go` follows the official tutorial: `go mod init`, and then the `main.go` of its first example. This is the only file of application code that koder writes. `gonew` was left out because the Go team calls it experimental.
-- The Go team publishes no skills. koder installs four general ones from `samber/cc-skills-golang`, whose author maintains well-known Go libraries.
 - Laravel uses `composer create-project laravel/laravel`, which needs only PHP and Composer. The newer `laravel new` needs one more program and creates the same application.
 - Rails uses `rails new` with its own defaults. Those defaults include a GitHub workflow, which belongs to Rails and not to koder.
 - Spring Boot uses Spring Initializr through the `curl` command that the service documents, joined to `tar`. The service receives the name of the project. Java is needed to build the project but not to create it.
 - Laravel Boost has an MCP server that lives inside the application, so koder does not configure it. `php artisan boost:install` does, and it respects the text around its own block in `AGENTS.md`.
-- Laravel publishes its own skills. For Spring Boot, koder uses the one in the collection that GitHub maintains. For Rails there is no official skill and no clear reference, so koder installs none and `koder doctor` suggests looking for one.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Dependencies

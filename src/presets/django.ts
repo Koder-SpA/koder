@@ -18,8 +18,8 @@ export const django: Preset = {
   frontend: false,
   rules: ['testing', 'django'],
   mcp: [],
-  // Django publishes no skills. These two are read-only reviews, maintained by Sentry.
-  skills: { source: 'getsentry/skills', names: ['django-access-review', 'django-perf-review'], pattern: /^django(-|$)/, community: true },
+  // Django publishes no skills.
+  skills: null,
   requires: [UV],
   generator: ({ name, cwd, skipInstall }) => {
     const root = join(cwd, name)
