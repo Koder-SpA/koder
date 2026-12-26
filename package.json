@@ -50,7 +50,8 @@
   },
   "files": [
     "dist",
-    "harness"
+    "harness",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=22.20.0"

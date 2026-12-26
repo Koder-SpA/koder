@@ -25,6 +25,7 @@
   "Then look at the plan, and add what is missing:": "ثم راجع الخطة وأضف ما ينقص:",
   "Or start a new project with the official generator of its framework:": "أو ابدأ مشروعًا جديدًا بالمولّد الرسمي لإطار العمل:",
   "To choose several agents, separate their ids with commas or spaces after `--agent`.": "لاختيار عدة وكلاء، افصل بين معرّفاتهم بفواصل أو مسافات بعد `--agent`.",
+  "Another project, aixplain/koder, also installs a command named `koder`. If you have both, use `npx koder` to run this one.": "يثبّت مشروع آخر، هو aixplain/koder، أمرًا باسم `koder` أيضًا. إذا كان لديك الاثنان، فاستخدم `npx koder` لتشغيل هذه الأداة.",
   "Requirements": "المتطلبات",
   "koder needs Node.js 22.20 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "يحتاج koder إلى Node.js 22.20 أو أحدث على حاسوبك، **حتى لو لم يكن المشروع بلغة JavaScript**. ولا يضاف إلى المشروع نفسه أي ملفات أو اعتماديات خاصة بـ Node.js.",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "يحتاج `koder new` أيضًا إلى أدوات إطار العمل الذي تختاره، وتطلب بعض المولّدات إصدارًا أحدث من Node.js. إذا نقصت أداة، يخبرك koder من أين تحصل عليها ثم يتوقف. وهو لا يثبّت أي لغة برمجة نيابة عنك.",
@@ -108,6 +109,8 @@
   "koder has no telemetry and makes no network requests of its own. `new` and `add` run only the official generator and `npx skills add`, and they show each command first. Those tools have their own policies, and koder turns off the telemetry of `npx skills`. `doctor` runs on your computer and never prints credentials.": "لا يجمع koder بيانات عن الاستخدام ولا يرسل طلبات شبكة من تلقاء نفسه. يشغّل `new` و`add` المولّد الرسمي و`npx skills add` فقط، ويعرضان كل أمر أولًا. لهذه الأدوات سياساتها الخاصة، ويعطّل koder جمع البيانات في `npx skills`. يعمل `doctor` على حاسوبك ولا يطبع بيانات الاعتماد أبدًا.",
   "Contributing": "المساهمة",
   "New agents, frameworks and rules are the best way to help. An agent or a framework is usually a single file. Start with the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability, follow the [security policy](SECURITY.md).": "أفضل طريقة للمساعدة هي إضافة وكلاء وأطر عمل وقواعد جديدة. وعادة ما يكون الوكيل أو إطار العمل ملفًا واحدًا. ابدأ بقراءة [دليل المساهمة](CONTRIBUTING.md) و[مدونة السلوك](CODE_OF_CONDUCT.md). للإبلاغ عن ثغرة، اتبع [سياسة الأمان](SECURITY.md).",
+  "Name and affiliation": "الاسم وعدم الارتباط",
+  "koder is built and maintained by Koder SpA. It is not affiliated with, endorsed by, or connected to other projects or products named Koder, including aixplain/koder and koder.ai. Agent, framework and tool names and logos belong to their respective owners and are shown to identify compatibility only.": "يتولى Koder SpA تطوير koder وصيانته. وهو غير تابع لأي مشاريع أو منتجات أخرى تحمل اسم Koder، ولا يحظى بتأييدها، ولا تربطه بها أي صلة، بما في ذلك aixplain/koder وkoder.ai. أسماء الوكلاء وأطر العمل والأدوات وشعاراتها ملك لأصحابها، وتُعرض فقط للدلالة على التوافق.",
   "License": "الرخصة",
   "[MIT](LICENSE), by Koder SpA.": "‏[MIT](LICENSE)، من Koder SpA."
 }

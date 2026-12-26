@@ -146,7 +146,11 @@ describe('the README', () => {
 
   it('does not suggest that a brand supports koder', () => {
     expect(english).toContain('Logos are trademarks of their respective owners; used only to indicate compatibility.')
-    expect(english).not.toMatch(/partner|certified|endorsed|sponsored by|approved by/i)
+    // The notice denies any relation, so it is the only sentence that may use one of these words.
+    const notice = 'It is not affiliated with, endorsed by, or connected to other projects or products named Koder, including aixplain/koder and koder.ai.'
+    expect(english.split(notice)).toHaveLength(2)
+    expect(read(packageRoot(), 'NOTICE')).toContain(notice)
+    expect(english.replace(notice, '')).not.toMatch(/partner|certified|endorsed|sponsored by|approved by/i)
   })
 
   it('finds a translation that is not up to date', () => {

@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 Para elegir varios agentes, separa sus ids con comas o espacios después de `--agent`.
 
+Otro proyecto, aixplain/koder, también instala un comando llamado `koder`. Si tienes los dos, usa `npx koder` para ejecutar este.
+
 <details>
 <summary><strong>Requisitos</strong></summary>
 
@@ -528,6 +530,10 @@ Nuevos agentes, frameworks y reglas son la mejor forma de ayudar. Un agente o un
 </p>
 -->
 <!-- /readme:star-history -->
+
+## Nombre y afiliación
+
+koder es desarrollado y mantenido por Koder SpA. No está afiliado a otros proyectos o productos llamados Koder, incluidos aixplain/koder y koder.ai, ni cuenta con su respaldo ni tiene relación con ellos. Los nombres y logos de agentes, frameworks y herramientas pertenecen a sus respectivos dueños y se muestran solo para identificar la compatibilidad.
 
 ## Licencia
 

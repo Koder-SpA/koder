@@ -25,6 +25,7 @@
   "Then look at the plan, and add what is missing:": "然后查看计划，并补上缺少的内容：",
   "Or start a new project with the official generator of its framework:": "或者用框架的官方生成器创建新项目：",
   "To choose several agents, separate their ids with commas or spaces after `--agent`.": "要选择多个智能体，请在 `--agent` 后用逗号或空格分隔它们的 id。",
+  "Another project, aixplain/koder, also installs a command named `koder`. If you have both, use `npx koder` to run this one.": "另一个项目 aixplain/koder 也会安装名为 `koder` 的命令。如果你两者都有，请用 `npx koder` 运行本工具。",
   "Requirements": "要求",
   "koder needs Node.js 22.20 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不是 JavaScript 项目**。项目本身不会增加任何 Node.js 文件或依赖。",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` 还需要你所选框架的工具，有些生成器要求更新的 Node.js。如果缺少工具，koder 会告诉你从哪里获取，然后停止。它绝不会替你安装编程语言。",
@@ -108,6 +109,8 @@
   "koder has no telemetry and makes no network requests of its own. `new` and `add` run only the official generator and `npx skills add`, and they show each command first. Those tools have their own policies, and koder turns off the telemetry of `npx skills`. `doctor` runs on your computer and never prints credentials.": "koder 没有遥测，自身也不发出网络请求。`new` 和 `add` 只运行官方生成器和 `npx skills add`，并会先显示每条命令。这些工具有各自的政策，koder 会关闭 `npx skills` 的遥测。`doctor` 在你的电脑上运行，绝不输出凭据。",
   "Contributing": "参与贡献",
   "New agents, frameworks and rules are the best way to help. An agent or a framework is usually a single file. Start with the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability, follow the [security policy](SECURITY.md).": "新的智能体、框架和规则是最好的帮助方式。一个智能体或框架通常只是一个文件。请从[贡献指南](CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)开始。要报告漏洞，请遵循[安全政策](SECURITY.md)。",
+  "Name and affiliation": "名称与关联声明",
+  "koder is built and maintained by Koder SpA. It is not affiliated with, endorsed by, or connected to other projects or products named Koder, including aixplain/koder and koder.ai. Agent, framework and tool names and logos belong to their respective owners and are shown to identify compatibility only.": "koder 由 Koder SpA 开发和维护。它与其他名为 Koder 的项目或产品（包括 aixplain/koder 和 koder.ai）没有隶属或关联关系，也未获得它们的认可。智能体、框架和工具的名称与徽标归其各自所有者所有，仅用于标明兼容性。",
   "License": "许可证",
   "[MIT](LICENSE), by Koder SpA.": "[MIT](LICENSE)，由 Koder SpA 提供。"
 }

@@ -168,6 +168,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 لاختيار عدة وكلاء، افصل بين معرّفاتهم بفواصل أو مسافات بعد <code dir="ltr">--agent</code>.
 
+يثبّت مشروع آخر، هو aixplain/koder، أمرًا باسم `koder` أيضًا. إذا كان لديك الاثنان، فاستخدم `npx koder` لتشغيل هذه الأداة.
+
 <details>
 <summary><strong>المتطلبات</strong></summary>
 
@@ -562,6 +564,10 @@ npx koder doctor --badge badge.svg
 </p>
 -->
 <!-- /readme:star-history -->
+
+## الاسم وعدم الارتباط
+
+يتولى Koder SpA تطوير koder وصيانته. وهو غير تابع لأي مشاريع أو منتجات أخرى تحمل اسم Koder، ولا يحظى بتأييدها، ولا تربطه بها أي صلة، بما في ذلك aixplain/koder وkoder.ai. أسماء الوكلاء وأطر العمل والأدوات وشعاراتها ملك لأصحابها، وتُعرض فقط للدلالة على التوافق.
 
 ## الرخصة
 
