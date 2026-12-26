@@ -11,7 +11,7 @@ import { badge } from '../../scripts/badge.js'
 import { examples } from '../../scripts/examples.js'
 import { staleFiles } from '../../scripts/generated.js'
 import { readme, readmeProblems } from '../../scripts/readme.js'
-import { hero, logoPath, MODES } from '../../scripts/readme/art.js'
+import { hero, logoPath, MODES, pill } from '../../scripts/readme/art.js'
 import { blocks, frameworks, hasLogo, logoLine, sources } from '../../scripts/readme/blocks.js'
 import { BRANDS } from '../../scripts/readme/brands.js'
 import { pageProblems } from '../../scripts/readme/links.js'
@@ -135,6 +135,11 @@ describe('the README', () => {
     } finally {
       if (logo) brand.logo = logo
     }
+  })
+
+  it('scales a logo that has a size but no viewBox', () => {
+    expect(read(packageRoot(), logoPath('react-native', 'light'))).not.toContain('viewBox')
+    expect(pill('React Native', 'light', { id: 'react-native', wordmark: false })).toContain('height="24" viewBox="0 0 112 102"')
   })
 
   it('does not suggest that a brand supports koder', () => {
