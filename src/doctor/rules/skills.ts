@@ -63,7 +63,7 @@ export function checkSkills({ project, preset }: DoctorContext): Finding[] {
   }
 
   const knowledge = skills.filter((skill) => !WORKFLOW_SKILLS.includes(skill.name))
-  const install = preset.skills ? `Run "npx skills add ${preset.skills.source}", the official skills of ${preset.name}.` : 'Look for one with "npx skills find", or write one with "npx skills init".'
+  const install = preset.skills ? `Run "npx skills add ${preset.skills.source}", ${preset.skills.community ? `skills for ${preset.name} from the community` : `the official skills of ${preset.name}`}.` : 'Look for one with "npx skills find", or write one with "npx skills init".'
   if (knowledge.length === 0) {
     findings.push(finding('skills/none', null, 'No skills are installed.', install))
   } else if (preset.skills && !knowledge.some((skill) => preset.skills!.pattern.test(skill.name))) {

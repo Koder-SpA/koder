@@ -87,6 +87,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
     return print(`Then koder adds its harness for ${agents.join(', ')}.\nDry run: nothing was changed.`)
   }
   checkRequirements(preset, options.probe ?? probe)
+  if (options.skipInstall && preset.alwaysInstalls) print(paint('dim', `Note: the ${preset.name} generator always installs its dependencies.`))
   const root = join(cwd, name)
   for (const command of commands) {
     print(paint('dim', describeCommand(command, cwd)))

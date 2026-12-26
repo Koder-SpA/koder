@@ -66,7 +66,7 @@ koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your com
 - **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
 - **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI and Pi, only `implementer` can edit files.
 - **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
-- **Official skills** for your framework, installed with [`npx skills`](https://github.com/vercel-labs/skills).
+- **Skills** for your framework, official when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
 - **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
 - **`DESIGN.md`**, a template for your design decisions, in frontend projects.
 
@@ -93,6 +93,8 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 |---|:-:|:-:|:-:|---|
 | Next.js | ✓ | ✓ | ✓ | real generator |
 | NestJS | ✓ | ✓ | ✓ | real generator |
+| Django | ✓ | ✓ | ✓ | real generator |
+| FastAPI | ✓ | ✓ | ✓ | real generator |
 | Anything else | | general harness | general rules | tests |
 
 "Real generator" means that a test creates a project with the official tool. "Docs only" means that we checked the official documentation but have not run it.

@@ -40,6 +40,10 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - `nest new` runs with `--no-observe`, because that option adds a hosted telemetry service. It also runs with `--skip-skills`, since koder installs the same skills for every chosen agent.
 - `create-next-app` runs with `--no-agent-feedback`.
 - The Next.js skills that migrate an app to Cache Components or Partial Prefetching are not installed. That is a decision of the team.
+- FastAPI uses `fastapi-new`, from the FastAPI organization. It runs the steps of the official tutorial (`uv init --bare` and `uv add "fastapi[standard]"`) and adds the first `main.py`. It always installs the dependencies.
+- Django uses `django-admin startproject`, and then `uv init` and `uv add`, because the official command creates no list of dependencies. The project package is called `config`, since a name such as `my-app` is not a valid Python module.
+- Neither of them sets up a linter, and FastAPI sets up no tests. koder does not add them, and `koder doctor` points it out.
+- Django publishes no skills. koder installs two read-only reviews that Sentry maintains, for access control and for queries.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Dependencies

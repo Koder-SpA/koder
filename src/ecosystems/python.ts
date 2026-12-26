@@ -71,8 +71,15 @@ export function readPython(project: Project): Python {
   return { ...found, install: ['pip', 'install', ...requirements.flatMap((file) => ['-r', file])], prefix: [] }
 }
 
+/** A plugin such as pytest-django brings pytest with it. */
+export function usesPytest(project: Project, { dependencies, tools }: Python): boolean {
+  const configured = ['pytest.ini', 'conftest.py', 'tests/conftest.py'].some((file) => project.exists(file))
+  return configured || tools.has('pytest') || [...dependencies].some((name) => /^pytest(-|$)/.test(name))
+}
+
 function tasks(project: Project): Task[] {
-  const { dependencies, tools, install, prefix } = readPython(project)
+  const info = readPython(project)
+  const { dependencies, tools, install, prefix } = info
   const uses = (name: string, ...files: string[]): boolean => dependencies.has(name) || tools.has(name) || files.some((file) => project.exists(file))
   const run = (kind: TaskKind, ...command: string[]): Task[] => [task(kind, [...prefix, ...command])]
 
@@ -85,7 +92,7 @@ function tasks(project: Project): Task[] {
         ? run('typecheck', 'ty', 'check')
         : []
   const folder = ['tests', 'test'].find((name) => project.exists(name))
-  const test = uses('pytest', 'pytest.ini', 'conftest.py', 'tests/conftest.py')
+  const test = usesPytest(project, info)
     ? run('test', 'pytest')
     : folder
       ? run('test', 'python', '-m', 'unittest', 'discover', '-s', folder)
