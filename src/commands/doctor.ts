@@ -3,11 +3,13 @@ import { join, resolve } from 'node:path'
 import { badgeSvg, shieldsUrl } from '../doctor/badge.js'
 import { diagnose, type Report } from '../doctor/index.js'
 import { formatReport } from '../doctor/report.js'
+import { projectTasks } from '../ecosystems/index.js'
 import { KoderError } from '../lib/errors.js'
 import { formatCommand, runCommand, type Command, type RunCommand } from '../lib/exec.js'
 import { koderVersion } from '../lib/package-info.js'
-import { checkScript, readProject, type Project } from '../lib/project.js'
+import { readProject, type Project } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
+import { detectPreset } from '../presets/index.js'
 
 export type DoctorOptions = {
   path: string
@@ -24,8 +26,8 @@ export type DoctorOptions = {
 /** Tools the project already has. koder never downloads them and never repeats their rules. */
 function codeHealthCommands(project: Project): Command[] {
   const commands: Command[] = []
-  const lint = checkScript(project.scripts, 'lint')
-  if (lint) commands.push({ command: project.packageManager, args: ['run', lint], cwd: project.root })
+  const lint = projectTasks(project, detectPreset(project)).find(({ kind }) => kind === 'lint')
+  if (lint) commands.push({ command: lint.command[0]!, args: lint.command.slice(1), cwd: project.root })
   if (project.exists('node_modules/.bin/react-doctor')) {
     commands.push({ command: join('node_modules', '.bin', 'react-doctor'), args: ['--no-telemetry'], cwd: project.root })
   }
@@ -70,7 +72,7 @@ export async function doctor(options: DoctorOptions): Promise<void> {
 
   if (options.codeHealth) {
     const commands = codeHealthCommands(project)
-    if (commands.length === 0) print('  There is no lint script and react-doctor is not installed, so there is nothing else to run.')
+    if (commands.length === 0) print('  There is no lint command and react-doctor is not installed, so there is nothing else to run.')
     for (const command of commands) {
       print(paint('dim', `$ ${formatCommand(command)}`))
       const code = await (options.run ?? runCommand)(command)

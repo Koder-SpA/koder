@@ -1,28 +1,23 @@
-import { checkScript, runScript, type CheckKind } from '../../lib/project.js'
+import { ecosystemOf, manifestOf, projectTasks } from '../../ecosystems/index.js'
+import { formatArgs } from '../../lib/exec.js'
+import type { CheckKind } from '../../lib/project.js'
 import type { DoctorContext } from '../context.js'
 import { finding, type Finding, type RuleId } from '../rules.js'
-import { mentionsScript } from './instructions.js'
 
-const MISSING: Record<CheckKind, { rule: RuleId; message: string }> = {
-  test: { rule: 'scripts/no-test', message: 'There is no "test" script, so an agent cannot prove that a change works.' },
-  lint: { rule: 'scripts/no-lint', message: 'There is no "lint" script.' },
-  typecheck: { rule: 'scripts/no-typecheck', message: 'There is no "typecheck" script, so type errors show up only in the build.' },
-}
+const MISSING: Record<CheckKind, RuleId> = { test: 'scripts/no-test', lint: 'scripts/no-lint', typecheck: 'scripts/no-typecheck' }
+const KINDS: CheckKind[] = ['test', 'lint', 'typecheck']
 
 export function checkScripts({ project, preset, instructions }: DoctorContext): Finding[] {
-  if (!project.hasPackageJson) return []
-  const kinds: CheckKind[] = project.dependencies.has('typescript') ? ['test', 'lint', 'typecheck'] : ['test', 'lint']
+  const ecosystem = ecosystemOf(project, preset)
+  if (!ecosystem) return []
+  const tasks = projectTasks(project, preset)
+  const expected = ecosystem.expects(project, preset)
   const text = instructions.map((file) => file.text).join('\n')
-  const fixes: Record<CheckKind, string> = {
-    test: 'Add a test runner such as Vitest and a "test" script that runs once and exits.',
-    lint: 'Add the linter of the framework and a "lint" script.',
-    typecheck: `Add "typecheck": "${preset.typecheck}" to package.json.`,
-  }
-  return kinds.flatMap((kind) => {
-    const script = checkScript(project.scripts, kind)
-    if (!script) return [finding(MISSING[kind].rule, 'package.json', MISSING[kind].message, fixes[kind])]
-    if (instructions.length === 0 || mentionsScript(text, script)) return []
-    const command = runScript(project.packageManager, script)
-    return [finding('scripts/undocumented', 'AGENTS.md', `The instructions do not mention \`${command}\`.`, 'Add it to the list of commands in AGENTS.md.')]
+  return KINDS.flatMap((kind) => {
+    const task = tasks.find((item) => item.kind === kind)
+    const missing = expected[kind]
+    if (!task) return missing ? [finding(MISSING[kind], manifestOf(project, ecosystem), missing.message, missing.fix)] : []
+    if (instructions.length === 0 || task.mentionedIn(text)) return []
+    return [finding('scripts/undocumented', 'AGENTS.md', `The instructions do not mention \`${formatArgs(task.command)}\`.`, 'Add it to the list of commands in AGENTS.md.')]
   })
 }

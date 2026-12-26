@@ -24,8 +24,13 @@ A framework is one file in `src/presets/`, plus its conventions in `harness/pres
 - `generator` runs the official generator without questions and without telemetry or paid services.
 - `skills` points to skills published by the authors of the framework.
 - MCP packages need an exact version.
+- `ecosystem` says which language it uses, when it is not Node.js. `tasks` changes the commands that the framework replaces, and `requires` lists the programs that its generator needs.
 
 Register it in `src/presets/index.ts` before `generic`, and add a test in `test/integration/new.test.ts`.
+
+## Add a language
+
+A language is one file in `src/ecosystems/`. It says which files declare a project, how to install, test, lint and build it, and which checks `koder doctor` may ask for. List only commands that exist in the project, and ask only for checks that every team in that language would expect. Register it in `src/ecosystems/index.ts`, and add a project to `test/integration/ecosystems.test.ts`.
 
 ## Add a doctor rule
 

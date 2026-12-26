@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { ecosystemOf, projectTasks, type Task, type TaskKind } from '../ecosystems/index.js'
+import { formatArgs } from '../lib/exec.js'
 import { parseFrontmatter } from '../lib/frontmatter.js'
 import { packageRoot } from '../lib/package-info.js'
-import { checkScript, runScript, type Project } from '../lib/project.js'
+import { checkScript, type Project } from '../lib/project.js'
 import type { Preset } from '../presets/index.js'
 import type { Access, Harness, McpServer, Role, Rule, Workflow } from './types.js'
 
@@ -47,36 +49,43 @@ export function loadHarness(preset: Preset): Harness {
 
 /** Script to add to package.json, or null when there is nothing to add. */
 export function missingTypecheck(project: Project, preset: Preset): string | null {
-  const isTypeScript = project.dependencies.has('typescript')
-  return isTypeScript && !checkScript(project.scripts, 'typecheck') ? preset.typecheck : null
+  // A Laravel or Rails app can use TypeScript for its assets, but its checks are not npm scripts.
+  if (ecosystemOf(project, preset)?.id !== 'node' || !project.dependencies.has('typescript')) return null
+  return checkScript(project.scripts, 'typecheck') ? null : (preset.typecheck ?? 'tsc --noEmit')
 }
 
-function commandsSection(project: Project): string {
-  if (!project.hasPackageJson) {
-    return '### Commands\n\nThis project has no `package.json` yet. Look for the install, run and check commands outside this block or in `README.md`.'
-  }
-  const { scripts, packageManager: manager } = project
-  const checks = (['lint', 'typecheck', 'test'] as const).flatMap((kind) => checkScript(scripts, kind) ?? [])
-  if (scripts['test:e2e']) checks.push('test:e2e')
-  if (scripts.build) checks.push('build')
-  const dev = ['dev', 'start:dev', 'start'].find((name) => scripts[name])
+const LABELS: Record<TaskKind, string> = {
+  install: 'Install',
+  dev: 'Develop',
+  lint: 'Lint',
+  typecheck: 'Typecheck',
+  test: 'Test',
+  e2e: 'End-to-end test',
+  build: 'Build',
+}
 
-  const rows = [`| Install | \`${manager} install\` |`]
-  if (dev) rows.push(`| Develop | \`${runScript(manager, dev)}\` |`)
-  const labels: Record<string, string> = { lint: 'Lint', test: 'Test', 'test:e2e': 'End-to-end test', build: 'Build' }
-  for (const name of checks) rows.push(`| ${labels[name] ?? 'Typecheck'} | \`${runScript(manager, name)}\` |`)
+function commandsSection(project: Project, preset: Preset): string {
+  const ecosystem = ecosystemOf(project, preset)
+  if (!ecosystem) {
+    return '### Commands\n\nkoder found no file that declares the commands of this project. Look for the install, run and check commands outside this block or in `README.md`.'
+  }
+  const tasks = projectTasks(project, preset)
+  const code = (task: Task): string => `\`${formatArgs(task.command)}\``
+  const rows = tasks.map((task) => `| ${LABELS[task.kind]} | ${code(task)} |`)
+  const checks = tasks.filter(({ kind }) => kind !== 'install' && kind !== 'dev')
 
   const closing = checks.length
-    ? `Before you call a change done, run ${checks.map((name) => `\`${runScript(manager, name)}\``).join(', ')}.`
+    ? `Before you call a change done, run ${checks.map(code).join(', ')}.`
     : 'There are no checks yet. Say so when you finish a change, instead of implying that it was verified.'
-  const missing = checkScript(scripts, 'test') ? '' : ' There is no `test` script yet, so describe how you verified the behavior.'
-  return `### Commands\n\n| Task | Command |\n|---|---|\n${rows.join('\n')}\n\n${closing}${checks.length ? missing : ''} Use ${manager} only, and do not add another lockfile.`
+  const missing = tasks.some(({ kind }) => kind === 'test') ? '' : ` There is no ${ecosystem.testName} yet, so describe how you verified the behavior.`
+  const list = rows.length ? `| Task | Command |\n|---|---|\n${rows.join('\n')}\n\n` : ''
+  return `### Commands\n\n${list}${closing}${checks.length ? missing : ''} ${ecosystem.note(project)}`
 }
 
 export function agentsBlock(project: Project, preset: Preset): string {
   const [conventions = '', documentation = ''] = readContent(`presets/${preset.id}.md`).split('\n---\n')
   return readContent('AGENTS.block.md')
-    .replace('{{commands}}', () => commandsSection(project))
+    .replace('{{commands}}', () => commandsSection(project, preset))
     .replace('{{conventions}}', () => conventions.trim())
     .replace('{{documentation}}', () => documentation.trim())
     .trim()

@@ -9,6 +9,7 @@
 | `harness/` | The content that koder installs, in Markdown and independent of any agent |
 | `src/agents/` | One file per agent: where each piece goes and in which format |
 | `src/presets/` | One file per framework: detection, official generator, skills and rules |
+| `src/ecosystems/` | One file per language: the files that declare a project, its real commands and the checks it should have |
 | `src/harness/` | Builds the plan, applies it and keeps `.koder/harness.json` |
 | `src/doctor/` | The rules, the score and the reports |
 | `src/lib/` | Safe merging of Markdown, JSON and TOML, plus paths and processes |

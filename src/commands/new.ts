@@ -1,11 +1,12 @@
 import { intro, select, text } from '@clack/prompts'
-import { existsSync, readdirSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+import { findEcosystem, manifestOf } from '../ecosystems/index.js'
 import { KoderError } from '../lib/errors.js'
-import { formatCommand, runCommand, type RunCommand } from '../lib/exec.js'
-import { PACKAGE_MANAGERS, type PackageManager } from '../lib/project.js'
+import { formatCommand, probe, runCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
+import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
-import { presets } from '../presets/index.js'
+import { presets, type Preset } from '../presets/index.js'
 import { add, answer, askAgents, interactive, parseAgents, resolvePreset } from './add.js'
 
 export type NewCommandOptions = {
@@ -19,6 +20,7 @@ export type NewCommandOptions = {
   skills: boolean
   skipInstall: boolean
   run?: RunCommand
+  probe?: Probe
 }
 
 function nameProblem(name: string, cwd: string): string | undefined {
@@ -34,6 +36,20 @@ function choosePackageManager(requested: string | undefined): PackageManager {
   const known = PACKAGE_MANAGERS.find((manager) => manager === name)
   if (requested && !known) throw new KoderError(`Unknown package manager "${requested}". Use ${PACKAGE_MANAGERS.join(', ')}.`, 2)
   return known ?? 'npm'
+}
+
+/** koder never installs a language or its tools: it says what is missing and where to get it. */
+function checkRequirements(preset: Preset, probe: Probe): void {
+  const missing = (preset.requires ?? []).filter(({ version, matches }) => !matches.test(probe(version) ?? ''))
+  if (missing.length === 0) return
+  const list = missing.map(({ name, version, install }) => `  ${name}: ${install}\n    Check it with "${version.join(' ')}".`).join('\n')
+  throw new KoderError(`${preset.name} projects need programs that koder cannot find on this computer:\n${list}\nkoder does not install them for you. Nothing was changed.`)
+}
+
+/** Shows the folder too when a command runs inside the new project. */
+function describeCommand(command: Command, cwd: string): string {
+  const folder = relative(cwd, command.cwd)
+  return `$ ${folder ? `cd ${folder} && ` : ''}${formatCommand(command)}`
 }
 
 export async function create(options: NewCommandOptions): Promise<void> {
@@ -59,15 +75,27 @@ export async function create(options: NewCommandOptions): Promise<void> {
   if (problem) throw new KoderError(problem, 2)
 
   const agents = options.agents ? parseAgents(options.agents) : ask ? await askAgents(['claude-code']) : ['claude-code']
+  const ecosystem = findEcosystem(preset.ecosystem === 'detect' ? undefined : preset.ecosystem)
+  if (options.packageManager && ecosystem.id !== 'node') throw new KoderError(`--pm is only for JavaScript frameworks, and ${preset.name} uses ${ecosystem.name}.`, 2)
   const packageManager = choosePackageManager(options.packageManager)
-  const command = preset.generator({ name, cwd: resolve(options.cwd), packageManager, skipInstall: options.skipInstall })
+  const cwd = resolve(options.cwd)
+  const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall })].flat()
 
-  print(`\n${paint('dim', `$ ${formatCommand(command)}`)}`)
-  if (options.dryRun) return print(`Then koder adds its harness for ${agents.join(', ')}.\nDry run: nothing was changed.`)
-  const code = await run(command)
-  const root = join(options.cwd, name)
-  if (code !== 0 || !existsSync(join(root, 'package.json'))) {
-    throw new KoderError(`The ${preset.name} generator failed (exit code ${code}). koder did not add anything.`)
+  print()
+  if (options.dryRun) {
+    for (const command of commands) print(paint('dim', describeCommand(command, cwd)))
+    return print(`Then koder adds its harness for ${agents.join(', ')}.\nDry run: nothing was changed.`)
+  }
+  checkRequirements(preset, options.probe ?? probe)
+  const root = join(cwd, name)
+  for (const command of commands) {
+    print(paint('dim', describeCommand(command, cwd)))
+    mkdirSync(command.cwd, { recursive: true })
+    const code = await run(command)
+    if (code !== 0) throw new KoderError(`The ${preset.name} generator failed (exit code ${code}). koder did not add anything.`)
+  }
+  if (!manifestOf(readProject(root), ecosystem)) {
+    throw new KoderError(`The ${preset.name} generator finished without creating ${ecosystem.manifests[0]}. koder did not add anything.`)
   }
 
   await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, run })

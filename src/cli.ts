@@ -5,6 +5,7 @@ import { create } from './commands/new.js'
 import { KoderError } from './lib/errors.js'
 import { koderVersion } from './lib/package-info.js'
 import { print } from './lib/ui.js'
+import { presets } from './presets/index.js'
 
 const HELP = `koder: create, equip and audit projects so coding agents can work in them.
 
@@ -21,13 +22,16 @@ Options for new and add
       --no-skills       Do not run "npx skills add"
 
 Options for new
-      --pm <name>       npm, pnpm, yarn or bun
+      --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
       --skip-install    Do not install dependencies
 
 Options for add
-      --framework <id>  nextjs, nestjs or generic, instead of detecting it
+      --framework <id>  Use this framework instead of detecting it
       --keep            On conflict, keep your file
       --force           On conflict, replace your file and save a backup in .koder/backup
+
+Frameworks
+  ${presets.map(({ id }) => id).join(', ')}
 
 Options for doctor
       --json            Print the full report as JSON

@@ -4,9 +4,14 @@ import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
 import type { Preset } from './types.js'
 
-export type { NewOptions, Preset } from './types.js'
+export type { NewOptions, Preset, Requirement } from './types.js'
 
-export const presets: Preset[] = [nextjs, nestjs, generic]
+/** The first match wins, so a preset goes before the ones that it can be confused with. */
+export const presets: Preset[] = [
+  nextjs,
+  nestjs,
+  generic,
+]
 const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs' }
 
 export function findPreset(id: string): Preset | undefined {

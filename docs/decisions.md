@@ -25,6 +25,16 @@ Formats were checked in the official documentation in December 2026. Codex 0.180
 - The Gemini CLI documentation says that Antigravity CLI replaced it in June 2026. koder keeps the `gemini-cli` adapter because the package still works. `antigravity-cli` gets `AGENTS.md` and skills until it has an adapter.
 - In the frontmatter, `description: Use first: then stop` is not valid YAML. Pi and `npx skills` skip the file, while Claude Code, OpenCode and Gemini CLI repair it. That is why it is a warning and not an error.
 
+## Languages
+
+koder used to assume npm scripts. Now each language is one file in `src/ecosystems/`, and a framework can change its commands.
+
+- koder reads the manifest files and never runs a tool to inspect a project. It lists a command only when a dependency, a configuration file or the language itself provides it.
+- The rules about agents (instructions, roles, skills, MCP, secrets and drift) are the same for every language. Only the `scripts/*` rules and the environment files change.
+- `koder doctor` asks for a test runner and a linter in Python, PHP and Ruby. It asks for nothing else in Go, where both are built in, or in Java, where the compiler checks the types and no linter is common to most projects. Static types are optional in Python, PHP and Ruby, so koder documents a type checker but does not ask for one.
+- Many projects in other languages have a `package.json` for their assets. A `go.mod`, `pom.xml`, `composer.json`, `pyproject.toml` or `manage.py` wins over it. A `Gemfile` or a `requirements.txt` does not, because Node.js projects have them too.
+- `koder new` runs the version command of a generator before using it, and reads the answer. Looking for the program is not enough: macOS ships `java` and `rails` stubs that only ask to install the real one.
+
 ## Generators
 
 - `nest new` runs with `--no-observe`, because that option adds a hosted telemetry service. It also runs with `--skip-skills`, since koder installs the same skills for every chosen agent.
