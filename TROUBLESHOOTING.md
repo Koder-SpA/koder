@@ -28,11 +28,11 @@ The official generator stopped, and its own error is just above. koder did not a
 
 ## Installing skills
 
-### `Installing the skills failed (exit code`
+### `Installing the skills failed:`
 
-`npx skills` could not download the skills. The usual reason is the network: it needs the npm registry and GitHub. If the output says `ECONNREFUSED`, `ENOTFOUND` or something about a proxy, check the connection and the proxy of npm with `npm config get proxy`.
+`npx skills` could not download the skills of the sources that the message names. The ones of the other sources are installed. The usual reason is the network: it needs the npm registry and GitHub. If the output says `ECONNREFUSED`, `ENOTFOUND` or something about a proxy, check the connection and the proxy of npm with `npm config get proxy`.
 
-The rest of the harness is written, so nothing is lost. Run `koder add` again to retry only that step, or `koder add --no-skills` to leave the skills out.
+The rest of the harness is written, so nothing is lost. Run `koder add` again to retry only what is missing, or `koder add --no-skills` to leave the skills out.
 
 ## Files that already exist
 

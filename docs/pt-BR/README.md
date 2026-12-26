@@ -171,7 +171,7 @@ O banner reproduz outra sessão, que cria um app com o menu, e todo o texto é s
 | Frameworks | 22 | O gerador oficial, as convenções e os comandos reais |
 | Linguagens | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Regras do `koder doctor` | 41 | Cada problema diz exatamente o que mudar |
-| Skills oficiais | 47 | Recomendadas para o seu framework, e somente dos próprios autores |
+| Skills oficiais | 50 | Recomendadas para o seu framework, e somente dos próprios autores |
 | Papéis | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Fluxos de trabalho | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ Qualquer outro agente do [`npx skills`](https://github.com/vercel-labs/skills) r
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+O koder também instala skills oficiais sobre as ferramentas que um projeto JavaScript declara: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) com TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) com Playwright e [`nuxt/ui`](https://github.com/nuxt/ui) com Nuxt UI.
 
 Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET e Go.
 

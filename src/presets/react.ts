@@ -1,3 +1,4 @@
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 /** These build on React and Vite too, but they render on the server and have their own conventions. */
@@ -14,7 +15,7 @@ export const react: Preset = {
   rules: ['testing', 'react'],
   mcp: [],
   // React publishes no skills for apps.
-  skills: null,
+  skills: NODE_SKILLS,
   // The root tsconfig.json only has references, so plain `tsc --noEmit` would check nothing.
   typecheck: 'tsc -b --noEmit',
   // create-vite only installs together with starting the dev server, so the user runs the install.

@@ -171,7 +171,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 | ফ্রেমওয়ার্ক | 22 | অফিসিয়াল জেনারেটর, রীতি ও আসল কমান্ড |
 | ভাষা | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`-এর নিয়ম | 41 | প্রতিটি সমস্যা ঠিক কী বদলাতে হবে তা বলে |
-| অফিসিয়াল স্কিল | 47 | আপনার ফ্রেমওয়ার্কের জন্য প্রস্তাবিত, এবং শুধু তার নিজস্ব নির্মাতাদের তৈরি |
+| অফিসিয়াল স্কিল | 50 | আপনার ফ্রেমওয়ার্কের জন্য প্রস্তাবিত, এবং শুধু তার নিজস্ব নির্মাতাদের তৈরি |
 | ভূমিকা | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | ওয়ার্কফ্লো | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+JavaScript প্রজেক্ট যেসব টুল ঘোষণা করে, koder সেগুলোর অফিসিয়াল স্কিলও ইনস্টল করে: TypeScript থাকলে [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright থাকলে [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) এবং Nuxt UI থাকলে [`nuxt/ui`](https://github.com/nuxt/ui)।
 
 সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
 

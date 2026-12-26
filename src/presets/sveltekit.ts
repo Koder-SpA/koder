@@ -1,3 +1,4 @@
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const sveltekit: Preset = {
@@ -8,11 +9,14 @@ export const sveltekit: Preset = {
   frontend: true,
   rules: ['testing', 'svelte'],
   mcp: [{ name: 'svelte', url: 'https://mcp.svelte.dev/mcp' }],
-  skills: {
-    source: 'sveltejs/ai-tools',
-    names: ['svelte-code-writer', 'svelte-core-bestpractices'],
-    pattern: /^(svelte|sveltekit)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'sveltejs/ai-tools',
+      names: ['svelte-code-writer', 'svelte-core-bestpractices'],
+      pattern: /^(svelte|sveltekit)(-|$)/,
+    },
+    ...NODE_SKILLS,
+  ],
   typecheck: 'svelte-kit sync && svelte-check --tsconfig ./tsconfig.json',
   typecheckNeeds: {
     met: ({ dependencies }) => dependencies.has('svelte-check'),

@@ -1,3 +1,4 @@
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const nestjs: Preset = {
@@ -7,11 +8,14 @@ export const nestjs: Preset = {
   frontend: false,
   rules: ['testing', 'modules'],
   mcp: [],
-  skills: {
-    source: 'nestjs/agent-skills',
-    names: ['nestjs', 'nestjs-feature', 'nestjs-data', 'nestjs-auth', 'nestjs-production', 'nestjs-testing'],
-    pattern: /^(nest|nestjs)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'nestjs/agent-skills',
+      names: ['nestjs', 'nestjs-feature', 'nestjs-data', 'nestjs-auth', 'nestjs-production', 'nestjs-testing'],
+      pattern: /^(nest|nestjs)(-|$)/,
+    },
+    ...NODE_SKILLS,
+  ],
   typecheck: 'tsc --noEmit',
   generator: ({ name, cwd, packageManager, skipInstall }) => ({
     command: 'npx',

@@ -18,7 +18,7 @@ export const laravel: Preset = {
   rules: ['testing', 'laravel'],
   // This one only searches the documentation. Laravel Boost has another MCP server, but it is a package that the team installs. Its own installer registers it.
   mcp: [{ name: 'laravel-docs', url: 'https://laravel.com/mcp' }],
-  skills: { source: 'laravel/boost', names: ['laravel-best-practices'], pattern: /^(laravel|livewire|pest)(-|$)/ },
+  skills: [{ source: 'laravel/boost', names: ['laravel-best-practices'], pattern: /^(laravel|livewire|pest)(-|$)/ }],
   requires: [
     { name: 'PHP', version: ['php', '--version'], matches: /^PHP \d/m, install: 'https://laravel.com/docs/installation#installing-php' },
     { name: 'Composer', version: ['composer', '--version', '--no-ansi'], matches: /Composer (version )?\d/, install: 'https://getcomposer.org/download/' },

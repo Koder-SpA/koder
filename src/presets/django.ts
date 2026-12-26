@@ -19,7 +19,7 @@ export const django: Preset = {
   rules: ['testing', 'django'],
   mcp: [],
   // Django publishes no skills.
-  skills: null,
+  skills: [],
   requires: [UV],
   generator: ({ name, cwd, skipInstall }) => {
     const root = join(cwd, name)

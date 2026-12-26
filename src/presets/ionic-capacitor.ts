@@ -1,5 +1,6 @@
 import type { Project } from '../lib/project.js'
 import { applicationId } from './mobile.js'
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 const IONIC = ['@ionic/react', '@ionic/angular', '@ionic/vue']
@@ -22,7 +23,7 @@ export const ionicCapacitor: Preset = {
   rules: ['testing', 'ionic'],
   mcp: [],
   // The Capacitor team publishes skills to write plugins and to migrate, and none to build an app.
-  skills: null,
+  skills: NODE_SKILLS,
   typecheck: 'tsc --noEmit',
   typecheckNeeds: {
     met: ({ dependencies }) => dependencies.has('react'),

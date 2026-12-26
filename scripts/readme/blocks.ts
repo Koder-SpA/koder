@@ -4,6 +4,7 @@ import { RULES } from '../../src/doctor/rules.js'
 import { ecosystems } from '../../src/ecosystems/index.js'
 import { loadHarness } from '../../src/harness/content.js'
 import { packageRoot } from '../../src/lib/package-info.js'
+import { frameworkSource } from '../../src/harness/skills.js'
 import { presets } from '../../src/presets/index.js'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -123,8 +124,10 @@ function agentTable(): string {
 }
 
 function frameworkTable(): string {
-  const rows = frameworks.map(({ id, name, skills, mcp, generator }) => {
-    const source = skills ? `[\`${skills.source}\`](https://github.com/${skills.source})` : ''
+  const rows = frameworks.map((preset) => {
+    const { id, name, mcp, generator } = preset
+    const official = frameworkSource(preset)?.source
+    const source = official ? `[\`${official}\`](https://github.com/${official})` : ''
     return `| ${name} | \`${id}\` | ${mark(generator)} | ${source} | ${mcp.map((server) => `\`${server.name}\``).join(', ')} |`
   })
   return `| Framework | Id | \`koder new\` | Official skills | MCP |\n|---|---|:-:|---|---|\n${rows.join('\n')}`
@@ -138,7 +141,7 @@ function counts(): string {
     ['Frameworks', frameworks.length, 'Its official generator, its conventions and its real commands'],
     ['Languages', ecosystems.length, ecosystems.map(({ name }) => name).join(', ')],
     ['Rules of `koder doctor`', Object.keys(RULES).length, 'Each problem says exactly what to change'],
-    ['Official skills', frameworks.reduce((sum, { skills }) => sum + (skills?.names.length ?? 0), 0), 'Recommended for your framework, and only from its own authors'],
+    ['Official skills', new Set(presets.flatMap(({ skills }) => skills.flatMap(({ source, names }) => names.map((name) => `${source}/${name}`)))).size, 'Recommended for your framework, and only from its own authors'],
     ['Roles', harness.roles.length, names(harness.roles)],
     ['Workflows', harness.workflows.length, names(harness.workflows)],
   ]

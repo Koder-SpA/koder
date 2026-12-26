@@ -1,3 +1,4 @@
+import { NODE_SKILLS, NUXT_UI } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const nuxt: Preset = {
@@ -8,7 +9,7 @@ export const nuxt: Preset = {
   rules: ['testing', 'vue'],
   mcp: [{ name: 'nuxt', url: 'https://nuxt.com/mcp' }],
   // Nuxt publishes no skills for apps.
-  skills: null,
+  skills: [NUXT_UI, ...NODE_SKILLS],
   typecheck: 'nuxt typecheck',
   typecheckNeeds: {
     met: ({ dependencies }) => dependencies.has('vue-tsc') || dependencies.has('golar'),

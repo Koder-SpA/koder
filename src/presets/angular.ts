@@ -1,3 +1,4 @@
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 /**
@@ -21,11 +22,14 @@ export const angular: Preset = {
   rules: ['testing', 'angular'],
   // No version, as in the official setup: npx runs the CLI that the project already has installed.
   mcp: [{ name: 'angular-cli', command: 'npx', args: ['-y', '@angular/cli', 'mcp'] }],
-  skills: {
-    source: 'angular/skills',
-    names: ['angular-developer'],
-    pattern: /^(angular|ng)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'angular/skills',
+      names: ['angular-developer'],
+      pattern: /^(angular|ng)(-|$)/,
+    },
+    ...NODE_SKILLS,
+  ],
   // `tsc` does not check templates. The compiler of Angular does.
   typecheck: 'ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit',
   typecheckNeeds: {

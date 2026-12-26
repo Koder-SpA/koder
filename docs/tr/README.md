@@ -171,7 +171,7 @@ Afiş, menüyle uygulama oluşturan başka bir oturumu oynatır ve tüm metni ko
 | Çatılar | 22 | Resmi oluşturucusu, kuralları ve gerçek komutları |
 | Diller | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` kuralları | 41 | Her sorun tam olarak neyin değişeceğini söyler |
-| Resmi beceriler | 47 | Çatın için önerilir ve yalnızca kendi yazarlarından gelir |
+| Resmi beceriler | 50 | Çatın için önerilir ve yalnızca kendi yazarlarından gelir |
 | Roller | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | İş akışları | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder, bir JavaScript projesinin bildirdiği araçlar için de resmi beceriler kurar: TypeScript ile [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright ile [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) ve Nuxt UI ile [`nuxt/ui`](https://github.com/nuxt/ui).
 
 Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ve Go projelerinin gerçek komutlarını bulur.
 

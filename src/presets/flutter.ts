@@ -12,22 +12,24 @@ export const flutter: Preset = {
   rules: ['testing', 'flutter'],
   // Part of the Dart SDK, so the version of Flutter also pins it.
   mcp: [{ name: 'dart', command: 'dart', args: ['mcp-server'] }],
-  skills: {
-    source: 'flutter/agent-plugins',
-    names: [
-      'flutter-apply-architecture-best-practices',
-      'flutter-setup-declarative-routing',
-      'flutter-build-responsive-layout',
-      'flutter-fix-layout-issues',
-      'flutter-implement-json-serialization',
-      'flutter-add-widget-test',
-      'flutter-add-integration-test',
-      'dart-add-unit-test',
-      'dart-fix-runtime-errors',
-      'dart-run-static-analysis',
-    ],
-    pattern: /^(flutter|dart)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'flutter/agent-plugins',
+      names: [
+        'flutter-apply-architecture-best-practices',
+        'flutter-setup-declarative-routing',
+        'flutter-build-responsive-layout',
+        'flutter-fix-layout-issues',
+        'flutter-implement-json-serialization',
+        'flutter-add-widget-test',
+        'flutter-add-integration-test',
+        'dart-add-unit-test',
+        'dart-fix-runtime-errors',
+        'dart-run-static-analysis',
+      ],
+      pattern: /^(flutter|dart)(-|$)/,
+    },
+  ],
   requires: [{ name: 'Flutter', version: ['flutter', '--suppress-analytics', '--version'], matches: /^Flutter \d/m, install: 'https://docs.flutter.dev/get-started' }],
   generator: ({ name, cwd, skipInstall }) => ({
     command: 'flutter',

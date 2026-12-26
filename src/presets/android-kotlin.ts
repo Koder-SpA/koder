@@ -15,11 +15,13 @@ export const androidKotlin: Preset = {
   signs: ['android'],
   rules: ['testing', 'android'],
   mcp: [KOTLIN_DOCS],
-  skills: {
-    source: 'android/skills',
-    names: ['android-cli', 'testing-setup', 'navigation-3', 'adaptive', 'edge-to-edge', 'jetpack-compose-performance', 'android-permissions-security'],
-    pattern: /^(android|jetpack|compose|edge-to-edge)(-|$)/,
-  },
+  skills: [
+    {
+      source: 'android/skills',
+      names: ['android-cli', 'testing-setup', 'navigation-3', 'adaptive', 'edge-to-edge', 'jetpack-compose-performance', 'android-permissions-security'],
+      pattern: /^(android|jetpack|compose|edge-to-edge)(-|$)/,
+    },
+  ],
   requires: [
     {
       name: 'Android CLI',

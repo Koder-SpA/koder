@@ -90,7 +90,28 @@ Every source was read again on December 26, 2026, with `npx skills add <source> 
 - **React and Django**: their organizations only have skills to maintain their own repositories.
 - **Nuxt**: only some modules have one, such as Nuxt UI, and an application may not use them.
 
-`vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder does not recommend them there. The ones of uv, Ruff, ty and Gradle come from their own authors, but they are about tools, and a preset has one source.
+`vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder does not recommend them there. The ones of uv, Ruff, ty and Gradle come from their own authors, and nobody has decided yet if koder should recommend them.
+
+### Several sources for one project
+
+A preset has a list of sources. One of them can be of the framework, and applies always. The others are about a tool and have `needs`: the project gets them only when its `package.json` declares one of those packages. A skill about something that the project does not use only takes room in the context of the agent.
+
+| Source | Skills | Needs |
+|---|---|---|
+| `microsoft/typescript-skills` | `typescript-strict` | `typescript` |
+| `microsoft/playwright-cli` | `playwright-cli` | `@playwright/test` or `playwright` |
+| `nuxt/ui` | `nuxt-ui` | `@nuxt/ui`, in Nuxt and in projects without a preset, such as Vue with Vite |
+
+- Each source is one `npx skills add` command. koder shows all of them before it runs the first one. `koder new` does not know the dependencies before the generator runs, so there it adds "only with" and the package.
+- If one source fails, koder installs the others, says which one failed and exits with an error. Running it again installs only what is missing.
+- Only the `package.json` of the folder counts. In a monorepo, run `koder add` in the package that declares the tool.
+- koder does not remove a skill when the project stops using the tool. After adding a dependency, `koder add` installs its skills.
+- `.koder/harness.json` still keeps only names, so its format is the same. A name that matches the `pattern` of a source with `needs` belongs to it, and any other name to the source of the framework. The selector shows only the skills that follow this rule, which also hides `dev`, a skill to maintain playwright-cli, and the ones of TypeScript that koder left out.
+- A chosen skill waits in the manifest while the project does not declare its package.
+- `koder doctor` asks for skills only when the framework has its own. A project is not worse without the ones about a tool.
+- **`typescript-update` was left out.** It is a skill of Microsoft, but its first step runs `npx -y @sanders_n/check-ts7@0.1`, a package in the personal npm account of a member of the team. koder accepts only official skills that do not run code of third parties. It can be reviewed again if that package moves to an official organization, such as `@typescript` or `@microsoft`.
+- For the same reason, the selector does not offer `typescript-build-references` or `typescript-publish-types`, which run other packages with `npx --yes`. It does not offer `typescript-project-setup` and `typescript-report-issue` either: a generator already creates the project, and the other one is to report bugs of TypeScript. `typescript-strict` uses only the compiler of the project.
+- One test reads every real source. A source that does not answer is reported as skipped, because the fault is not of koder. It fails if the repository is gone, if it has no valid skills, if a recommended name is missing, or if Git and npm work and no source can be read.
 
 ## Official MCP servers only
 
@@ -147,10 +168,10 @@ A mobile app is signed, and losing or leaking the key is hard to repair. koder a
 
 koder installs a short, fixed list for each framework. `koder skills`, or `--pick-skills` in `new` and `add`, is the optional way to change it.
 
-- The selector shows only the official source of the framework. There is no catalog of other sources, for the reason above.
-- It reads the source with `npx skills add <source> --list`, so koder does not repeat how skills are found. That command has no JSON output, so koder reads its text. A test runs it on the real repository, to notice a change of format.
+- The selector shows only the official sources that the project can use. There is no catalog of other sources, for the reason above.
+- It reads each source with `npx skills add <source> --list`, so koder does not repeat how skills are found. That command has no JSON output, so koder reads its text. A test runs it on the real repository, to notice a change of format.
 - `--full-depth` is there because of Laravel. Without it, the list shows one skill for the maintainers of Boost and hides `laravel-best-practices`. For the other sources the result is the same.
-- If the source cannot be read, koder says so and keeps the last choice, or its own list.
+- If a source cannot be read, koder says so and keeps the last choice of that source, or its own list.
 - The choice is saved as `skills.chosen` in `.koder/harness.json`. `koder add` follows it, and `koder doctor` accepts it, even when it is empty. Until someone chooses, a project follows the list of koder, including its later changes.
 - koder does not delete a skill that is no longer chosen. It shows the command that does.
 - `npx skills add --yes` replaces a skill with the same name without a warning. koder leaves out the ones that exist but are not in its manifest or in `skills-lock.json` with the official source.
@@ -206,7 +227,7 @@ Two tools are only for development. `ajv` checks that the real output of the CLI
 
 ## Generated files
 
-The agent guides, the examples and the badge come from the code, and a test fails when they are out of date. The guides run each adapter and sort what it writes, so they cannot promise a file that koder does not create. The examples run the CLI on a React project, because React has no official skills and `koder add` then needs no network.
+The agent guides, the examples and the badge come from the code, and a test fails when they are out of date. The guides run each adapter and sort what it writes, so they cannot promise a file that koder does not create. The examples run the CLI on a React project, with `--no-skills`, so `koder add` needs no network.
 
 ## Search for credentials
 

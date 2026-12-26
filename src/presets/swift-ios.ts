@@ -15,7 +15,7 @@ export const swiftIos: Preset = {
   // `xcrun mcpbridge` works only while Xcode is open and allows it, so adding it stays a decision of the team.
   mcp: [],
   // Apple ships its skills inside Xcode and not in a repository, so the instructions show the command that exports them.
-  skills: null,
+  skills: [],
   generator: null,
   manual: 'Apple has no command that creates an app. In Xcode, choose File > New > Project > iOS > App, with SwiftUI and Swift Testing.',
 }

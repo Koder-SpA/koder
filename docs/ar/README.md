@@ -201,7 +201,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | أطر العمل | 22 | المولّد الرسمي والاصطلاحات والأوامر الحقيقية |
 | اللغات | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | قواعد `koder doctor` | 41 | كل مشكلة توضح بالضبط ما يجب تغييره |
-| المهارات الرسمية | 47 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
+| المهارات الرسمية | 50 | موصى بها لإطار عملك، ومن مؤلفيه فقط |
 | الأدوار | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | مسارات العمل | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -522,6 +522,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+‏يثبّت koder أيضًا مهارات رسمية للأدوات التي يصرّح بها مشروع JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) مع TypeScript، و[`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) مع Playwright، و[`nuxt/ui`](https://github.com/nuxt/ui) مع Nuxt UI.
 
 حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.
 

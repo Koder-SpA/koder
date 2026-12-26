@@ -1,4 +1,5 @@
 import { applicationId, typeName } from './mobile.js'
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const reactNative: Preset = {
@@ -14,7 +15,7 @@ export const reactNative: Preset = {
   rules: ['testing', 'react-native'],
   mcp: [],
   // The two that the community publishes are migrations, and `npx skills` cannot read their repository.
-  skills: null,
+  skills: NODE_SKILLS,
   packageManagers: ['npm', 'yarn', 'bun'],
   generator: ({ name, cwd, packageManager, skipInstall }) => ({
     command: 'npx',

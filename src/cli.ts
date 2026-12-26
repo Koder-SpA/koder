@@ -26,7 +26,7 @@ Options for new and add
   -y, --yes             Accept the plan without questions
       --dry-run         Show what would happen and change nothing
       --no-skills       Do not run "npx skills add"
-      --pick-skills     Choose the skills from the official source of the framework
+      --pick-skills     Choose the skills from the official sources
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks

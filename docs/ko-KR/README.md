@@ -171,7 +171,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 | 프레임워크 | 22 | 공식 생성기, 규칙, 실제 명령 |
 | 언어 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`의 규칙 | 41 | 문제마다 무엇을 바꿔야 하는지 정확히 알려 줍니다 |
-| 공식 스킬 | 47 | 프레임워크에 맞게 추천하며, 해당 프레임워크 제작자의 것만 사용합니다 |
+| 공식 스킬 | 50 | 프레임워크에 맞게 추천하며, 해당 프레임워크 제작자의 것만 사용합니다 |
 | 역할 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | 워크플로 | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ npx koder doctor --badge badge.svg
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder는 JavaScript 프로젝트가 선언한 도구의 공식 스킬도 설치합니다. TypeScript가 있으면 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright가 있으면 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli), Nuxt UI가 있으면 [`nuxt/ui`](https://github.com/nuxt/ui)입니다.
 
 지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.
 

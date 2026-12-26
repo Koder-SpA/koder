@@ -1,4 +1,5 @@
 import { launch } from './launch.js'
+import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 export const astro: Preset = {
@@ -9,7 +10,7 @@ export const astro: Preset = {
   rules: ['testing', 'astro'],
   mcp: [{ name: 'astro-docs', url: 'https://mcp.docs.astro.build/mcp' }],
   // Astro has not published skills for apps yet: withastro/skills is empty.
-  skills: null,
+  skills: NODE_SKILLS,
   typecheck: 'astro check',
   typecheckNeeds: {
     met: ({ dependencies }) => dependencies.has('@astrojs/check'),

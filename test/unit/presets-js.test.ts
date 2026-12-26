@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { create } from '../../src/commands/new.js'
 import { diagnose } from '../../src/doctor/index.js'
-import { skillsCommand } from '../../src/harness/skills.js'
+import { planSkills } from '../../src/harness/skills.js'
 import { formatCommand, type Command } from '../../src/lib/exec.js'
 import { checkScript, readProject, type PackageManager } from '../../src/lib/project.js'
 import { detectPreset, findPreset } from '../../src/presets/index.js'
@@ -151,7 +151,8 @@ describe('a project that requires another package manager', () => {
   })
 
   it('does not stop npx from installing the skills', () => {
-    const args = (project: Record<string, string>): string[] => skillsCommand(readProject(tempProject(project)), findPreset('nextjs')!, ['next-dev-loop'], ['codex'], null)!.args
+    const nextSkills = findPreset('nextjs')!.skills
+    const args = (project: Record<string, string>): string[] => planSkills(readProject(tempProject(project)), nextSkills, nextSkills, ['codex'], null, ['next-dev-loop'])[0]!.command!.args
     expect(args(files).slice(0, 3)).toEqual(['--yes', '--force', 'skills@1'])
     expect(args(pkg(['next']))).not.toContain('--force')
   })

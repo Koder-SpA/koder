@@ -3,7 +3,7 @@ import { findAdapter } from '../agents/index.js'
 import type { CaptureCommand, Command } from '../lib/exec.js'
 import { isObject, parseJsonc } from '../lib/json.js'
 import type { Project } from '../lib/project.js'
-import type { Preset } from '../presets/index.js'
+import type { Preset, SkillSource } from '../presets/index.js'
 import type { Manifest } from './manifest.js'
 
 export type SkillInfo = { name: string; description: string }
@@ -16,28 +16,45 @@ function npxSkills(blocksNpm: boolean, args: string[]): Pick<Command, 'command' 
   return { command: 'npx', args: ['--yes', ...(blocksNpm ? ['--force'] : []), 'skills@1', ...args] }
 }
 
+/** The sources whose skills this project can use. The ones with `needs` count only when it declares one of those packages. */
+export function activeSources(project: Pick<Project, 'dependencies'>, preset: Preset): SkillSource[] {
+  return preset.skills.filter(({ needs }) => !needs || needs.some((name) => project.dependencies.has(name)))
+}
+
+/** The source of the framework itself, if it has one. */
+export const frameworkSource = (preset: Preset): SkillSource | undefined => preset.skills.find(({ needs }) => !needs)
+
+/**
+ * Where a skill comes from. The manifest keeps only names, so a source with `needs` owns the names
+ * of its pattern, and the source of the framework owns the rest.
+ */
+export function sourceOf(sources: SkillSource[], name: string): SkillSource | undefined {
+  return sources.find(({ needs, pattern }) => needs && pattern.test(name)) ?? sources.find(({ needs }) => !needs)
+}
+
 /** What the team chose for this framework, or undefined when it follows the list of koder. */
 export function chosenSkills(preset: Preset, manifest: Manifest | null): string[] | undefined {
   return manifest?.preset === preset.id ? manifest.skills.chosen?.filter(isSkillName) : undefined
 }
 
 /** `npx skills add` replaces a skill with the same name, so the ones that came from somewhere else are left out. */
-export function userSkills(project: Project, preset: Preset, names: string[], agents: string[], manifest: Manifest | null): string[] {
+function userSkills(project: Project, source: string, names: string[], agents: string[], manifest: Manifest | null): string[] {
   const lock = parseJsonc(project.read('skills-lock.json') ?? '{}').value
   const locked = isObject(lock) && isObject(lock.skills) ? lock.skills : {}
   // The skills CLI always writes to `.agents/skills`, and links the folders of other agents to it.
   const dirs = new Set(['.agents/skills', ...agents.flatMap((id) => findAdapter(id)?.skillsDir ?? [])])
   return names.filter((name) => {
     const entry = Object.hasOwn(locked, name) ? locked[name] : undefined
-    const official = manifest?.skills.names.includes(name) || (isObject(entry) && entry.source === preset.skills?.source)
+    const official = manifest?.skills.names.includes(name) || (isObject(entry) && entry.source === source)
     return !official && [...dirs].some((dir) => project.exists(`${dir}/${name}`))
   })
 }
 
-/** The `npx skills add` command for what is still missing, or null. */
-export function skillsCommand(project: Project, preset: Preset, wanted: string[], agents: string[], manifest: Manifest | null): Command | null {
-  if (!preset.skills) return null
-  const own = userSkills(project, preset, wanted, agents, manifest)
+/** What one source adds to the project. `command` is null when nothing is missing. */
+export type SkillStep = { source: string; command: Command | null; names: string[]; own: string[] }
+
+function planSource(project: Project, source: string, wanted: string[], agents: string[], manifest: Manifest | null): SkillStep {
+  const own = userSkills(project, source, wanted, agents, manifest)
   const names = wanted.filter((name) => !own.includes(name))
   const has = (agent: string, name: string): boolean => {
     const adapter = findAdapter(agent)
@@ -47,11 +64,23 @@ export function skillsCommand(project: Project, preset: Preset, wanted: string[]
   }
   const missingNames = names.filter((name) => agents.some((agent) => !has(agent, name)))
   const missingAgents = agents.filter((agent) => names.some((name) => !has(agent, name)))
-  if (missingNames.length === 0) return null
-  return {
-    ...npxSkills(project.blocksNpm, ['add', preset.skills.source, '--skill', ...missingNames, '--agent', ...missingAgents, '--project', '--yes', '--no-telemetry']),
+  if (missingNames.length === 0) return { source, command: null, names, own }
+  const command = {
+    ...npxSkills(project.blocksNpm, ['add', source, '--skill', ...missingNames, '--agent', ...missingAgents, '--project', '--yes', '--no-telemetry']),
     cwd: project.root,
   }
+  return { source, command, names, own }
+}
+
+/**
+ * One step for each source with something to install. `chosen` replaces the list of koder.
+ * A chosen skill waits while the project does not declare the package that it is about.
+ */
+export function planSkills(project: Project, sources: SkillSource[], all: SkillSource[], agents: string[], manifest: Manifest | null, chosen: string[] | undefined): SkillStep[] {
+  return sources.flatMap((item) => {
+    const wanted = chosen ? chosen.filter((name) => sourceOf(all, name) === item) : item.names
+    return wanted.length > 0 ? [planSource(project, item.source, wanted, agents, manifest)] : []
+  })
 }
 
 /** Reads the source without installing. Laravel keeps its skills in a folder that only `--full-depth` finds. */

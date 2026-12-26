@@ -171,7 +171,7 @@ Das Banner spielt eine andere Sitzung ab, die eine App über das Menü erstellt,
 | Frameworks | 22 | Der offizielle Generator, die Konventionen und die echten Befehle |
 | Sprachen | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Regeln von `koder doctor` | 41 | Jedes Problem sagt genau, was zu ändern ist |
-| Offizielle Skills | 47 | Empfohlen für dein Framework und nur von dessen eigenen Autoren |
+| Offizielle Skills | 50 | Empfohlen für dein Framework und nur von dessen eigenen Autoren |
 | Rollen | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Workflows | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -488,6 +488,8 @@ Jeder andere Agent von [`npx skills`](https://github.com/vercel-labs/skills) bek
 | Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang`, `klibs` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
+
+koder installiert auch offizielle Skills zu den Werkzeugen, die ein JavaScript-Projekt angibt: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) mit TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) mit Playwright und [`nuxt/ui`](https://github.com/nuxt/ui) mit Nuxt UI.
 
 Auch ohne unterstütztes Framework findet koder die echten Befehle von Projekten mit Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET und Go.
 

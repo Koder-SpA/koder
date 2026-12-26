@@ -20,7 +20,7 @@ export const go: Preset = {
   rules: ['testing', 'go'],
   mcp: [],
   // The Go team publishes no skills.
-  skills: null,
+  skills: [],
   requires: [{ name: 'Go', version: ['go', 'version'], matches: /^go version go\d/, install: 'https://go.dev/doc/install' }],
   generator: ({ name, cwd }) => ({ command: 'go', args: ['mod', 'init', name], cwd: join(cwd, name) }),
   starter: { 'main.go': MAIN },

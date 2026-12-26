@@ -19,7 +19,7 @@ export const rails: Preset = {
   rules: ['testing', 'rails'],
   mcp: [],
   // The Rails team publishes no skills.
-  skills: null,
+  skills: [],
   requires: [
     {
       name: 'Rails',

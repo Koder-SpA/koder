@@ -18,7 +18,7 @@ export const fastapi: Preset = {
   rules: ['testing', 'fastapi'],
   mcp: [],
   // Published inside the package by its authors.
-  skills: { source: 'fastapi/fastapi', names: ['fastapi'], pattern: /^fastapi(-|$)/ },
+  skills: [{ source: 'fastapi/fastapi', names: ['fastapi'], pattern: /^fastapi(-|$)/ }],
   requires: [UV],
   alwaysInstalls: true,
   generator: ({ name, cwd }) => ({ command: 'uvx', args: ['fastapi-new@latest', name], cwd }),
