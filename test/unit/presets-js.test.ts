@@ -4,7 +4,7 @@ import { create } from '../../src/commands/new.js'
 import { diagnose } from '../../src/doctor/index.js'
 import { skillsCommand } from '../../src/harness/skills.js'
 import { formatCommand, type Command } from '../../src/lib/exec.js'
-import { readProject, type PackageManager } from '../../src/lib/project.js'
+import { checkScript, readProject, type PackageManager } from '../../src/lib/project.js'
 import { detectPreset, findPreset } from '../../src/presets/index.js'
 import { read, runAdd, tempDir, tempProject, writeFiles } from '../helpers.js'
 
@@ -24,6 +24,11 @@ describe('detection', () => {
     ['react', pkg(['react', 'react-dom', '@vitejs/plugin-react-swc'])],
     ['angular', pkg(['@angular/core'])],
     ['angular', { 'angular.json': '{}' }],
+    ['nuxt', pkg(['nuxt', 'vue'])],
+    ['nuxt', { 'nuxt.config.ts': '' }],
+    ['sveltekit', pkg(['@sveltejs/kit', 'svelte', 'vite'])],
+    ['astro', pkg(['astro'])],
+    ['astro', { 'astro.config.mjs': '' }],
   ])('finds %s in %o', (id, files) => {
     expect(detect(files)).toBe(id)
   })
@@ -35,6 +40,8 @@ describe('detection', () => {
     ['generic', 'React without Vite', ['react', 'react-dom', 'webpack']],
     ['generic', 'a terminal app with React', ['react', 'ink', 'vite']],
     ['generic', 'Vue with Vite', ['vue', 'vite']],
+    ['astro', 'Astro with React components', ['astro', 'react', 'react-dom', '@vitejs/plugin-react', 'vite']],
+    ['generic', 'Svelte without SvelteKit', ['svelte', 'vite']],
     ['generic', 'only Vitest', ['vitest', 'vite']],
   ])('chooses %s for %s', (id, _, names) => {
     expect(detect(pkg(names))).toBe(id)
@@ -75,6 +82,39 @@ describe('Angular', () => {
     const missing = tempProject(pkg(['@angular/core']))
     await runAdd(missing)
     expect(rules(missing)).toContain('mcp/unpinned')
+  })
+})
+
+describe('typecheck', () => {
+  it.each([
+    ['nuxt', 'nuxt', 'vue-tsc', 'nuxt typecheck'],
+    ['astro', 'astro', '@astrojs/check', 'astro check'],
+    ['sveltekit', '@sveltejs/kit', 'svelte-check', 'svelte-kit sync && svelte-check --tsconfig ./tsconfig.json'],
+  ])('of %s is added only when its package is installed', async (_, framework, needed, script) => {
+    const without = tempProject(pkg([framework, 'typescript']))
+    await runAdd(without)
+    expect(JSON.parse(read(without, 'package.json')).scripts?.typecheck).toBeUndefined()
+    expect(diagnose(without).findings.find(({ rule }) => rule === 'scripts/no-typecheck')?.fix).toContain(needed)
+
+    const ready = tempProject(pkg([framework, 'typescript', needed]))
+    await runAdd(ready)
+    expect(JSON.parse(read(ready, 'package.json')).scripts.typecheck).toBe(script)
+  })
+
+  it('can be a script called "check", if it checks types', () => {
+    expect(checkScript({ check: 'svelte-kit sync && svelte-check' }, 'typecheck')).toBe('check')
+    expect(checkScript({ check: 'biome check .' }, 'typecheck')).toBeNull()
+  })
+})
+
+describe('generators that install with whatever started them', () => {
+  it.each<[PackageManager, string]>([
+    ['npm', 'npx --yes create-astro@latest app'],
+    ['pnpm', 'pnpm dlx create-astro@latest app'],
+    ['yarn', 'yarn create astro app'],
+    ['bun', 'bunx create-astro@latest app'],
+  ])('run with %s', (packageManager, start) => {
+    expect(command('astro', packageManager).startsWith(`${start} `)).toBe(true)
   })
 })
 

@@ -1,5 +1,6 @@
 import type { Project } from '../lib/project.js'
 import { angular } from './angular.js'
+import { astro } from './astro.js'
 import { django } from './django.js'
 import { fastapi } from './fastapi.js'
 import { generic } from './generic.js'
@@ -7,9 +8,11 @@ import { go } from './go.js'
 import { laravel } from './laravel.js'
 import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
+import { nuxt } from './nuxt.js'
 import { rails } from './rails.js'
 import { react } from './react.js'
 import { springBoot } from './spring-boot.js'
+import { sveltekit } from './sveltekit.js'
 import type { Preset } from './types.js'
 
 export type { NewOptions, Preset, Requirement } from './types.js'
@@ -24,6 +27,9 @@ export const presets: Preset[] = [
   nextjs,
   nestjs,
   angular,
+  nuxt,
+  sveltekit,
+  astro,
   react,
   fastapi,
   go,
@@ -34,6 +40,7 @@ const ALIASES: Record<string, string> = {
   'next.js': 'nextjs',
   nest: 'nestjs',
   ng: 'angular',
+  svelte: 'sveltekit',
   vite: 'react',
   'react-vite': 'react',
   golang: 'go',

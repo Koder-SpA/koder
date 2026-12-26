@@ -25,6 +25,8 @@ export type NewCommandOptions = {
   probe?: Probe
 }
 
+const RUNNERS: Record<PackageManager, string> = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx' }
+
 function nameProblem(name: string, cwd: string): string | undefined {
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(name)) return 'Use lowercase letters, numbers, dots, dashes and underscores.'
   const target = join(cwd, name)
@@ -119,5 +121,8 @@ export async function create(options: NewCommandOptions): Promise<void> {
     pending = false
   }
   const install = pending ? `  ${packageManager} install\n` : ''
-  print(`\nNext steps\n  cd ${name}\n${install}  Describe the project in AGENTS.md\n  npx koder doctor`)
+  // pnpm writes this question when a dependency wants to run a script. Allowing it is up to the user.
+  const project = readProject(root)
+  const approve = project.read('pnpm-workspace.yaml')?.includes('set this to true or false') ? '  pnpm approve-builds\n' : ''
+  print(`\nNext steps\n  cd ${name}\n${install}${approve}  Describe the project in AGENTS.md\n  ${project.blocksNpm ? RUNNERS[project.packageManager] : 'npx'} koder doctor`)
 }

@@ -73,7 +73,10 @@ export type CheckKind = 'test' | 'lint' | 'typecheck'
 /** Name of the script that runs a check, or null. The `npm init` placeholder is not a test. */
 export function checkScript(scripts: Record<string, string>, kind: CheckKind): string | null {
   const names = kind === 'typecheck' ? TYPECHECK_NAMES : [kind]
-  return names.find((name) => scripts[name] && !scripts[name].includes('no test specified')) ?? null
+  const found = names.find((name) => scripts[name] && !scripts[name].includes('no test specified'))
+  if (found) return found
+  // SvelteKit and Astro call it `check`, which in other projects can mean anything.
+  return kind === 'typecheck' && /\b(svelte-check|astro check)\b/.test(scripts.check ?? '') ? 'check' : null
 }
 
 export function runScript(manager: PackageManager, script: string): string {

@@ -95,6 +95,9 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 | NestJS | ✓ | ✓ | ✓ | real generator |
 | React (Vite) | ✓ | ✓ | ✓ | real generator |
 | Angular | ✓ | ✓ | ✓ | real generator |
+| Nuxt | ✓ | ✓ | ✓ | real generator |
+| SvelteKit | ✓ | ✓ | ✓ | real generator |
+| Astro | ✓ | ✓ | ✓ | real generator |
 | Django | ✓ | ✓ | ✓ | real generator |
 | FastAPI | ✓ | ✓ | ✓ | real generator |
 | Go | ✓ | ✓ | ✓ | real generator |
