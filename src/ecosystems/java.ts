@@ -34,6 +34,6 @@ export const java: Ecosystem = {
   // The compiler checks the types, and there is no linter that most projects share.
   expects: () => ({}),
   testName: 'test command',
-  note: (project) => `Use ${buildCommand(project)} only. It also downloads the dependencies, so there is no install step.`,
+  note: (project) => `Use \`${buildCommand(project)}\` only. It also downloads the dependencies, so there is no install step.`,
   envFiles: [],
 }

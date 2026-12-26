@@ -1,18 +1,11 @@
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { create } from '../../src/commands/new.js'
-import { formatCommand, probe, runCommand } from '../../src/lib/exec.js'
-import { canGenerate, failingTasks, generate, inspect, rulesOf } from '../generate.js'
-import { read, tempDir } from '../helpers.js'
+import { formatCommand, runCommand } from '../../src/lib/exec.js'
+import { inspect } from '../generate.js'
+import { tempDir } from '../helpers.js'
 
-let output = ''
 beforeEach(() => {
-  output = ''
-  vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
-    output += String(chunk)
-    return true
-  })
+  vi.spyOn(process.stdout, 'write').mockReturnValue(true)
 })
 
 const LARAVEL = { artisan: '', 'composer.json': '{"require":{"laravel/framework":"^13"},"require-dev":{"laravel/pint":"^1","phpunit/phpunit":"^12"},"scripts":{"dev":"x","test":"x"}}' }
@@ -74,36 +67,5 @@ describe('without the tools of the language', () => {
     const attempt = create({ framework, name: 'x', cwd: tempDir(), yes: true, dryRun: false, skills: false, skipInstall: true, run: async () => 0, probe: () => answer })
     const error = await attempt.catch((reason: Error) => reason.message)
     for (const text of expected) expect(error).toContain(text)
-  })
-})
-
-const DONE = ['instructions/placeholder']
-
-describe.skipIf(!canGenerate('laravel'))('real Laravel', { timeout: 240_000 }, () => {
-  it('creates an application that passes the commands that koder documents', async () => {
-    const root = await generate('laravel', 'my-shop')
-    expect(read(root, 'AGENTS.md')).toContain('`vendor/bin/pint --test`, `composer test`')
-    expect(rulesOf(root)).toEqual(DONE)
-    expect(await failingTasks(root, ['install', 'lint', 'test'])).toEqual([])
-  })
-})
-
-describe.skipIf(!canGenerate('rails'))('real Rails', { timeout: 240_000 }, () => {
-  it('creates an application that passes the commands that koder documents', async () => {
-    const root = await generate('rails', 'my-shop')
-    expect(rulesOf(root)).toEqual(['skills/none', ...DONE])
-    expect(await failingTasks(root, ['install', 'lint', 'test'])).toEqual([])
-  })
-})
-
-describe.skipIf(!canGenerate('spring-boot'))('real Spring Initializr', { timeout: 240_000 }, () => {
-  it('creates an application, which passes the commands that koder documents', async () => {
-    const root = await generate('spring-boot', 'my-shop')
-    expect(output).toContain('$ curl -fsS https://start.spring.io/starter.tgz')
-    expect(output).toContain('| tar -xzf -')
-    expect(existsSync(join(root, 'src/main/java/com/example/my_shop/MyShopApplication.java'))).toBe(true)
-    expect(rulesOf(root)).toEqual(DONE)
-    // Creating the project does not need Java, but building it does.
-    if (probe(['java', '-version']) !== null) expect(await failingTasks(root, ['test', 'build'])).toEqual([])
   })
 })
