@@ -1,0 +1,52 @@
+# koder doctor rules
+
+The score starts at 100. The first finding of a rule subtracts its points. More findings of the same rule subtract more, but never over twice the points. A project with a credential in its agent configuration gets 40 at most.
+
+| Score | Label |
+|---|---|
+| 90 to 100 | Ready |
+| 75 to 89 | Good |
+| 50 to 74 | Needs work |
+| 0 to 49 | Not ready |
+
+| Rule | Severity | Points | What it means |
+|---|---|--:|---|
+| `instructions/missing` | error | 35 | The project has no instructions for agents. |
+| `instructions/empty` | error | 25 | AGENTS.md says almost nothing. |
+| `instructions/no-agents-md` | warning | 10 | Instructions exist, but only for one agent. |
+| `instructions/not-imported` | error | 12 | CLAUDE.md exists but does not import AGENTS.md, so Claude Code never reads it. |
+| `instructions/not-loaded` | error | 8 | Gemini CLI is configured but does not load AGENTS.md. |
+| `instructions/broken-import` | error | 8 | An @import points to a file that does not exist. |
+| `instructions/truncated` | error | 10 | AGENTS.md is over 32 KiB, the default limit of Codex. |
+| `instructions/too-long` | warning | 5 | An instruction file is over 200 lines. |
+| `instructions/generic` | warning | 6 | The instructions name no command of this project. |
+| `instructions/placeholder` | warning | 4 | The project description was never filled in. |
+| `scripts/no-test` | warning | 6 | There is no test script, so agents cannot verify behavior. |
+| `scripts/no-lint` | warning | 4 | There is no lint script. |
+| `scripts/no-typecheck` | warning | 4 | A TypeScript project has no typecheck script. |
+| `scripts/undocumented` | warning | 3 | A check exists, but the instructions do not mention it. |
+| `skills/none` | warning | 8 | No skills are installed. |
+| `skills/no-framework` | warning | 5 | No installed skill covers the framework. |
+| `skills/unrelated` | info | 1 | A skill belongs to a framework this project does not use. |
+| `skills/invalid` | error | 6 | A skill is broken or does not follow the Agent Skills format. |
+| `skills/loose-yaml` | warning | 4 | A frontmatter is not valid YAML. Some agents repair it and others skip the skill. |
+| `workflow/none` | warning | 8 | There are no subagents, commands or workflow skills. |
+| `workflow/invalid-agent` | error | 8 | A subagent file cannot be loaded. |
+| `workflow/invalid-command` | error | 6 | A command file cannot be loaded. |
+| `workflow/loose-yaml` | warning | 4 | A frontmatter is not valid YAML. Some agents repair it and others skip the file. |
+| `config/invalid` | error | 10 | An agent settings file cannot be parsed. |
+| `mcp/invalid` | error | 8 | An MCP server entry is malformed. |
+| `mcp/unpinned` | warning | 2 | An MCP server runs a package without a fixed version. |
+| `secrets/token` | error | 40 | A credential is written in the agent configuration. |
+| `secrets/env-file` | error | 25 | An environment file is inside an agent folder. |
+| `secrets/personal-path` | warning | 4 | The configuration contains a path of one computer. |
+| `gitignore/local-settings` | warning | 4 | Personal agent settings are not ignored by Git. |
+| `gitignore/env` | warning | 5 | Environment files are not ignored by Git. |
+| `harness/not-installed` | info | 0 | The project does not use the koder harness. |
+| `harness/missing` | warning | 3 | A harness file was deleted. |
+| `harness/outdated` | warning | 3 | A harness file is older than the installed koder. |
+| `harness/diverged` | warning | 2 | A harness file changed both here and in koder. |
+| `harness/customized` | info | 0 | The team edited a harness file. |
+| `harness/broken` | error | 5 | The harness cannot be compared with koder. |
+
+This file is generated from `src/doctor/rules.ts`. Run `pnpm test -u` to update it.

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "koder": "0.1.0",
+  "preset": "generic",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "skills": {
+    "names": [],
+    "agents": []
+  },
+  "files": {
+    ".agents/skills/feature/SKILL.md": "295036620a174825",
+    ".agents/skills/hotfix/SKILL.md": "e81d08de0bb01b17",
+    ".claude/agents/implementer.md": "c9564067fa0c8ce0",
+    ".claude/agents/leader.md": "14687dbe460990e4",
+    ".claude/agents/reviewer.md": "9c82aa85d7e16747",
+    ".claude/agents/spec-author.md": "15a2621fa715196a",
+    ".claude/commands/feature.md": "9938043d9ded2597",
+    ".claude/commands/hotfix.md": "87073510f418bb3c",
+    ".claude/rules/testing.md": "30da43840575ca95",
+    ".codex/agents/implementer.toml": "a354b47e1bdff15e",
+    ".codex/agents/leader.toml": "eb2850178513b69e",
+    ".codex/agents/reviewer.toml": "c5edad2d87f4dc89",
+    ".codex/agents/spec-author.toml": "58ef7b1d173665b9",
+    ".gitignore": "40d22bc9bea3aaf4",
+    "AGENTS.md": "eadf4ec792650e58"
+  }
+}

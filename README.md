@@ -1,5 +1,122 @@
+<div align="center">
+
 # koder
 
-Create, equip and audit projects so coding agents can work in them.
+**Create, equip and audit projects so coding agents can work in them.**
 
-Work in progress.
+One command gives Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi and Hermes the same instructions, roles and workflows, each in its own format.
+
+</div>
+
+```bash
+npx koder doctor
+```
+
+```text
+  koder doctor  my-app
+
+  65/100  █████████████░░░░░░░  Needs work
+  Agents found: none. Framework: nextjs.
+
+  ▲ project  skills/none
+    No skills are installed.
+    Fix: Run "npx skills add vercel/next.js", the official skills of Next.js.
+
+  ▲ project  workflow/none
+    There are no subagents, commands or workflows, so each person prompts in their own way.
+    Fix: Run "npx koder add" to install a feature and a hotfix workflow.
+
+  ▲ package.json  scripts/no-test
+    There is no "test" script, so an agent cannot prove that a change works.
+    Fix: Add a test runner such as Vitest and a "test" script that runs once and exits.
+
+  ...
+```
+
+That is a Next.js app straight from `create-next-app`. After `npx koder add`, it scores 94.
+
+## Why
+
+Agents do better work when a project tells them how it is built, how to check a change and what not to touch. Every agent expects that in different files, and those files break silently: a `CLAUDE.md` that never imports `AGENTS.md`, a subagent that is skipped because of one unquoted colon, an API key pasted into an MCP config.
+
+koder writes those files for you and tells you when they stop working.
+
+## In 30 seconds
+
+```bash
+# Start a project with the official generator, plus the harness
+npx koder new nextjs my-app --agent claude-code,codex
+
+# Or add the harness to a project you already have
+npx koder add --dry-run   # see the plan
+npx koder add
+
+# Score any project, with or without the harness
+npx koder doctor
+```
+
+koder needs Node 20.12 or newer. The Next.js and NestJS generators may ask for a newer version.
+
+## What you get
+
+- **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
+- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI and Pi, only `implementer` can edit files.
+- **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
+- **Official skills** for your framework, installed with [`npx skills`](https://github.com/vercel-labs/skills).
+- **MCP servers**: Context7 for documentation, and Next.js DevTools in Next.js projects.
+- **`DESIGN.md`**, a template for your design decisions, in frontend projects.
+
+There is no CI, no lock-in and no runtime dependency. They are plain files in your repository, and you can edit all of them.
+
+## Supported agents
+
+| Agent | Id | Instructions | Roles | Workflows | MCP | Skills |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| Claude Code | `claude-code` | ✓ | ✓ | `/feature` | ✓ | ✓ |
+| Codex | `codex` | ✓ | ✓ | `$feature` | ✓ | ✓ |
+| OpenCode | `opencode` | ✓ | ✓ | `/feature` | ✓ | ✓ |
+| Cursor | `cursor` | ✓ | ✓ | `/feature` | ✓ | ✓ |
+| Gemini CLI | `gemini-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ |
+| Pi | `pi` | ✓ | with an extension | `/feature` | ✓ | ✓ |
+| Hermes Agent | `hermes-agent` | ✓ | | `/feature` | by hand | ✓ |
+| Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ |
+
+Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches.
+
+## Supported frameworks
+
+| Framework | `koder new` | `koder add` | `koder doctor` |
+|---|:-:|:-:|:-:|
+| Next.js | ✓ | ✓ | ✓ |
+| NestJS | ✓ | ✓ | ✓ |
+| Anything else | | general harness | general rules |
+
+React with Vite and Angular are next. A framework is [one file](src/presets), so contributions are welcome.
+
+## Your files stay yours
+
+- koder shows the plan before it writes, and a second run changes nothing.
+- In files that you own, it adds a block between `koder:begin` and `koder:end`, or the missing keys. Your text and your values stay as they are.
+- If a file already exists with other content, it asks. Without a terminal it stops, unless you choose `--keep` or `--force`. Replaced files are saved in `.koder/backup`.
+- It has no telemetry. `add` and `new` run only the official generator and `npx skills add`, and they print each command first. Those tools have their own policies. koder turns off the telemetry of `npx skills`, which also turns off its security audit request.
+
+## koder doctor
+
+The score measures how ready a project is **for agents**. It does not judge your code. For that, use your linter and [React Doctor](https://github.com/millionco/react-doctor), which `koder doctor --code-health` runs if you have them installed.
+
+```bash
+npx koder doctor --json              # full report
+npx koder doctor --score             # only the number
+npx koder doctor --min-score 80      # fails below 80, for CI
+npx koder doctor --badge badge.svg   # a badge for your README
+```
+
+Everything runs on your computer, and credentials are never printed. See [every rule and its weight](docs/doctor.md).
+
+## Contributing
+
+New agents, frameworks and rules are the best way to help. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and see [docs/decisions.md](docs/decisions.md) for the reasons behind the design.
+
+## License
+
+[MIT](LICENSE), by Koder SpA.
