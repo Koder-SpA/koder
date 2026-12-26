@@ -1,4 +1,5 @@
 import type { CheckKind, Project } from '../lib/project.js'
+import type { Preset } from '../presets/types.js'
 
 export type EcosystemId = 'node' | 'python' | 'php' | 'ruby' | 'java' | 'go'
 
@@ -27,7 +28,7 @@ export type Ecosystem = {
   /** Commands that really exist in this project. Never list one that would fail. */
   tasks: (project: Project) => Task[]
   /** Checks that `koder doctor` asks for. Leave out what the language does not need. */
-  expects: (project: Project, preset: { typecheck?: string }) => Partial<Record<CheckKind, Expected>>
+  expects: (project: Project, preset: Pick<Preset, 'typecheck' | 'typecheckNeeds'>) => Partial<Record<CheckKind, Expected>>
   /** How to say "test command" in this ecosystem. */
   testName: string
   /** One sentence for AGENTS.md about the package manager. */

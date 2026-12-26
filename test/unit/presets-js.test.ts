@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { diagnose } from '../../src/doctor/index.js'
+import { skillsCommand } from '../../src/harness/skills.js'
+import { formatCommand } from '../../src/lib/exec.js'
 import { readProject, type PackageManager } from '../../src/lib/project.js'
 import { detectPreset, findPreset } from '../../src/presets/index.js'
 import { read, runAdd, tempProject } from '../helpers.js'
@@ -9,9 +11,9 @@ const pkg = (names: string[], extra: Record<string, unknown> = {}): Record<strin
 })
 const detect = (files: Record<string, string>): string => detectPreset(readProject(tempProject(files))).id
 
-const generate = (id: string, agents: string[] = ['claude-code'], packageManager: PackageManager = 'npm'): string => {
-  const { args } = findPreset(id)!.generator!({ name: 'app', cwd: '.', packageManager, skipInstall: true, agents })
-  return args.join(' ')
+const command = (id: string, packageManager: PackageManager, agents = ['claude-code']): string => {
+  const commands = [findPreset(id)!.generator!({ name: 'app', cwd: '.', packageManager, skipInstall: true, agents })].flat()
+  return commands.map(formatCommand).join('\n')
 }
 
 describe('detection', () => {
@@ -44,9 +46,9 @@ describe('detection', () => {
 
 describe('Angular', () => {
   it('asks its CLI for one copy of the official rules', () => {
-    expect(generate('angular', ['claude-code', 'codex', 'cursor'])).toContain('--ai-config open-ai-codex cursor --skip-install')
-    expect(generate('angular', ['claude-code', 'gemini-cli'])).toContain('--ai-config claude-code gemini-cli --skip-install')
-    expect(generate('angular', ['opencode'])).toContain('--ai-config none --skip-install')
+    expect(command('angular', 'npm', ['claude-code', 'codex', 'cursor'])).toContain('--ai-config open-ai-codex cursor --skip-install')
+    expect(command('angular', 'npm', ['claude-code', 'gemini-cli'])).toContain('--ai-config claude-code gemini-cli --skip-install')
+    expect(command('angular', 'npm', ['opencode'])).toContain('--ai-config none --skip-install')
   })
 
   it('adds a typecheck script only when its files exist', async () => {
@@ -84,6 +86,20 @@ describe('skills of other frameworks', () => {
 
   it('reports a NestJS skill in Angular', () => {
     expect(unrelated({ ...pkg(['@angular/core']), ...skill('nestjs-data') })).toBe(1)
+  })
+})
+
+describe('a project that requires another package manager', () => {
+  const files = pkg(['next'], { devEngines: { packageManager: { name: 'pnpm', version: '^11.0.0', onFail: 'download' } } })
+
+  it('is documented with that one', () => {
+    expect(readProject(tempProject(files)).packageManager).toBe('pnpm')
+  })
+
+  it('does not stop npx from installing the skills', () => {
+    const args = (project: Record<string, string>): string[] => skillsCommand(readProject(tempProject(project)), findPreset('nextjs')!, ['codex'], null)!.args
+    expect(args(files).slice(0, 3)).toEqual(['--yes', '--force', 'skills@1'])
+    expect(args(pkg(['next']))).not.toContain('--force')
   })
 })
 
