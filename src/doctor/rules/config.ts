@@ -77,7 +77,7 @@ export function checkConfig({ project }: DoctorContext): Finding[] {
       const parts = commandLine(server)
       const hasUrl = ['url', 'httpUrl', 'serverUrl'].some((key) => typeof server[key] === 'string')
       const keys = Object.keys(server)
-      const onlyToggles = keys.length > 0 && keys.every((key) => ['enabled', 'disabled', 'exposure', 'toolExposure'].includes(key))
+      const onlyToggles = keys.length > 0 && keys.every((key) => ['enabled', 'disabled', 'exposure', 'toolExposure', 'deferred', 'enabledTools', 'disabledTools'].includes(key))
       if (parts.length === 0 && !hasUrl && !onlyToggles) {
         findings.push(finding('mcp/invalid', path, `The MCP server "${name}" has no command and no URL.`, 'Add "command" for a local server, or a URL for a remote one.'))
       }

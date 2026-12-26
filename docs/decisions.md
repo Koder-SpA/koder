@@ -41,6 +41,11 @@ Some of these programs accept any model server. For them we used a local server 
 - **Zed** is an editor, so it was not run. Its formats come from its documentation, and its source confirms that `context_servers` works in project settings.
 - Zed is detected by the `agent` or `context_servers` keys in `.zed/settings.json`. Many teams keep only editor settings there.
 - Vibe declares MCP servers as a list, `[[mcp_servers]]`, so the TOML merge compares the `name` of each entry.
+- **Kimi Code 2.11** and **CodeBuddy Code 2.192** were checked with the recording server: `AGENTS.md`, the roles and the tools each one can use, the workflows and the MCP servers. The path rules were checked in CodeBuddy. Kimi Code has none.
+- The documentation of Kimi Code says that a custom agent receives `AGENTS.md` on its own. Version 2.11 does not send it, unless the file of the agent contains `${base_prompt}`, so koder writes that variable.
+- Kimi Code also reads `.agents/agents`, where Antigravity keeps its roles. With both installed, the files in `.kimi-code/agents` win.
+- CodeBuddy ignores `AGENTS.md` when there is a `CODEBUDDY.md`. koder adds the import only in that case and never creates the file. CodeBuddy and Claude Code share `.mcp.json`, with the same format.
+- **Trae** is an editor, so it was not run. Its documentation shows no placeholder for the text after a command, so the workflow refers to the message of the user.
 
 ## Languages
 

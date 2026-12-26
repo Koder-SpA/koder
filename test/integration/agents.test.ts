@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { parse as parseToml } from 'smol-toml'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adapters, detectAgents, findAdapter } from '../../src/agents/index.js'
@@ -115,5 +117,48 @@ describe('formats', () => {
     const root = tempProject({ '.vibe/config.toml': '[[mcp_servers]]\nname = "empty"\n\n[[mcp_servers]]\nname = "loose"\ncommand = "npx"\nargs = ["some-mcp"]\n' })
     const rules = diagnose(root).findings.filter(({ file }) => file === '.vibe/config.toml').map(({ rule }) => rule)
     expect(rules).toEqual(['mcp/invalid', 'mcp/unpinned'])
+  })
+
+  it('kimi-code-cli', async () => {
+    const root = await equip('kimi-code-cli')
+    expect(frontmatter(root, '.kimi-code/agents/spec-author.md')?.disallowedTools).toEqual(['Write', 'Edit', 'Bash'])
+    expect(frontmatter(root, '.kimi-code/agents/reviewer.md')?.disallowedTools).toEqual(['Write', 'Edit'])
+    expect(frontmatter(root, '.kimi-code/agents/implementer.md')).not.toHaveProperty('disallowedTools')
+    // Without this variable, Kimi Code does not give AGENTS.md to the role.
+    expect(read(root, '.kimi-code/agents/leader.md')).toContain('\n${base_prompt}\n')
+    expect(json(root, '.kimi-code/mcp.json').mcpServers.context7).toEqual({ url: CONTEXT7 })
+  })
+
+  it('trae', async () => {
+    const root = await equip('trae')
+    expect(frontmatter(root, '.trae/agents/spec-author.md')?.disallowedTools).toBe('Write, Edit, Bash')
+    expect(frontmatter(root, '.trae/agents/reviewer.md')?.disallowedTools).toBe('Write, Edit')
+    expect(frontmatter(root, '.trae/commands/hotfix.md')?.name).toBe('hotfix')
+    expect(frontmatter(root, '.trae/rules/testing.md')).toMatchObject({ alwaysApply: false, globs: expect.stringContaining('**/*.test.*,') })
+    expect(json(root, '.trae/mcp.json').mcpServers.context7).toEqual({ url: CONTEXT7 })
+  })
+
+  it('codebuddy', async () => {
+    const root = await equip('codebuddy')
+    expect(frontmatter(root, '.codebuddy/agents/spec-author.md')?.disallowedTools).toEqual(['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Bash', 'PowerShell'])
+    expect(frontmatter(root, '.codebuddy/agents/reviewer.md')?.disallowedTools).not.toContain('Bash')
+    expect(read(root, '.codebuddy/commands/feature.md')).toContain('Build this feature: $ARGUMENTS')
+    expect(frontmatter(root, '.codebuddy/rules/testing.md')?.paths).toContain('**/*.test.*, ')
+    expect(json(root, '.mcp.json').mcpServers.context7).toEqual({ type: 'http', url: CONTEXT7 })
+    expect(read(root, '.gitignore')).toContain('.codebuddy/settings.local.json\nCODEBUDDY.local.md')
+    // An empty CODEBUDDY.md would hide AGENTS.md.
+    expect(existsSync(join(root, 'CODEBUDDY.md'))).toBe(false)
+  })
+
+  it('codebuddy imports AGENTS.md when the project has a CODEBUDDY.md', async () => {
+    const files = { 'AGENTS.md': '# Ours\n', 'CODEBUDDY.md': '# Mine\n' }
+    const unread = diagnose(tempProject(files)).findings.find(({ rule }) => rule === 'instructions/not-imported')
+    expect(unread).toMatchObject({ file: 'CODEBUDDY.md', message: expect.stringContaining('CodeBuddy reads only CODEBUDDY.md') })
+
+    const root = await equip('codebuddy', files)
+    expect(read(root, 'CODEBUDDY.md')).toMatch(/^# Mine\n[\s\S]*@AGENTS\.md/)
+    const before = snapshot(root)
+    await runAdd(root)
+    expect(snapshot(root)).toEqual(before)
   })
 })

@@ -55,11 +55,16 @@ export function checkInstructions({ project, preset, instructions, agents }: Doc
     }
   }
 
-  const claude = find('CLAUDE.md') ?? find('.claude/CLAUDE.md')
-  if (main && claude) {
-    const same = realpathSync(join(project.root, claude.path)) === realpathSync(join(project.root, 'AGENTS.md'))
-    if (!same && !importsAgents(claude)) {
-      findings.push(finding('instructions/not-imported', claude.path, `${claude.path} does not import AGENTS.md. Claude Code reads only CLAUDE.md when both exist.`, 'Add a line with "@AGENTS.md" to CLAUDE.md.'))
+  const own: [string, TextFile | undefined][] = [
+    ['Claude Code', find('CLAUDE.md') ?? find('.claude/CLAUDE.md')],
+    ['CodeBuddy', find('CODEBUDDY.md')],
+  ]
+  for (const [agent, file] of own) {
+    if (!main || !file) continue
+    const name = posix.basename(file.path)
+    const same = realpathSync(join(project.root, file.path)) === realpathSync(join(project.root, 'AGENTS.md'))
+    if (!same && !importsAgents(file)) {
+      findings.push(finding('instructions/not-imported', file.path, `${file.path} does not import AGENTS.md. ${agent} reads only ${name} when both exist.`, `Add a line with "@AGENTS.md" to ${name}.`))
     }
   }
 
