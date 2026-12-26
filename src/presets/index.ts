@@ -1,0 +1,19 @@
+import type { Project } from '../lib/project.js'
+import { generic } from './generic.js'
+import { nestjs } from './nestjs.js'
+import { nextjs } from './nextjs.js'
+import type { Preset } from './types.js'
+
+export type { NewOptions, Preset } from './types.js'
+
+export const presets: Preset[] = [nextjs, nestjs, generic]
+const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs' }
+
+export function findPreset(id: string): Preset | undefined {
+  const key = id.toLowerCase()
+  return presets.find((preset) => preset.id === (ALIASES[key] ?? key))
+}
+
+export function detectPreset(project: Project): Preset {
+  return presets.find((preset) => preset.detect(project)) ?? generic
+}
