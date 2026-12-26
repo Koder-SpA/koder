@@ -1,3 +1,4 @@
+import { parse as parseToml } from 'smol-toml'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adapters, detectAgents, findAdapter } from '../../src/agents/index.js'
 import { diagnose } from '../../src/doctor/index.js'
@@ -74,5 +75,45 @@ describe('formats', () => {
     expect(json(root, '.qwen/settings.json').mcpServers.context7).toEqual({ httpUrl: CONTEXT7 })
     expect(read(root, '.gitignore')).toContain('.qwen/QWEN.local.md')
     expect(detected({ 'QWEN.md': 'x' })).toEqual(['qwen-code'])
+  })
+
+  it('zed', async () => {
+    const root = await equip('zed', { '.zed/settings.json': '{\n  // Ours\n  "tab_size": 2\n}\n' })
+    const text = read(root, '.zed/settings.json')
+    expect(text).toContain('// Ours')
+    expect(text).toContain('"tab_size": 2')
+    expect(text).toContain(`"url": "${CONTEXT7}"`)
+    expect(detected({ '.zed/settings.json': '{ "tab_size": 2 }' })).toEqual([])
+    expect(detected({ '.zed/settings.json': '{ "agent": {}, }' })).toEqual(['zed'])
+    expect(detected({ '.zed/settings.json': '[' })).toEqual([])
+  })
+
+  it('continue', async () => {
+    const root = await equip('continue')
+    expect(frontmatter(root, '.continue/skills/feature/SKILL.md')?.name).toBe('feature')
+    expect(frontmatter(root, '.continue/rules/testing.md')).toMatchObject({ alwaysApply: false, globs: expect.arrayContaining(['**/*.test.*']) })
+    expect(json(root, '.continue/mcpServers/mcp.json').mcpServers.context7).toEqual({ type: 'http', url: CONTEXT7 })
+  })
+
+  it('mistral-vibe', async () => {
+    const mine = '# Ours\nactive_model = "x"\n\n[[mcp_servers]]\nname = "context7"\ntransport = "stdio"\ncommand = "mine"\n'
+    const root = await equip('mistral-vibe', { '.vibe/config.toml': mine })
+    const text = read(root, '.vibe/config.toml')
+    expect(text.startsWith(mine)).toBe(true)
+    expect(parseToml(text).mcp_servers).toEqual([
+      { name: 'context7', transport: 'stdio', command: 'mine' },
+      expect.objectContaining({ name: 'next-devtools', transport: 'stdio', command: 'npx' }),
+    ])
+    const role = (name: string) => parseToml(read(root, `.vibe/agents/${name}.toml`))
+    expect(role('spec-author')).toMatchObject({ agent_type: 'subagent', enabled_tools: expect.not.arrayContaining(['bash']) })
+    expect(role('reviewer').enabled_tools).toContain('bash')
+    expect(role('reviewer').enabled_tools).not.toContain('edit')
+    expect(role('implementer')).not.toHaveProperty('enabled_tools')
+  })
+
+  it('reports broken MCP servers in the list of Vibe', () => {
+    const root = tempProject({ '.vibe/config.toml': '[[mcp_servers]]\nname = "empty"\n\n[[mcp_servers]]\nname = "loose"\ncommand = "npx"\nargs = ["some-mcp"]\n' })
+    const rules = diagnose(root).findings.filter(({ file }) => file === '.vibe/config.toml').map(({ rule }) => rule)
+    expect(rules).toEqual(['mcp/invalid', 'mcp/unpinned'])
   })
 })

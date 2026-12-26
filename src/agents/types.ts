@@ -17,12 +17,14 @@ export type AgentAdapter = {
   docs: string[]
   /** Any of these paths means the project already uses the agent. */
   detect: string[]
+  /** For agents whose files also have other uses, so finding them is not enough. */
+  detectIn?: (project: Project) => boolean
   /** Project directory where `npx skills` installs skills for this agent. */
-  skillsDir: '.claude/skills' | '.agents/skills'
+  skillsDir: string
   roles?: PieceFormat
   commands?: PieceFormat
   /** Returns the path of the project MCP file. */
-  mcp?: { path: (project: Project) => string; servers: 'mcpServers' | 'opencode' | 'codex' }
+  mcp?: { path: (project: Project) => string; servers: 'mcpServers' | 'context_servers' | 'opencode' | 'codex' | 'vibe' }
   /** Files that hold personal settings and must not be committed. */
   localFiles: string[]
   /** Everything the agent needs besides AGENTS.md, in its own format. */

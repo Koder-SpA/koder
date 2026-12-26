@@ -2,14 +2,17 @@ import type { Project } from '../lib/project.js'
 import { antigravityCli } from './antigravity-cli.js'
 import { claudeCode } from './claude-code.js'
 import { codex } from './codex.js'
+import { continueDev } from './continue.js'
 import { cursor } from './cursor.js'
 import { geminiCli } from './gemini-cli.js'
 import { hermesAgent } from './hermes-agent.js'
 import { kiroCli } from './kiro-cli.js'
+import { mistralVibe } from './mistral-vibe.js'
 import { opencode } from './opencode.js'
 import { pi } from './pi.js'
 import { qwenCode } from './qwen-code.js'
 import type { AgentAdapter } from './types.js'
+import { zed } from './zed.js'
 
 export type { AgentAdapter } from './types.js'
 
@@ -25,6 +28,9 @@ export const adapters: AgentAdapter[] = [
   antigravityCli,
   kiroCli,
   qwenCode,
+  zed,
+  continueDev,
+  mistralVibe,
 ]
 
 export function findAdapter(id: string): AgentAdapter | undefined {
@@ -32,5 +38,7 @@ export function findAdapter(id: string): AgentAdapter | undefined {
 }
 
 export function detectAgents(project: Project): string[] {
-  return adapters.filter((adapter) => adapter.detect.some((path) => project.exists(path))).map((adapter) => adapter.id)
+  return adapters
+    .filter((adapter) => adapter.detect.some((path) => project.exists(path)) || adapter.detectIn?.(project))
+    .map((adapter) => adapter.id)
 }

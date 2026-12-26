@@ -31,5 +31,5 @@ export type Output =
   | { kind: 'imports'; path: string; files: string[] }
   /** Keys added to a JSON file. Existing values always win, and entries under `entriesAt` are never mixed. */
   | { kind: 'json'; path: string; value: JsonObject; entriesAt?: string }
-  /** Tables added to a TOML file. Existing tables always win. */
-  | { kind: 'toml'; path: string; section: string; tables: Record<string, TomlTable> }
+  /** Tables added to a TOML file. Existing tables always win. With `list`, each one is a `[[section]]` with a `name`. */
+  | { kind: 'toml'; path: string; section: string; tables: Record<string, TomlTable>; list?: boolean }
