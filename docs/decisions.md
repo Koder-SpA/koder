@@ -46,6 +46,11 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - Django publishes no skills. koder installs two read-only reviews that Sentry maintains, for access control and for queries.
 - Go has no project generator and no dominant framework, so the preset covers any module. `koder new go` follows the official tutorial: `go mod init`, and then the `main.go` of its first example. This is the only file of application code that koder writes. `gonew` was left out because the Go team calls it experimental.
 - The Go team publishes no skills. koder installs four general ones from `samber/cc-skills-golang`, whose author maintains well-known Go libraries.
+- Laravel uses `composer create-project laravel/laravel`, which needs only PHP and Composer. The newer `laravel new` needs one more program and creates the same application.
+- Rails uses `rails new` with its own defaults. Those defaults include a GitHub workflow, which belongs to Rails and not to koder.
+- Spring Boot uses Spring Initializr through the `curl` command that the service documents, joined to `tar`. The service receives the name of the project. Java is needed to build the project but not to create it.
+- Laravel Boost has an MCP server that lives inside the application, so koder does not configure it. `php artisan boost:install` does, and it respects the text around its own block in `AGENTS.md`.
+- Laravel publishes its own skills. For Spring Boot, koder uses the one in the collection that GitHub maintains. For Rails there is no official skill and no clear reference, so koder installs none and `koder doctor` suggests looking for one.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Dependencies
