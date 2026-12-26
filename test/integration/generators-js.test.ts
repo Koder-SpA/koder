@@ -23,6 +23,9 @@ const CASES: Case[] = [
     scripts: { typecheck: 'ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit', test: 'ng test' },
     official: '## Angular Best Practices',
   },
+  { framework: 'nuxt', agents: ['claude-code', 'codex'], scripts: { dev: 'nuxt dev', build: 'nuxt build' } },
+  { framework: 'sveltekit', agents: ['claude-code', 'codex'], scripts: { lint: 'eslint .', check: 'svelte-kit sync && svelte-check --tsconfig ./tsconfig.json' } },
+  { framework: 'astro', agents: ['claude-code', 'codex'], scripts: { build: 'astro build' }, official: 'astro dev --background' },
 ]
 
 beforeEach(() => {

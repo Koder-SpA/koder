@@ -59,7 +59,7 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, FastAPI and Laravel publish theirs. React, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
 ## Harness files that Git ignores
 
@@ -81,12 +81,17 @@ The `.gitignore` of a new Laravel application ignores `/.codex` and `/.cursor/`,
 - `create-vite` can install dependencies only together with starting the dev server, so koder leaves the install to the user and shows it as the next step. `koder new --install` runs it, at the end, so that a failed install does not leave the project without the harness. `.koder/harness.json` keeps the chosen package manager until there is a lockfile.
 - `ng new --ai-config` writes the same rules once per agent: in `AGENTS.md` for Codex and Cursor, in `CLAUDE.md` for Claude Code and in `.gemini/GEMINI.md` for Gemini CLI. koder makes Claude Code and Gemini CLI load `AGENTS.md`, so it asks for their own copies only when neither Codex nor Cursor is chosen. The rules are never loaded twice.
 - npm refuses to run in a project whose `devEngines` requires another package manager, and that includes `npx`. koder adds `--force` to `npx skills` only there.
+- Astro installs with the package manager that started it, so koder runs `create-astro` with the chosen one, for example with `pnpm dlx`.
+- `sv create` adds ESLint and Vitest, but not Prettier. Its `lint` script would run Prettier on every file, and fail on the Markdown of skills and agents.
+- The generators of Nuxt and Astro create a Git repository even inside another one, so that step is off.
 - The Angular MCP server has no fixed version, as in its documentation. npx runs the CLI in `node_modules`, which the lockfile already pins.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Typecheck
 
 Plain `tsc --noEmit` can pass without checking anything. The root `tsconfig.json` of Vite and Angular has only references, so React uses `tsc -b --noEmit`. Angular uses `ngc`, which also checks the templates.
+
+Nuxt and Astro need `vue-tsc` and `@astrojs/check`, which their templates do not include. koder adds the script only when the package is there, because it never installs dependencies. SvelteKit already has a `check` script.
 
 ## Dependencies
 
