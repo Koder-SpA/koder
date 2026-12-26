@@ -1,0 +1,49 @@
+# Design decisions
+
+## One neutral harness and one adapter per agent
+
+The content lives once in `harness/`. Each file in `src/agents/` translates it. The formats are not portable, and copying the text into seven sets of templates would let them drift apart.
+
+koder does not keep a list of every agent that can install skills. It passes the id to `npx skills`, which maintains that list.
+
+## Three ways to write a file
+
+- **Files owned by koder**, such as roles and workflows. `.koder/harness.json` stores a hash of the official version that was last accepted. Comparing it with the current file and the new version tells an outdated file from one that the team edited.
+- **Managed blocks** in files that belong to the user, such as `AGENTS.md` and `.gitignore`. Next.js does the same in `AGENTS.md`, and both blocks live together.
+- **Added keys** in JSON and TOML. Existing values win. An MCP server is added whole or not at all, because mixing two definitions gives a broken one.
+
+A future `koder update` can use the same manifest and the same plan.
+
+## What we learned from the real CLIs
+
+Formats were checked in the official documentation in December 2026. Codex 0.180, OpenCode 1.19, Gemini CLI 0.74, Pi 1.12 and Claude Code 2.1 were also run on a generated project. Cursor and Hermes Agent were checked only in their documentation.
+
+- OpenCode documents a `permissions` list for agents. Version 1.19 ignores it without a warning, so a read-only role could edit files. The older `permission` field works, and koder writes that one.
+- Codex agent files cannot restrict the sandbox. The limits of each role are only text there.
+- Codex and Cursor use skills instead of project commands. For them, and for Hermes, workflows are skills in `.agents/skills`.
+- Claude Code reads `AGENTS.md` by itself only when there is no `CLAUDE.md`. koder writes the import so that both cases work.
+- The Gemini CLI documentation says that Antigravity CLI replaced it in June 2026. koder keeps the `gemini-cli` adapter because the package still works. `antigravity-cli` gets `AGENTS.md` and skills until it has an adapter.
+- In the frontmatter, `description: Use first: then stop` is not valid YAML. Pi and `npx skills` skip the file, while Claude Code, OpenCode and Gemini CLI repair it. That is why it is a warning and not an error.
+
+## Generators
+
+- `nest new` runs with `--no-observe`, because that option adds a hosted telemetry service. It also runs with `--skip-skills`, since koder installs the same skills for every chosen agent.
+- `create-next-app` runs with `--no-agent-feedback`.
+- The Next.js skills that migrate an app to Cache Components or Partial Prefetching are not installed. That is a decision of the team.
+- The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
+
+## Dependencies
+
+| Package | Why |
+|---|---|
+| `@clack/prompts` | Accessible prompts with multiple selection |
+| `jsonc-parser` | Edits JSON without losing comments or formatting |
+| `smol-toml` | Reads and writes the Codex and Gemini CLI formats |
+| `yaml` | Reads and writes frontmatter |
+| `ignore` | Applies `.gitignore` rules the way Git does |
+
+Arguments are parsed with `node:util`.
+
+## Private names
+
+The harness started as internal templates. `test/unit/privacy.test.ts` looks for private names in every file. The names are stored as short hashes so that the test does not publish them. A hash of a short word can be guessed, so this prevents mistakes but does not protect a secret.

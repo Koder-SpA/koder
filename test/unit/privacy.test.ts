@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { packageRoot } from '../../src/lib/package-info.js'
@@ -37,7 +37,8 @@ export function privateWords(text: string): string[] {
 const root = packageRoot()
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
   .split('\n')
-  .filter((file) => file && file !== 'pnpm-lock.yaml')
+  // Symlinks point to files that are already in the list.
+  .filter((file) => file && file !== 'pnpm-lock.yaml' && lstatSync(join(root, file), { throwIfNoEntry: false })?.isFile())
 
 describe('nothing private is published', () => {
   it('covers the harness', () => {
