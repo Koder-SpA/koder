@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md). You need Node 22.18 or newer and pnpm. The published CLI supports Node 20.12, but the build tools do not.
+Thank you for helping. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md). You need Node 22.20 or newer, like the published CLI, and pnpm.
 
 ```bash
 pnpm install

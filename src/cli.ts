@@ -6,7 +6,7 @@ import { canOpenMenu, openMenu } from './commands/menu.js'
 import { create } from './commands/new.js'
 import { chooseSkills } from './commands/skills.js'
 import { KoderError } from './lib/errors.js'
-import { koderVersion } from './lib/package-info.js'
+import { koderVersion, nodeProblem } from './lib/package-info.js'
 import { print } from './lib/ui.js'
 import { presets } from './presets/index.js'
 
@@ -174,6 +174,8 @@ async function runDoctor(args: string[]): Promise<void> {
 }
 
 async function main([command, ...args]: string[]): Promise<void> {
+  const outdated = nodeProblem()
+  if (outdated) throw new KoderError(outdated, 2)
   switch (command) {
     case 'new':
       return runNew(args)

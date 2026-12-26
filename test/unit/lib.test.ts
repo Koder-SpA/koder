@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, symlinkSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as parseToml } from 'smol-toml'
@@ -7,6 +7,7 @@ import { readBlock, withoutBlock, writeBlock } from '../../src/lib/block.js'
 import { formatCommand } from '../../src/lib/exec.js'
 import { parseFrontmatter, withFrontmatter } from '../../src/lib/frontmatter.js'
 import { mergeJson, parseJsonc } from '../../src/lib/json.js'
+import { nodeProblem, packageRoot } from '../../src/lib/package-info.js'
 import { safePath } from '../../src/lib/paths.js'
 import { hash } from '../../src/lib/text.js'
 import { mergeTomlTables } from '../../src/lib/toml.js'
@@ -114,6 +115,12 @@ describe('safePath', () => {
     expect(() => safePath(root, 'escape/x')).toThrow(/outside the project/)
     expect(() => safePath(root, 'broken')).toThrow(/broken symlink/)
   })
+})
+
+it('explains that Node.js is too old', () => {
+  const minimum = JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')).engines.node.slice(2)
+  for (const version of ['20.12.0', '20.20.2', '22.9.0']) expect(nodeProblem(version)).toContain(`Node.js ${minimum} or newer is required, and this is ${version}`)
+  for (const version of [minimum, '22.100.0', '24.0.0', '26.13.0']) expect(nodeProblem(version)).toBeNull()
 })
 
 it('formats commands so they can be copied', () => {

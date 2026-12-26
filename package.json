@@ -4,16 +4,34 @@
   "description": "Create, equip and audit projects so coding agents can work in them.",
   "keywords": [
     "ai",
-    "agents",
+    "ai-agents",
+    "coding-agents",
     "agents-md",
     "claude-code",
     "codex",
     "opencode",
     "cursor",
     "gemini-cli",
+    "kiro",
+    "qwen-code",
+    "zed",
+    "mcp",
     "skills",
+    "scaffolding",
     "nextjs",
     "nestjs",
+    "react",
+    "angular",
+    "nuxt",
+    "sveltekit",
+    "astro",
+    "expo",
+    "django",
+    "fastapi",
+    "laravel",
+    "rails",
+    "spring-boot",
+    "golang",
     "cli"
   ],
   "license": "MIT",
@@ -23,7 +41,9 @@
     "type": "git",
     "url": "git+https://github.com/Koder-SpA/koder.git"
   },
-  "bugs": "https://github.com/Koder-SpA/koder/issues",
+  "bugs": {
+    "url": "https://github.com/Koder-SpA/koder/issues"
+  },
   "type": "module",
   "bin": {
     "koder": "dist/cli.js"
@@ -33,7 +53,10 @@
     "harness"
   ],
   "engines": {
-    "node": ">=20.12.0"
+    "node": ">=22.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsup",

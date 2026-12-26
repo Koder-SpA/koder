@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="Giấy phép MIT" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Phiên bản trên npm" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Lượt tải từ npm" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 trở lên" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 trở lên" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Điểm của kho mã này trong koder doctor" /></a>
 </p>
 
@@ -133,7 +133,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>Yêu cầu</strong></summary>
 
-koder cần Node.js 20.12 trở lên trên máy tính của bạn, **ngay cả khi dự án không dùng JavaScript**. Bản thân dự án không có thêm tệp hay phần phụ thuộc nào của Node.js.
+koder cần Node.js 22.20 trở lên trên máy tính của bạn, **ngay cả khi dự án không dùng JavaScript**. Bản thân dự án không có thêm tệp hay phần phụ thuộc nào của Node.js.
 
 `koder new` cũng cần các công cụ của framework bạn chọn, và một số trình tạo yêu cầu Node.js mới hơn. Nếu thiếu công cụ, koder cho bạn biết nơi tải và dừng lại. Nó không bao giờ tự cài ngôn ngữ lập trình cho bạn.
 

@@ -13,7 +13,15 @@ export function packageRoot(): string {
   return dir
 }
 
+const readPackage = () =>
+  JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')) as { version: string; engines: { node: string } }
+
 export function koderVersion(): string {
-  const pkg = JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')) as { version: string }
-  return pkg.version
+  return readPackage().version
+}
+
+/** npm only warns about "engines", and the errors of `npx skills` in an old Node.js do not name the cause. */
+export function nodeProblem(current = process.versions.node): string | null {
+  const minimum = readPackage().engines.node.replace('>=', '')
+  return current.localeCompare(minimum, 'en', { numeric: true }) < 0 ? `Node.js ${minimum} or newer is required, and this is ${current}. Get it from https://nodejs.org or with your version manager.` : null
 }

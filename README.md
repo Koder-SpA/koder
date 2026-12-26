@@ -36,7 +36,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT license" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Version in npm" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads from npm" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 or newer" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 or newer" /></a>
 <a href="docs/doctor.md"><img src="assets/badges/doctor.svg" alt="Score of this repository in koder doctor" /></a>
 </p>
 
@@ -126,7 +126,7 @@ To choose several agents, separate their ids with commas or spaces after `--agen
 <details>
 <summary><strong>Requirements</strong></summary>
 
-koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.
+koder needs Node.js 22.20 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.
 
 `koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.
 

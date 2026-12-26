@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT ライセンス" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のバージョン" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のダウンロード数" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 以降" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 以降" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="koder doctor によるこのリポジトリのスコア" /></a>
 </p>
 
@@ -133,7 +133,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>必要なもの</strong></summary>
 
-**プロジェクトが JavaScript でない場合でも**、koder にはお使いのコンピューターに Node.js 20.12 以降が必要です。プロジェクト自体に Node.js のファイルや依存関係は追加されません。
+**プロジェクトが JavaScript でない場合でも**、koder にはお使いのコンピューターに Node.js 22.20 以降が必要です。プロジェクト自体に Node.js のファイルや依存関係は追加されません。
 
 `koder new` には、選んだフレームワークのツールも必要です。より新しい Node.js を求めるジェネレーターもあります。ツールが足りない場合、koder は入手先を伝えて停止します。言語を勝手にインストールすることはありません。
 

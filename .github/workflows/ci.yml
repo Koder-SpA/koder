@@ -62,9 +62,18 @@ jobs:
         run: node dist/cli.js doctor --min-score 95
       - name: Look for credentials in the whole history
         run: pnpm secrets
-      # The build tools need Node 22+, but the published CLI supports Node 20.
+      # The oldest Node.js in "engines". It also runs "npx skills", which is what sets that minimum.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22.20.0
           package-manager-cache: false
-      - run: node dist/cli.js --version && node dist/cli.js --help
+      - name: Try the published files with the oldest supported Node.js
+        run: |
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          echo '{"name":"app","dependencies":{"next":"16"}}' > package.json
+          npm install --prefix "$RUNNER_TEMP/tool" "$RUNNER_TEMP"/koder-*.tgz
+          koder="$RUNNER_TEMP/tool/node_modules/.bin/koder"
+          "$koder" --version
+          "$koder" add --yes --agent codex
+          test -f .agents/skills/next-dev-loop/SKILL.md

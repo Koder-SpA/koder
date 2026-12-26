@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT 授權條款" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 上的版本" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 下載次數" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 或更新版本" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 或更新版本" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="本儲存庫在 koder doctor 中的分數" /></a>
 </p>
 
@@ -133,7 +133,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>需求</strong></summary>
 
-koder 需要你的電腦上有 Node.js 20.12 或更新版本，**即使專案不是 JavaScript**。專案本身不會增加任何 Node.js 檔案或相依套件。
+koder 需要你的電腦上有 Node.js 22.20 或更新版本，**即使專案不是 JavaScript**。專案本身不會增加任何 Node.js 檔案或相依套件。
 
 `koder new` 也需要你所選框架的工具，有些產生器要求更新的 Node.js。如果缺少工具，koder 會告訴你從哪裡取得，然後停止。它絕不會替你安裝程式語言。
 

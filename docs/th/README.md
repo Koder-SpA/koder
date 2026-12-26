@@ -43,7 +43,7 @@
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="สัญญาอนุญาต MIT" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="เวอร์ชันบน npm" /></a>
 <a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="ยอดดาวน์โหลดจาก npm" /></a>
-<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 ขึ้นไป" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 ขึ้นไป" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="คะแนนของที่เก็บนี้ใน koder doctor" /></a>
 </p>
 
@@ -133,7 +133,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 <details>
 <summary><strong>ข้อกำหนด</strong></summary>
 
-koder ต้องใช้ Node.js 20.12 ขึ้นไปบนคอมพิวเตอร์ของคุณ **แม้โปรเจกต์จะไม่ใช่ JavaScript** ตัวโปรเจกต์เองจะไม่มีไฟล์หรือดีเพนเดนซีของ Node.js เพิ่มเข้ามา
+koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพิวเตอร์ของคุณ **แม้โปรเจกต์จะไม่ใช่ JavaScript** ตัวโปรเจกต์เองจะไม่มีไฟล์หรือดีเพนเดนซีของ Node.js เพิ่มเข้ามา
 
 `koder new` ต้องใช้เครื่องมือของเฟรมเวิร์กที่คุณเลือกด้วย และตัวสร้างบางตัวต้องใช้ Node.js ที่ใหม่กว่า หากขาดเครื่องมือ koder จะบอกว่าหาได้จากที่ไหนแล้วหยุด koder ไม่ติดตั้งภาษาโปรแกรมแทนคุณ
 
