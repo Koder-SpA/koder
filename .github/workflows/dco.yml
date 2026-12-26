@@ -1,0 +1,31 @@
+name: DCO
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dco-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # The ruleset of main requires this job by name. See .github/rulesets/main.json.
+  dco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check that commits are signed off
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Only people with write access can push a branch to this repository.
+          TRUSTED_BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: bash scripts/check-dco.sh "$BASE_SHA" "$HEAD_SHA"

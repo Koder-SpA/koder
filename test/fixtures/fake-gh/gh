@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Stands in for gh in the tests of scripts/. It keeps the settings of one repository in
+// $FAKE_GH/state.json, answers like the API of GitHub, and logs each write in $FAKE_GH/writes.log.
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const dir = process.env.FAKE_GH
+const file = join(dir, 'state.json')
+const state = JSON.parse(readFileSync(file, 'utf8'))
+const args = process.argv.slice(2)
+
+const fail = (status, message) => {
+  process.stdout.write(JSON.stringify({ message, status: String(status) }))
+  process.stderr.write(`gh: ${message} (HTTP ${status})\n`)
+  process.exit(1)
+}
+const reply = (body) => {
+  if (body !== undefined) process.stdout.write(JSON.stringify(body))
+  process.exit(0)
+}
+const write = (line) => {
+  appendFileSync(join(dir, 'writes.log'), `${line}\n`)
+  if (state.failWrites?.some((text) => line.includes(text))) fail(500, 'Server error')
+}
+const save = () => writeFileSync(file, JSON.stringify(state))
+
+if (args[0] === 'repo' && args[1] === 'edit') {
+  write(args.join(' '))
+  state.repo.private = false
+  state.repo.allow_forking = true
+  save()
+  reply()
+}
+if (args[0] === 'workflow') {
+  write(args.join(' '))
+  reply()
+}
+if (args[0] !== 'api') fail(400, `The fake gh does not know: ${args.join(' ')}`)
+
+const flag = args.indexOf('-X')
+const method = flag > 0 ? args[flag + 1] : 'GET'
+const path = args.find((arg, index) => index > 0 && !arg.startsWith('-') && args[index - 1] !== '-X').replace(/\?.*/, '')
+const body = args.includes('--input') ? JSON.parse(readFileSync(0, 'utf8')) : undefined
+if (method !== 'GET') write(`${method} ${path}`)
+
+if (path.startsWith('users/')) reply({ login: path.slice(6), id: 42 })
+const [, , , ...rest] = path.split('/')
+const route = rest.join('/')
+const needsPublic = () => state.repo.private && fail(403, 'Upgrade to GitHub Pro or make this repository public to enable this feature.')
+
+if (route === '') {
+  if (method === 'PATCH') {
+    const { security_and_analysis: security, ...settings } = body
+    Object.assign(state.repo, settings)
+    state.repo.security_and_analysis = { ...state.repo.security_and_analysis, ...security }
+    save()
+  }
+  reply(state.repo)
+}
+if (/^commits\/\w+\/check-runs$/.test(route)) reply({ check_runs: state.checkRuns })
+if (route === 'actions/secrets') reply({ total_count: state.secrets, secrets: [] })
+
+if (route === 'rulesets') {
+  needsPublic()
+  if (method === 'GET') reply(state.rulesets.map(({ id, name }) => ({ id, name })))
+  state.rulesets.push({ id: state.rulesets.length + 1, ...body })
+  save()
+  reply({})
+}
+const ruleset = /^rulesets\/(\d+)$/.exec(route)
+if (ruleset) {
+  const index = state.rulesets.findIndex(({ id }) => id === Number(ruleset[1]))
+  if (method === 'PUT') {
+    state.rulesets[index] = { id: Number(ruleset[1]), ...body }
+    save()
+  }
+  // GitHub adds fields and default parameters that the request did not have, in another order.
+  const { rules, ...found } = state.rulesets[index]
+  reply({
+    ...found,
+    source_type: 'Repository',
+    current_user_can_bypass: 'always',
+    rules: rules.toReversed().map((rule) => (rule.type === 'pull_request' ? { ...rule, parameters: { ...rule.parameters, required_reviewers: [] } } : rule)),
+  })
+}
+if (route === 'environments/npm') {
+  if (method === 'PUT') {
+    needsPublic()
+    const reviewers = body.reviewers.map(({ type, id }) => ({ type, reviewer: { id, login: 'owner' } }))
+    state.environment = {
+      name: 'npm',
+      protection_rules: [
+        { id: 1, type: 'required_reviewers', prevent_self_review: body.prevent_self_review, reviewers },
+        { id: 2, type: 'branch_policy' },
+      ],
+      deployment_branch_policy: body.deployment_branch_policy,
+    }
+    save()
+  }
+  reply(state.environment ?? fail(404, 'Not Found'))
+}
+if (route.startsWith('environments/npm/deployment-branch-policies')) {
+  if (!state.environment) fail(404, 'Not Found')
+  if (method === 'POST') state.policies.push({ id: state.policies.length + 1, ...body })
+  if (method === 'DELETE') state.policies = state.policies.filter(({ id }) => id !== Number(rest.at(-1)))
+  save()
+  reply({ total_count: state.policies.length, branch_policies: state.policies })
+}
+
+// The other settings are one value per path. 404 means "off".
+if (method !== 'GET') {
+  needsPublic()
+  const values = { 'vulnerability-alerts': null, 'automated-security-fixes': { enabled: true, paused: false }, 'private-vulnerability-reporting': { enabled: true } }
+  state.values[route] = body ?? values[route]
+  save()
+  reply()
+}
+if (!(route in state.values)) fail(404, 'Not Found')
+reply(state.values[route] ?? undefined)

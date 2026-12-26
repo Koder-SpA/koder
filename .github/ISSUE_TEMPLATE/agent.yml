@@ -1,0 +1,29 @@
+name: New agent
+description: Ask for support for a coding agent
+title: 'Agent: '
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name and website
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Official documentation
+      description: The pages about project instructions, subagents, commands or skills, and MCP servers. Only official pages count.
+    validations:
+      required: true
+  - type: input
+    id: skills
+    attributes:
+      label: Its id in `npx skills`, if it has one
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I use this agent and can test the adapter in the real program.
+        - label: I want to write the adapter.

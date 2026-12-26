@@ -1,0 +1,36 @@
+name: New framework
+description: Ask for support for a framework or a language
+title: 'Framework: '
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name and website
+    validations:
+      required: true
+  - type: input
+    id: generator
+    attributes:
+      label: Official generator
+      description: The command that creates a project, and the page that documents it. It must work without questions.
+    validations:
+      required: true
+  - type: input
+    id: detect
+    attributes:
+      label: How to recognize a project
+      placeholder: The dependency "next" in package.json
+    validations:
+      required: true
+  - type: input
+    id: skills
+    attributes:
+      label: Official skills
+      description: Only skills published by the organization of the framework or language. Leave it empty if there are none.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I want to write the preset.
