@@ -1,5 +1,5 @@
 import { explainIgnored, ignoredHarness } from '../../harness/ignored.js'
-import { readManifest } from '../../harness/manifest.js'
+import { hasHarness, readManifest } from '../../harness/manifest.js'
 import { buildPlan } from '../../harness/plan.js'
 import { KoderError } from '../../lib/errors.js'
 import { koderVersion } from '../../lib/package-info.js'
@@ -18,7 +18,7 @@ function isNewer(a: string, b: string): boolean {
 export function checkHarness({ project, preset }: DoctorContext): Finding[] {
   try {
     const manifest = readManifest(project)
-    if (!manifest) {
+    if (!hasHarness(manifest)) {
       return [finding('harness/not-installed', null, 'This project does not use the koder harness.', 'Optional: run "npx koder add --dry-run" to see what it would add.')]
     }
     if (isNewer(manifest.koder, koderVersion())) {

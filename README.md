@@ -51,6 +51,9 @@ npx koder new nextjs my-app --agent claude-code,codex
 npx koder add --dry-run   # see the plan
 npx koder add
 
+# Optional: choose the official skills yourself, instead of the recommended ones
+npx koder skills
+
 # Score any project, with or without the harness
 npx koder doctor
 ```

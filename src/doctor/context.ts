@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { detectAgents, findAdapter } from '../agents/index.js'
-import { readManifest } from '../harness/manifest.js'
+import { readManifest, type Manifest } from '../harness/manifest.js'
 import { KoderError } from '../lib/errors.js'
 import { readGitignore } from '../lib/gitignore.js'
 import { readProject, type Project } from '../lib/project.js'
@@ -15,6 +15,8 @@ export type DoctorContext = {
   preset: Preset
   /** Agents with files in the project. */
   agents: string[]
+  /** What the team picked with `koder skills`. An empty list means that it wants none. */
+  chosenSkills?: string[]
   /** AGENTS.md and similar files at the root. */
   instructions: TextFile[]
   /** Every text file that configures an agent. */
@@ -56,25 +58,28 @@ function readText(root: string, path: string): TextFile[] {
   return text.includes('\0') ? [] : [{ path, text: normalize(text) }]
 }
 
-/** Agents chosen with `koder add`. Some, such as Hermes, leave no folder of their own. */
-function chosenAgents(project: Project): string[] {
+/** The manifest, or null when it is missing or broken. checkHarness reports a broken one. */
+function manifestOrNull(project: Project): Manifest | null {
   try {
-    return (readManifest(project)?.agents ?? []).filter((id) => findAdapter(id))
+    return readManifest(project)
   } catch (error) {
-    // checkHarness reports the broken manifest.
-    if (error instanceof KoderError) return []
+    if (error instanceof KoderError) return null
     throw error
   }
 }
 
 export function createContext(path: string): DoctorContext {
   const project = readProject(path)
+  const manifest = manifestOrNull(project)
+  // Some agents, such as Hermes, leave no folder of their own.
+  const recorded = (manifest?.agents ?? []).filter((id) => findAdapter(id))
   const ignoredBy = readGitignore(project.root)
   const paths = [...INSTRUCTION_FILES, ...CONFIG_FILES, ...AGENT_DIRS.flatMap((dir) => listFiles(project.root, dir))]
   return {
     project,
     preset: detectPreset(project),
-    agents: [...new Set([...detectAgents(project), ...chosenAgents(project)])],
+    agents: [...new Set([...detectAgents(project), ...recorded])],
+    ...(manifest?.skills.chosen ? { chosenSkills: manifest.skills.chosen } : {}),
     instructions: INSTRUCTION_FILES.flatMap((file) => readText(project.root, file)),
     files: [...new Set(paths)].flatMap((file) => readText(project.root, file)),
     isIgnored: (file) => ignoredBy(file) !== null,

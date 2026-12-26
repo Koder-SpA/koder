@@ -1,15 +1,16 @@
-import { confirm, intro, isCancel, multiselect, select, text } from '@clack/prompts'
-import { adapters, detectAgents, findAdapter } from '../agents/index.js'
-import { applyPlan, saveManifest, type Resolution } from '../harness/apply.js'
+import { confirm, intro, select } from '@clack/prompts'
+import { detectAgents, findAdapter } from '../agents/index.js'
+import { applyPlan, type Resolution } from '../harness/apply.js'
 import { explainIgnored, ignoredHarness } from '../harness/ignored.js'
-import { readManifest } from '../harness/manifest.js'
+import { manifestPreset, readManifest } from '../harness/manifest.js'
 import { buildPlan, type Action, type Change } from '../harness/plan.js'
-import { skillsCommand } from '../harness/skills.js'
+import { chosenSkills } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
-import { formatCommand, runCommand, type RunCommand } from '../lib/exec.js'
+import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
-import { detectPreset, findPreset, presets, type Preset } from '../presets/index.js'
+import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
+import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, planSkills, printSkillsPlan, printUnselected } from './skills.js'
 
 export type AddOptions = {
   path: string
@@ -20,10 +21,15 @@ export type AddOptions = {
   /** Decision for every conflict when nobody can be asked. */
   onConflict?: Resolution
   skills: boolean
+  /** Asks which official skills to install, instead of using the list of koder. */
+  pickSkills?: boolean
+  /** Already answered in `koder new`. */
+  chosenSkills?: string[]
   seedOverview?: boolean
   /** Chosen in `koder new`, for generators that leave no lockfile. */
   packageManager?: PackageManager
   run?: RunCommand
+  capture?: CaptureCommand
 }
 
 const LABELS: Record<Action, { sign: string; style: Parameters<typeof paint>[0]; text: string }> = {
@@ -33,47 +39,6 @@ const LABELS: Record<Action, { sign: string; style: Parameters<typeof paint>[0];
   conflict: { sign: '!', style: 'yellow', text: 'conflict' },
   customized: { sign: '=', style: 'dim', text: 'yours, kept' },
   unchanged: { sign: '=', style: 'dim', text: 'unchanged' },
-}
-
-export function interactive(yes: boolean): boolean {
-  return !yes && process.stdin.isTTY === true && process.stdout.isTTY === true
-}
-
-export function answer<T>(value: T): Exclude<T, symbol> {
-  if (isCancel(value)) throw new KoderError('Cancelled. Nothing was changed.', 130)
-  return value as Exclude<T, symbol>
-}
-
-/** Agent ids end up in a command line, so their shape is checked before anything runs. */
-export function parseAgents(ids: string[]): string[] {
-  const agents = [...new Set(ids.map((id) => id.trim()).filter(Boolean))]
-  const invalid = agents.find((id) => !/^[a-z0-9][a-z0-9-]*$/.test(id))
-  if (invalid) throw new KoderError(`"${invalid}" is not a valid agent id. Use ids such as claude-code or codex.`, 2)
-  return agents
-}
-
-export async function askAgents(initial: string[]): Promise<string[]> {
-  const other = '__other__'
-  const chosen = answer(
-    await multiselect({
-      message: 'Which coding agents does your team use?',
-      options: [
-        ...adapters.map((adapter) => ({ value: adapter.id, label: adapter.name })),
-        { value: other, label: 'Another agent', hint: 'any id supported by "npx skills"' },
-      ],
-      initialValues: initial.filter((id) => findAdapter(id)),
-    }),
-  )
-  const extra = initial.filter((id) => !findAdapter(id))
-  if (!chosen.includes(other)) return [...chosen, ...extra]
-  const ids = answer(await text({ message: 'Agent ids, separated by commas', placeholder: 'windsurf, goose', initialValue: extra.join(', ') }))
-  return parseAgents([...chosen.filter((id) => id !== other), ...ids.split(',')])
-}
-
-export function resolvePreset(id: string): Preset {
-  const preset = findPreset(id)
-  if (!preset) throw new KoderError(`Unknown framework "${id}". Supported: ${presets.map((item) => item.id).join(', ')}.`, 2)
-  return preset
 }
 
 function printPlan(plan: Change[]): void {
@@ -121,10 +86,10 @@ export async function add(options: AddOptions): Promise<void> {
   if (!ask && !options.yes && !options.dryRun) {
     throw new KoderError('There is no terminal to ask questions in. Use --yes to accept the plan, or --dry-run to see it.', 2)
   }
+  if (options.pickSkills && !ask) throw new KoderError(PICK_NEEDS_TERMINAL, 2)
 
   const manifest = readManifest(project)
-  const recorded = manifest ? findPreset(manifest.preset) : undefined
-  const preset = options.framework ? resolvePreset(options.framework) : recorded && recorded.id !== 'generic' ? recorded : detectPreset(project)
+  const preset = options.framework ? resolvePreset(options.framework) : manifestPreset(project, manifest)
 
   if (ask) intro('koder add')
   const known = parseAgents([...(manifest?.agents ?? []), ...detectAgents(project)])
@@ -137,38 +102,34 @@ export async function add(options: AddOptions): Promise<void> {
 
   const packageManager = options.packageManager ?? manifest?.packageManager
   const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
-  const skills = options.skills ? skillsCommand(project, preset, agents, manifest) : null
+  const before = chosenSkills(preset, manifest)
+  const picked = options.chosenSkills ?? (options.pickSkills ? await pickSkills(project, preset, before, options.capture) : undefined)
+  const chosen = picked ?? before
+  const skills = options.skills ? planSkills(project, preset, agents, manifest, chosen) : null
   printPlan(plan)
   for (const item of ignoredHarness(project, plan)) {
     const { message, fix } = explainIgnored(item)
     print(paint('yellow', `\nWarning: ${message} ${fix} koder does not change it.`))
   }
-  if (skills) print(`\n${paint('bold', 'Then runs')}  ${formatCommand(skills)}`)
+  if (skills) printSkillsPlan(skills)
   print()
 
   if (options.dryRun) return print('Dry run: nothing was changed.')
 
-  const pending = plan.some((change) => !['unchanged', 'customized'].includes(change.action)) || skills !== null
+  const pending = plan.some((change) => !['unchanged', 'customized'].includes(change.action)) || Boolean(skills?.command) || String(chosen) !== String(before)
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
-  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}) }, resolutions)
+  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}) }, resolutions)
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
-  if (skills) {
-    print(paint('dim', `$ ${formatCommand(skills)}`))
-    const code = await run(skills)
-    if (code !== 0) {
-      throw new KoderError(`The harness is in place, but installing the skills failed (exit code ${code}). Run "koder add" again to retry only that step.`)
-    }
-    const names = [...new Set([...result.manifest.skills.names, ...(preset.skills?.names ?? [])])].sort()
-    saveManifest(project, { ...result.manifest, skills: { names, agents } })
-  }
+  if (skills) await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')
 
   print(pending ? paint('green', `Done. ${result.written.length} files written.`) : 'Everything is up to date.')
   const notes = agents.flatMap((id) => {
     const adapter = findAdapter(id)
     return adapter ? (adapter.notes ?? []) : [`${id} gets AGENTS.md and skills. koder has no adapter for its subagents, commands or MCP yet.`]
   })
+  if (skills) printUnselected(project, manifest, agents, picked)
   if (pending) for (const note of notes) print(paint('dim', `Note: ${note}`))
 }

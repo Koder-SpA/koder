@@ -49,3 +49,22 @@ export const probe: Probe = ([command = '', ...args]) => {
   const { status, stdout, stderr } = spawnSync(command, args, { encoding: 'utf8', timeout: 30_000, shell: process.platform === 'win32' })
   return status === 0 ? `${stdout}${stderr}` : null
 }
+
+export type Captured = { code: number; output: string }
+export type CaptureCommand = (command: Command) => Promise<Captured>
+
+/** Runs a command that only reads, and returns what it prints. A slow or missing program counts as a failure. */
+export const captureCommand: CaptureCommand = ({ command, args, cwd, env }) =>
+  new Promise((resolve) => {
+    const child = spawn(command, args, {
+      cwd,
+      env: { ...process.env, ...env },
+      stdio: ['ignore', 'pipe', 'ignore'],
+      shell: process.platform === 'win32',
+      timeout: 120_000,
+    })
+    const chunks: Buffer[] = []
+    child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk))
+    child.on('error', () => resolve({ code: 1, output: '' }))
+    child.on('close', (code) => resolve({ code: code ?? 1, output: Buffer.concat(chunks).toString('utf8') }))
+  })

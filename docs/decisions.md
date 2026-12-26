@@ -61,6 +61,19 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
+## Choosing skills
+
+koder installs a short, fixed list for each framework. `koder skills`, or `--pick-skills` in `new` and `add`, is the optional way to change it.
+
+- The selector shows only the official source of the framework. There is no catalog of other sources, for the reason above.
+- It reads the source with `npx skills add <source> --list`, so koder does not repeat how skills are found. That command has no JSON output, so koder reads its text. A test runs it on the real repository, to notice a change of format.
+- `--full-depth` is there because of Laravel. Without it, the list shows one skill for the maintainers of Boost and hides `laravel-best-practices`. For the other sources the result is the same.
+- If the source cannot be read, koder says so and keeps the last choice, or its own list.
+- The choice is saved as `skills.chosen` in `.koder/harness.json`. `koder add` follows it, and `koder doctor` accepts it, even when it is empty. Until someone chooses, a project follows the list of koder, including its later changes.
+- koder does not delete a skill that is no longer chosen. It shows the command that does.
+- `npx skills add --yes` replaces a skill with the same name without a warning. koder leaves out the ones that exist but are not in its manifest or in `skills-lock.json` with the official source.
+- `koder new` asks every question, shows the commands and waits for a confirmation before it runs the generator.
+
 ## Harness files that Git ignores
 
 The `.gitignore` of a new Laravel application ignores `/.codex` and `/.cursor/`, which Laravel Boost can generate again on each computer. The roles that koder writes there would never reach the team. `koder add`, `koder new` and `koder doctor` say which line does it. They do not change it, since the file belongs to the user and ignoring those folders can be on purpose.

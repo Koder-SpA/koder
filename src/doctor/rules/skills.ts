@@ -36,7 +36,7 @@ function listSkills(root: string): { skills: Skill[]; broken: string[] } {
   return { skills: [...skills.values()], broken }
 }
 
-export function checkSkills({ project, preset }: DoctorContext): Finding[] {
+export function checkSkills({ project, preset, chosenSkills }: DoctorContext): Finding[] {
   const { skills, broken } = listSkills(project.root)
   const findings = broken.map((path) =>
     finding('skills/invalid', path, 'This skill is a link to a folder that does not exist.', 'Install the skill again with "npx skills add", or remove the link.'),
@@ -63,19 +63,20 @@ export function checkSkills({ project, preset }: DoctorContext): Finding[] {
   }
 
   const knowledge = skills.filter((skill) => !WORKFLOW_SKILLS.includes(skill.name))
-  // Without official skills there is nothing to install, so a missing skill is not a problem.
-  if (preset.skills) {
+  const isChosen = ({ name }: Skill): boolean => chosenSkills?.includes(name) ?? false
+  // Without official skills there is nothing to install, so a missing skill is not a problem. Neither is choosing none.
+  if (preset.skills && chosenSkills?.length !== 0) {
     const { source, pattern } = preset.skills
     const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.`
     if (knowledge.length === 0) {
       findings.push(finding('skills/none', null, 'No skills are installed.', install))
-    } else if (!knowledge.some((skill) => pattern.test(skill.name))) {
+    } else if (!knowledge.some((skill) => pattern.test(skill.name) || isChosen(skill))) {
       findings.push(finding('skills/no-framework', null, `None of the ${knowledge.length} installed skills covers ${preset.name}.`, install))
     }
   }
 
   const others = presets.filter((other) => other.skills && other.id !== preset.id && !other.detect(project))
-  for (const skill of preset.skills ? knowledge : []) {
+  for (const skill of preset.skills ? knowledge.filter((item) => !isChosen(item)) : []) {
     const owner = others.find((other) => other.skills!.pattern.test(skill.name))
     if (owner && !preset.skills!.pattern.test(skill.name)) {
       findings.push(finding('skills/unrelated', skill.path, `This skill is for ${owner.name}, but the project uses ${preset.name}.`, `Remove it with "npx skills remove ${skill.name}".`))

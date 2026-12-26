@@ -151,7 +151,7 @@ describe('a project that requires another package manager', () => {
   })
 
   it('does not stop npx from installing the skills', () => {
-    const args = (project: Record<string, string>): string[] => skillsCommand(readProject(tempProject(project)), findPreset('nextjs')!, ['codex'], null)!.args
+    const args = (project: Record<string, string>): string[] => skillsCommand(readProject(tempProject(project)), findPreset('nextjs')!, ['next-dev-loop'], ['codex'], null)!.args
     expect(args(files).slice(0, 3)).toEqual(['--yes', '--force', 'skills@1'])
     expect(args(pkg(['next']))).not.toContain('--force')
   })

@@ -1,13 +1,16 @@
-import { intro, select, text } from '@clack/prompts'
+import { confirm, intro, select, text } from '@clack/prompts'
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findEcosystem, manifestOf } from '../ecosystems/index.js'
+import { skillsCommand } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
-import { formatCommand, probe, runCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
+import { formatCommand, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
 import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
 import { presets, type Preset } from '../presets/index.js'
-import { add, answer, askAgents, interactive, parseAgents, resolvePreset } from './add.js'
+import { add } from './add.js'
+import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
+import { PICK_NEEDS_TERMINAL, pickSkills } from './skills.js'
 
 export type NewCommandOptions = {
   framework?: string
@@ -18,10 +21,13 @@ export type NewCommandOptions = {
   yes: boolean
   dryRun: boolean
   skills: boolean
+  /** Asks which official skills to install, instead of using the list of koder. */
+  pickSkills?: boolean
   skipInstall: boolean
   /** Installs the dependencies when the generator did not. */
   install?: boolean
   run?: RunCommand
+  capture?: CaptureCommand
   probe?: Probe
 }
 
@@ -63,6 +69,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
   if (!ask && !options.yes && !options.dryRun) {
     throw new KoderError('There is no terminal to ask questions in. Use --yes with a framework and a name.', 2)
   }
+  if (options.pickSkills && !ask) throw new KoderError(PICK_NEEDS_TERMINAL, 2)
   if (ask) intro('koder new')
 
   const available = presets.filter((preset) => preset.generator)
@@ -85,16 +92,22 @@ export async function create(options: NewCommandOptions): Promise<void> {
   const packageManager = choosePackageManager(options.packageManager)
   const cwd = resolve(options.cwd)
   const commands = [preset.generator({ name, cwd, packageManager, skipInstall: options.skipInstall, agents })].flat()
+  const root = join(cwd, name)
+  // Asked before the generator runs, so that cancelling leaves nothing behind.
+  const chosen = options.pickSkills ? await pickSkills({ root: cwd, blocksNpm: false }, preset, undefined, options.capture) : undefined
 
   print()
-  if (options.dryRun) {
+  if (options.dryRun || ask) {
     for (const command of commands) print(paint('dim', describeCommand(command, cwd)))
     for (const file of Object.keys(preset.starter ?? {})) print(paint('dim', `+ ${name}/${file}`))
-    return print(`Then koder adds its harness for ${agents.join(', ')}.\nDry run: nothing was changed.`)
+    const skills = options.skills ? skillsCommand(readProject(root), preset, chosen ?? preset.skills?.names ?? [], agents, null) : null
+    if (skills) print(paint('dim', describeCommand(skills, cwd)))
+    print(`Then koder adds its harness for ${agents.join(', ')}.`)
+    if (options.dryRun) return print('Dry run: nothing was changed.')
   }
   checkRequirements(preset, options.probe ?? probe)
+  if (ask && !answer(await confirm({ message: `Create ${name}?` }))) return print('Nothing was changed.')
   if (options.skipInstall && preset.alwaysInstalls) print(paint('dim', `Note: the ${preset.name} generator always installs its dependencies.`))
-  const root = join(cwd, name)
   for (const command of commands) {
     print(paint('dim', describeCommand(command, cwd)))
     mkdirSync(command.cwd, { recursive: true })
@@ -111,7 +124,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
     writeFileSync(join(root, file), content)
   }
 
-  await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, ...(ecosystem.id === 'node' ? { packageManager } : {}), run })
+  await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, ...(chosen ? { chosenSkills: chosen } : {}), seedOverview: true, ...(ecosystem.id === 'node' ? { packageManager } : {}), run })
   let pending = ecosystem.id === 'node' && !existsSync(join(root, 'node_modules'))
   if (pending && options.install) {
     const command = { command: packageManager, args: ['install'], cwd: root }
