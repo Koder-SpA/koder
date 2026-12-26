@@ -33,7 +33,7 @@ export function checkSecrets({ project, files, isIgnored }: DoctorContext): Find
         if (EXAMPLE.test(match[0]) || seen.has(match[0])) continue
         seen.add(match[0])
         // Never print the value: the report may end up in a CI log.
-        findings.push(finding('secrets/token', path, `This file contains what looks like ${kind}.`, 'Revoke it now, because it stays in the Git history. Then read it from an environment variable.', lineOf(text, match.index)))
+        findings.push(finding('secrets/token', path, `This file contains what looks like ${kind}.`, 'Read it from an environment variable. If this file was ever committed or shared, revoke the credential too, because the Git history keeps it.', lineOf(text, match.index)))
       }
     }
     const personal = [...text.matchAll(PERSONAL_PATH)].find((match) => !EXAMPLE_USERS.has(match[1]!.toLowerCase()))

@@ -162,6 +162,11 @@ describe('false positives', () => {
 describe('score', () => {
   const many = (rule: RuleId, count: number) => Array.from({ length: count }, () => finding(rule, null, 'm', 'f'))
 
+  it.each([['db@<3', 'db'], ['@org/db@latest', '@org/db'], ['@org/db', '@org/db'], ['db', 'db']])('suggests a valid version for %s', (wanted, name) => {
+    const root = tempProject({ '.mcp.json': JSON.stringify({ mcpServers: { db: { command: 'npx', args: ['-y', wanted] } } }) })
+    expect(diagnose(root).findings.find(({ rule }) => rule === 'mcp/unpinned')?.fix).toBe(`Pin it, for example ${name}@1.2.3.`)
+  })
+
   it('limits how much one rule can subtract', () => {
     const { penalty } = RULES['skills/invalid']
     expect(score(many('skills/invalid', 1))).toBe(100 - penalty)

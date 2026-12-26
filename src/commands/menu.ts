@@ -7,6 +7,7 @@ import { hasHarness, MANIFEST_PATH, manifestPreset, readManifest } from '../harn
 import { Cancelled, KoderError } from '../lib/errors.js'
 import { koderVersion } from '../lib/package-info.js'
 import { readProject } from '../lib/project.js'
+import { printable } from '../lib/text.js'
 import { print } from '../lib/ui.js'
 import { presets } from '../presets/index.js'
 import { add } from './add.js'
@@ -68,7 +69,7 @@ export function buildMenu(situation: Situation | null): Menu {
   const skillsHint = !situation ? 'inside a project' : situation.officialSkills ? `official skills of ${situation.framework}` : `${situation.framework} has no official ones`
   return {
     summary: situation && [
-      `Project    ${situation.name}`,
+      `Project    ${printable(situation.name)}`,
       `Framework  ${situation.framework}`,
       `Agents     ${situation.agents.join(', ') || 'none found'}`,
       `Harness    ${situation.harness ? 'installed' : 'not installed'}`,

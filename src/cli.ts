@@ -201,7 +201,11 @@ async function main([command, ...args]: string[]): Promise<void> {
   }
 }
 
-main(process.argv.slice(2)).catch((error: unknown) => {
+/** A problem of the disk, such as a full one, is not a bug of koder, and its message already names the file. */
+const isSystemError = (error: unknown): error is NodeJS.ErrnoException => error instanceof Error && 'syscall' in error && 'code' in error
+
+main(process.argv.slice(2)).catch((failure: unknown) => {
+  const error = isSystemError(failure) ? new KoderError(failure.message) : failure
   const expected = error instanceof KoderError
   process.stderr.write(`${expected ? `koder: ${error.message}` : error instanceof Error ? error.stack : String(error)}\n`)
   process.exitCode = expected ? error.exitCode : 1

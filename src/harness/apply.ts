@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { koderVersion } from '../lib/package-info.js'
-import { safePath } from '../lib/paths.js'
+import { checkWritable, safePath } from '../lib/paths.js'
 import type { Project } from '../lib/project.js'
 import { hash } from '../lib/text.js'
 import { formatManifest, MANIFEST_PATH, type Manifest } from './manifest.js'
@@ -26,15 +26,18 @@ export function applyPlan(
   const written: string[] = []
   const backups: string[] = []
   const files = { ...previous?.files }
+  const overwrites = ({ action, path }: Change): boolean => action === 'conflict' && resolutions.get(path) === 'overwrite'
+  const writes = (change: Change): boolean => overwrites(change) || ['create', 'update', 'merge'].includes(change.action)
+  const backupOf = ({ path, before }: Change): string => `.koder/backup/${path}.${hash(before ?? '')}`
+  checkWritable(project.root, [MANIFEST_PATH, ...plan.filter(writes).map(({ path }) => path), ...plan.filter(overwrites).map(backupOf)])
 
   for (const change of plan) {
-    const overwrite = change.action === 'conflict' && resolutions.get(change.path) === 'overwrite'
-    if (overwrite && change.before !== null) {
-      const backup = `.koder/backup/${change.path}.${hash(change.before)}`
+    if (overwrites(change) && change.before !== null) {
+      const backup = backupOf(change)
       write(project.root, backup, change.before)
       backups.push(backup)
     }
-    if (overwrite || change.action === 'create' || change.action === 'update' || change.action === 'merge') {
+    if (writes(change)) {
       write(project.root, change.path, change.after)
       written.push(change.path)
     }
