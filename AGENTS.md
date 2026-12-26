@@ -13,6 +13,7 @@
 | `src/harness/` | Builds the plan, applies it and keeps `.koder/harness.json` |
 | `src/doctor/` | The rules, the score and the reports |
 | `src/lib/` | Safe merging of Markdown, JSON and TOML, plus paths and processes |
+| `scripts/` | Protection, launch and release checks of this repository. Only the owner runs `launch.sh` and `protect-repo.sh`, except with `--dry-run` or `--check` |
 
 Rules that are easy to break:
 

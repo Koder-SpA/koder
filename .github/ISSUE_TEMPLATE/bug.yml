@@ -1,0 +1,39 @@
+name: Bug
+description: Something does not work as the documentation says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Is it a vulnerability? Then [report it in private](https://github.com/Koder-SpA/koder/security/advisories/new).
+        Remove credentials and private names from what you paste here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce it
+      description: The exact command, and a small project if possible.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: koder (`npx koder --version`), Node.js and operating system
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Agent and framework
+      placeholder: Claude Code 2.1, Next.js 16
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      render: text

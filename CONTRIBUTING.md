@@ -12,9 +12,52 @@ Some tests run the real `create-next-app` and `nest new`, so they need the netwo
 
 Before you open a pull request, run `pnpm check`. Use [conventional commits](https://www.conventionalcommits.org), such as `feat: add an adapter for Zed`.
 
+## Send a pull request
+
+1. For something big, open an issue first, so that you do not lose work.
+2. Fork the repository, and create a branch in your fork.
+3. Make one change per pull request, with its test. Sign off each commit with `git commit -s`.
+4. Open the pull request against `main`, and fill in the template.
+
+What happens next:
+
+- The checks of an external pull request start only after a maintainer approves them.
+- **Every external pull request needs the approval of the owner.** It is a small project, so an answer can take a week or more. A comment after two weeks is welcome.
+- Changes in `harness/` and `src/agents/` get a slower review, because koder writes them into other people's repositories.
+- A new commit removes the approval, and the branch must be up to date with `main`. The "Update branch" button is fine.
+- Pull requests are merged with a merge commit, so your commits stay as you wrote them.
+
+To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead.
+
+## Sign off your commits
+
+koder uses the [Developer Certificate of Origin](DCO.md). With one line in each commit, you certify that you wrote the code or have the right to contribute it. You keep your copyright, and there is nothing else to sign.
+
+```text
+Signed-off-by: Your Name <you@example.com>
+```
+
+`git commit -s` adds it with the name and address of your Git settings. It must be the same address as the author of the commit. Both become public, so you can use the noreply address that GitHub gives you.
+
+If the `dco` check fails, sign the commits of your branch and update it:
+
+```bash
+git fetch https://github.com/Koder-SpA/koder.git main
+git rebase --signoff FETCH_HEAD
+git push --force-with-lease
+```
+
 ## Add an agent
 
 An agent is one file in `src/agents/`. It says where each piece goes, in which format, and which official pages prove it. Check the format in the real CLI when you can, because documentation can be ahead of the release. The steps are in [the add-agent-adapter skill](.agents/skills/add-agent-adapter/SKILL.md), which your own agent can follow.
+
+To test an adapter:
+
+1. Run `pnpm vitest run test/integration/agents.test.ts`. It checks every registered agent.
+2. Run `pnpm build && node dist/cli.js add path/to/a/project`, and read each file it writes. Run it again: nothing may change.
+3. Open that project in the real program. Check that it loads the instructions, the roles, the workflows and the MCP servers.
+
+Say in the pull request which version of the program you used, or that you checked only its documentation.
 
 ## Add a framework
 
@@ -27,7 +70,7 @@ A framework is one file in `src/presets/`, plus its conventions in `harness/pres
 - `typecheck` must really check the code of a new project. Set `typecheckNeeds` when it needs a file or a package that some projects do not have.
 - `ecosystem` says which language it uses, when it is not Node.js. `tasks` changes the commands that the framework replaces, and `requires` lists the programs that its generator needs.
 
-Register it in `src/presets/index.ts` before `generic`, and add a test in `test/integration/new.test.ts`.
+Register it in `src/presets/index.ts` before `generic`, and add a test in `test/integration/new.test.ts`. The test runs the real generator, so run it with the network on, without `KODER_OFFLINE`. In the pull request, link the official page of the generator and of each skill.
 
 ## Add a language
 
