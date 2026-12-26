@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, readdirSync, rmSync, symlinkSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, readdirSync, rmSync, symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse as parseToml } from 'smol-toml'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -164,6 +164,31 @@ describe('files that belong to the user', () => {
 })
 
 describe('skills', () => {
+  it('explains a file in the place of a folder', async () => {
+    const root = tempProject({ '.claude': 'x' })
+    await expect(runAdd(root)).rejects.toThrow('.claude/agents/leader.md needs a folder, but .claude is a file')
+    expect(readdirSync(root)).toEqual(['.claude'])
+    await expect(runAdd(join(root, '.claude'))).rejects.toThrow('is not a folder')
+  })
+
+  // Windows has no such permissions, and root can write anywhere.
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('writes nothing when one folder is read-only', async () => {
+    const root = tempProject({ '.claude/x': '' })
+    chmodSync(join(root, '.claude'), 0o555)
+    try {
+      await expect(runAdd(root)).rejects.toThrow('There is no permission to write .claude/')
+      expect(readdirSync(root)).toEqual(['.claude'])
+    } finally {
+      chmodSync(join(root, '.claude'), 0o755)
+    }
+  })
+
+  it('does not pass terminal escape codes from .gitignore', async () => {
+    await runAdd(tempProject({ '.gitignore': '/[\u001b.]mcp.json\n' }))
+    expect(output).toContain('Warning: The line "/[ .]mcp.json" in .gitignore')
+    expect(output.includes('\u001b')).toBe(false)
+  })
+
   it('delegates to "npx skills", once', async () => {
     const root = tempProject(NEXT)
     const commands: Command[] = []

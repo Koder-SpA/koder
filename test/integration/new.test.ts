@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { create } from '../../src/commands/new.js'
 import type { Command } from '../../src/lib/exec.js'
-import { runCommand } from '../../src/lib/exec.js'
+import { INTERRUPTED, runCommand } from '../../src/lib/exec.js'
 import { read, runAdd, snapshot, tempDir, tempProject, writeFiles } from '../helpers.js'
 
 const base = { yes: true, dryRun: false, skills: false, skipInstall: true }
@@ -50,6 +50,23 @@ describe('koder new', () => {
   it('stops when the generator fails', async () => {
     const run = async (): Promise<number> => 1
     await expect(create({ ...base, cwd: tempDir(), framework: 'nextjs', name: 'web', run })).rejects.toThrow(/generator failed/)
+  })
+
+  it('says when a stopped generator left files, and keeps the exit code of Ctrl+C', async () => {
+    const cwd = tempDir()
+    const run = async (): Promise<number> => {
+      writeFiles(cwd, { 'web/package.json': '{}' })
+      return INTERRUPTED
+    }
+    await expect(create({ ...base, cwd, framework: 'nextjs', name: 'web', run })).rejects.toMatchObject({
+      exitCode: 130,
+      message: expect.stringContaining('The folder web can be incomplete, so remove it before you try again.'),
+    })
+  })
+
+  it('refuses the name of a file', async () => {
+    const cwd = tempProject({ web: '' })
+    await expect(create({ ...base, cwd, framework: 'nextjs', name: 'web' })).rejects.toThrow('web already exists and is not a folder')
   })
 
   it('refuses names that are unsafe or already used', async () => {

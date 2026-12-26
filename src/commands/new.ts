@@ -1,10 +1,10 @@
 import { confirm, intro, select, text } from '@clack/prompts'
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findEcosystem, manifestOf } from '../ecosystems/index.js'
 import { skillsCommand } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
-import { formatCommand, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
+import { formatCommand, INTERRUPTED, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
 import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
 import { presets, type Preset } from '../presets/index.js'
@@ -36,6 +36,7 @@ const RUNNERS: Record<PackageManager, string> = { npm: 'npx', pnpm: 'pnpm dlx', 
 function nameProblem(name: string, cwd: string): string | undefined {
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(name)) return 'Use lowercase letters, numbers, dots, dashes and underscores.'
   const target = join(cwd, name)
+  if (existsSync(target) && !statSync(target).isDirectory()) return `${name} already exists and is not a folder.`
   if (existsSync(target) && readdirSync(target).length > 0) return `${name} already exists and is not empty. Use "koder add" inside it.`
   return undefined
 }
@@ -112,7 +113,9 @@ export async function create(options: NewCommandOptions): Promise<void> {
     print(paint('dim', describeCommand(command, cwd)))
     mkdirSync(command.cwd, { recursive: true })
     const code = await run(command)
-    if (code !== 0) throw new KoderError(`The ${preset.name} generator failed (exit code ${code}). koder did not add anything.`)
+    if (code === 0) continue
+    const leftover = existsSync(root) && readdirSync(root).length > 0 ? ` The folder ${name} can be incomplete, so remove it before you try again.` : ''
+    throw new KoderError(`The ${preset.name} generator failed (exit code ${code}). koder did not add anything.${leftover}`, code === INTERRUPTED ? INTERRUPTED : 1)
   }
   if (!manifestOf(readProject(root), ecosystem)) {
     throw new KoderError(`The ${preset.name} generator finished without creating ${ecosystem.manifests[0]}. koder did not add anything.`)

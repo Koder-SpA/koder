@@ -84,7 +84,7 @@ export function checkConfig({ project }: DoctorContext): Finding[] {
       const loose = unpinnedPackage(parts)
       // npx runs the copy in node_modules first, so the lockfile already pins a dependency of the project.
       if (loose && !project.dependencies.has(loose)) {
-        findings.push(finding('mcp/unpinned', path, `The MCP server "${name}" runs whatever version of ${loose} is newest.`, `Pin it, for example ${loose.replace(/@latest$/, '')}@1.2.3.`))
+        findings.push(finding('mcp/unpinned', path, `The MCP server "${name}" runs whatever version of ${loose} is newest.`, `Pin it, for example ${loose.replace(/(?<=.)@.*$/, '')}@1.2.3.`))
       }
     }
   }

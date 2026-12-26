@@ -1,4 +1,5 @@
 import { confirm, intro, select } from '@clack/prompts'
+import { statSync } from 'node:fs'
 import { detectAgents, findAdapter } from '../agents/index.js'
 import { applyPlan, type Resolution } from '../harness/apply.js'
 import { explainIgnored, ignoredHarness } from '../harness/ignored.js'
@@ -8,6 +9,7 @@ import { chosenSkills } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type PackageManager } from '../lib/project.js'
+import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
 import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, planSkills, printSkillsPlan, printUnselected } from './skills.js'
@@ -82,6 +84,7 @@ export async function add(options: AddOptions): Promise<void> {
   const found = readProject(options.path)
   const project = options.packageManager ? { ...found, packageManager: options.packageManager } : found
   if (!project.exists('.')) throw new KoderError(`${options.path} does not exist.`, 2)
+  if (!statSync(project.root).isDirectory()) throw new KoderError(`${options.path} is not a folder.`, 2)
   const ask = interactive(options.yes)
   if (!ask && !options.yes && !options.dryRun) {
     throw new KoderError('There is no terminal to ask questions in. Use --yes to accept the plan, or --dry-run to see it.', 2)
@@ -109,7 +112,7 @@ export async function add(options: AddOptions): Promise<void> {
   printPlan(plan)
   for (const item of ignoredHarness(project, plan)) {
     const { message, fix } = explainIgnored(item)
-    print(paint('yellow', `\nWarning: ${message} ${fix} koder does not change it.`))
+    print(paint('yellow', `\nWarning: ${printable(`${message} ${fix}`)} koder does not change it.`))
   }
   if (skills) printSkillsPlan(skills)
   print()

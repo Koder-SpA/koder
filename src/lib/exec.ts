@@ -21,11 +21,27 @@ export function formatCommand({ command, args, env = {}, pipeTo }: Omit<Command,
 /** The same rendering, for a command written as a list. */
 export const formatArgs = ([command = '', ...args]: string[]): string => formatCommand({ command, args })
 
+/** Exit code of a program that Ctrl+C stopped. */
+export const INTERRUPTED = 130
+
 /**
  * Runs a command with inherited output and closed stdin, so nothing can prompt.
+ * Ctrl+C reaches the command too. koder waits for it, to say what was left behind.
  * Windows needs a shell to start `npx`; callers must only pass validated arguments.
  */
-export const runCommand: RunCommand = ({ command, args, cwd, env, pipeTo }) =>
+export const runCommand: RunCommand = async (command) => {
+  let interrupted = false
+  const interrupt = (): void => void (interrupted = true)
+  process.on('SIGINT', interrupt)
+  try {
+    const code = await start(command)
+    return interrupted ? INTERRUPTED : code
+  } finally {
+    process.off('SIGINT', interrupt)
+  }
+}
+
+const start: RunCommand = ({ command, args, cwd, env, pipeTo }) =>
   new Promise((resolve, reject) => {
     const shell = process.platform === 'win32'
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', pipeTo ? 'pipe' : 'inherit', 'inherit'], shell })
