@@ -1,5 +1,6 @@
 import { parseArgs, type ParseArgsConfig } from 'node:util'
 import { add } from './commands/add.js'
+import { takeAgentWords } from './commands/agent-words.js'
 import { doctor } from './commands/doctor.js'
 import { canOpenMenu, openMenu } from './commands/menu.js'
 import { create } from './commands/new.js'
@@ -19,8 +20,9 @@ Usage
   koder doctor [path]            Score how ready a project is for agents, from 0 to 100
 
 Options for new and add
-  -a, --agent <ids>     Agents, separated by commas: claude-code,codex,opencode,cursor,
-                        gemini-cli,pi,hermes-agent, or any other id of "npx skills"
+  -a, --agent <ids>     Agents, separated by commas or spaces: claude-code,codex,opencode,
+                        cursor,gemini-cli,pi,hermes-agent. For any other id of "npx skills",
+                        use commas
   -y, --yes             Accept the plan without questions
       --dry-run         Show what would happen and change nothing
       --no-skills       Do not run "npx skills add"
@@ -65,25 +67,36 @@ const SHARED = {
 
 function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[], options: T, maxPositionals: number) {
   try {
-    const parsed = parseArgs({ args, options, allowPositionals: true, strict: true })
-    if (parsed.positionals.length > maxPositionals) throw new Error(`Unexpected argument "${parsed.positionals[maxPositionals]}"`)
+    const parsed = parseArgs({ args, options, allowPositionals: true, strict: true, tokens: true })
+    checkCount(parsed.positionals, maxPositionals)
     return parsed
   } catch (error) {
+    if (error instanceof KoderError) throw error
     throw new KoderError(`${(error as Error).message.split('. ')[0]}. Run "koder --help".`, 2)
   }
 }
 
-const splitAgents = (values: string[] | undefined): string[] | undefined => values?.flatMap((value) => value.split(','))
+function checkCount(positionals: string[], max: number): void {
+  if (positionals.length > max) throw new KoderError(`Unexpected argument "${positionals[max]}". Run "koder --help".`, 2)
+}
+
+/** Like `parse`, for the commands with `--agent`. Its ids can also go with spaces. */
+function parseWithAgents<T extends NonNullable<ParseArgsConfig['options']>>(args: string[], options: T, maxPositionals: number, command: 'new' | 'project') {
+  const { values, tokens } = parse(args, options, Infinity)
+  const { agents, positionals } = takeAgentWords(tokens, command)
+  checkCount(positionals, maxPositionals)
+  const given = (values as { agent?: string[] }).agent?.flatMap((value) => value.split(','))
+  return { values, positionals, agents: given && [...given, ...agents] }
+}
 
 function checkSkillFlags(values: { 'no-skills'?: boolean | undefined; 'pick-skills'?: boolean | undefined }): void {
   if (values['no-skills'] && values['pick-skills']) throw new KoderError('Use --no-skills or --pick-skills, not both.', 2)
 }
 
 async function runNew(args: string[]): Promise<void> {
-  const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, install: { type: 'boolean' }, 'skip-install': { type: 'boolean' } } as const, 2)
+  const { values, positionals, agents } = parseWithAgents(args, { ...SHARED, pm: { type: 'string' }, install: { type: 'boolean' }, 'skip-install': { type: 'boolean' } } as const, 2, 'new')
   if (values.help) return print(HELP)
   checkSkillFlags(values)
-  const agents = splitAgents(values.agent)
   await create({
     ...(positionals[0] ? { framework: positionals[0] } : {}),
     ...(positionals[1] ? { name: positionals[1] } : {}),
@@ -100,15 +113,15 @@ async function runNew(args: string[]): Promise<void> {
 }
 
 async function runAdd(args: string[]): Promise<void> {
-  const { values, positionals } = parse(
+  const { values, positionals, agents } = parseWithAgents(
     args,
     { ...SHARED, framework: { type: 'string' }, keep: { type: 'boolean' }, force: { type: 'boolean' } } as const,
     1,
+    'project',
   )
   if (values.help) return print(HELP)
   checkSkillFlags(values)
   if (values.keep && values.force) throw new KoderError('Use --keep or --force, not both.', 2)
-  const agents = splitAgents(values.agent)
   await add({
     path: positionals[0] ?? '.',
     ...(agents ? { agents } : {}),
@@ -123,9 +136,8 @@ async function runAdd(args: string[]): Promise<void> {
 
 async function runSkills(args: string[]): Promise<void> {
   const { help, agent, 'dry-run': dryRun } = SHARED
-  const { values, positionals } = parse(args, { help, agent, 'dry-run': dryRun, framework: { type: 'string' } } as const, 1)
+  const { values, positionals, agents } = parseWithAgents(args, { help, agent, 'dry-run': dryRun, framework: { type: 'string' } } as const, 1, 'project')
   if (values.help) return print(HELP)
-  const agents = splitAgents(values.agent)
   await chooseSkills({
     path: positionals[0] ?? '.',
     ...(agents ? { agents } : {}),
