@@ -5,7 +5,7 @@ import { ecosystems } from '../../src/ecosystems/index.js'
 import { loadHarness } from '../../src/harness/content.js'
 import { packageRoot } from '../../src/lib/package-info.js'
 import { presets } from '../../src/presets/index.js'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { iconPath, logoPath, MODES, plain, readSession, type Icon, type Mode } from './art.js'
 import { BRANDS } from './brands.js'
@@ -100,7 +100,8 @@ function cards(): string {
 
 function grid(items: { id: string; name: string; status: string }[], columns: number): string {
   const cells = items.map(({ id, name, status }) => {
-    const image = hasLogo(id) ? picture((mode) => logoPath(id, mode), `height="40" alt="${name}"`) : picture((mode) => iconPath('terminal', mode), 'height="40" alt=""')
+    const size = BRANDS[id]?.size
+    const image = hasLogo(id) ? picture((mode) => logoPath(id, mode), `${size ? `width="${size.width}" height="${size.height}"` : 'height="40"'} alt="${name}"`) : picture((mode) => iconPath('terminal', mode), 'height="40" alt=""')
     const url = BRANDS[id]?.url
     return `<td align="center" width="${Math.floor(100 / columns)}%">\n${url ? `<a href="${url}">${image}</a>` : image}<br /><br />\n<strong>${name}</strong><br />\n<sub>${status}</sub>\n</td>`
   })
@@ -180,49 +181,75 @@ export const blocks: Record<string, () => string> = {
   'star-history': starHistory,
 }
 
+/** Line of brands.ts that shows the logo of a brand, counted from 1. */
+export function logoLine(id: string): number {
+  const lines = readFileSync(join(packageRoot(), BRANDS_FILE), 'utf8').split('\n')
+  const start = lines.findIndex((line) => line === `  ${id}: {` || line === `  '${id}': {`)
+  return lines.findIndex((line, index) => index > start && line.startsWith('    logo: ')) + 1
+}
+const BRANDS_FILE = 'scripts/readme/brands.ts'
+
 export function sources(): string {
   const all = [...frameworks, ...adapters]
   const cell = (text: string): string => text.replaceAll(/https:\/\/[^\s,)]+/g, '<$&>')
   const guide = (id: string): string => (BRANDS[id]?.guide ? `<${BRANDS[id].guide}>` : 'Not found')
-  const shown = all.filter(({ id }) => hasLogo(id)).map(({ id, name }) => `| ${name} | \`${id}\` | ${cell(BRANDS[id]!.logo!.source)} | ${BRANDS[id]!.logo!.license} | ${guide(id)} | ${BRANDS[id]!.notes} |`)
+  const withLogo = all.filter(({ id }) => hasLogo(id))
+  const shown = withLogo.map(({ id, name }) => `| ${name} | \`${id}\` | ${cell(BRANDS[id]!.logo!.source)} | ${BRANDS[id]!.logo!.license} | ${guide(id)} | ${BRANDS[id]!.notes} |`)
+  const unapproved = withLogo.filter(({ id }) => BRANDS[id]!.logo!.withoutApproval).map(({ name }) => name)
+  const removal = withLogo.map(({ id, name }) => `| ${name} | ${MODES.map((mode) => `\`${logoPath(id, mode).split('/').pop()}\``).join(', ')} | ${logoLine(id)} |`)
   const named = all.filter(({ id }) => !hasLogo(id)).map(({ id, name }) => `| ${name} | \`${id}\` | ${guide(id)} | ${BRANDS[id]?.notes ?? 'Nobody has checked its rules yet.'} |`)
-  return `<!-- Generated from scripts/readme/brands.ts by "pnpm readme". Do not edit. -->
+  return `<!-- Generated from ${BRANDS_FILE} by "pnpm readme". Do not edit. -->
 
 # Sources of the logos
 
-Logos are trademarks of their respective owners; used only to indicate compatibility. The MIT license of koder does not cover them, and their owners do not sponsor or endorse koder. We checked the rules of each brand in December 2026. This is our reading of them and not legal advice.
+Logos are trademarks of their respective owners; used only to indicate compatibility. The MIT license of koder does not cover them, and their owners do not sponsor or endorse koder. We downloaded the files and read the rules of each brand on 2026-12-26. This is our reading of them and not legal advice.
 
-If you own one of these brands and want a change, [open an issue](https://github.com/Koder-SpA/koder/issues).
+If you own one of these brands and want a change, [open an issue](https://github.com/Koder-SpA/koder/issues) and we will make it.
 
 ## Logos that we show
 
-Each one has a file for light backgrounds and another for dark ones. We only made the files smaller with SVGO, which does not change how they look.
+Each one has a file for light backgrounds and another for dark ones. They are the same file when the official one works on both. SVGO made some of them smaller, which does not change how they look.
 
 | Name | Id | Source | License | Rules of the brand | Notes |
 |---|---|---|---|---|---|
 ${shown.join('\n')}
+${
+  unapproved.length
+    ? `
+## Shown without approval
 
+**The owners of these brands have not approved this use**: ${unapproved.join(', ')}. Their rules ask for permission, or allow only the name in text. The owner of koder decided on 2026-12-26 to show the logos anyway, only to say that koder works with each product.
+`
+    : ''
+}
+## Remove a logo
+
+If the owner of a brand asks for it, do it the same day:
+
+1. Delete its two files in this folder.
+2. Delete its line in [\`${BRANDS_FILE}\`](../../${BRANDS_FILE}). It starts with \`logo:\`.
+3. Run \`pnpm readme\` and \`pnpm test:unit\`, and merge the result. The README in every language goes back to the name with a generic icon.
+
+| Name | Files | Line |
+|---|---|--:|
+${removal.join('\n')}
+${
+  named.length
+    ? `
 ## Names in text
 
-These have no logo in the README, because their rules do not clearly allow it.
+These have no logo in the README.
 
 | Name | Id | Rules of the brand | Reason |
 |---|---|---|---|
 ${named.join('\n')}
-
-## Claude Code
-
-We asked Anthropic for permission to show the logo of Claude Code, and the request is in progress. Do not add it before a written approval. After that, follow the steps below with the id \`claude-code\`:
-
-- Use only the files that Anthropic sends, without changing their color, shape or proportion. If they do not send a version for dark backgrounds, ask for it.
-- Write the date and the conditions of the approval in \`notes\`.
-
-The logo then replaces the generic icon in every language, and this page lists it with the others.
-
+`
+    : ''
+}
 ## Add a logo
 
-1. Read the rules of the brand. If they do not allow showing compatibility, leave the logo out.
-2. Save the official files as \`<id>-light.svg\` and \`<id>-dark.svg\` in this folder.
-3. Add the source, the license and the notes to \`scripts/readme/brands.ts\`, and run \`pnpm readme\`.
+1. Read the rules of the brand. If they do not allow showing compatibility, ask the owner of koder before you add it, and set \`withoutApproval\`.
+2. Save the official files as \`<id>-light.svg\` and \`<id>-dark.svg\` in this folder. Do not draw, recolor or combine a logo.
+3. Add the source, the license and the notes to \`${BRANDS_FILE}\`, and run \`pnpm readme\`.
 `
 }

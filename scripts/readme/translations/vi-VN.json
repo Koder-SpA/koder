@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "Không cần cài đặt gì. Vào một dự án và xem điểm của nó:",
   "Then look at the plan, and add what is missing:": "Sau đó xem kế hoạch và thêm những gì còn thiếu:",
   "Or start a new project with the official generator of its framework:": "Hoặc tạo dự án mới bằng trình tạo chính thức của framework:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "Để chọn nhiều tác nhân, hãy ngăn cách id của chúng bằng dấu phẩy hoặc dấu cách sau `--agent`.",
   "Requirements": "Yêu cầu",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder cần Node.js 20.12 trở lên trên máy tính của bạn, **ngay cả khi dự án không dùng JavaScript**. Bản thân dự án không có thêm tệp hay phần phụ thuộc nào của Node.js.",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` cũng cần các công cụ của framework bạn chọn, và một số trình tạo yêu cầu Node.js mới hơn. Nếu thiếu công cụ, koder cho bạn biết nơi tải và dừng lại. Nó không bao giờ tự cài ngôn ngữ lập trình cho bạn.",

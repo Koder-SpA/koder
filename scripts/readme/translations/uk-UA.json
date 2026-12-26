@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "Нічого встановлювати не потрібно. Перейдіть до проєкту й дізнайтеся його оцінку:",
   "Then look at the plan, and add what is missing:": "Потім перегляньте план і додайте те, чого бракує:",
   "Or start a new project with the official generator of its framework:": "Або створіть новий проєкт офіційним генератором його фреймворку:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "Щоб вибрати кількох агентів, перелічіть їхні id після `--agent` через кому або пробіл.",
   "Requirements": "Вимоги",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder потребує Node.js 20.12 або новішого на вашому комп'ютері, **навіть якщо проєкт не на JavaScript**. До самого проєкту не додаються файли чи залежності Node.js.",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "Для `koder new` також потрібні інструменти обраного фреймворку, а деяким генераторам потрібен новіший Node.js. Якщо інструмента немає, koder підкаже, де його взяти, і зупиниться. Він ніколи не встановлює мову замість вас.",

@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "Non c'è niente da installare. Entra in un progetto e chiedi il suo punteggio:",
   "Then look at the plan, and add what is missing:": "Poi guarda il piano e aggiungi quello che manca:",
   "Or start a new project with the official generator of its framework:": "Oppure crea un nuovo progetto con il generatore ufficiale del suo framework:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "Per scegliere più agenti, separa i loro id con virgole o spazi dopo `--agent`.",
   "Requirements": "Requisiti",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder ha bisogno di Node.js 20.12 o successivo sul tuo computer, **anche quando il progetto non è in JavaScript**. Il progetto non riceve file o dipendenze di Node.js.",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` ha bisogno anche degli strumenti del framework che scegli, e alcuni generatori richiedono un Node.js più recente. Se manca uno strumento, koder ti dice dove trovarlo e si ferma. Non installa mai un linguaggio al posto tuo.",

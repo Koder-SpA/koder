@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "Kurulacak bir şey yok. Bir projeye git ve puanını sor:",
   "Then look at the plan, and add what is missing:": "Sonra plana bak ve eksikleri ekle:",
   "Or start a new project with the official generator of its framework:": "Ya da çatının resmi oluşturucusuyla yeni bir proje başlat:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "Birden fazla ajan seçmek için kimliklerini `--agent` sonrasında virgül veya boşlukla ayır.",
   "Requirements": "Gereksinimler",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder, **proje JavaScript olmasa bile** bilgisayarında Node.js 20.12 veya üstünü gerektirir. Projenin kendisine Node.js dosyası veya bağımlılığı eklenmez.",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` seçtiğin çatının araçlarını da gerektirir ve bazı oluşturucular daha yeni bir Node.js ister. Bir araç eksikse koder onu nereden alacağını söyler ve durur. Senin yerine asla bir dil kurmaz.",
