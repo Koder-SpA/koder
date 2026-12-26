@@ -35,4 +35,6 @@ export type Preset = {
    * Several commands run in order. A `cwd` that does not exist yet is created.
    */
   generator: ((options: NewOptions) => Command | Command[]) | null
+  /** First files of the official tutorial, for a generator that creates no code. Never replaces a file. */
+  starter?: Record<string, string>
 }

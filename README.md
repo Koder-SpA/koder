@@ -95,6 +95,7 @@ Pi has no subagents of its own, so its roles need the official subagent extensio
 | NestJS | ✓ | ✓ | ✓ | real generator |
 | Django | ✓ | ✓ | ✓ | real generator |
 | FastAPI | ✓ | ✓ | ✓ | real generator |
+| Go | ✓ | ✓ | ✓ | real generator |
 | Anything else | | general harness | general rules | tests |
 
 "Real generator" means that a test creates a project with the official tool. "Docs only" means that we checked the official documentation but have not run it.

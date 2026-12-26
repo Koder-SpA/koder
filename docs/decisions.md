@@ -44,6 +44,8 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 - Django uses `django-admin startproject`, and then `uv init` and `uv add`, because the official command creates no list of dependencies. The project package is called `config`, since a name such as `my-app` is not a valid Python module.
 - Neither of them sets up a linter, and FastAPI sets up no tests. koder does not add them, and `koder doctor` points it out.
 - Django publishes no skills. koder installs two read-only reviews that Sentry maintains, for access control and for queries.
+- Go has no project generator and no dominant framework, so the preset covers any module. `koder new go` follows the official tutorial: `go mod init`, and then the `main.go` of its first example. This is the only file of application code that koder writes. `gonew` was left out because the Go team calls it experimental.
+- The Go team publishes no skills. koder installs four general ones from `samber/cc-skills-golang`, whose author maintains well-known Go libraries.
 - The generators run at `@latest` so that new projects start on current versions. `skills` stays on major version 1, and MCP packages have an exact version.
 
 ## Dependencies

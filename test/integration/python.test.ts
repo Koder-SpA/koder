@@ -1,13 +1,9 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { create } from '../../src/commands/new.js'
-import { diagnose } from '../../src/doctor/index.js'
-import { projectTasks } from '../../src/ecosystems/index.js'
-import { probe, runCommand, type Command } from '../../src/lib/exec.js'
-import { readProject } from '../../src/lib/project.js'
-import { detectPreset } from '../../src/presets/index.js'
-import { fakeSkills, read, runAdd, snapshot, tempDir, tempProject } from '../helpers.js'
+import { runCommand } from '../../src/lib/exec.js'
+import { canGenerate, failingTasks, generate, inspect, rulesOf } from '../generate.js'
+import { read } from '../helpers.js'
 
 beforeEach(() => {
   vi.spyOn(process.stdout, 'write').mockReturnValue(true)
@@ -16,12 +12,6 @@ beforeEach(() => {
 const MANAGE = 'from django.core.management import execute_from_command_line\n'
 const uvProject = (dependencies: string[], dev: string[] = []): string =>
   `[project]\nname = "x"\ndependencies = ${JSON.stringify(dependencies)}\n[dependency-groups]\ndev = ${JSON.stringify(dev)}\n[tool.uv]\n`
-
-function inspect(files: Record<string, string>): { id: string; commands: string[] } {
-  const project = readProject(tempProject(files))
-  const preset = detectPreset(project)
-  return { id: preset.id, commands: projectTasks(project, preset).map(({ command }) => command.join(' ')) }
-}
 
 describe('detection', () => {
   it('finds FastAPI and its commands', () => {
@@ -56,33 +46,14 @@ describe('detection', () => {
   })
 })
 
-const installed = !process.env.KODER_OFFLINE && probe(['uv', '--version']) !== null
-
 // These run the real generators and then the commands that koder documents.
-describe.skipIf(!installed).concurrent('official generators', { timeout: 180_000 }, () => {
-  const generate = async (framework: string, name: string, skipInstall: boolean): Promise<string> => {
-    const cwd = tempDir()
-    const run = async (command: Command): Promise<number> => {
-      if (!command.args.includes('skills@1')) return runCommand(command)
-      fakeSkills(command.cwd, command.args)
-      return 0
-    }
-    await create({ framework, name, cwd, yes: true, dryRun: false, skills: true, skipInstall, agents: ['claude-code', 'codex'], run })
-    const root = join(cwd, name)
-    expect(existsSync(join(root, 'package.json'))).toBe(false)
-    const before = snapshot(root)
-    await runAdd(root)
-    expect(snapshot(root)).toEqual(before)
-    return root
-  }
-  const rules = (root: string): string[] => diagnose(root).findings.map(({ rule }) => rule)
-
+describe.skipIf(!canGenerate('django')).concurrent('official generators', { timeout: 180_000 }, () => {
   it('creates a FastAPI project that runs', async () => {
-    const root = await generate('fastapi', 'my-api', false)
+    const root = await generate('fastapi', 'my-api')
     expect(read(root, 'AGENTS.md')).toContain('| Develop | `uv run fastapi dev` |')
     expect(read(root, 'AGENTS.md')).toContain('There are no checks yet.')
     expect(read(root, '.claude/rules/fastapi.md')).toContain('# Routes')
-    expect(rules(root)).toEqual(['scripts/no-test', 'instructions/placeholder', 'scripts/no-lint'])
+    expect(rulesOf(root)).toEqual(['scripts/no-test', 'instructions/placeholder', 'scripts/no-lint'])
     expect(await runCommand({ command: 'uv', args: ['run', 'fastapi', '--version'], cwd: root })).toBe(0)
     expect(await runCommand({ command: 'uv', args: ['run', 'python', '-c', 'import main; assert main.app'], cwd: root })).toBe(0)
   })
@@ -91,7 +62,7 @@ describe.skipIf(!installed).concurrent('official generators', { timeout: 180_000
     const root = await generate('django', 'my-shop', skipInstall)
     expect(existsSync(join(root, '.venv'))).toBe(!skipInstall)
     expect(read(root, 'AGENTS.md')).toContain('run `uv run python manage.py test`.')
-    expect(rules(root)).toEqual(['instructions/placeholder', 'scripts/no-lint'])
-    expect(await runCommand({ command: 'uv', args: ['run', 'python', 'manage.py', 'test'], cwd: root })).toBe(0)
+    expect(rulesOf(root)).toEqual(['instructions/placeholder', 'scripts/no-lint'])
+    expect(await failingTasks(root, ['install', 'test'])).toEqual([])
   })
 })
