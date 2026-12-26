@@ -23,10 +23,11 @@ Options for new and add
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
+      --install         Install dependencies when the generator does not, as in React (Vite)
       --skip-install    Do not install dependencies
 
 Options for add
-      --framework <id>  Use this framework instead of detecting it
+      --framework <id>  One of the frameworks below, or generic, instead of detecting it
       --keep            On conflict, keep your file
       --force           On conflict, replace your file and save a backup in .koder/backup
 
@@ -39,6 +40,9 @@ Options for doctor
       --min-score <n>   Exit with code 1 when the score is lower
       --badge <file>    Save an SVG badge
       --code-health     Also run your linter and react-doctor, if they are installed
+
+Frameworks
+  ${presets.flatMap(({ id }) => (id === 'generic' ? [] : id)).join(', ')}
 
 General
   -h, --help            Show help
@@ -66,7 +70,7 @@ function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[]
 const splitAgents = (values: string[] | undefined): string[] | undefined => values?.flatMap((value) => value.split(','))
 
 async function runNew(args: string[]): Promise<void> {
-  const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, 'skip-install': { type: 'boolean' } } as const, 2)
+  const { values, positionals } = parse(args, { ...SHARED, pm: { type: 'string' }, install: { type: 'boolean' }, 'skip-install': { type: 'boolean' } } as const, 2)
   if (values.help) return print(HELP)
   const agents = splitAgents(values.agent)
   await create({
@@ -79,6 +83,7 @@ async function runNew(args: string[]): Promise<void> {
     dryRun: values['dry-run'] ?? false,
     skills: !values['no-skills'],
     skipInstall: values['skip-install'] ?? false,
+    install: values.install ?? false,
   })
 }
 

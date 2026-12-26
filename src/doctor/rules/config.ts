@@ -82,7 +82,8 @@ export function checkConfig({ project }: DoctorContext): Finding[] {
         findings.push(finding('mcp/invalid', path, `The MCP server "${name}" has no command and no URL.`, 'Add "command" for a local server, or a URL for a remote one.'))
       }
       const loose = unpinnedPackage(parts)
-      if (loose) {
+      // npx runs the copy in node_modules first, so the lockfile already pins a dependency of the project.
+      if (loose && !project.dependencies.has(loose)) {
         findings.push(finding('mcp/unpinned', path, `The MCP server "${name}" runs whatever version of ${loose} is newest.`, `Pin it, for example ${loose.replace(/@latest$/, '')}@1.2.3.`))
       }
     }

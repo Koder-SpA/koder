@@ -21,6 +21,8 @@ export function skillsCommand(project: Project, preset: Preset, agents: string[]
     command: 'npx',
     args: [
       '--yes',
+      // Only skips that check of npm. The skills CLI does not install dependencies.
+      ...(project.blocksNpm ? ['--force'] : []),
       'skills@1',
       'add',
       source,

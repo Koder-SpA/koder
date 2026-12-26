@@ -7,7 +7,7 @@ import { buildPlan, type Action, type Change } from '../harness/plan.js'
 import { skillsCommand } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { formatCommand, runCommand, type RunCommand } from '../lib/exec.js'
-import { readProject } from '../lib/project.js'
+import { readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
 import { detectPreset, findPreset, presets, type Preset } from '../presets/index.js'
 
@@ -21,6 +21,8 @@ export type AddOptions = {
   onConflict?: Resolution
   skills: boolean
   seedOverview?: boolean
+  /** Chosen in `koder new`, for generators that leave no lockfile. */
+  packageManager?: PackageManager
   run?: RunCommand
 }
 
@@ -112,7 +114,8 @@ async function resolveConflicts(conflicts: Change[], options: AddOptions, ask: b
 
 export async function add(options: AddOptions): Promise<void> {
   const run = options.run ?? runCommand
-  const project = readProject(options.path)
+  const found = readProject(options.path)
+  const project = options.packageManager ? { ...found, packageManager: options.packageManager } : found
   if (!project.exists('.')) throw new KoderError(`${options.path} does not exist.`, 2)
   const ask = interactive(options.yes)
   if (!ask && !options.yes && !options.dryRun) {
@@ -132,6 +135,7 @@ export async function add(options: AddOptions): Promise<void> {
   print(`\n${paint('bold', 'Framework')}  ${preset.name}`)
   print(`${paint('bold', 'Agents')}     ${agents.join(', ')}\n`)
 
+  const packageManager = options.packageManager ?? manifest?.packageManager
   const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}) })
   const skills = options.skills ? skillsCommand(project, preset, agents, manifest) : null
   printPlan(plan)
@@ -148,7 +152,7 @@ export async function add(options: AddOptions): Promise<void> {
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
-  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents }, resolutions)
+  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}) }, resolutions)
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
   if (skills) {

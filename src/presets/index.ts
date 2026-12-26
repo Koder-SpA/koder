@@ -1,4 +1,5 @@
 import type { Project } from '../lib/project.js'
+import { angular } from './angular.js'
 import { django } from './django.js'
 import { fastapi } from './fastapi.js'
 import { generic } from './generic.js'
@@ -7,6 +8,7 @@ import { laravel } from './laravel.js'
 import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
 import { rails } from './rails.js'
+import { react } from './react.js'
 import { springBoot } from './spring-boot.js'
 import type { Preset } from './types.js'
 
@@ -21,11 +23,24 @@ export const presets: Preset[] = [
   django,
   nextjs,
   nestjs,
+  angular,
+  react,
   fastapi,
   go,
   generic,
 ]
-const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs', golang: 'go', 'ruby-on-rails': 'rails', spring: 'spring-boot', springboot: 'spring-boot' }
+const ALIASES: Record<string, string> = {
+  next: 'nextjs',
+  'next.js': 'nextjs',
+  nest: 'nestjs',
+  ng: 'angular',
+  vite: 'react',
+  'react-vite': 'react',
+  golang: 'go',
+  'ruby-on-rails': 'rails',
+  spring: 'spring-boot',
+  springboot: 'spring-boot',
+}
 
 export function findPreset(id: string): Preset | undefined {
   const key = id.toLowerCase()

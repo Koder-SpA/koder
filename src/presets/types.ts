@@ -3,7 +3,7 @@ import type { McpServer } from '../harness/types.js'
 import type { Command } from '../lib/exec.js'
 import type { PackageManager, Project } from '../lib/project.js'
 
-export type NewOptions = { name: string; cwd: string; packageManager: PackageManager; skipInstall: boolean }
+export type NewOptions = { name: string; cwd: string; packageManager: PackageManager; skipInstall: boolean; agents: string[] }
 
 /** `version` runs before the generator, because some systems ship a stub that only asks to install the real program. */
 export type Requirement = { name: string; version: string[]; matches: RegExp; install: string }
@@ -26,6 +26,8 @@ export type Preset = {
   skills: { source: string; names: string[]; pattern: RegExp } | null
   /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
   typecheck?: string
+  /** What that command needs in the project. Without it, koder adds no script and doctor shows `fix`. */
+  typecheckNeeds?: { met: (project: Project) => boolean; fix: string }
   /** Programs that the generator needs, besides Node.js. koder checks them and never installs them. */
   requires?: Requirement[]
   /** The generator has no way to leave the dependencies out, so `--skip-install` does nothing. */

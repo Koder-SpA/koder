@@ -20,7 +20,7 @@ export function applyPlan(
   project: Project,
   plan: Change[],
   previous: Manifest | null,
-  next: Pick<Manifest, 'preset' | 'agents'>,
+  next: Pick<Manifest, 'preset' | 'agents' | 'packageManager'>,
   resolutions: Map<string, Resolution>,
 ): { written: string[]; backups: string[]; manifest: Manifest } {
   const written: string[] = []
@@ -46,6 +46,7 @@ export function applyPlan(
     koder: koderVersion(),
     preset: next.preset,
     agents: next.agents,
+    ...(next.packageManager ? { packageManager: next.packageManager } : {}),
     skills: previous?.skills ?? { names: [], agents: [] },
     files,
   }
