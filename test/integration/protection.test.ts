@@ -119,15 +119,16 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
   describe('launch.sh', () => {
     let clone: string
     const launch = (args: string[], input = '') => run(join(clone, 'scripts/launch.sh'), args, { cwd: clone, input })
+    const OWNER = '42+owner@users.noreply.github.com'
     const PHRASE = 'make Koder-SpA/koder public\n'
 
     /** A clone with the files that the script needs and its own origin. */
     beforeEach(() => {
       setUp({ private: true, allow_forking: false })
-      clone = gitRepo()
+      clone = gitRepo(OWNER)
       const names = ['SECURITY.md', 'LICENSE', 'package.json', '.github/CODEOWNERS', '.github/rulesets/main.json', '.github/rulesets/tags.json', 'scripts/protect-repo.sh', 'scripts/launch.sh']
       writeFiles(clone, Object.fromEntries(names.map((name) => [name, read(root, name)])))
-      commit(clone, 'first@example.com', 'file')
+      commit(clone, OWNER, 'file')
       const origin = tempDir()
       git(origin, ['init', '-q', '--bare', '-b', 'main'])
       git(clone, ['remote', 'add', 'origin', origin])
@@ -137,7 +138,6 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
     it('--dry-run writes nothing and shows the commands', () => {
       const { status, output } = launch(['--dry-run'])
       expect(output).toContain('+ gh repo edit Koder-SpA/koder --visibility public')
-      expect(output).toContain('first@example.com')
       expect(status).toBe(0)
       expect(writes()).toEqual([])
     })
@@ -177,13 +177,25 @@ describe.skipIf(process.platform === 'win32')('with a fake gh', { timeout: 90_00
       expect(writes()).toEqual([])
     })
 
+    it('stops when a commit of any branch has a personal address, without printing it', () => {
+      git(clone, ['checkout', '-qb', 'old'])
+      commit(clone, 'first@example.com', 'x')
+      git(clone, ['push', '-q', 'origin', 'old'])
+      git(clone, ['checkout', '-q', 'main'])
+      const { status, output } = launch([], PHRASE)
+      expect(status).toBe(1)
+      expect(output).toContain('FAIL  1 commits have a personal address')
+      expect(output).not.toContain('first@example.com')
+      expect(writes()).toEqual([])
+    })
+
     it('finds a credential that was deleted later, in any branch, without printing it', () => {
       const token = `ghp_${'a1B2'.repeat(9)}`
       git(clone, ['checkout', '-qb', 'old'])
       writeFiles(clone, { config: token })
-      const leak = commit(clone, 'first@example.com', 'x')
+      const leak = commit(clone, OWNER, 'x')
       git(clone, ['rm', '-q', 'config'])
-      commit(clone, 'first@example.com', 'y')
+      commit(clone, OWNER, 'y')
       git(clone, ['push', '-q', 'origin', 'old'])
       git(clone, ['checkout', '-q', 'main'])
       const { status, output } = launch([], PHRASE)

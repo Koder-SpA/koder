@@ -13,9 +13,9 @@ export function commit(repo: string, email: string, file: string, ...extra: stri
   return git(repo, ['rev-parse', 'HEAD'])
 }
 
-export function gitRepo(): string {
+export function gitRepo(email = 'first@example.com'): string {
   const repo = tempDir()
   git(repo, ['init', '-qb', 'main'])
-  commit(repo, 'first@example.com', 'README')
+  commit(repo, email, 'README')
   return repo
 }

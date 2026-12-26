@@ -59,9 +59,46 @@ Code scanning runs from `codeql.yml`. Leave the "default setup" of GitHub off, b
 
 ## Launch
 
-`scripts/launch.sh --dry-run` checks the requirements and prints the commands. Without the option, it asks for a written confirmation, makes the repository public, protects it and turns on Discussions. If it stops halfway, run it again.
+`scripts/launch.sh --dry-run` checks the requirements and prints the commands. Run it from a clean `main`. Without the option, it asks for a written confirmation, makes the repository public, protects it and turns on Discussions. If it stops halfway, run it again.
 
 The README and the form for new issues link to [Discussions](https://github.com/Koder-SpA/koder/discussions). Those links fail until the launch, and that is expected.
+
+### Before the launch: remove personal addresses from the history
+
+GitHub writes the main address of your account in each merge that it creates, unless that address is private. `launch.sh` refuses to continue while a commit has one. Pushing a rewritten `main` is **not enough**: GitHub keeps the old commits in `refs/pull/*`, which nobody can change, and they become public with the repository. So the clean history goes to a new repository, and the old one stays private.
+
+1. In [your email settings](https://github.com/settings/emails), turn on "Keep my email addresses private" and "Block command line pushes that expose my email". Without this, the next merge adds the address again.
+2. Merge or close every pull request, and stop the agents that work in the repository.
+3. Rewrite a copy. It needs [uv](https://docs.astral.sh/uv/). The file `mailmap` contains the address, so never commit it:
+
+   ```bash
+   cd "$(mktemp -d)"
+   gh repo clone Koder-SpA/koder old.git -- --bare --single-branch --branch main --no-tags
+   cp -R old.git new.git
+   noreply="$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
+   git -C old.git log main --format='%an <%ae>%n%cn <%ce>' | grep -v noreply | sort -u |
+     sed -E "s/^(.*) (<[^>]*>)$/\1 <$noreply> \2/" > mailmap
+   (cd new.git && uvx git-filter-repo@2.47.0 --force --mailmap ../mailmap --preserve-commit-hashes)
+   ```
+
+4. Check it. The first command prints the same line twice, because files, names, dates and messages did not change. The second one prints 0:
+
+   ```bash
+   for repo in old new; do git -C $repo.git log --topo-order --format='%T %an %aI %cn %cI %B' main | git hash-object --stdin; done
+   git -C new.git log --all --format='%ae%n%ce' | grep -vc noreply
+   ```
+
+5. Put it in a new repository with the same name:
+
+   ```bash
+   gh repo rename koder-archive --repo Koder-SpA/koder --yes
+   gh repo create Koder-SpA/koder --private --description "Create, equip and audit projects so coding agents can work in them."
+   git -C new.git push https://github.com/Koder-SpA/koder.git main
+   ```
+
+6. Delete every old clone and worktree, and clone again. A push from an old one brings the address back. Wait until CI is green, and launch.
+
+The commits get new hashes, and the merges lose the "Verified" mark of GitHub. Issues and pull requests stay in `koder-archive`, which must never become public, and their numbers start again.
 
 ### Check after the launch
 

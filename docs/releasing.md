@@ -4,7 +4,7 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
 
 ## Before the first release
 
-1. **Launch the repository** with `scripts/launch.sh`. The environment `npm` and its reviewer must exist before any tag: GitHub creates a missing environment by itself, without protection. Provenance also needs a public repository.
+1. **Launch the repository** with `scripts/launch.sh`. First follow ["Before the launch"](maintainers.md#before-the-launch-remove-personal-addresses-from-the-history). The environment `npm` and its reviewer must exist before any tag: GitHub creates a missing environment by itself, without protection. Provenance also needs a public repository.
 2. **Reserve the name.** npm configures a trusted publisher only in a package that exists. Turn on two-factor authentication in the npm account, and publish a first version by hand from a clean `main`:
 
    ```bash
