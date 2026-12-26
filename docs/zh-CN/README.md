@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 要选择多个智能体，请在 `--agent` 后用逗号或空格分隔它们的 id。
 
+另一个项目 aixplain/koder 也会安装名为 `koder` 的命令。如果你两者都有，请用 `npx koder` 运行本工具。
+
 <details>
 <summary><strong>要求</strong></summary>
 
@@ -528,6 +530,10 @@ koder 没有遥测，自身也不发出网络请求。`new` 和 `add` 只运行�
 </p>
 -->
 <!-- /readme:star-history -->
+
+## 名称与关联声明
+
+koder 由 Koder SpA 开发和维护。它与其他名为 Koder 的项目或产品（包括 aixplain/koder 和 koder.ai）没有隶属或关联关系，也未获得它们的认可。智能体、框架和工具的名称与徽标归其各自所有者所有，仅用于标明兼容性。
 
 ## 许可证
 

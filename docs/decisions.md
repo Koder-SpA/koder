@@ -1,5 +1,14 @@
 # Design decisions
 
+## The name
+
+The project, the npm package and the command are called `koder`, the brand of Koder SpA, which maintains it. The name was free in npm in December 2026.
+
+Other projects have a similar name. [aixplain/koder](https://github.com/aixplain/koder) is a coding agent that also installs a command `koder`, and [koder.ai](https://koder.ai) builds apps. We kept the name, and the README and `NOTICE` say that they are not related to this project.
+
+- With both commands installed, `koder` runs the one that comes first in the `PATH`, and both have a `doctor`. `npx koder` avoids the clash: it looks in the project, in the global folder of npm and in the npm registry, and the installer of aixplain/koder uses its own folder. That is why the README always writes `npx koder`.
+- `koder-cli`, `koder-doctor`, `kdoctor` and `agent-ready` were left out. The first two still say Koder, so they would not end the confusion. The other two lose the brand, and [`kdoctor`](https://github.com/Kotlin/kdoctor) is already a tool of Kotlin.
+
 ## One neutral harness and one adapter per agent
 
 The content lives once in `harness/`. Each file in `src/agents/` translates it. The formats are not portable, and copying the text into seven sets of templates would let them drift apart.

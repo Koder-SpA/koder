@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 要選擇多個代理，請在 `--agent` 後用逗號或空格分隔它們的 id。
 
+另一個專案 aixplain/koder 也會安裝名為 `koder` 的指令。如果你兩者都有，請用 `npx koder` 執行本工具。
+
 <details>
 <summary><strong>需求</strong></summary>
 
@@ -528,6 +530,10 @@ koder 沒有遙測，本身也不發出網路請求。`new` 和 `add` 只執行�
 </p>
 -->
 <!-- /readme:star-history -->
+
+## 名稱與關聯聲明
+
+koder 由 Koder SpA 開發和維護。它與其他名為 Koder 的專案或產品（包括 aixplain/koder 和 koder.ai）沒有隸屬或關聯關係，也未獲得它們的認可。代理、框架和工具的名稱與標誌歸其各自擁有者所有，僅用於標明相容性。
 
 ## 授權條款
 

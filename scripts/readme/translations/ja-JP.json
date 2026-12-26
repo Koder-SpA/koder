@@ -25,6 +25,7 @@
   "Then look at the plan, and add what is missing:": "次に計画を確認し、足りないものを追加します。",
   "Or start a new project with the official generator of its framework:": "または、フレームワークの公式ジェネレーターで新しいプロジェクトを始めます。",
   "To choose several agents, separate their ids with commas or spaces after `--agent`.": "複数のエージェントを選ぶには、`--agent` の後に id をカンマまたはスペースで区切って指定します。",
+  "Another project, aixplain/koder, also installs a command named `koder`. If you have both, use `npx koder` to run this one.": "別のプロジェクト aixplain/koder も `koder` という名前のコマンドをインストールします。両方を使っている場合、本ツールは `npx koder` で実行してください。",
   "Requirements": "必要なもの",
   "koder needs Node.js 22.20 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "**プロジェクトが JavaScript でない場合でも**、koder にはお使いのコンピューターに Node.js 22.20 以降が必要です。プロジェクト自体に Node.js のファイルや依存関係は追加されません。",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` には、選んだフレームワークのツールも必要です。より新しい Node.js を求めるジェネレーターもあります。ツールが足りない場合、koder は入手先を伝えて停止します。言語を勝手にインストールすることはありません。",
@@ -108,6 +109,8 @@
   "koder has no telemetry and makes no network requests of its own. `new` and `add` run only the official generator and `npx skills add`, and they show each command first. Those tools have their own policies, and koder turns off the telemetry of `npx skills`. `doctor` runs on your computer and never prints credentials.": "koder にテレメトリはなく、自らネットワークに接続することもありません。`new` と `add` が実行するのは公式ジェネレーターと `npx skills add` だけで、各コマンドを先に表示します。これらのツールには独自のポリシーがあり、koder は `npx skills` のテレメトリを無効にします。`doctor` はお使いのコンピューターで動作し、認証情報を出力することはありません。",
   "Contributing": "貢献する",
   "New agents, frameworks and rules are the best way to help. An agent or a framework is usually a single file. Start with the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability, follow the [security policy](SECURITY.md).": "新しいエージェント、フレームワーク、ルールの追加が最も助けになります。エージェントやフレームワークは、たいてい 1 つのファイルです。[貢献ガイド](CONTRIBUTING.md)と[行動規範](CODE_OF_CONDUCT.md)から始めてください。脆弱性の報告は[セキュリティポリシー](SECURITY.md)に従ってください。",
+  "Name and affiliation": "名称と提携関係",
+  "koder is built and maintained by Koder SpA. It is not affiliated with, endorsed by, or connected to other projects or products named Koder, including aixplain/koder and koder.ai. Agent, framework and tool names and logos belong to their respective owners and are shown to identify compatibility only.": "koder は Koder SpA が開発し、保守しています。aixplain/koder や koder.ai を含む、Koder という名前の他のプロジェクトや製品とは、提携、推奨、その他いかなる関係もありません。エージェント、フレームワーク、ツールの名称とロゴは各所有者に帰属し、互換性を示す目的でのみ表示しています。",
   "License": "ライセンス",
   "[MIT](LICENSE), by Koder SpA.": "[MIT](LICENSE)、Koder SpA。"
 }

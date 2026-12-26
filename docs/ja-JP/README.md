@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 複数のエージェントを選ぶには、`--agent` の後に id をカンマまたはスペースで区切って指定します。
 
+別のプロジェクト aixplain/koder も `koder` という名前のコマンドをインストールします。両方を使っている場合、本ツールは `npx koder` で実行してください。
+
 <details>
 <summary><strong>必要なもの</strong></summary>
 
@@ -528,6 +530,10 @@ koder にテレメトリはなく、自らネットワークに接続するこ�
 </p>
 -->
 <!-- /readme:star-history -->
+
+## 名称と提携関係
+
+koder は Koder SpA が開発し、保守しています。aixplain/koder や koder.ai を含む、Koder という名前の他のプロジェクトや製品とは、提携、推奨、その他いかなる関係もありません。エージェント、フレームワーク、ツールの名称とロゴは各所有者に帰属し、互換性を示す目的でのみ表示しています。
 
 ## ライセンス
 

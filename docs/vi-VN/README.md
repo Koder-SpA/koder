@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 Để chọn nhiều tác nhân, hãy ngăn cách id của chúng bằng dấu phẩy hoặc dấu cách sau `--agent`.
 
+Một dự án khác, aixplain/koder, cũng cài đặt một lệnh tên là `koder`. Nếu bạn có cả hai, hãy dùng `npx koder` để chạy công cụ này.
+
 <details>
 <summary><strong>Yêu cầu</strong></summary>
 
@@ -528,6 +530,10 @@ Tác nhân, framework và quy tắc mới là cách giúp đỡ tốt nhất. M�
 </p>
 -->
 <!-- /readme:star-history -->
+
+## Tên gọi và mối liên kết
+
+koder do Koder SpA xây dựng và duy trì. Công cụ này không trực thuộc, không được bảo trợ và không có liên hệ với các dự án hay sản phẩm khác mang tên Koder, bao gồm aixplain/koder và koder.ai. Tên và logo của tác nhân, framework và công cụ thuộc về chủ sở hữu tương ứng và chỉ được hiển thị để cho biết khả năng tương thích.
 
 ## Giấy phép
 

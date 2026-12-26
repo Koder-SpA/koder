@@ -138,6 +138,8 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 Birden fazla ajan seçmek için kimliklerini `--agent` sonrasında virgül veya boşlukla ayır.
 
+Başka bir proje olan aixplain/koder de `koder` adlı bir komut kurar. İkisi de sende varsa bu aracı çalıştırmak için `npx koder` kullan.
+
 <details>
 <summary><strong>Gereksinimler</strong></summary>
 
@@ -528,6 +530,10 @@ Yeni ajanlar, çatılar ve kurallar yardım etmenin en iyi yoludur. Bir ajan vey
 </p>
 -->
 <!-- /readme:star-history -->
+
+## Ad ve bağlantı
+
+koder, Koder SpA tarafından geliştirilir ve sürdürülür. aixplain/koder ve koder.ai dahil, Koder adlı diğer proje veya ürünlerle bağlantılı ya da ilişkili değildir ve onlar tarafından desteklenmez. Ajan, framework ve araç adları ile logoları ilgili sahiplerine aittir ve yalnızca uyumluluğu belirtmek için gösterilir.
 
 ## Lisans
 
