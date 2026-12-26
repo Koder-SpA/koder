@@ -22,15 +22,20 @@ export function writeFiles(root: string, files: Record<string, string>): void {
 
 export const read = (root: string, path: string): string => readFileSync(join(root, path), 'utf8')
 
+const DEPENDENCIES = new Set(['node_modules', '.venv', 'vendor', '.gradle', '.git'])
+
 /** Path to content and modification time, so a rewrite with equal bytes is also noticed. */
 export function snapshot(root: string): Record<string, string> {
   const files: Record<string, string> = {}
-  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue
-    const path = join(entry.parentPath, entry.name)
-    if (path.includes('node_modules') || path.includes(`${root}/.git/`)) continue
-    files[relative(root, path)] = `${statSync(path).mtimeMs}\n${readFileSync(path, 'utf8')}`
+  const visit = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name)
+      // Installed dependencies are thousands of files that koder never touches.
+      if (entry.isDirectory() && !DEPENDENCIES.has(entry.name)) visit(path)
+      if (entry.isFile()) files[relative(root, path)] = `${statSync(path).mtimeMs}\n${readFileSync(path, 'utf8')}`
+    }
   }
+  visit(root)
   return files
 }
 

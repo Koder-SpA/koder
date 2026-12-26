@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      # The tests create real projects with the generator of each framework, when it is available.
+      - run: pipx install uv
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck

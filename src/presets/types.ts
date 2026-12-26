@@ -22,12 +22,14 @@ export type Preset = {
   /** Files in `harness/rules`, without extension. */
   rules: string[]
   mcp: McpServer[]
-  /** Official skills, installed with `npx skills add`. */
-  skills: { source: string; names: string[]; pattern: RegExp } | null
+  /** Skills of the authors of the framework, installed with `npx skills add`. `community` marks another known publisher. */
+  skills: { source: string; names: string[]; pattern: RegExp; community?: boolean } | null
   /** Command for the `typecheck` script when a TypeScript project has none. Only for Node.js. */
   typecheck?: string
   /** Programs that the generator needs, besides Node.js. koder checks them and never installs them. */
   requires?: Requirement[]
+  /** The generator has no way to leave the dependencies out, so `--skip-install` does nothing. */
+  alwaysInstalls?: boolean
   /**
    * The official generator, or null when the preset only works with `koder add`.
    * Several commands run in order. A `cwd` that does not exist yet is created.

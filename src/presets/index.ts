@@ -1,4 +1,6 @@
 import type { Project } from '../lib/project.js'
+import { django } from './django.js'
+import { fastapi } from './fastapi.js'
 import { generic } from './generic.js'
 import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
@@ -8,8 +10,11 @@ export type { NewOptions, Preset, Requirement } from './types.js'
 
 /** The first match wins, so a preset goes before the ones that it can be confused with. */
 export const presets: Preset[] = [
+  // Its manage.py is decisive, even next to a package.json for the assets.
+  django,
   nextjs,
   nestjs,
+  fastapi,
   generic,
 ]
 const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs' }
