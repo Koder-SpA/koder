@@ -1,160 +1,462 @@
+<!-- readme:banner -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero/banner-dark.svg" /><img src="assets/hero/banner-light.svg" width="100%" alt="A terminal: koder doctor scores a new Next.js app, koder add writes the missing files, and the score goes up." /></picture>
+</p>
+<!-- /readme:banner -->
+
+<!-- readme:languages -->
+<p align="center">
+<strong>English</strong> |
+<a href="docs/ar/README.md">العربية</a> |
+<a href="docs/pt-BR/README.md">Português (Brasil)</a> |
+<a href="docs/zh-CN/README.md">简体中文</a> |
+<a href="docs/zh-TW/README.md">繁體中文</a> |
+<a href="docs/ja-JP/README.md">日本語</a> |
+<a href="docs/ko-KR/README.md">한국어</a> |
+<a href="docs/tr/README.md">Türkçe</a> |
+<a href="docs/ru/README.md">Русский</a> |
+<a href="docs/vi-VN/README.md">Tiếng Việt</a> |
+<a href="docs/th/README.md">ไทย</a> |
+<a href="docs/de-DE/README.md">Deutsch</a> |
+<a href="docs/es/README.md">Español</a> |
+<a href="docs/uk-UA/README.md">Українська</a> |
+<a href="docs/pl/README.md">Polski</a> |
+<a href="docs/bn/README.md">বাংলা</a> |
+<a href="docs/it-IT/README.md">Italiano</a> |
+<a href="docs/fr-FR/README.md">Français</a>
+</p>
+<!-- /readme:languages -->
+
+<h1 align="center">koder</h1>
+
+<p align="center">koder is a command-line tool that gives a repository the files that coding agents need, in the format of each agent, and tells you when those files stop working.</p>
+
+<!-- readme:badges -->
+<p align="center">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT license" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Version in npm" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads from npm" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 or newer" /></a>
+<a href="docs/doctor.md"><img src="assets/badges/doctor.svg" alt="Score of this repository in koder doctor" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Stars in GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Forks in GitHub" /></a>
+<a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="Contributors in GitHub" /></a>
+</p>
+<!-- /readme:badges -->
+
+<!-- readme:pills -->
+<p align="center">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/nextjs-dark.svg" /><img src="assets/pills/nextjs-light.svg" height="32" alt="Next.js" /></picture></a>
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/nestjs-dark.svg" /><img src="assets/pills/nestjs-light.svg" height="32" alt="NestJS" /></picture></a>
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/react-dark.svg" /><img src="assets/pills/react-light.svg" height="32" alt="React (Vite)" /></picture></a>
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/angular-dark.svg" /><img src="assets/pills/angular-light.svg" height="32" alt="Angular" /></picture></a>
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/nuxt-dark.svg" /><img src="assets/pills/nuxt-light.svg" height="32" alt="Nuxt" /></picture></a>
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/sveltekit-dark.svg" /><img src="assets/pills/sveltekit-light.svg" height="32" alt="SvelteKit" /></picture></a>
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/astro-dark.svg" /><img src="assets/pills/astro-light.svg" height="32" alt="Astro" /></picture></a>
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/expo-dark.svg" /><img src="assets/pills/expo-light.svg" height="32" alt="Expo (React Native)" /></picture></a>
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/django-dark.svg" /><img src="assets/pills/django-light.svg" height="32" alt="Django" /></picture></a>
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/fastapi-dark.svg" /><img src="assets/pills/fastapi-light.svg" height="32" alt="FastAPI" /></picture></a>
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/go-dark.svg" /><img src="assets/pills/go-light.svg" height="32" alt="Go" /></picture></a>
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/laravel-dark.svg" /><img src="assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/rails-dark.svg" /><img src="assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pills/spring-boot-dark.svg" /><img src="assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+</p>
+<!-- /readme:pills -->
+
+<p align="center"><a href="#install">Jump to install ↓</a></p>
+
+> [!IMPORTANT]
+> **Official sources only.** Install koder from the npm package [`koder`](https://www.npmjs.com/package/koder) or from [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Nobody reviews copies or mirrors in other places, and they can contain malware.
+
+<!-- readme:cards -->
 <div align="center">
-
-# koder
-
-**Create, equip and audit projects so coding agents can work in them.**
-
-One command gives Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi and Hermes the same instructions, roles and workflows, each in its own format.
-
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="docs/agents/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/docs-dark.svg" /><img src="assets/icons/docs-light.svg" height="32" alt="" /></picture><br /><strong>Documentation</strong></a><br />
+<sub>A guide for each agent</sub>
+</td>
+<td align="center" width="33%">
+<a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/contribute-dark.svg" /><img src="assets/icons/contribute-light.svg" height="32" alt="" /></picture><br /><strong>Contribute</strong></a><br />
+<sub>Add an agent, a framework or a rule</sub>
+</td>
+<td align="center" width="33%">
+<a href="TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/support-dark.svg" /><img src="assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>Get help</strong></a><br />
+<sub>Common errors and how to fix them</sub>
+</td>
+</tr>
+</table>
 </div>
-
-```bash
-npx koder doctor
-```
+<!-- /readme:cards -->
 
 ```text
-  koder doctor  my-app
-
-  65/100  █████████████░░░░░░░  Needs work
-  Agents found: none. Framework: nextjs.
-
-  ▲ project  skills/none
-    No skills are installed.
-    Fix: Run "npx skills add vercel/next.js", the official skills of Next.js.
-
-  ▲ project  workflow/none
-    There are no subagents, commands or workflows, so each person prompts in their own way.
-    Fix: Run "npx koder add" to install a feature and a hotfix workflow.
-
-  ▲ package.json  scripts/no-test
-    There is no "test" script, so an agent cannot prove that a change works.
-    Fix: Add a test runner such as Vitest and a "test" script that runs once and exits.
-
-  ...
+new -> add -> doctor
 ```
 
-That is a Next.js app straight from `create-next-app`. After `npx koder add`, it scores 94.
+<a id="install"></a>
 
-## Why
+## Start in 30 seconds
 
-Agents do better work when a project tells them how it is built, how to check a change and what not to touch. Every agent expects that in different files, and those files break silently: a `CLAUDE.md` that never imports `AGENTS.md`, a subagent that is skipped because of one unquoted colon, an API key pasted into an MCP config.
-
-koder writes those files for you and tells you when they stop working.
-
-## In 30 seconds
+There is nothing to install. Go to a project and ask for its score:
 
 ```bash
-# Open a menu that looks at the current folder and suggests what to do
-npx koder
-
-# Start a project with the official generator, plus the harness
-npx koder new nextjs my-app --agent claude-code,codex
-
-# Or add the harness to a project you already have
-npx koder add --dry-run   # see the plan
-npx koder add
-
-# Optional: choose the official skills yourself, instead of the recommended ones
-npx koder skills
-
-# Score any project, with or without the harness
 npx koder doctor
 ```
 
-### Requirements
+Then look at the plan, and add what is missing:
 
-koder is a Node.js program, so `npx koder` needs Node 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.
+```bash
+npx koder add --dry-run
+npx koder add
+```
 
-`koder new` also needs the tools of the framework that you choose. The Next.js and NestJS generators may ask for a newer version of Node. For other languages, koder runs the version command of the generator before it starts. If it is missing, koder tells you where to get it and stops. It never installs a language for you.
+Or start a new project with the official generator of its framework:
+
+```bash
+npx koder new nextjs my-app --agent claude-code,codex
+```
+
+<details>
+<summary><strong>Requirements</strong></summary>
+
+koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.
+
+`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.
+
+</details>
+
+## Before and after
+
+A new Next.js app, straight from its official generator, and the same app after `npx koder add`:
+
+<!-- readme:scores -->
+| | Score | Label | Errors | Warnings |
+|---|--:|---|--:|--:|
+| Before | **65/100** | `Needs work` | 0 | 6 |
+| After | **94/100** | `Ready` | 0 | 1 |
+<!-- /readme:scores -->
+
+The banner plays that session, and all its text is real output of koder. There are [more real outputs](examples/README.md) in the examples.
 
 ## What you get
 
+<!-- readme:counts -->
+| Included | Count | What it gives you |
+|---|--:|---|
+| Agents | 15 | Instructions, roles, workflows and MCP servers in the format of each one |
+| Frameworks | 14 | Its official generator, its conventions and its real commands |
+| Languages | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Rules of `koder doctor` | 38 | Each problem says exactly what to change |
+| Official skills | 19 | Recommended for your framework, and only from its own authors |
+| Roles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
+| Workflows | 2 | `feature`, `hotfix` |
+<!-- /readme:counts -->
+
 - **`AGENTS.md`** with the real commands of your project, its conventions, its limits and how to treat untrusted content. Agents that do not read it by default are configured to load it.
-- **Four roles**: `leader`, `spec-author`, `implementer` and `reviewer`. In Claude Code, OpenCode, Gemini CLI, Pi, Qwen Code, Kimi Code and CodeBuddy, only `implementer` can edit files.
-- **Two workflows**: `feature` and `hotfix`, as slash commands or skills.
-- **Official skills** for your framework, when its authors publish them, installed with [`npx skills`](https://github.com/vercel-labs/skills).
 - **MCP servers**: Context7 for documentation, and the official server of your framework when it has a public one.
 - **`DESIGN.md`**, a template for your design decisions, in frontend projects.
 
-There is no CI, no lock-in and no runtime dependency. They are plain files in your repository, and you can edit all of them.
+They are plain files in your repository. You can read, edit and delete all of them.
 
-## Supported agents
+## Commands
 
-| Agent | Id | Instructions | Roles | Workflows | MCP | Skills | Verified |
-|---|---|:-:|:-:|:-:|:-:|:-:|---|
-| Claude Code | `claude-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Codex | `codex` | ✓ | ✓ | `$feature` | ✓ | ✓ | real CLI |
-| OpenCode | `opencode` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Cursor | `cursor` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
-| Gemini CLI | `gemini-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Pi | `pi` | ✓ | with an extension | `/feature` | ✓ | ✓ | real CLI |
-| Hermes Agent | `hermes-agent` | ✓ | | `/feature` | by hand | ✓ | docs only |
-| Antigravity CLI | `antigravity-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
-| Kiro | `kiro-cli` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
-| Qwen Code | `qwen-code` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Zed | `zed` | ✓ | | `/feature` | ✓ | ✓ | docs only |
-| Mistral Vibe | `mistral-vibe` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Kimi Code | `kimi-code-cli` | ✓ | ✓ | `/skill:feature` | ✓ | ✓ | real CLI |
-| Trae | `trae` | ✓ | ✓ | `/feature` | ✓ | ✓ | docs only |
-| CodeBuddy | `codebuddy` | ✓ | ✓ | `/feature` | ✓ | ✓ | real CLI |
-| Any other agent of `npx skills` | its id | `AGENTS.md` | | | | ✓ | |
+| Command | What it does |
+|---|---|
+| `npx koder` | Opens a menu that looks at the current folder and suggests what to do |
+| `npx koder new` | Creates a project with the official generator, and then adds the harness |
+| `npx koder add` | Adds the harness to a project that exists |
+| `npx koder skills` | Lets you choose the official skills of your framework |
+| `npx koder doctor` | Scores from 0 to 100 how ready a project is for agents |
 
-"Real CLI" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
+<details>
+<summary><strong>Use the score in CI or in a badge</strong></summary>
 
-Pi has no subagents of its own, so its roles need the official subagent extension. Hermes keeps MCP servers in your home folder, which koder never touches. Trae needs three switches in its settings, which koder lists after `koder add`. Zed has no project files for subagents.
+```bash
+npx koder doctor --json
+npx koder doctor --min-score 80
+npx koder doctor --badge badge.svg
+```
 
-Each agent has [its own guide](docs/agents/README.md), with every file that koder writes for it.
+The first command prints the [full report](docs/schemas.md), the second one fails below 80, and the third one saves a badge for your README. The score is about agents and does not judge your code. See [every rule and its weight](docs/doctor.md).
 
-## Supported frameworks
+</details>
 
-| Framework | `koder new` | `koder add` | `koder doctor` | Verified |
-|---|:-:|:-:|:-:|---|
-| Next.js | ✓ | ✓ | ✓ | real generator |
-| NestJS | ✓ | ✓ | ✓ | real generator |
-| React (Vite) | ✓ | ✓ | ✓ | real generator |
-| Angular | ✓ | ✓ | ✓ | real generator |
-| Nuxt | ✓ | ✓ | ✓ | real generator |
-| SvelteKit | ✓ | ✓ | ✓ | real generator |
-| Astro | ✓ | ✓ | ✓ | real generator |
-| Expo (React Native) | ✓ | ✓ | ✓ | real generator |
-| Django | ✓ | ✓ | ✓ | real generator |
-| FastAPI | ✓ | ✓ | ✓ | real generator |
-| Go | ✓ | ✓ | ✓ | real generator |
-| Laravel | ✓ | ✓ | ✓ | real generator |
-| Ruby on Rails | ✓ | ✓ | ✓ | real generator |
-| Spring Boot | ✓ | ✓ | ✓ | real generator |
-| Anything else | | general harness | general rules | tests |
+## Agents
 
-"Real generator" means that a test creates a project with the official tool. "Docs only" means that we checked the official documentation but have not run it.
+<!-- readme:agent-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Claude Code</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Codex</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/opencode-dark.svg" /><img src="assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
+<strong>OpenCode</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/cursor-dark.svg" /><img src="assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
+<strong>Cursor</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Gemini CLI</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/pi-dark.svg" /><img src="assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
+<strong>Pi</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Hermes Agent</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Antigravity CLI</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Kiro</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Qwen Code</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/zed-dark.svg" /><img src="assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
+<strong>Zed</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Mistral Vibe</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/kimi-code-cli-dark.svg" /><img src="assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
+<strong>Kimi Code</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Trae</strong><br />
+<sub>Docs only</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>CodeBuddy</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:agent-grid -->
 
-Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects, and `koder doctor` never asks them for a `package.json`.
+**Verified** means that we opened a generated project with the real program. **Docs only** means that we checked the official documentation but have not run it.
 
-A framework is [one file](src/presets), so contributions are welcome.
+<details>
+<summary><strong>What koder writes for each agent</strong></summary>
+
+<!-- readme:agent-table -->
+| Agent | Id | Roles | Workflow | Path rules | MCP | Guide |
+|---|---|:-:|---|:-:|:-:|---|
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Verified](docs/agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Verified](docs/agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Verified](docs/agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Docs only](docs/agents/cursor.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Verified](docs/agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Verified](docs/agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Docs only](docs/agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Docs only](docs/agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Docs only](docs/agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Verified](docs/agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [Docs only](docs/agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Verified](docs/agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Verified](docs/agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Docs only](docs/agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Verified](docs/agents/codebuddy.md) |
+<!-- /readme:agent-table -->
+
+Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `AGENTS.md` and the skills.
+
+- The roles of Pi need its official subagent extension.
+- Hermes Agent keeps its MCP servers in your home folder, which koder never touches.
+- Trae needs some switches in its settings. koder lists them after `koder add`.
+
+</details>
+
+## Frameworks
+
+<!-- readme:framework-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/nextjs-dark.svg" /><img src="assets/logos/nextjs-light.svg" height="40" alt="Next.js" /></picture></a><br /><br />
+<strong>Next.js</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/nestjs-dark.svg" /><img src="assets/logos/nestjs-light.svg" height="40" alt="NestJS" /></picture></a><br /><br />
+<strong>NestJS</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/react-dark.svg" /><img src="assets/logos/react-light.svg" height="40" alt="React (Vite)" /></picture></a><br /><br />
+<strong>React (Vite)</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/angular-dark.svg" /><img src="assets/logos/angular-light.svg" height="40" alt="Angular" /></picture></a><br /><br />
+<strong>Angular</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/nuxt-dark.svg" /><img src="assets/logos/nuxt-light.svg" height="40" alt="Nuxt" /></picture></a><br /><br />
+<strong>Nuxt</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/sveltekit-dark.svg" /><img src="assets/logos/sveltekit-light.svg" height="40" alt="SvelteKit" /></picture></a><br /><br />
+<strong>SvelteKit</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/astro-dark.svg" /><img src="assets/logos/astro-light.svg" height="40" alt="Astro" /></picture></a><br /><br />
+<strong>Astro</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/expo-dark.svg" /><img src="assets/logos/expo-light.svg" height="40" alt="Expo (React Native)" /></picture></a><br /><br />
+<strong>Expo (React Native)</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/django-dark.svg" /><img src="assets/logos/django-light.svg" height="40" alt="Django" /></picture></a><br /><br />
+<strong>Django</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/fastapi-dark.svg" /><img src="assets/logos/fastapi-light.svg" height="40" alt="FastAPI" /></picture></a><br /><br />
+<strong>FastAPI</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Go</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/laravel-dark.svg" /><img src="assets/logos/laravel-light.svg" height="40" alt="Laravel" /></picture></a><br /><br />
+<strong>Laravel</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/rails-dark.svg" /><img src="assets/logos/rails-light.svg" height="40" alt="Ruby on Rails" /></picture></a><br /><br />
+<strong>Ruby on Rails</strong><br />
+<sub>Verified</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/terminal-dark.svg" /><img src="assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Spring Boot</strong><br />
+<sub>Verified</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:framework-grid -->
+
+**Verified** means that a test creates a project with the official generator and adds the harness to it.
+
+<details>
+<summary><strong>Skills and MCP servers of each framework</strong></summary>
+
+<!-- readme:framework-table -->
+| Framework | Id | `koder new` | Official skills | MCP |
+|---|---|:-:|---|---|
+| Next.js | `nextjs` | ✓ | [`vercel/next.js`](https://github.com/vercel/next.js) | `next-devtools` |
+| NestJS | `nestjs` | ✓ | [`nestjs/agent-skills`](https://github.com/nestjs/agent-skills) |  |
+| React (Vite) | `react` | ✓ |  |  |
+| Angular | `angular` | ✓ | [`angular/skills`](https://github.com/angular/skills) | `angular-cli` |
+| Nuxt | `nuxt` | ✓ |  | `nuxt` |
+| SvelteKit | `sveltekit` | ✓ | [`sveltejs/ai-tools`](https://github.com/sveltejs/ai-tools) | `svelte` |
+| Astro | `astro` | ✓ |  | `astro-docs` |
+| Expo (React Native) | `expo` | ✓ | [`expo/skills`](https://github.com/expo/skills) |  |
+| Django | `django` | ✓ |  |  |
+| FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
+| Go | `go` | ✓ |  |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Ruby on Rails | `rails` | ✓ |  |  |
+| Spring Boot | `spring-boot` | ✓ |  |  |
+<!-- /readme:framework-table -->
+
+Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.
+
+</details>
+
+<sub>Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).</sub>
 
 ## Your files stay yours
 
 - koder shows the plan before it writes, and a second run changes nothing.
-- In files that you own, it adds a block between `koder:begin` and `koder:end`, or the missing keys. Your text and your values stay as they are.
-- If a file already exists with other content, it asks. Without a terminal it stops, unless you choose `--keep` or `--force`. Replaced files are saved in `.koder/backup`.
-- If your `.gitignore` hides part of the harness, koder warns you and leaves the file as it is. The one of Laravel ignores `/.codex` and `/.cursor/`.
-- It has no telemetry. `add` and `new` run only the official generator and `npx skills add`, and they print each command first. Those tools have their own policies. koder turns off the telemetry of `npx skills`, which also turns off its security audit request.
+- In files that you own, it adds a marked block or the missing keys. Your text and your values stay as they are.
+- If a file already exists with other content, it asks. Replaced files are saved in `.koder/backup`.
 
-## koder doctor
+## How it compares
 
-The score measures how ready a project is **for agents**. It does not judge your code. For that, use your linter and [React Doctor](https://github.com/millionco/react-doctor), which `koder doctor --code-health` runs if you have them installed.
+[ECC](https://github.com/affaan-m/ECC) is a much larger project with a different goal, and you can use both. This is what its README said in December 2026:
 
-```bash
-npx koder doctor --json              # full report
-npx koder doctor --score             # only the number
-npx koder doctor --min-score 80      # fails below 80, for CI
-npx koder doctor --badge badge.svg   # a badge for your README
-```
+| | koder | ECC |
+|---|---|---|
+| Main goal | Prepare one repository for the agents of a team | Give your agents a complete system of work |
+| Content | A small harness, plus the skills that each framework publishes | Hundreds of its own skills, dozens of agents, hooks, rules and memory |
+| Where it lives | Plain files in the repository | Plugins, your home folder or the project, depending on the agent |
+| New projects | Runs the official generator of the framework | Not described in its README |
+| `doctor` | Scores how ready the repository is for agents | Checks the files that ECC installed, and can repair them |
 
-Everything runs on your computer, and credentials are never printed. See [every rule and its weight](docs/doctor.md).
+Choose ECC if you want a rich catalog, hooks and memory between sessions. Choose koder if you want a small base that your whole team shares in Git.
+
+## Privacy
+
+koder has no telemetry and makes no network requests of its own. `new` and `add` run only the official generator and `npx skills add`, and they show each command first. Those tools have their own policies, and koder turns off the telemetry of `npx skills`. `doctor` runs on your computer and never prints credentials.
 
 ## Contributing
 
-New agents, frameworks and rules are the best way to help. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and see [docs/decisions.md](docs/decisions.md) for the reasons behind the design.
+New agents, frameworks and rules are the best way to help. An agent or a framework is usually a single file. Start with the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability, follow the [security policy](SECURITY.md).
+
+<!-- readme:star-history -->
+<!-- Uncomment in scripts/readme/blocks.ts when the repository is public.
+<p align="center">
+<a href="https://www.star-history.com/#Koder-SpA/koder&amp;Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date&amp;theme=dark" /><img src="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date" width="100%" alt="Star history of koder" /></picture></a>
+</p>
+-->
+<!-- /readme:star-history -->
 
 ## License
 

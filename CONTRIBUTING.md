@@ -87,6 +87,14 @@ Add it to `src/doctor/rules.ts`, implement it in `src/doctor/rules/` and test bo
 
 Run `pnpm test -u` to update `docs/doctor.md`.
 
+## Change the README
+
+`pnpm readme` writes the parts of `README.md` between `readme:` marks, the images and the 17 translations. A new agent or framework appears by itself, with its name only. To show its logo, follow [the steps for logos](assets/logos/SOURCES.md#add-a-logo).
+
+Edit the rest of `README.md` by hand. Each sentence is a key in `scripts/readme/translations/<language>.json`, so a sentence that changes needs a new translation. `pnpm readme --texts es` prints what is missing in a language, and `pnpm readme:check` fails until nothing is. The translations are automatic, and corrections from people who speak the language are welcome in those files.
+
+The banner plays a real session of koder. `pnpm hero` records it again with the network on, and `pnpm readme` draws it.
+
 ## Change the harness
 
 The text in `harness/` is loaded in every session of every project that uses koder, so each line has a cost. Keep it short, general and useful for any team. Do not mention companies, clients, internal tools or local paths. A test checks this.

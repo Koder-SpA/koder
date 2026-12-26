@@ -1,0 +1,470 @@
+<!-- Generated from README.md and scripts/readme/translations/tr.json by "pnpm readme". Do not edit. -->
+
+<!-- readme:banner -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/hero/banner-dark.svg" /><img src="../../assets/hero/banner-light.svg" width="100%" alt="Bir terminal: koder doctor yeni bir Next.js uygulamasını puanlar, koder add eksik dosyaları yazar ve puan yükselir." /></picture>
+</p>
+<!-- /readme:banner -->
+
+<!-- readme:languages -->
+<p align="center">
+<a href="../../README.md">English</a> |
+<a href="../ar/README.md">العربية</a> |
+<a href="../pt-BR/README.md">Português (Brasil)</a> |
+<a href="../zh-CN/README.md">简体中文</a> |
+<a href="../zh-TW/README.md">繁體中文</a> |
+<a href="../ja-JP/README.md">日本語</a> |
+<a href="../ko-KR/README.md">한국어</a> |
+<strong>Türkçe</strong> |
+<a href="../ru/README.md">Русский</a> |
+<a href="../vi-VN/README.md">Tiếng Việt</a> |
+<a href="../th/README.md">ไทย</a> |
+<a href="../de-DE/README.md">Deutsch</a> |
+<a href="../es/README.md">Español</a> |
+<a href="../uk-UA/README.md">Українська</a> |
+<a href="../pl/README.md">Polski</a> |
+<a href="../bn/README.md">বাংলা</a> |
+<a href="../it-IT/README.md">Italiano</a> |
+<a href="../fr-FR/README.md">Français</a>
+</p>
+<!-- /readme:languages -->
+
+<!-- readme:notice -->
+> [!NOTE]
+> Bu otomatik bir çeviridir. Esas alınacak kaynak [İngilizce README](../../README.md) dosyasıdır.
+<!-- /readme:notice -->
+
+<h1 align="center">koder</h1>
+
+<p align="center">koder, bir depoya kodlama ajanlarının ihtiyaç duyduğu dosyaları her ajanın kendi biçiminde ekleyen ve bu dosyalar çalışmaz hale geldiğinde sana haber veren bir komut satırı aracıdır.</p>
+
+<!-- readme:badges -->
+<p align="center">
+<a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT lisansı" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm sürümü" /></a>
+<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm indirmeleri" /></a>
+<a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.12-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 20.12 veya üstü" /></a>
+<a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Bu deponun koder doctor puanı" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Koder-SpA/koder/stargazers"><img src="https://img.shields.io/github/stars/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub yıldızları" /></a>
+<a href="https://github.com/Koder-SpA/koder/forks"><img src="https://img.shields.io/github/forks/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub çatalları" /></a>
+<a href="https://github.com/Koder-SpA/koder/graphs/contributors"><img src="https://img.shields.io/github/contributors/Koder-SpA/koder?color=52525b&amp;style=flat&amp;labelColor=3f3f46" alt="GitHub katkıcıları" /></a>
+</p>
+<!-- /readme:badges -->
+
+<!-- readme:pills -->
+<p align="center">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nextjs-dark.svg" /><img src="../../assets/pills/nextjs-light.svg" height="32" alt="Next.js" /></picture></a>
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nestjs-dark.svg" /><img src="../../assets/pills/nestjs-light.svg" height="32" alt="NestJS" /></picture></a>
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/react-dark.svg" /><img src="../../assets/pills/react-light.svg" height="32" alt="React (Vite)" /></picture></a>
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/angular-dark.svg" /><img src="../../assets/pills/angular-light.svg" height="32" alt="Angular" /></picture></a>
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/nuxt-dark.svg" /><img src="../../assets/pills/nuxt-light.svg" height="32" alt="Nuxt" /></picture></a>
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/sveltekit-dark.svg" /><img src="../../assets/pills/sveltekit-light.svg" height="32" alt="SvelteKit" /></picture></a>
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/astro-dark.svg" /><img src="../../assets/pills/astro-light.svg" height="32" alt="Astro" /></picture></a>
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/expo-dark.svg" /><img src="../../assets/pills/expo-light.svg" height="32" alt="Expo (React Native)" /></picture></a>
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/django-dark.svg" /><img src="../../assets/pills/django-light.svg" height="32" alt="Django" /></picture></a>
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/fastapi-dark.svg" /><img src="../../assets/pills/fastapi-light.svg" height="32" alt="FastAPI" /></picture></a>
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/go-dark.svg" /><img src="../../assets/pills/go-light.svg" height="32" alt="Go" /></picture></a>
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/laravel-dark.svg" /><img src="../../assets/pills/laravel-light.svg" height="32" alt="Laravel" /></picture></a>
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/rails-dark.svg" /><img src="../../assets/pills/rails-light.svg" height="32" alt="Ruby on Rails" /></picture></a>
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/pills/spring-boot-dark.svg" /><img src="../../assets/pills/spring-boot-light.svg" height="32" alt="Spring Boot" /></picture></a>
+</p>
+<!-- /readme:pills -->
+
+<p align="center"><a href="#install">Kuruluma git ↓</a></p>
+
+> [!IMPORTANT]
+> **Yalnızca resmi kaynaklar.** koder'ı [`koder`](https://www.npmjs.com/package/koder) npm paketinden veya [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) adresinden kur. Başka yerlerdeki kopyaları veya yansıları kimse incelemez ve zararlı yazılım içerebilirler.
+
+<!-- readme:cards -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="../agents/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/docs-dark.svg" /><img src="../../assets/icons/docs-light.svg" height="32" alt="" /></picture><br /><strong>Belgeler</strong></a><br />
+<sub>Her ajan için bir kılavuz</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/contribute-dark.svg" /><img src="../../assets/icons/contribute-light.svg" height="32" alt="" /></picture><br /><strong>Katkıda bulun</strong></a><br />
+<sub>Bir ajan, çatı veya kural ekle</sub>
+</td>
+<td align="center" width="33%">
+<a href="../../TROUBLESHOOTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/support-dark.svg" /><img src="../../assets/icons/support-light.svg" height="32" alt="" /></picture><br /><strong>Yardım al</strong></a><br />
+<sub>Sık görülen hatalar ve çözümleri</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:cards -->
+
+```text
+new -> add -> doctor
+```
+
+<a id="install"></a>
+
+## 30 saniyede başla
+
+Kurulacak bir şey yok. Bir projeye git ve puanını sor:
+
+```bash
+npx koder doctor
+```
+
+Sonra plana bak ve eksikleri ekle:
+
+```bash
+npx koder add --dry-run
+npx koder add
+```
+
+Ya da çatının resmi oluşturucusuyla yeni bir proje başlat:
+
+```bash
+npx koder new nextjs my-app --agent claude-code,codex
+```
+
+<details>
+<summary><strong>Gereksinimler</strong></summary>
+
+koder, **proje JavaScript olmasa bile** bilgisayarında Node.js 20.12 veya üstünü gerektirir. Projenin kendisine Node.js dosyası veya bağımlılığı eklenmez.
+
+`koder new` seçtiğin çatının araçlarını da gerektirir ve bazı oluşturucular daha yeni bir Node.js ister. Bir araç eksikse koder onu nereden alacağını söyler ve durur. Senin yerine asla bir dil kurmaz.
+
+</details>
+
+## Önce ve sonra
+
+Resmi oluşturucusundan yeni çıkmış bir Next.js uygulaması ve aynı uygulamanın `npx koder add` sonrası hali:
+
+<!-- readme:scores -->
+| | Puan | Düzey | Hatalar | Uyarılar |
+|---|--:|---|--:|--:|
+| Önce | **65/100** | `Needs work` | 0 | 6 |
+| Sonra | **94/100** | `Ready` | 0 | 1 |
+<!-- /readme:scores -->
+
+Afiş bu oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örneklerde [daha fazla gerçek çıktı](../../examples/README.md) var.
+
+## Neler elde edersin
+
+<!-- readme:counts -->
+| İçerik | Sayı | Sana ne sağlar |
+|---|--:|---|
+| Ajanlar | 15 | Her birinin biçiminde talimatlar, roller, iş akışları ve MCP sunucuları |
+| Çatılar | 14 | Resmi oluşturucusu, kuralları ve gerçek komutları |
+| Diller | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| `koder doctor` kuralları | 38 | Her sorun tam olarak neyin değişeceğini söyler |
+| Resmi beceriler | 19 | Çatın için önerilir ve yalnızca kendi yazarlarından gelir |
+| Roller | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
+| İş akışları | 2 | `feature`, `hotfix` |
+<!-- /readme:counts -->
+
+- **`AGENTS.md`**: projenin gerçek komutları, kuralları, sınırları ve güvenilmeyen içeriğin nasıl ele alınacağı. Bu dosyayı varsayılan olarak okumayan ajanlar, onu yükleyecek şekilde ayarlanır.
+- **MCP sunucuları**: belgeler için Context7 ve herkese açık bir sunucusu varsa çatının resmi sunucusu.
+- **`DESIGN.md`**, ön yüz projelerinde tasarım kararların için bir şablon.
+
+Bunlar deponda duran düz dosyalardır. Hepsini okuyabilir, düzenleyebilir ve silebilirsin.
+
+## Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npx koder` | Geçerli klasöre bakıp ne yapılacağını öneren bir menü açar |
+| `npx koder new` | Resmi oluşturucuyla bir proje oluşturur ve ardından harness'ı ekler |
+| `npx koder add` | Var olan bir projeye harness'ı ekler |
+| `npx koder skills` | Çatının resmi becerilerini seçmeni sağlar |
+| `npx koder doctor` | Bir projenin ajanlar için ne kadar hazır olduğunu 0 ile 100 arasında puanlar |
+
+<details>
+<summary><strong>Puanı CI'da veya bir rozette kullan</strong></summary>
+
+```bash
+npx koder doctor --json
+npx koder doctor --min-score 80
+npx koder doctor --badge badge.svg
+```
+
+İlk komut [tam raporu](../schemas.md) yazdırır, ikincisi 80'in altında başarısız olur, üçüncüsü ise README dosyan için bir rozet kaydeder. Puan ajanlarla ilgilidir ve kodunu yargılamaz. [Her kurala ve ağırlığına](../doctor.md) bak.
+
+</details>
+
+## Ajanlar
+
+<!-- readme:agent-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Claude Code</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Codex</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
+<strong>OpenCode</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
+<strong>Cursor</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Gemini CLI</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
+<strong>Pi</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Hermes Agent</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Antigravity CLI</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Kiro</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Qwen Code</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
+<strong>Zed</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Mistral Vibe</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
+<strong>Kimi Code</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Trae</strong><br />
+<sub>Yalnızca belgeler</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>CodeBuddy</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:agent-grid -->
+
+**Doğrulandı**, oluşturulan bir projeyi gerçek programla açtığımız anlamına gelir. **Yalnızca belgeler**, resmi belgeleri kontrol ettiğimiz ama programı çalıştırmadığımız anlamına gelir.
+
+<details>
+<summary><strong>koder her ajan için ne yazar</strong></summary>
+
+<!-- readme:agent-table -->
+| Ajan | Id | Roller | İş akışı | Yol kuralları | MCP | Kılavuz |
+|---|---|:-:|---|:-:|:-:|---|
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Doğrulandı](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Doğrulandı](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Doğrulandı](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Yalnızca belgeler](../agents/cursor.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Doğrulandı](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Doğrulandı](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Yalnızca belgeler](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Yalnızca belgeler](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Yalnızca belgeler](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Doğrulandı](../agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [Yalnızca belgeler](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Doğrulandı](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Doğrulandı](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Yalnızca belgeler](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Doğrulandı](../agents/codebuddy.md) |
+<!-- /readme:agent-table -->
+
+[`npx skills`](https://github.com/vercel-labs/skills) içindeki diğer tüm ajanlar `AGENTS.md` ve becerileri alır.
+
+- Pi rolleri, onun resmi alt ajan eklentisini gerektirir.
+- Hermes Agent, MCP sunucularını ev klasöründe tutar ve koder oraya asla dokunmaz.
+- Trae ayarlarında birkaç seçeneğin açılması gerekir. koder bunları `koder add` sonrasında listeler.
+
+</details>
+
+## Çatılar
+
+<!-- readme:framework-grid -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="20%">
+<a href="https://nextjs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nextjs-dark.svg" /><img src="../../assets/logos/nextjs-light.svg" height="40" alt="Next.js" /></picture></a><br /><br />
+<strong>Next.js</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nestjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nestjs-dark.svg" /><img src="../../assets/logos/nestjs-light.svg" height="40" alt="NestJS" /></picture></a><br /><br />
+<strong>NestJS</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://react.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/react-dark.svg" /><img src="../../assets/logos/react-light.svg" height="40" alt="React (Vite)" /></picture></a><br /><br />
+<strong>React (Vite)</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://angular.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/angular-dark.svg" /><img src="../../assets/logos/angular-light.svg" height="40" alt="Angular" /></picture></a><br /><br />
+<strong>Angular</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://nuxt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/nuxt-dark.svg" /><img src="../../assets/logos/nuxt-light.svg" height="40" alt="Nuxt" /></picture></a><br /><br />
+<strong>Nuxt</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://svelte.dev/docs/kit"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/sveltekit-dark.svg" /><img src="../../assets/logos/sveltekit-light.svg" height="40" alt="SvelteKit" /></picture></a><br /><br />
+<strong>SvelteKit</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://astro.build"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/astro-dark.svg" /><img src="../../assets/logos/astro-light.svg" height="40" alt="Astro" /></picture></a><br /><br />
+<strong>Astro</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://expo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/expo-dark.svg" /><img src="../../assets/logos/expo-light.svg" height="40" alt="Expo (React Native)" /></picture></a><br /><br />
+<strong>Expo (React Native)</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/django-dark.svg" /><img src="../../assets/logos/django-light.svg" height="40" alt="Django" /></picture></a><br /><br />
+<strong>Django</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/fastapi-dark.svg" /><img src="../../assets/logos/fastapi-light.svg" height="40" alt="FastAPI" /></picture></a><br /><br />
+<strong>FastAPI</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="20%">
+<a href="https://go.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Go</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://laravel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/laravel-dark.svg" /><img src="../../assets/logos/laravel-light.svg" height="40" alt="Laravel" /></picture></a><br /><br />
+<strong>Laravel</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://rubyonrails.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/rails-dark.svg" /><img src="../../assets/logos/rails-light.svg" height="40" alt="Ruby on Rails" /></picture></a><br /><br />
+<strong>Ruby on Rails</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+<td align="center" width="20%">
+<a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>Spring Boot</strong><br />
+<sub>Doğrulandı</sub>
+</td>
+</tr>
+</table>
+</div>
+<!-- /readme:framework-grid -->
+
+**Doğrulandı**, bir testin resmi oluşturucuyla proje oluşturup ona harness'ı eklediği anlamına gelir.
+
+<details>
+<summary><strong>Her çatının becerileri ve MCP sunucuları</strong></summary>
+
+<!-- readme:framework-table -->
+| Çatı | Id | `koder new` | Resmi beceriler | MCP |
+|---|---|:-:|---|---|
+| Next.js | `nextjs` | ✓ | [`vercel/next.js`](https://github.com/vercel/next.js) | `next-devtools` |
+| NestJS | `nestjs` | ✓ | [`nestjs/agent-skills`](https://github.com/nestjs/agent-skills) |  |
+| React (Vite) | `react` | ✓ |  |  |
+| Angular | `angular` | ✓ | [`angular/skills`](https://github.com/angular/skills) | `angular-cli` |
+| Nuxt | `nuxt` | ✓ |  | `nuxt` |
+| SvelteKit | `sveltekit` | ✓ | [`sveltejs/ai-tools`](https://github.com/sveltejs/ai-tools) | `svelte` |
+| Astro | `astro` | ✓ |  | `astro-docs` |
+| Expo (React Native) | `expo` | ✓ | [`expo/skills`](https://github.com/expo/skills) |  |
+| Django | `django` | ✓ |  |  |
+| FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
+| Go | `go` | ✓ |  |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Ruby on Rails | `rails` | ✓ |  |  |
+| Spring Boot | `spring-boot` | ✓ |  |  |
+<!-- /readme:framework-table -->
+
+Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java ve Go projelerinin gerçek komutlarını bulur.
+
+</details>
+
+<sub>Logolar ilgili sahiplerinin ticari markalarıdır ve yalnızca uyumluluğu göstermek için kullanılır. [Her logonun kaynağına](../../assets/logos/SOURCES.md) bak.</sub>
+
+## Dosyaların senin kalır
+
+- koder yazmadan önce planı gösterir ve ikinci çalıştırma hiçbir şeyi değiştirmez.
+- Sana ait dosyalara işaretli bir blok veya eksik anahtarları ekler. Metnin ve değerlerin olduğu gibi kalır.
+- Bir dosya başka bir içerikle zaten varsa sorar. Değiştirilen dosyalar `.koder/backup` içine kaydedilir.
+
+## Karşılaştırma
+
+[ECC](https://github.com/affaan-m/ECC), farklı bir amacı olan çok daha büyük bir projedir ve ikisini birlikte kullanabilirsin. README dosyası Aralık 2026'da şunları söylüyordu:
+
+| | koder | ECC |
+|---|---|---|
+| Ana amaç | Bir depoyu bir ekibin ajanlarına hazırlamak | Ajanlarına eksiksiz bir çalışma sistemi vermek |
+| İçerik | Küçük bir harness ve her çatının yayımladığı beceriler | Yüzlerce kendi becerisi, onlarca ajan, kanca, kural ve bellek |
+| Nerede durur | Depodaki düz dosyalar | Ajana göre eklentiler, ev klasörün veya proje |
+| Yeni projeler | Çatının resmi oluşturucusunu çalıştırır | README dosyasında anlatılmıyor |
+| `doctor` | Deponun ajanlar için ne kadar hazır olduğunu puanlar | ECC'nin kurduğu dosyaları denetler ve onarabilir |
+
+Zengin bir katalog, kancalar ve oturumlar arası bellek istiyorsan ECC'yi seç. Tüm ekibin Git üzerinde paylaştığı küçük bir temel istiyorsan koder'ı seç.
+
+## Gizlilik
+
+koder telemetri içermez ve kendisi ağ isteği yapmaz. `new` ve `add` yalnızca resmi oluşturucuyu ve `npx skills add` komutunu çalıştırır ve her komutu önce gösterir. Bu araçların kendi politikaları vardır ve koder, `npx skills` telemetrisini kapatır. `doctor` bilgisayarında çalışır ve kimlik bilgilerini asla yazdırmaz.
+
+## Katkıda bulun
+
+Yeni ajanlar, çatılar ve kurallar yardım etmenin en iyi yoludur. Bir ajan veya çatı genellikle tek bir dosyadır. [Katkı kılavuzu](../../CONTRIBUTING.md) ve [davranış kuralları](../../CODE_OF_CONDUCT.md) ile başla. Bir güvenlik açığı bildirmek için [güvenlik politikasını](../../SECURITY.md) izle.
+
+<!-- readme:star-history -->
+<!-- Uncomment in scripts/readme/blocks.ts when the repository is public.
+<p align="center">
+<a href="https://www.star-history.com/#Koder-SpA/koder&amp;Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date&amp;theme=dark" /><img src="https://api.star-history.com/svg?repos=Koder-SpA/koder&amp;type=Date" width="100%" alt="Star history of koder" /></picture></a>
+</p>
+-->
+<!-- /readme:star-history -->
+
+## Lisans
+
+[MIT](../../LICENSE), Koder SpA.
