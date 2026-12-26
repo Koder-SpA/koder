@@ -61,6 +61,15 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI and Laravel publish theirs. React, Nuxt, Astro, Django, Go, Rails and Spring Boot do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
 
+## The menu
+
+`koder` without a command opens a menu. It only starts the same commands, so everything still works from a script.
+
+- It opens only with a terminal on both sides and without the `CI` variable. In any other case, and with `--yes`, koder prints the help and exits with 0. It never waits for an answer that cannot come.
+- It reads the folder and runs the rules of `koder doctor`, which only read files, to select the most useful action: `new` without a project, `add` without the harness, and `doctor` with it. The home folder is never a project, because the personal settings of the agents live there.
+- Esc goes back to the menu, and Ctrl+C exits with 130. Every question comes before the first write, so neither leaves work half done.
+- `koder new` shows its commands and asks for a confirmation when there is a terminal, as `koder add` already did.
+
 ## Choosing skills
 
 koder installs a short, fixed list for each framework. `koder skills`, or `--pick-skills` in `new` and `add`, is the optional way to change it.
@@ -72,7 +81,7 @@ koder installs a short, fixed list for each framework. `koder skills`, or `--pic
 - The choice is saved as `skills.chosen` in `.koder/harness.json`. `koder add` follows it, and `koder doctor` accepts it, even when it is empty. Until someone chooses, a project follows the list of koder, including its later changes.
 - koder does not delete a skill that is no longer chosen. It shows the command that does.
 - `npx skills add --yes` replaces a skill with the same name without a warning. koder leaves out the ones that exist but are not in its manifest or in `skills-lock.json` with the official source.
-- `koder new` asks every question, shows the commands and waits for a confirmation before it runs the generator.
+- In `koder new`, the selector opens before the generator runs.
 
 ## Harness files that Git ignores
 
