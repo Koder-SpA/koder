@@ -14,12 +14,12 @@ const MAX_LINES = 200
 const MIN_CHARACTERS = 200
 
 function withoutCode(text: string): string {
-  return text.replace(/^(```|~~~)[\s\S]*?^\1/gm, (block) => block.replace(/[^\n]/g, '')).replace(/`[^`\n]*`/g, '')
+  return text.replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, (block) => block.replace(/[^\n]/g, '')).replace(/`[^`\n]*`/g, '')
 }
 
 type Import = { target: string; line: number }
 
-/** `@path` at the start of a line. Mentions inside a sentence are too ambiguous to judge. */
+/** `@path` alone in a line. Inside a sentence it can be a person or a package, so a missing file is not reported. */
 function imports({ path, text }: TextFile): Import[] {
   return withoutCode(text)
     .split('\n')
@@ -29,7 +29,14 @@ function imports({ path, text }: TextFile): Import[] {
     })
 }
 
-const importsAgents = (file: TextFile): boolean => imports(file).some(({ target }) => target === 'AGENTS.md')
+/**
+ * Claude Code accepts imports anywhere in the text, such as "See @AGENTS.md for the rules", but not in code or quotes:
+ * https://code.claude.com/docs/en/memory#import-additional-files
+ */
+function importsAgents({ path, text }: TextFile): boolean {
+  const mentions = withoutCode(text).matchAll(/(?<![^\s*])@((?:\.{1,2}\/)*AGENTS\.md)(?=[.,;:!?]?(?:[\s*]|$))/g)
+  return [...mentions].some((match) => posix.join(posix.dirname(path), match[1]!) === 'AGENTS.md')
+}
 
 function meaningful(text: string): string {
   return withoutCode(text).replace(/<!--[\s\S]*?-->/g, '').replace(/^#+.*$/gm, '').replace(/\s+/g, ' ').trim()
@@ -99,7 +106,7 @@ export function checkInstructions({ project, preset, instructions, agents }: Doc
   // Installing says nothing about how to work in the project, so it does not count.
   const commands = projectTasks(project, preset).filter(({ kind }) => kind !== 'install')
   const example = commands[0] ? formatArgs(commands[0].command) : scripts[0] && runScript(project.packageManager, scripts[0])
-  if (example && !commands.some((task) => task.mentionedIn(all)) && !scripts.some((name) => mentionsScript(all, name))) {
+  if (example && !commands.some((task) => task.mentionedIn(all)) && !scripts.some((name) => mentionsScript(all, name, project.scripts[name]))) {
     findings.push(finding('instructions/generic', main ? 'AGENTS.md' : instructions[0]!.path, 'The instructions do not name any command of this project.', `List the real commands, for example \`${example}\`.`))
   }
   return findings
