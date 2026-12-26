@@ -2,13 +2,13 @@
 
 # Sources of the logos
 
-Logos are trademarks of their respective owners; used only to indicate compatibility. The MIT license of koder does not cover them, and their owners do not sponsor or endorse koder. We checked the rules of each brand in December 2026. This is our reading of them and not legal advice.
+Logos are trademarks of their respective owners; used only to indicate compatibility. The MIT license of koder does not cover them, and their owners do not sponsor or endorse koder. We downloaded the files and read the rules of each brand on 2026-12-26. This is our reading of them and not legal advice.
 
-If you own one of these brands and want a change, [open an issue](https://github.com/Koder-SpA/koder/issues).
+If you own one of these brands and want a change, [open an issue](https://github.com/Koder-SpA/koder/issues) and we will make it.
 
 ## Logos that we show
 
-Each one has a file for light backgrounds and another for dark ones. We only made the files smaller with SVGO, which does not change how they look.
+Each one has a file for light backgrounds and another for dark ones. They are the same file when the official one works on both. SVGO made some of them smaller, which does not change how they look.
 
 | Name | Id | Source | License | Rules of the brand | Notes |
 |---|---|---|---|---|---|
@@ -22,44 +22,72 @@ Each one has a file for light backgrounds and another for dark ones. We only mad
 | Expo (React Native) | `expo` | <https://github.com/expo/logos> | Registered trademark of 650 Industries, Inc. | <https://expo.dev/brand> | The logo may say that a project integrates with Expo, less prominently than our own. The light version has the color of logo-type-a-light.png. |
 | Django | `django` | <https://www.djangoproject.com/community/logos/> | Registered trademark of the Django Software Foundation | <https://www.djangoproject.com/trademarks/> | Section 1 allows it in a list of supported platforms if it links to the Django website. Keep the official colors and add no text to it. |
 | FastAPI | `fastapi` | <https://github.com/fastapi/fastapi>, through Simple Icons 16.41.0 (CC0-1.0) | MIT, the license of its repository | Not found | We found no public rules. Used only to indicate compatibility. |
+| Go | `go` | <https://go.dev/images/go-logo-blue.svg> | Trademark of Google | <https://go.dev/brand> | To say that something is compatible, use plain text. The logo needs permission, also next to other logos. |
 | Laravel | `laravel` | <https://github.com/laravel/art/tree/master/logo-mark> | Trademark of Laravel | <https://laravel.com/legal/trademark> | Open source projects for Laravel may use the trademarks without commercial intent. Ask Laravel before any commercial use, or remove the two files. |
 | Ruby on Rails | `rails` | Simple Icons 16.41.0 (CC0-1.0) | Registered trademark of David Heinemeier Hansson, licensed to The Rails Foundation | <https://rubyonrails.org/trademarks> | The logo needs no permission to say that a product supports Ruby on Rails. |
+| Spring Boot | `spring-boot` | <https://spring.io/img/projects/spring-boot.svg> | Trademark of Broadcom Inc. | <https://spring.io/trademarks> | The logos are reserved for Broadcom. Others may use only the words. |
+| Claude Code | `claude-code` | <https://www.anthropic.com/press-kit> (Claude Code logo - Slate.svg and Claude Code logo - Ivory.svg) | Trademark of Anthropic, PBC | <https://www.anthropic.com/legal/trademark-guidelines> | Every use needs approval beforehand. No changes, and no hint of endorsement. |
+| Codex | `codex` | <https://openai.com/brand/> (OAI_Codex_Lockup_Black.svg and OAI_Codex_Lockup_White.svg) | Trademark of OpenAI | <https://openai.com/brand/> | The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them. Do not change them or cut the clear space of the file. |
 | OpenCode | `opencode` | <https://opencode.ai/brand/files/opencode-logo-light.svg> and opencode-logo-dark.svg | Trademark of Anomaly. The repository is MIT | <https://opencode.ai/brand> | Tools that work with OpenCode can say so. At least 16 by 20 pixels, in its official colors, and linked to opencode.ai. |
 | Cursor | `cursor` | <https://cursor.com/brand> (CUBE_2D_LIGHT.svg and CUBE_2D_DARK.svg) | Trademark of Anysphere, Inc. | <https://cursor.com/brand> | The page offers the files to represent Cursor and sets no limits for this use. |
+| Gemini CLI | `gemini-cli` | <https://geminicli.com/icon.png> | Trademark of Google. The repository google-gemini/gemini-cli is Apache-2.0, which does not cover trademarks | <https://about.google/brand-resource-center/guidance/> | Without a request, Google allows its names in plain text and not its logos. |
 | Pi | `pi` | <https://pi.dev>, press kit (pi-logo-on-light.svg and pi-logo-on-dark.svg) | Trademark of Earendil | <https://pi.dev> | BRAND-GUIDELINES.md in the press kit allows the unmodified logos to identify Pi, with a quarter of their width free around them. |
+| Hermes Agent | `hermes-agent` | <https://github.com/NousResearch/hermes-agent/tree/main/assets> (icon-master.svg and icon-master-dark.svg) | Trademark of its owner | Not found | We found no public rules. Used only to indicate compatibility. |
+| Antigravity CLI | `antigravity-cli` | <https://antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg> | Trademark of Google | <https://antigravity.google/press/> | The page offers logos to the press, and the general rules of Google ask for permission. |
+| Kiro | `kiro-cli` | <https://kiro.dev/icon.svg> | Trademark of Amazon.com, Inc. or its affiliates | <https://aws.amazon.com/trademark-guidelines/> | AWS accepts fair use of its marks only in plain text. |
+| Qwen Code | `qwen-code` | <https://github.com/QwenLM/qwen-code/blob/main/packages/desktop/bootstrap/qwen-code-logo.svg> | Trademark of Alibaba. The repository is Apache-2.0, which does not cover trademarks | <https://qwen.ai/termsservice> | The terms forbid showing the marks without written consent. |
 | Zed | `zed` | <https://github.com/zed-industries/zed/blob/main/assets/images/zed_logo.svg> | Trademark of Zed Industries, Inc. | <https://zed.dev/brand> | Only in blue, white or black, and without suggesting endorsement. |
+| Mistral Vibe | `mistral-vibe` | <https://mistral.ai/favicon.svg> | Trademark of Mistral AI | <https://mistral.ai/brand/> | The page invites partners and collaborators to use the brand, and koder is neither. |
 | Kimi Code | `kimi-code-cli` | <https://moonshotai.github.io/Branding-Guide/> (k-only-light.svg and k-only-dark.svg) | Trademark of Moonshot AI | <https://moonshotai.github.io/Branding-Guide/> | The guide offers the files for light and dark backgrounds and sets no limits for this use. |
+| Trae | `trae` | <https://lf16-web-neutral.traecdn.ai/obj/trae-ai-static/trae_website/favicon.png> (the icon of www.trae.ai) | Trademark of its owner | Not found | We found no public rules. The website has no larger icon that works on both backgrounds. |
+| CodeBuddy | `codebuddy` | <https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/logo.svg> (the icon of www.codebuddy.ai) | Trademark of its owner | Not found | We found no public rules. Used only to indicate compatibility. |
 
-## Names in text
+## Shown without approval
 
-These have no logo in the README, because their rules do not clearly allow it.
+**The owners of these brands have not approved this use**: Go, Spring Boot, Claude Code, Codex, Gemini CLI, Antigravity CLI, Kiro, Qwen Code, Mistral Vibe. Their rules ask for permission, or allow only the name in text. The owner of koder decided on 2026-12-26 to show the logos anyway, only to say that koder works with each product.
 
-| Name | Id | Rules of the brand | Reason |
-|---|---|---|---|
-| Go | `go` | <https://go.dev/brand> | To say that something is compatible, use plain text. The logo needs permission, also next to other logos. |
-| Spring Boot | `spring-boot` | <https://spring.io/trademarks> | The logos are reserved for Broadcom. Others may use only the words. |
-| Claude Code | `claude-code` | <https://www.anthropic.com/legal/trademark-guidelines> | Every use of the trademarks needs approval beforehand. Our request is in progress, so we use the name until Anthropic approves the logo. |
-| Codex | `codex` | <https://openai.com/brand/> | The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them. |
-| Gemini CLI | `gemini-cli` | <https://about.google/brand-resource-center/guidance/> | Without a request, Google allows its names in plain text and not its logos. |
-| Hermes Agent | `hermes-agent` | Not found | We found no public rules or press kit, so we use the name. |
-| Antigravity CLI | `antigravity-cli` | <https://antigravity.google/press/> | The page offers logos to the press, and the general rules of Google ask for permission. |
-| Kiro | `kiro-cli` | <https://aws.amazon.com/trademark-guidelines/> | AWS accepts fair use of its marks only in plain text. |
-| Qwen Code | `qwen-code` | <https://qwen.ai/termsservice> | The terms forbid showing the marks without written consent. The name appears only to identify the program. |
-| Mistral Vibe | `mistral-vibe` | <https://mistral.ai/brand/> | The page invites partners and collaborators. koder is neither, so we use the name. |
-| Trae | `trae` | Not found | We found no public rules that allow the logo, so we use the name. |
-| CodeBuddy | `codebuddy` | Not found | We found no public rules that allow the logo, so we use the name. |
+## Remove a logo
 
-## Claude Code
+If the owner of a brand asks for it, do it the same day:
 
-We asked Anthropic for permission to show the logo of Claude Code, and the request is in progress. Do not add it before a written approval. After that, follow the steps below with the id `claude-code`:
+1. Delete its two files in this folder.
+2. Delete its line in [`scripts/readme/brands.ts`](../../scripts/readme/brands.ts). It starts with `logo:`.
+3. Run `pnpm readme` and `pnpm test:unit`, and merge the result. The README in every language goes back to the name with a generic icon.
 
-- Use only the files that Anthropic sends, without changing their color, shape or proportion. If they do not send a version for dark backgrounds, ask for it.
-- Write the date and the conditions of the approval in `notes`.
-
-The logo then replaces the generic icon in every language, and this page lists it with the others.
+| Name | Files | Line |
+|---|---|--:|
+| Next.js | `nextjs-light.svg`, `nextjs-dark.svg` | 33 |
+| NestJS | `nestjs-light.svg`, `nestjs-dark.svg` | 39 |
+| React (Vite) | `react-light.svg`, `react-dark.svg` | 45 |
+| Angular | `angular-light.svg`, `angular-dark.svg` | 51 |
+| Nuxt | `nuxt-light.svg`, `nuxt-dark.svg` | 57 |
+| SvelteKit | `sveltekit-light.svg`, `sveltekit-dark.svg` | 63 |
+| Astro | `astro-light.svg`, `astro-dark.svg` | 69 |
+| Expo (React Native) | `expo-light.svg`, `expo-dark.svg` | 75 |
+| Django | `django-light.svg`, `django-dark.svg` | 81 |
+| FastAPI | `fastapi-light.svg`, `fastapi-dark.svg` | 88 |
+| Go | `go-light.svg`, `go-dark.svg` | 112 |
+| Laravel | `laravel-light.svg`, `laravel-dark.svg` | 94 |
+| Ruby on Rails | `rails-light.svg`, `rails-dark.svg` | 100 |
+| Spring Boot | `spring-boot-light.svg`, `spring-boot-dark.svg` | 106 |
+| Claude Code | `claude-code-light.svg`, `claude-code-dark.svg` | 121 |
+| Codex | `codex-light.svg`, `codex-dark.svg` | 128 |
+| OpenCode | `opencode-light.svg`, `opencode-dark.svg` | 134 |
+| Cursor | `cursor-light.svg`, `cursor-dark.svg` | 140 |
+| Gemini CLI | `gemini-cli-light.png`, `gemini-cli-dark.png` | 146 |
+| Pi | `pi-light.svg`, `pi-dark.svg` | 152 |
+| Hermes Agent | `hermes-agent-light.svg`, `hermes-agent-dark.svg` | 158 |
+| Antigravity CLI | `antigravity-cli-light.svg`, `antigravity-cli-dark.svg` | 164 |
+| Kiro | `kiro-cli-light.svg`, `kiro-cli-dark.svg` | 170 |
+| Qwen Code | `qwen-code-light.svg`, `qwen-code-dark.svg` | 176 |
+| Zed | `zed-light.svg`, `zed-dark.svg` | 182 |
+| Mistral Vibe | `mistral-vibe-light.svg`, `mistral-vibe-dark.svg` | 188 |
+| Kimi Code | `kimi-code-cli-light.svg`, `kimi-code-cli-dark.svg` | 194 |
+| Trae | `trae-light.png`, `trae-dark.png` | 200 |
+| CodeBuddy | `codebuddy-light.svg`, `codebuddy-dark.svg` | 206 |
 
 ## Add a logo
 
-1. Read the rules of the brand. If they do not allow showing compatibility, leave the logo out.
-2. Save the official files as `<id>-light.svg` and `<id>-dark.svg` in this folder.
+1. Read the rules of the brand. If they do not allow showing compatibility, ask the owner of koder before you add it, and set `withoutApproval`.
+2. Save the official files as `<id>-light.svg` and `<id>-dark.svg` in this folder. Do not draw, recolor or combine a logo.
 3. Add the source, the license and the notes to `scripts/readme/brands.ts`, and run `pnpm readme`.

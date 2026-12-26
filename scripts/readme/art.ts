@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 import { packageRoot } from '../../src/lib/package-info.js'
+import { BRANDS } from './brands.js'
 
 /** Draws the images of the README. They use system fonts, because an image in GitHub cannot load others. */
 
@@ -26,7 +27,7 @@ function textWidth(text: string, size: number): number {
   return round(width * size)
 }
 
-export const logoPath = (id: string, mode: Mode): string => `assets/logos/${id}-${mode}.svg`
+export const logoPath = (id: string, mode: Mode): string => `assets/logos/${id}-${mode}.${BRANDS[id]?.logo?.png ? 'png' : 'svg'}`
 
 /** A pill with the logo and the name of a technology, or only the name. */
 export function pill(name: string, mode: Mode, logo: { id: string; wordmark: boolean } | null): string {
@@ -36,7 +37,7 @@ export function pill(name: string, mode: Mode, logo: { id: string; wordmark: boo
   let left = 12
   let mark = ''
   if (logo) {
-    const svg = readFileSync(join(packageRoot(), logoPath(logo.id, mode)), 'utf8').trim()
+    const svg = readFileSync(join(packageRoot(), logoPath(logo.id, mode)), 'utf8').replace(/^[\s\S]*?(?=<svg)/, '').trim()
     const [root = ''] = /^<svg[^>]*>/.exec(svg) ?? []
     const [, , boxWidth = 1, boxHeight = 1] = (/viewBox="([^"]+)"/.exec(root)?.[1] ?? '').split(/[\s,]+/).map(Number)
     // Astro asks for 24 pixels at least.

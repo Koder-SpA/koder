@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "ไม่ต้องติดตั้งอะไร เข้าไปในโปรเจกต์แล้วดูคะแนน:",
   "Then look at the plan, and add what is missing:": "จากนั้นดูแผน แล้วเพิ่มสิ่งที่ขาด:",
   "Or start a new project with the official generator of its framework:": "หรือเริ่มโปรเจกต์ใหม่ด้วยตัวสร้างทางการของเฟรมเวิร์ก:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "หากต้องการเลือกหลายเอเจนต์ ให้คั่น id ด้วยเครื่องหมายจุลภาคหรือช่องว่างหลัง `--agent`",
   "Requirements": "ข้อกำหนด",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder ต้องใช้ Node.js 20.12 ขึ้นไปบนคอมพิวเตอร์ของคุณ **แม้โปรเจกต์จะไม่ใช่ JavaScript** ตัวโปรเจกต์เองจะไม่มีไฟล์หรือดีเพนเดนซีของ Node.js เพิ่มเข้ามา",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` ต้องใช้เครื่องมือของเฟรมเวิร์กที่คุณเลือกด้วย และตัวสร้างบางตัวต้องใช้ Node.js ที่ใหม่กว่า หากขาดเครื่องมือ koder จะบอกว่าหาได้จากที่ไหนแล้วหยุด koder ไม่ติดตั้งภาษาโปรแกรมแทนคุณ",

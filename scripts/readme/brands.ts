@@ -1,8 +1,20 @@
 /** What koder knows about the brand of a framework or an agent. A new one works without an entry: it appears with its name only. */
 export type Brand = {
   url: string
-  /** Where the logo in assets/logos/<id>-light.svg and <id>-dark.svg comes from. Without it, the README shows only the name. */
-  logo?: { source: string; license: string }
+  /**
+   * Where assets/logos/<id>-light and <id>-dark come from. Without this line, the README shows only the name.
+   * It stays in one line, because SOURCES.md says which line to delete to remove a logo.
+   */
+  logo?: {
+    source: string
+    license: string
+    /** The official file is a PNG. Pills need an SVG, so only for agents. */
+    png?: true
+    /** The rules of the brand ask for permission or do not allow this use, and the owner of koder decided to show it. */
+    withoutApproval?: true
+  }
+  /** Size in the grid, for a logo that is much wider than tall. The others are 40 pixels tall. */
+  size?: { width: number; height: number }
   /** The page with the rules of the brand, or null when we did not find one. */
   guide: string | null
   /** What those rules mean for this README. */
@@ -91,11 +103,14 @@ export const BRANDS: Record<string, Brand> = {
   },
   'spring-boot': {
     url: 'https://spring.io/projects/spring-boot',
+    logo: { source: 'https://spring.io/img/projects/spring-boot.svg', license: 'Trademark of Broadcom Inc.', withoutApproval: true },
     guide: 'https://spring.io/trademarks',
     notes: 'The logos are reserved for Broadcom. Others may use only the words.',
   },
   go: {
     url: 'https://go.dev',
+    logo: { source: 'https://go.dev/images/go-logo-blue.svg', license: 'Trademark of Google', withoutApproval: true },
+    wordmark: true,
     guide: 'https://go.dev/brand',
     notes: 'To say that something is compatible, use plain text. The logo needs permission, also next to other logos.',
   },
@@ -103,13 +118,16 @@ export const BRANDS: Record<string, Brand> = {
   // Agents
   'claude-code': {
     url: 'https://code.claude.com',
+    logo: { source: 'https://www.anthropic.com/press-kit (Claude Code logo - Slate.svg and Claude Code logo - Ivory.svg)', license: 'Trademark of Anthropic, PBC', withoutApproval: true },
+    size: { width: 124, height: 40 },
     guide: 'https://www.anthropic.com/legal/trademark-guidelines',
-    notes: 'Every use of the trademarks needs approval beforehand. Our request is in progress, so we use the name until Anthropic approves the logo.',
+    notes: 'Every use needs approval beforehand. No changes, and no hint of endorsement.',
   },
   codex: {
     url: 'https://developers.openai.com/codex',
+    logo: { source: 'https://openai.com/brand/ (OAI_Codex_Lockup_Black.svg and OAI_Codex_Lockup_White.svg)', license: 'Trademark of OpenAI', withoutApproval: true },
     guide: 'https://openai.com/brand/',
-    notes: 'The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them.',
+    notes: 'The logos need permission or a use that the terms authorize, and compatibility of a tool is not one of them. Do not change them or cut the clear space of the file.',
   },
   opencode: {
     url: 'https://opencode.ai',
@@ -125,6 +143,7 @@ export const BRANDS: Record<string, Brand> = {
   },
   'gemini-cli': {
     url: 'https://geminicli.com',
+    logo: { source: 'https://geminicli.com/icon.png', license: 'Trademark of Google. The repository google-gemini/gemini-cli is Apache-2.0, which does not cover trademarks', png: true, withoutApproval: true },
     guide: 'https://about.google/brand-resource-center/guidance/',
     notes: 'Without a request, Google allows its names in plain text and not its logos.',
   },
@@ -136,23 +155,27 @@ export const BRANDS: Record<string, Brand> = {
   },
   'hermes-agent': {
     url: 'https://hermes-agent.nousresearch.com',
+    logo: { source: 'https://github.com/NousResearch/hermes-agent/tree/main/assets (icon-master.svg and icon-master-dark.svg)', license: 'Trademark of its owner' },
     guide: null,
-    notes: 'We found no public rules or press kit, so we use the name.',
+    notes: 'We found no public rules. Used only to indicate compatibility.',
   },
   'antigravity-cli': {
     url: 'https://antigravity.google',
+    logo: { source: 'https://antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg', license: 'Trademark of Google', withoutApproval: true },
     guide: 'https://antigravity.google/press/',
     notes: 'The page offers logos to the press, and the general rules of Google ask for permission.',
   },
   'kiro-cli': {
     url: 'https://kiro.dev',
+    logo: { source: 'https://kiro.dev/icon.svg', license: 'Trademark of Amazon.com, Inc. or its affiliates', withoutApproval: true },
     guide: 'https://aws.amazon.com/trademark-guidelines/',
     notes: 'AWS accepts fair use of its marks only in plain text.',
   },
   'qwen-code': {
     url: 'https://github.com/QwenLM/qwen-code',
+    logo: { source: 'https://github.com/QwenLM/qwen-code/blob/main/packages/desktop/bootstrap/qwen-code-logo.svg', license: 'Trademark of Alibaba. The repository is Apache-2.0, which does not cover trademarks', withoutApproval: true },
     guide: 'https://qwen.ai/termsservice',
-    notes: 'The terms forbid showing the marks without written consent. The name appears only to identify the program.',
+    notes: 'The terms forbid showing the marks without written consent.',
   },
   zed: {
     url: 'https://zed.dev',
@@ -162,8 +185,9 @@ export const BRANDS: Record<string, Brand> = {
   },
   'mistral-vibe': {
     url: 'https://mistral.ai',
+    logo: { source: 'https://mistral.ai/favicon.svg', license: 'Trademark of Mistral AI', withoutApproval: true },
     guide: 'https://mistral.ai/brand/',
-    notes: 'The page invites partners and collaborators. koder is neither, so we use the name.',
+    notes: 'The page invites partners and collaborators to use the brand, and koder is neither.',
   },
   'kimi-code-cli': {
     url: 'https://www.kimi.com/code',
@@ -173,12 +197,14 @@ export const BRANDS: Record<string, Brand> = {
   },
   trae: {
     url: 'https://www.trae.ai',
+    logo: { source: 'https://lf16-web-neutral.traecdn.ai/obj/trae-ai-static/trae_website/favicon.png (the icon of www.trae.ai)', license: 'Trademark of its owner', png: true },
     guide: null,
-    notes: 'We found no public rules that allow the logo, so we use the name.',
+    notes: 'We found no public rules. The website has no larger icon that works on both backgrounds.',
   },
   codebuddy: {
     url: 'https://www.codebuddy.ai',
+    logo: { source: 'https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/logo.svg (the icon of www.codebuddy.ai)', license: 'Trademark of its owner' },
     guide: null,
-    notes: 'We found no public rules that allow the logo, so we use the name.',
+    notes: 'We found no public rules. Used only to indicate compatibility.',
   },
 }

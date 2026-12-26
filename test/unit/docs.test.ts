@@ -1,4 +1,5 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { adapters } from '../../src/agents/index.js'
@@ -11,7 +12,7 @@ import { examples } from '../../scripts/examples.js'
 import { staleFiles } from '../../scripts/generated.js'
 import { readme, readmeProblems } from '../../scripts/readme.js'
 import { hero, logoPath, MODES } from '../../scripts/readme/art.js'
-import { frameworks, hasLogo } from '../../scripts/readme/blocks.js'
+import { blocks, frameworks, hasLogo, logoLine, sources } from '../../scripts/readme/blocks.js'
 import { BRANDS } from '../../scripts/readme/brands.js'
 import { pageProblems } from '../../scripts/readme/links.js'
 import { catalogProblems, structure, texts, translated } from '../../scripts/readme/translate.js'
@@ -94,6 +95,50 @@ describe('the README', () => {
       expect([...frameworks, ...adapters].some((item) => item.id === id), id).toBe(true)
     }
     expect(hasLogo('a-new-agent')).toBe(false)
+  })
+
+  it('shows the files of the brands that ask for no changes as they were published', () => {
+    const HASHES: Record<string, string[]> = {
+      'claude-code': ['d8a00c51cd1a31e8', '809cf3443fa244db'],
+      codex: ['0d15dceb9175fe97', '35ac6b6fabbe00c1'],
+      'gemini-cli': ['351e9f5b1bf863d7', '351e9f5b1bf863d7'],
+      'antigravity-cli': ['5702c3b196363948', '5702c3b196363948'],
+      'kiro-cli': ['774cbc1c7ecec8c9', '774cbc1c7ecec8c9'],
+      'qwen-code': ['24156c849c912450', '24156c849c912450'],
+      'mistral-vibe': ['66ceaf186f2075da', '66ceaf186f2075da'],
+      go: ['c89d8c4a31dd4f64', 'c89d8c4a31dd4f64'],
+      'spring-boot': ['8f9ccd66abde74dd', '8f9ccd66abde74dd'],
+      trae: ['49d523938a22af5a', '49d523938a22af5a'],
+      codebuddy: ['149baa45b9f9370c', '149baa45b9f9370c'],
+    }
+    for (const [id, hashes] of Object.entries(HASHES)) {
+      // A logo that was removed has no files to compare.
+      if (!hasLogo(id)) continue
+      expect(MODES.map((mode) => createHash('sha256').update(readFileSync(join(packageRoot(), logoPath(id, mode)))).digest('hex').slice(0, 16)), id).toEqual(hashes)
+    }
+    for (const [id, { logo }] of Object.entries(BRANDS)) if (logo?.withoutApproval) expect(HASHES, id).toHaveProperty([id])
+  })
+
+  it.each(Object.keys(BRANDS))('can remove the logo of %s with one line', (id) => {
+    const brand = BRANDS[id]!
+    const { logo } = brand
+    const text = (): string => ['agent-grid', 'framework-grid'].map((name) => blocks[name]!()).join('\n')
+    if (logo) {
+      expect(read(packageRoot(), 'scripts/readme/brands.ts').split('\n')[logoLine(id) - 1]).toContain(logo.license)
+      expect(text()).toContain(`logos/${id}-light.`)
+    }
+    try {
+      delete brand.logo
+      expect(text()).not.toContain(`logos/${id}-`)
+      expect(sources()).toContain('## Names in text')
+    } finally {
+      if (logo) brand.logo = logo
+    }
+  })
+
+  it('does not suggest that a brand supports koder', () => {
+    expect(english).toContain('Logos are trademarks of their respective owners; used only to indicate compatibility.')
+    expect(english).not.toMatch(/partner|certified|endorsed|sponsored by|approved by/i)
   })
 
   it('finds a translation that is not up to date', () => {

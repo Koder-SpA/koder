@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "কিছুই ইনস্টল করতে হবে না। একটি প্রজেক্টে যান এবং তার স্কোর দেখুন:",
   "Then look at the plan, and add what is missing:": "তারপর পরিকল্পনাটি দেখুন এবং যা নেই তা যোগ করুন:",
   "Or start a new project with the official generator of its framework:": "অথবা ফ্রেমওয়ার্কের অফিসিয়াল জেনারেটর দিয়ে নতুন প্রজেক্ট শুরু করুন:",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "একাধিক এজেন্ট বেছে নিতে `--agent`-এর পরে তাদের id কমা বা স্পেস দিয়ে আলাদা করুন।",
   "Requirements": "প্রয়োজনীয়তা",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder-এর জন্য আপনার কম্পিউটারে Node.js 20.12 বা নতুনতর লাগবে, **প্রজেক্টটি JavaScript না হলেও**। প্রজেক্টে নিজে থেকে কোনো Node.js ফাইল বা ডিপেন্ডেন্সি যোগ হয় না।",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new`-এর জন্য আপনার বেছে নেওয়া ফ্রেমওয়ার্কের টুলও লাগে, এবং কিছু জেনারেটর আরও নতুন Node.js চায়। কোনো টুল না থাকলে koder জানিয়ে দেয় সেটি কোথায় পাবেন এবং থেমে যায়। এটি কখনো আপনার হয়ে কোনো প্রোগ্রামিং ভাষা ইনস্টল করে না।",

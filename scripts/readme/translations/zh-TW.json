@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "不需要安裝任何東西。進入一個專案，查看它的分數：",
   "Then look at the plan, and add what is missing:": "接著查看計畫，並補上缺少的內容：",
   "Or start a new project with the official generator of its framework:": "或者用框架的官方產生器建立新專案：",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "要選擇多個代理，請在 `--agent` 後用逗號或空格分隔它們的 id。",
   "Requirements": "需求",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "koder 需要你的電腦上有 Node.js 20.12 或更新版本，**即使專案不是 JavaScript**。專案本身不會增加任何 Node.js 檔案或相依套件。",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` 也需要你所選框架的工具，有些產生器要求更新的 Node.js。如果缺少工具，koder 會告訴你從哪裡取得，然後停止。它絕不會替你安裝程式語言。",

@@ -24,6 +24,7 @@
   "There is nothing to install. Go to a project and ask for its score:": "インストールは不要です。プロジェクトに移動して、スコアを確認します。",
   "Then look at the plan, and add what is missing:": "次に計画を確認し、足りないものを追加します。",
   "Or start a new project with the official generator of its framework:": "または、フレームワークの公式ジェネレーターで新しいプロジェクトを始めます。",
+  "To choose several agents, separate their ids with commas or spaces after `--agent`.": "複数のエージェントを選ぶには、`--agent` の後に id をカンマまたはスペースで区切って指定します。",
   "Requirements": "必要なもの",
   "koder needs Node.js 20.12 or newer on your computer, **even when the project is not JavaScript**. The project itself gets no Node.js files or dependencies.": "**プロジェクトが JavaScript でない場合でも**、koder にはお使いのコンピューターに Node.js 20.12 以降が必要です。プロジェクト自体に Node.js のファイルや依存関係は追加されません。",
   "`koder new` also needs the tools of the framework that you choose, and some generators ask for a newer Node.js. If a tool is missing, koder tells you where to get it and stops. It never installs a language for you.": "`koder new` には、選んだフレームワークのツールも必要です。より新しい Node.js を求めるジェネレーターもあります。ツールが足りない場合、koder は入手先を伝えて停止します。言語を勝手にインストールすることはありません。",
