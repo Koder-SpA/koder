@@ -36,9 +36,6 @@ Options for add
       --keep            On conflict, keep your file
       --force           On conflict, replace your file and save a backup in .koder/backup
 
-Frameworks
-  ${presets.map(({ id }) => id).join(', ')}
-
 Options for skills
   -a, --agent, --framework and --dry-run, as above
 
