@@ -8,6 +8,7 @@ import { diagnose } from '../../src/doctor/index.js'
 import { listCommand, parseSkillList } from '../../src/harness/skills.js'
 import { captureCommand, type Captured, type Command } from '../../src/lib/exec.js'
 import { packageRoot } from '../../src/lib/package-info.js'
+import { presets } from '../../src/presets/index.js'
 import { nestjs } from '../../src/presets/nestjs.js'
 import { fakeSkills, read, runAdd, snapshot, tempDir, tempProject } from '../helpers.js'
 
@@ -195,10 +196,9 @@ it('doctor accepts a chosen skill whose name looks like another framework', () =
   expect(rules(tempProject({ ...NEST, ...skill, ...chosen }))).not.toEqual(expect.arrayContaining(['skills/no-framework']))
 })
 
-// Reads the real repository, so it needs the network. Set KODER_OFFLINE=1 to skip it.
+// Reads the real repositories, so it needs the network. Set KODER_OFFLINE=1 to skip it.
 describe.skipIf(process.env.KODER_OFFLINE)('official source', { timeout: 120_000 }, () => {
-  it('lists the skills that koder recommends for NestJS', async () => {
-    const { source, names } = nestjs.skills!
+  it.concurrent.each(presets.flatMap(({ name, skills }) => (skills ? [{ name, ...skills }] : [])))('lists the skills that koder recommends for $name', async ({ source, names }) => {
     const { code, output: text } = await captureCommand(listCommand(source, tempDir(), false))
     expect(code).toBe(0)
     expect(parseSkillList(text).map(({ name }) => name)).toEqual(expect.arrayContaining(names))

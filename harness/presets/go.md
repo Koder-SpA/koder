@@ -9,5 +9,5 @@
 
 ---
 
-- Go: https://go.dev/doc and https://pkg.go.dev, or `go doc <package>` for the installed version.
+- Go: https://go.dev/doc and https://pkg.go.dev, or `go doc <package>` for the installed version. The Go team also has an experimental MCP server, `gopls mcp`, for those who have `gopls` installed.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

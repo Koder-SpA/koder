@@ -171,7 +171,7 @@ Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và
 | Framework | 22 | Trình tạo chính thức, quy ước và các lệnh thật |
 | Ngôn ngữ | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Quy tắc của `koder doctor` | 41 | Mỗi vấn đề nói chính xác cần thay đổi gì |
-| Kỹ năng chính thức | 36 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
+| Kỹ năng chính thức | 47 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
 | Vai trò | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Quy trình | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -476,16 +476,16 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 | Django | `django` | ✓ |  |  |
 | FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
 | Go | `go` | ✓ |  |  |
-| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) | `laravel-docs` |
 | Ruby on Rails | `rails` | ✓ |  |  |
 | Spring Boot | `spring-boot` | ✓ |  |  |
 | React Native | `react-native` | ✓ |  |  |
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
-| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
-| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) | `microsoft-learn` |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) | `kotlinlang` |
 | Swift Package | `swift-package` | ✓ |  |  |
-| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 

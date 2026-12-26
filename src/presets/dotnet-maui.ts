@@ -14,10 +14,20 @@ export const dotnetMaui: Preset = {
   frontend: true,
   signs: ['android', 'ios'],
   rules: ['testing', 'dotnet-maui'],
-  mcp: [],
+  // The public documentation server of Microsoft. It needs no account.
+  mcp: [{ name: 'microsoft-learn', url: 'https://learn.microsoft.com/api/mcp' }],
   skills: {
     source: 'dotnet/skills',
-    names: ['dotnet-maui-doctor', 'maui-app-lifecycle', 'maui-data-binding', 'maui-dependency-injection', 'maui-safe-area', 'maui-shell-navigation'],
+    names: [
+      'dotnet-maui-doctor',
+      'maui-app-lifecycle',
+      'maui-collectionview',
+      'maui-data-binding',
+      'maui-dependency-injection',
+      'maui-safe-area',
+      'maui-shell-navigation',
+      'maui-theming',
+    ],
     pattern: /^(dotnet|maui)(-|$)/,
   },
   requires: [

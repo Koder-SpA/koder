@@ -14,5 +14,5 @@
 
 ---
 
-- .NET MAUI: https://learn.microsoft.com/dotnet/maui/, in the version of `TargetFrameworks`. Do not rely on memory, because APIs change between versions.
+- .NET MAUI: https://learn.microsoft.com/dotnet/maui/, in the version of `TargetFrameworks`. The `microsoft-learn` MCP server searches it. Do not rely on memory, because APIs change between versions.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

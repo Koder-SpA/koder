@@ -171,7 +171,7 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 | 框架 | 22 | 官方生成器、约定和真实命令 |
 | 语言 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` 的规则 | 41 | 每个问题都会准确说明要改什么 |
-| 官方技能 | 36 | 为你的框架推荐，且只来自框架作者本人 |
+| 官方技能 | 47 | 为你的框架推荐，且只来自框架作者本人 |
 | 角色 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | 工作流 | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -476,16 +476,16 @@ npx koder doctor --badge badge.svg
 | Django | `django` | ✓ |  |  |
 | FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
 | Go | `go` | ✓ |  |  |
-| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) | `laravel-docs` |
 | Ruby on Rails | `rails` | ✓ |  |  |
 | Spring Boot | `spring-boot` | ✓ |  |  |
 | React Native | `react-native` | ✓ |  |  |
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
-| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
-| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) | `microsoft-learn` |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) | `kotlinlang` |
 | Swift Package | `swift-package` | ✓ |  |  |
-| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 

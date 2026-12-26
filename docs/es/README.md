@@ -171,7 +171,7 @@ El banner reproduce otra sesión, que crea una app con el menú, y todo su texto
 | Frameworks | 22 | Su generador oficial, sus convenciones y sus comandos reales |
 | Lenguajes | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Reglas de `koder doctor` | 41 | Cada problema dice exactamente qué cambiar |
-| Skills oficiales | 36 | Recomendadas para tu framework, y solo de sus propios autores |
+| Skills oficiales | 47 | Recomendadas para tu framework, y solo de sus propios autores |
 | Roles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
 | Flujos de trabajo | 2 | `feature`, `hotfix` |
 <!-- /readme:counts -->
@@ -476,16 +476,16 @@ Cualquier otro agente de [`npx skills`](https://github.com/vercel-labs/skills) r
 | Django | `django` | ✓ |  |  |
 | FastAPI | `fastapi` | ✓ | [`fastapi/fastapi`](https://github.com/fastapi/fastapi) |  |
 | Go | `go` | ✓ |  |  |
-| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) |  |
+| Laravel | `laravel` | ✓ | [`laravel/boost`](https://github.com/laravel/boost) | `laravel-docs` |
 | Ruby on Rails | `rails` | ✓ |  |  |
 | Spring Boot | `spring-boot` | ✓ |  |  |
 | React Native | `react-native` | ✓ |  |  |
 | Flutter | `flutter` | ✓ | [`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) | `dart` |
 | Ionic (Capacitor) | `ionic-capacitor` | ✓ |  |  |
-| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) |  |
-| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) |  |
+| .NET MAUI | `dotnet-maui` | ✓ | [`dotnet/skills`](https://github.com/dotnet/skills) | `microsoft-learn` |
+| Android (Kotlin) | `android-kotlin` | ✓ | [`android/skills`](https://github.com/android/skills) | `kotlinlang` |
 | Swift Package | `swift-package` | ✓ |  |  |
-| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) |  |
+| Kotlin Multiplatform | `kotlin-multiplatform` |  | [`Kotlin/kotlin-agent-skills`](https://github.com/Kotlin/kotlin-agent-skills) | `kotlinlang` |
 | iOS (SwiftUI) | `swift-ios` |  |  |  |
 <!-- /readme:framework-table -->
 

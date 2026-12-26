@@ -15,5 +15,5 @@
 
 ---
 
-- Android: https://developer.android.com. Add `.md.txt` to the address of a page to read it as Markdown. With the Android CLI, `android docs search` finds pages. Do not rely on memory, because APIs change between versions.
+- Android: https://developer.android.com. Add `.md.txt` to the address of a page to read it as Markdown. With the Android CLI, `android docs search` finds pages. The `kotlinlang` MCP server searches the documentation of the language. Do not rely on memory, because APIs change between versions.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

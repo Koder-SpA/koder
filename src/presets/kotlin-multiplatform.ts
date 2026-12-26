@@ -1,6 +1,10 @@
 import { buildCommand } from '../ecosystems/java.js'
 import { isAndroid, isMultiplatform } from '../ecosystems/kotlin.js'
+import type { McpServer } from '../harness/types.js'
 import type { Preset } from './types.js'
+
+/** The documentation of the language, published by its team. It needs no account. */
+export const KOTLIN_DOCS: McpServer = { name: 'kotlinlang', url: 'https://mcp.kotlinlang.org/mcp' }
 
 export const kotlinMultiplatform: Preset = {
   id: 'kotlin-multiplatform',
@@ -15,7 +19,7 @@ export const kotlinMultiplatform: Preset = {
   frontend: true,
   signs: ['android', 'ios'],
   rules: ['testing', 'kotlin-multiplatform'],
-  mcp: [],
+  mcp: [KOTLIN_DOCS],
   skills: {
     source: 'Kotlin/kotlin-agent-skills',
     // The others are migrations, which are a decision of the team, or are not about apps.
