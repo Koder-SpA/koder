@@ -15,7 +15,8 @@ const sameTool = (text: string): string => text.replace(/\b(mvn|gradle)w(?:\.cmd
 function essence(command: string[]): string {
   let text = command.join(' ')
   while (RUNNERS.test(text)) text = text.replace(RUNNERS, '')
-  const [tool = '', next = ''] = text.replace(LOCAL_BIN, '').split(' ')
+  // On its own, "dev" is a common word and not a command.
+  const [tool = '', next = ''] = (text === 'bin/dev' ? text : text.replace(LOCAL_BIN, '')).split(' ')
   return sameTool(/^[a-z][\w:-]*$/.test(next) ? `${tool} ${next}` : tool)
 }
 

@@ -1,11 +1,18 @@
 import { spawn, spawnSync } from 'node:child_process'
 
-export type Command = { command: string; args: string[]; cwd: string }
+export type Command = {
+  command: string
+  args: string[]
+  cwd: string
+  /** Second program, which reads the output of the first one. */
+  pipeTo?: string[]
+}
 export type RunCommand = (command: Command) => Promise<number>
 
 /** Shell-like rendering, used to show every command before it runs. */
-export function formatCommand({ command, args }: Pick<Command, 'command' | 'args'>): string {
-  return [command, ...args].map((part) => (/^[\w@%+=:,./^~-]+$/.test(part) ? part : JSON.stringify(part))).join(' ')
+export function formatCommand({ command, args, pipeTo }: Omit<Command, 'cwd'>): string {
+  const text = [command, ...args].map((part) => (/^[\w@%+=:,./^~-]+$/.test(part) ? part : JSON.stringify(part))).join(' ')
+  return pipeTo ? `${text} | ${formatArgs(pipeTo)}` : text
 }
 
 /** The same rendering, for a command written as a list. */
@@ -15,15 +22,21 @@ export const formatArgs = ([command = '', ...args]: string[]): string => formatC
  * Runs a command with inherited output and closed stdin, so nothing can prompt.
  * Windows needs a shell to start `npx`; callers must only pass validated arguments.
  */
-export const runCommand: RunCommand = ({ command, args, cwd }) =>
+export const runCommand: RunCommand = ({ command, args, cwd, pipeTo }) =>
   new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
-      cwd,
-      stdio: ['ignore', 'inherit', 'inherit'],
-      shell: process.platform === 'win32',
-    })
+    const shell = process.platform === 'win32'
+    const child = spawn(command, args, { cwd, stdio: ['ignore', pipeTo ? 'pipe' : 'inherit', 'inherit'], shell })
     child.on('error', reject)
-    child.on('close', (code) => resolve(code ?? 1))
+    if (!pipeTo) return void child.on('close', (code) => resolve(code ?? 1))
+
+    const [next = '', ...nextArgs] = pipeTo
+    const reader = spawn(next, nextArgs, { cwd, stdio: ['pipe', 'inherit', 'inherit'], shell })
+    reader.on('error', reject)
+    // A reader that stops early closes the pipe. Its exit code already tells what happened.
+    reader.stdin.on('error', () => {})
+    child.stdout?.pipe(reader.stdin)
+    const closed = (process: typeof child | typeof reader): Promise<number> => new Promise((done) => process.on('close', (code) => done(code ?? 1)))
+    void Promise.all([closed(child), closed(reader)]).then(([first, second]) => resolve(first || second))
   })
 
 export type Probe = (command: string[]) => string | null

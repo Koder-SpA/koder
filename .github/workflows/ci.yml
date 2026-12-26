@@ -24,7 +24,12 @@ jobs:
           node-version: 24
           cache: pnpm
       # The tests create real projects with the generator of each framework, when it is available.
+      # PHP, Composer, Go and Java come with the runner.
       - run: pipx install uv
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install rails --no-document
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
