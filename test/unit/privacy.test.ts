@@ -19,6 +19,10 @@ const PRIVATE_WORDS = new Set([
   'c5b2682dc5ee', '3c707db52965', 'dad8636fd9e7',
 ])
 
+/** GitHub needs the public account name of the owner in these two files. It goes nowhere else. */
+const OWNER_WORD = '3c707db52965'
+const OWNER_FILES = new Set(['.github/CODEOWNERS', '.github/dco-exempt-authors.txt'])
+
 const PATTERNS: [string, RegExp][] = [
   ['personal path', /(?:\/Users\/|\/home\/|C:\\Users\\)(?!me\b|you\b|user\b|alice\b)[A-Za-z0-9._-]+/],
   ['email address', /[\w.+-]+@(?!example\.)[\w-]+\.(?:com|cl|org|net|io|dev)\b/],
@@ -47,7 +51,8 @@ describe('nothing private is published', () => {
 
   it.each(files)('%s', (file) => {
     const text = readFileSync(join(root, file), 'utf8')
-    expect(privateWords(`${file}\n${text}`)).toEqual([])
+    const found = privateWords(`${file}\n${text}`).filter((word) => !(OWNER_FILES.has(file) && wordHash(word) === OWNER_WORD))
+    expect(found).toEqual([])
     for (const [label, pattern] of PATTERNS) expect(pattern.exec(text)?.[0], label).toBeUndefined()
   })
 
