@@ -1,6 +1,7 @@
 import { parseArgs, type ParseArgsConfig } from 'node:util'
 import { add } from './commands/add.js'
 import { doctor } from './commands/doctor.js'
+import { canOpenMenu, openMenu } from './commands/menu.js'
 import { create } from './commands/new.js'
 import { chooseSkills } from './commands/skills.js'
 import { KoderError } from './lib/errors.js'
@@ -11,6 +12,7 @@ import { presets } from './presets/index.js'
 const HELP = `koder: create, equip and audit projects so coding agents can work in them.
 
 Usage
+  koder                          Open a menu with everything below
   koder new [framework] [name]   Create a project with the official generator, then add the harness
   koder add [path]               Add the harness to an existing project
   koder skills [path]            Choose official skills of your framework
@@ -176,6 +178,9 @@ async function main([command, ...args]: string[]): Promise<void> {
     case '--version':
       return print(koderVersion())
     case undefined:
+      return canOpenMenu() ? openMenu(HELP) : print(HELP)
+    case '-y':
+    case '--yes':
     case 'help':
     case '-h':
     case '--help':
