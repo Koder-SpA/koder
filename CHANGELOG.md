@@ -17,6 +17,7 @@ The first version.
 - The real commands of projects in 10 languages, also without a supported framework: JavaScript and TypeScript with Node.js, Python, PHP, Ruby, Java, Kotlin, Go, Dart, Swift and .NET.
 - 15 agents with their own formats: Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Pi, Hermes Agent, Antigravity CLI, Kiro, Qwen Code, Zed, Mistral Vibe, Kimi Code, Trae and CodeBuddy. Any other agent of `npx skills` gets `AGENTS.md` and the skills.
 - Skills only from the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish them.
+- The official MCP servers that need no account: Next.js, Angular, Nuxt, SvelteKit, Astro, Laravel, Flutter, .NET MAUI (Microsoft Learn), and Kotlin for Android and Kotlin Multiplatform.
 - JSON Schemas for `.koder/harness.json` and for `koder doctor --json`.
 
 ### Security

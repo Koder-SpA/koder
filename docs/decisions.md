@@ -76,7 +76,33 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 ## Official skills only
 
-A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails, Spring Boot, Swift and iOS do not, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has no official ones.
+A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go, Rails, Swift and iOS do not, and the ones of Spring Boot, React Native and Ionic do not fit, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has none in koder.
+
+Every source was read again on December 26, 2026, with `npx skills add <source> --list --full-depth` and in the repositories of each organization:
+
+- **Next.js**: the skills to adopt or optimize Cache Components and Partial Prefetching are left out, because they need a decision of the team first. `vercel-labs/next-skills` is empty now and points to `vercel/next.js`.
+- **Angular**: `angular-new-app` creates an application, which `koder new` already does.
+- **SvelteKit**: `svelte-mcp-feedback` prepares public issues for the Svelte team.
+- **Expo**: the skills of EAS use a hosted service. The rest that koder leaves out are for one feature or for a migration.
+- **Laravel**: `laravel/agent-skills` has skills for Laravel Cloud, Nightwatch and the starter kits. The others in Boost depend on the packages of each application, and Boost installs them.
+- **Spring Boot**: `spring-projects/spring-tools` has ten skills. All of them except the one that creates a project use the MCP server of its plugin, which needs Java 25 and downloads a language server. `npx skills` would copy them without that server.
+- **Astro**: `withastro/skills` exists, but it is empty.
+- **React and Django**: their organizations only have skills to maintain their own repositories.
+- **Nuxt**: only some modules have one, such as Nuxt UI, and an application may not use them.
+
+`vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder does not recommend them there. The ones of uv, Ruff, ty and Gradle come from their own authors, but they are about tools, and a preset has one source.
+
+## Official MCP servers only
+
+koder configures the server of a framework only when its own authors publish it, it works without an account or a key, and it starts with what the project already needs. Each one was started or called on December 26, 2026, except the one of Flutter, which needs its SDK.
+
+- **Documentation, by URL**: Nuxt, SvelteKit, Astro, Laravel, .NET MAUI (Microsoft Learn), and Kotlin for Android and Kotlin Multiplatform.
+- **On the computer**: Next.js, Angular and Flutter.
+- **They need an account**: Expo, and services such as Vercel, Supabase, Figma, Stripe and GitHub. koder does not configure them.
+- **Go**: `gopls mcp` is experimental, and `gopls` is not part of the Go installation. Without it, every agent would show a server that fails. koder mentions it instead.
+- **Android**: the Developer Knowledge server of Google covers developer.android.com. Google offers it without credentials to try it, and recommends a key for regular use.
+- **Laravel Boost and Spring Tools**: their servers come with a package or a plugin that the team installs.
+- NestJS, React, Django, FastAPI, Rails, React Native, Ionic and Swift have no public server for this that we could find.
 
 ## Mobile apps
 
@@ -97,8 +123,8 @@ React Native, Flutter, Ionic with Capacitor, Kotlin Multiplatform, .NET MAUI, An
 
 The skills left out:
 
-- Android publishes 46. koder installs the ones that most apps need: its command-line tool, tests, edge to edge, performance of Compose and permissions.
-- Apple has no repository of skills. Xcode exports its own with `xcrun mcpbridge run-agent skills export`, while it is open.
+- Android publishes 46. koder installs the ones that most apps need: its command-line tool, tests, navigation, screens of any size, edge to edge, performance of Compose and permissions.
+- Apple has no skills to build an app with SwiftUI. Some of its repositories have their own, such as the utilities of Foundation Models. Xcode exports its own with `xcrun mcpbridge run-agent skills export`, while it is open.
 - The React Native community publishes two, both about migrations. `npx skills` 1 also fails to read that repository.
 - The Capacitor team publishes four, about writing plugins, migrations and a service of OutSystems. None helps to build an app.
 - Kotlin publishes mostly migrations. koder installs only the one about slow builds for iOS.

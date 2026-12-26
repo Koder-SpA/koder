@@ -9,5 +9,5 @@
 
 ---
 
-- Laravel: https://laravel.com/docs, in the version that the project uses. If Laravel Boost is installed, its `search-docs` tool is faster. Do not rely on memory, because APIs change between versions.
+- Laravel: https://laravel.com/docs, in the version that the project uses. The `laravel-docs` MCP server searches it, together with the documentation of other Laravel products, so check that a result is about the PHP framework. If Laravel Boost is installed, its `search-docs` tool is faster. Do not rely on memory, because APIs change between versions.
 - Other libraries: use the official documentation for the installed version. The `context7` MCP server can fetch it.

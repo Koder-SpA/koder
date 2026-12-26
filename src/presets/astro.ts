@@ -8,7 +8,7 @@ export const astro: Preset = {
   frontend: true,
   rules: ['testing', 'astro'],
   mcp: [{ name: 'astro-docs', url: 'https://mcp.docs.astro.build/mcp' }],
-  // Astro has not published skills for apps yet.
+  // Astro has not published skills for apps yet: withastro/skills is empty.
   skills: null,
   typecheck: 'astro check',
   typecheckNeeds: {

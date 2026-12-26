@@ -10,7 +10,7 @@ export const springBoot: Preset = {
   frontend: false,
   rules: ['testing', 'spring-boot'],
   mcp: [],
-  // The Spring team publishes no skills.
+  // The skills of Spring Tools call the MCP server of its plugin, so they do not work on their own.
   skills: null,
   requires: [
     { name: 'curl', version: ['curl', '--version'], matches: /^curl \d/, install: 'https://curl.se/download.html' },

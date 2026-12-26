@@ -13,7 +13,7 @@ export const expo: Preset = {
   skills: {
     source: 'expo/skills',
     // The skills about EAS are left out on purpose: they use a hosted service.
-    names: ['expo-overview', 'expo-router', 'expo-native-ui', 'expo-data-fetching', 'expo-upgrade'],
+    names: ['expo-overview', 'expo-router', 'expo-native-ui', 'expo-ui', 'expo-animation', 'expo-data-fetching', 'expo-upgrade'],
     pattern: /^(expo|eas|(vercel-)?react)(-|$)/,
   },
   // The first command writes expo-env.d.ts, which Git ignores. Without it, a fresh clone has type errors.
