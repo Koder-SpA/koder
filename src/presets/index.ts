@@ -2,6 +2,7 @@ import type { Project } from '../lib/project.js'
 import { django } from './django.js'
 import { fastapi } from './fastapi.js'
 import { generic } from './generic.js'
+import { go } from './go.js'
 import { nestjs } from './nestjs.js'
 import { nextjs } from './nextjs.js'
 import type { Preset } from './types.js'
@@ -15,9 +16,10 @@ export const presets: Preset[] = [
   nextjs,
   nestjs,
   fastapi,
+  go,
   generic,
 ]
-const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs' }
+const ALIASES: Record<string, string> = { next: 'nextjs', 'next.js': 'nextjs', nest: 'nestjs', golang: 'go' }
 
 export function findPreset(id: string): Preset | undefined {
   const key = id.toLowerCase()

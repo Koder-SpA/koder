@@ -1,5 +1,5 @@
 import { intro, select, text } from '@clack/prompts'
-import { existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findEcosystem, manifestOf } from '../ecosystems/index.js'
 import { KoderError } from '../lib/errors.js'
@@ -84,6 +84,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
   print()
   if (options.dryRun) {
     for (const command of commands) print(paint('dim', describeCommand(command, cwd)))
+    for (const file of Object.keys(preset.starter ?? {})) print(paint('dim', `+ ${name}/${file}`))
     return print(`Then koder adds its harness for ${agents.join(', ')}.\nDry run: nothing was changed.`)
   }
   checkRequirements(preset, options.probe ?? probe)
@@ -97,6 +98,12 @@ export async function create(options: NewCommandOptions): Promise<void> {
   }
   if (!manifestOf(readProject(root), ecosystem)) {
     throw new KoderError(`The ${preset.name} generator finished without creating ${ecosystem.manifests[0]}. koder did not add anything.`)
+  }
+
+  for (const [file, content] of Object.entries(preset.starter ?? {})) {
+    if (existsSync(join(root, file))) continue
+    print(paint('dim', `+ ${name}/${file}`))
+    writeFileSync(join(root, file), content)
   }
 
   await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, seedOverview: true, run })
