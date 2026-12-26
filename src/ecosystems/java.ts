@@ -2,7 +2,7 @@ import type { Project } from '../lib/project.js'
 import { makeTasks, task } from './task.js'
 import type { Ecosystem, Task } from './types.js'
 
-const GRADLE = ['build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts']
+export const GRADLE = ['build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts']
 
 /** The build files at the root, as text. koder never runs the build to inspect it. */
 export function readBuild(project: Project): { tool: 'maven' | 'gradle'; text: string } {

@@ -159,7 +159,7 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 |---|--:|---|
 | เอเจนต์ | 15 | คำแนะนำ บทบาท เวิร์กโฟลว์ และเซิร์ฟเวอร์ MCP ในรูปแบบของแต่ละตัว |
 | เฟรมเวิร์ก | 14 | ตัวสร้างทางการ แบบแผน และคำสั่งจริง |
-| ภาษา | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| ภาษา | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | กฎของ `koder doctor` | 38 | ทุกปัญหาบอกอย่างชัดเจนว่าต้องเปลี่ยนอะไร |
 | สกิลทางการ | 19 | แนะนำสำหรับเฟรมเวิร์กของคุณ และมาจากผู้สร้างเฟรมเวิร์กเท่านั้น |
 | บทบาท | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java และ Go ได้
+แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้
 
 </details>
 

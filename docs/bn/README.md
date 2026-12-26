@@ -159,7 +159,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 |---|--:|---|
 | এজেন্ট | 15 | প্রত্যেকের নিজস্ব ফরম্যাটে নির্দেশনা, ভূমিকা, ওয়ার্কফ্লো ও MCP সার্ভার |
 | ফ্রেমওয়ার্ক | 14 | অফিসিয়াল জেনারেটর, রীতি ও আসল কমান্ড |
-| ভাষা | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| ভাষা | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`-এর নিয়ম | 38 | প্রতিটি সমস্যা ঠিক কী বদলাতে হবে তা বলে |
 | অফিসিয়াল স্কিল | 19 | আপনার ফ্রেমওয়ার্কের জন্য প্রস্তাবিত, এবং শুধু তার নিজস্ব নির্মাতাদের তৈরি |
 | ভূমিকা | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
+সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
 
 </details>
 

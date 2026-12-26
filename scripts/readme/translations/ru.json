@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**Проверено** означает, что тест создаёт проект официальным генератором и добавляет в него harness.",
   "Skills and MCP servers of each framework": "Навыки и серверы MCP каждого фреймворка",
   "Framework": "Фреймворк",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java и Go.",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET и Go.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "Логотипы являются товарными знаками их владельцев и используются только для указания совместимости. См. [источник каждого логотипа](assets/logos/SOURCES.md).",
   "Your files stay yours": "Ваши файлы остаются вашими",
   "koder shows the plan before it writes, and a second run changes nothing.": "koder показывает план перед записью, а повторный запуск ничего не меняет.",

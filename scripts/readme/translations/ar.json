@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**تم التحقق** تعني أن اختبارًا ينشئ مشروعًا بالمولّد الرسمي ويضيف إليه الـ harness.",
   "Skills and MCP servers of each framework": "مهارات كل إطار عمل وخوادم MCP الخاصة به",
   "Framework": "إطار العمل",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وGo.",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "الشعارات علامات تجارية لأصحابها، وتُستخدم فقط للدلالة على التوافق. راجع [مصدر كل شعار](assets/logos/SOURCES.md).",
   "Your files stay yours": "ملفاتك تبقى ملكك",
   "koder shows the plan before it writes, and a second run changes nothing.": "يعرض koder الخطة قبل الكتابة، ولا يغيّر التشغيل الثاني شيئًا.",

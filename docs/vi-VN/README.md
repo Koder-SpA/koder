@@ -159,7 +159,7 @@ Biểu ngữ phát lại phiên làm việc đó, và toàn bộ văn bản là 
 |---|--:|---|
 | Tác nhân | 15 | Chỉ dẫn, vai trò, quy trình và máy chủ MCP theo định dạng của từng tác nhân |
 | Framework | 14 | Trình tạo chính thức, quy ước và các lệnh thật |
-| Ngôn ngữ | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Ngôn ngữ | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Quy tắc của `koder doctor` | 38 | Mỗi vấn đề nói chính xác cần thay đổi gì |
 | Kỹ năng chính thức | 19 | Được đề xuất cho framework của bạn, và chỉ từ chính tác giả của nó |
 | Vai trò | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java và Go.
+Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.
 
 </details>
 

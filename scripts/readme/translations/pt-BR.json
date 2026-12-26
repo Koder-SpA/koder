@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**Verificado** significa que um teste cria um projeto com o gerador oficial e adiciona o harness a ele.",
   "Skills and MCP servers of each framework": "Skills e servidores MCP de cada framework",
   "Framework": "Framework",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java e Go.",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET e Go.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "Os logos são marcas dos respectivos donos, usados apenas para indicar compatibilidade. Veja [a fonte de cada logo](assets/logos/SOURCES.md).",
   "Your files stay yours": "Seus arquivos continuam seus",
   "koder shows the plan before it writes, and a second run changes nothing.": "O koder mostra o plano antes de escrever, e uma segunda execução não muda nada.",

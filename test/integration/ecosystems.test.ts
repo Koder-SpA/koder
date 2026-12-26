@@ -55,6 +55,31 @@ const EXAMPLES: Record<string, Example> = {
     ecosystem: 'go',
     commands: ['go mod download', 'go run .', 'go vet ./...', 'go test ./...', 'go build ./...'],
   },
+  'Kotlin with Gradle': {
+    files: { 'build.gradle.kts': 'plugins {\n  kotlin("jvm") version "2.3.20"\n  id("org.jlleitschuh.gradle.ktlint") version "14.0.0"\n}', gradlew: '' },
+    ecosystem: 'kotlin',
+    commands: ['./gradlew ktlintCheck', './gradlew test', './gradlew build'],
+  },
+  Dart: {
+    files: { 'pubspec.yaml': 'name: x\ndev_dependencies:\n  test: ^1.25.0\n', 'test/x_test.dart': '' },
+    ecosystem: 'dart',
+    commands: ['dart pub get', 'dart analyze', 'dart test'],
+  },
+  'Swift package': {
+    files: { 'Package.swift': 'let package = Package(name: "x", targets: [.testTarget(name: "xTests")])', '.swift-format': '{}' },
+    ecosystem: 'swift',
+    commands: ['swift package resolve', 'swift format lint --strict --recursive .', 'swift test', 'swift build'],
+  },
+  'macOS app': {
+    files: { 'App.xcodeproj/project.pbxproj': 'MACOSX_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 6.0; productType = "com.apple.product-type.bundle.unit-test";' },
+    ecosystem: 'swift',
+    commands: ['xcodebuild test -scheme App -destination platform=macOS', 'xcodebuild build -scheme App -destination platform=macOS'],
+  },
+  '.NET': {
+    files: { 'App.sln': '', 'src/App/App.csproj': '<Project Sdk="Microsoft.NET.Sdk"/>', 'test/App.Tests/App.Tests.csproj': '<PackageReference Include="xunit.v3" />' },
+    ecosystem: 'dotnet',
+    commands: ['dotnet restore', 'dotnet format --verify-no-changes', 'dotnet test', 'dotnet build'],
+  },
 }
 
 const commandsOf = (root: string): string[] => projectTasks(readProject(root), generic).map(({ command }) => command.join(' '))
@@ -99,6 +124,25 @@ describe('checks of each language', () => {
     }
   })
 
+  it('asks only for tests where the language already has a linter or a compiler', () => {
+    for (const [file, content] of [['pubspec.yaml', 'name: x\n'], ['Package.swift', ''], ['App.csproj', '<Project/>']] as const) {
+      expect(missing({ [file]: content }).map(({ rule, file: at }) => [rule, at])).toEqual([['scripts/no-test', file]])
+    }
+    expect(missing({ 'build.gradle.kts': 'plugins { kotlin("jvm") }' })).toEqual([])
+    expect(missing({ 'pubspec.yaml': 'name: x\nworkspace:\n  - packages/a\n' })).toEqual([])
+    expect(missing({ 'App.xcworkspace/contents.xcworkspacedata': '' })).toEqual([])
+  })
+
+  it('follows the tools that the project chose', () => {
+    expect(commandsOf(tempProject({ 'pubspec.yaml': 'dependencies:\n  flutter:\n    sdk: flutter\n', '.fvmrc': '{}', 'test/a_test.dart': '' }))).toEqual(['fvm flutter pub get', 'fvm flutter analyze', 'fvm flutter test'])
+    expect(commandsOf(tempProject({ 'Package.swift': '', '.swiftlint.yml': '' }))).toEqual(['swift package resolve', 'swiftlint lint --strict', 'swift build'])
+  })
+
+  it('names the workspace and a shared scheme of an Xcode project', () => {
+    const files = { 'App.xcodeproj/project.pbxproj': 'SDKROOT = iphoneos;', 'App.xcodeproj/xcshareddata/xcschemes/App Dev.xcscheme': '', 'App.xcworkspace/contents.xcworkspacedata': '' }
+    expect(commandsOf(tempProject(files))).toEqual(['xcodebuild build -workspace App.xcworkspace -scheme App Dev -destination generic/platform=iOS Simulator'])
+  })
+
   it('accepts the usual ways to write a command', () => {
     const documented = (files: Record<string, string>, text: string) => missing({ ...files, 'AGENTS.md': text })
     expect(documented(EXAMPLES['Python with uv']!.files, 'Run `pytest -q`, `ruff check --fix` and `mypy src`.')).toEqual([])
@@ -112,7 +156,7 @@ describe('checks of each language', () => {
   })
 
   it('survives broken manifests', () => {
-    for (const file of ['pyproject.toml', 'composer.json', 'Gemfile', 'pom.xml', 'go.mod']) expect(() => diagnose(tempProject({ [file]: '{ [nope' }))).not.toThrow()
+    for (const file of ['pyproject.toml', 'composer.json', 'Gemfile', 'pom.xml', 'go.mod', 'pubspec.yaml', 'Package.swift', 'App.csproj', 'build.gradle.kts']) expect(() => diagnose(tempProject({ [file]: '{ [nope' }))).not.toThrow()
   })
 })
 
@@ -121,7 +165,7 @@ describe('projects with files of several languages', () => {
   const idOf = (files: Record<string, string>) => ecosystemOf(readProject(tempProject({ 'package.json': PACKAGE, ...files })), generic)?.id
 
   it('does not take a package.json for assets as the language of the project', async () => {
-    for (const [file, id] of [['go.mod', 'go'], ['pom.xml', 'java'], ['composer.json', 'php'], ['pyproject.toml', 'python'], ['manage.py', 'python']] as const) {
+    for (const [file, id] of [['go.mod', 'go'], ['pom.xml', 'java'], ['composer.json', 'php'], ['pyproject.toml', 'python'], ['manage.py', 'python'], ['pubspec.yaml', 'dart'], ['App.sln', 'dotnet']] as const) {
       expect(idOf({ [file]: '' })).toBe(id)
     }
     const root = tempProject({ 'package.json': PACKAGE, 'composer.json': '{}' })
@@ -132,6 +176,7 @@ describe('projects with files of several languages', () => {
   it('does not take a helper file of a Node.js project as its language', () => {
     expect(idOf({ Gemfile: 'gem "cocoapods"\n' })).toBe('node')
     expect(idOf({ 'requirements.txt': 'mkdocs\n' })).toBe('node')
+    expect(idOf({ 'Package.swift': '' })).toBe('node')
   })
 })
 

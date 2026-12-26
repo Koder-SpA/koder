@@ -20,6 +20,7 @@ const project = (exists: Project['exists']): Project => ({
   scripts: {},
   packageManager: 'npm',
   blocksNpm: false,
+  list: () => [],
   exists,
   read: () => null,
 })

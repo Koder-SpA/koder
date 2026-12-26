@@ -159,7 +159,7 @@ Afiş bu oturumu oynatır ve tüm metni koder'ın gerçek çıktısıdır. Örne
 |---|--:|---|
 | Ajanlar | 15 | Her birinin biçiminde talimatlar, roller, iş akışları ve MCP sunucuları |
 | Çatılar | 14 | Resmi oluşturucusu, kuralları ve gerçek komutları |
-| Diller | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Diller | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` kuralları | 38 | Her sorun tam olarak neyin değişeceğini söyler |
 | Resmi beceriler | 19 | Çatın için önerilir ve yalnızca kendi yazarlarından gelir |
 | Roller | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java ve Go projelerinin gerçek komutlarını bulur.
+Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ve Go projelerinin gerçek komutlarını bulur.
 
 </details>
 

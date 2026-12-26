@@ -159,7 +159,7 @@ koder 需要你的電腦上有 Node.js 22.20 或更新版本，**即使專案不
 |---|--:|---|
 | 代理 | 15 | 依各自格式撰寫的說明、角色、工作流程和 MCP 伺服器 |
 | 框架 | 14 | 官方產生器、慣例和真實指令 |
-| 語言 | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| 語言 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor` 的規則 | 38 | 每個問題都會準確說明要改什麼 |
 | 官方技能 | 19 | 為你的框架推薦，而且只來自框架作者本人 |
 | 角色 | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-即使沒有支援的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java 和 Go 專案的真實指令。
+即使沒有支援的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 專案的真實指令。
 
 </details>
 

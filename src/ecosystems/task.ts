@@ -1,7 +1,7 @@
 import type { CheckKind, Project } from '../lib/project.js'
 import type { Task, TaskKind } from './types.js'
 
-const RUNNERS = /^(?:(?:uv|poetry|pdm|pipenv|hatch) run|bundle exec|python3? -m|php)\s+/
+const RUNNERS = /^(?:(?:uv|poetry|pdm|pipenv|hatch) run|fvm|bundle exec|python3? -m|php)\s+/
 const LOCAL_BIN = /^(?:\.\/|\.\\|vendor\/bin\/|bin\/)/
 /** Tools that wrap the real command under the name of the task. */
 const WRAPPERS = '(?:make|just|task|mise run|rake|composer|tox -e|nox -s)'

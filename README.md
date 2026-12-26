@@ -152,7 +152,7 @@ The banner plays that session, and all its text is real output of koder. There a
 |---|--:|---|
 | Agents | 15 | Instructions, roles, workflows and MCP servers in the format of each one |
 | Frameworks | 14 | Its official generator, its conventions and its real commands |
-| Languages | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Languages | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Rules of `koder doctor` | 38 | Each problem says exactly what to change |
 | Official skills | 19 | Recommended for your framework, and only from its own authors |
 | Roles | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -420,7 +420,7 @@ Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `A
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.
+Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.
 
 </details>
 

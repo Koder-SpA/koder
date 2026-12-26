@@ -159,7 +159,7 @@ koder требует Node.js 22.20 или новее на вашем компь�
 |---|--:|---|
 | Агенты | 15 | Инструкции, роли, рабочие процессы и серверы MCP в формате каждого из них |
 | Фреймворки | 14 | Официальный генератор, соглашения и настоящие команды |
-| Языки | 6 | Node.js, Python, PHP, Ruby, Java, Go |
+| Языки | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Правила `koder doctor` | 38 | Каждая проблема точно указывает, что изменить |
 | Официальные навыки | 19 | Рекомендованы для вашего фреймворка и только от его авторов |
 | Роли | 4 | `leader`, `spec-author`, `implementer`, `reviewer` |
@@ -427,7 +427,7 @@ npx koder doctor --badge badge.svg
 | Spring Boot | `spring-boot` | ✓ |  |  |
 <!-- /readme:framework-table -->
 
-Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java и Go.
+Даже без поддерживаемого фреймворка koder находит настоящие команды проектов на Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET и Go.
 
 </details>
 

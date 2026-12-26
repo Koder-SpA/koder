@@ -81,7 +81,7 @@
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**검증됨**은 테스트가 공식 생성기로 프로젝트를 만들고 하네스를 추가한다는 뜻입니다.",
   "Skills and MCP servers of each framework": "프레임워크별 스킬과 MCP 서버",
   "Framework": "프레임워크",
-  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java and Go projects.": "지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Go 프로젝트의 실제 명령을 찾습니다.",
+  "Without a supported framework, koder still finds the real commands of Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET and Go projects.": "지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.",
   "Logos are trademarks of their respective owners; used only to indicate compatibility. See [the source of each logo](assets/logos/SOURCES.md).": "로고는 각 소유자의 상표이며 호환성을 나타내는 용도로만 사용합니다. [각 로고의 출처](assets/logos/SOURCES.md)를 확인하세요.",
   "Your files stay yours": "파일은 그대로 당신의 것입니다",
   "koder shows the plan before it writes, and a second run changes nothing.": "koder는 쓰기 전에 계획을 보여 주며, 두 번째 실행에서는 아무것도 바뀌지 않습니다.",
