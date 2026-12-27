@@ -34,7 +34,7 @@ export function readManifest(project: Project): Manifest | null {
   const { value, error } = parseJsonc(text)
   if (error || !isObject(value)) throw new KoderError(`${MANIFEST_PATH} is not valid JSON. Restore it from Git, or delete it to start over.`)
   if (typeof value.schema === 'number' && value.schema > SCHEMA) {
-    throw new KoderError('This harness was written by a newer version of koder. Run "npx koder@latest".')
+    throw new KoderError('This harness was written by a newer version of koder. Run "npx koder-cli@latest".')
   }
   const skills = isObject(value.skills) ? value.skills : {}
   const files = isObject(value.files) ? value.files : {}

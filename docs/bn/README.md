@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT লাইসেন্স" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm-এ সংস্করণ" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm থেকে ডাউনলোড" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm-এ সংস্করণ" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm থেকে ডাউনলোড" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 বা নতুনতর" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="koder doctor-এ এই রিপোজিটরির স্কোর" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">ইনস্টলেশনে যান ↓</a></p>
 
 > [!IMPORTANT]
-> **শুধু অফিসিয়াল উৎস।** npm প্যাকেজ [`koder`](https://www.npmjs.com/package/koder) অথবা [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) থেকে koder ইনস্টল করুন। অন্য জায়গার কপি বা মিরর কেউ যাচাই করে না, এবং সেগুলোতে ম্যালওয়্যার থাকতে পারে।
+> **শুধু অফিসিয়াল উৎস।** npm প্যাকেজ [`koder-cli`](https://www.npmjs.com/package/koder-cli) অথবা [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) থেকে koder ইনস্টল করুন। অন্য জায়গার কপি বা মিরর কেউ যাচাই করে না, এবং সেগুলোতে ম্যালওয়্যার থাকতে পারে।
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 কিছুই ইনস্টল করতে হবে না। একটি প্রজেক্টে যান এবং তার স্কোর দেখুন:
 
 ```bash
-npx koder doctor
+npx koder-cli doctor
 ```
 
 তারপর পরিকল্পনাটি দেখুন এবং যা নেই তা যোগ করুন:
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 অথবা ফ্রেমওয়ার্কের অফিসিয়াল জেনারেটর দিয়ে নতুন প্রজেক্ট শুরু করুন:
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 একাধিক এজেন্ট বেছে নিতে `--agent`-এর পরে তাদের id কমা বা স্পেস দিয়ে আলাদা করুন।
 
-aixplain/koder নামের আরেকটি প্রকল্পও `koder` নামে একটি কমান্ড ইনস্টল করে। আপনার কাছে দুটিই থাকলে এই টুলটি চালাতে `npx koder` ব্যবহার করুন।
+aixplain/koder নামের আরেকটি প্রকল্পও `koder` নামে একটি কমান্ড ইনস্টল করে। আপনার কাছে দুটিই থাকলে এই টুলটি চালাতে `npx koder-cli` ব্যবহার করুন।
 
 <details>
 <summary><strong>প্রয়োজনীয়তা</strong></summary>
@@ -151,7 +151,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 
 ## আগে ও পরে
 
-অফিসিয়াল জেনারেটর থেকে সদ্য তৈরি একটি Next.js অ্যাপ, এবং `npx koder add`-এর পরে একই অ্যাপ:
+অফিসিয়াল জেনারেটর থেকে সদ্য তৈরি একটি Next.js অ্যাপ, এবং `npx koder-cli add`-এর পরে একই অ্যাপ:
 
 <!-- readme:scores -->
 | | স্কোর | স্তর | ত্রুটি | সতর্কতা |
@@ -186,20 +186,20 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 
 | কমান্ড | এটি যা করে |
 |---|---|
-| `npx koder` | একটি মেনু খোলে, যা বর্তমান ফোল্ডার দেখে কী করা যায় তা প্রস্তাব করে |
-| `npx koder new` | অফিসিয়াল জেনারেটর দিয়ে প্রজেক্ট তৈরি করে, তারপর harness যোগ করে |
-| `npx koder add` | বিদ্যমান প্রজেক্টে harness যোগ করে |
-| `npx koder skills` | আপনাকে ফ্রেমওয়ার্কের অফিসিয়াল স্কিল বেছে নিতে দেয় |
-| `npx koder mcp` | সার্ভিস ও ফ্রেমওয়ার্কের অফিসিয়াল MCP সার্ভার দেখায় এবং আপনার বাছাই করাগুলো যোগ করে |
-| `npx koder doctor` | একটি প্রজেক্ট এজেন্টদের জন্য কতটা প্রস্তুত তা 0 থেকে 100 স্কোরে জানায় |
+| `npx koder-cli` | একটি মেনু খোলে, যা বর্তমান ফোল্ডার দেখে কী করা যায় তা প্রস্তাব করে |
+| `npx koder-cli new` | অফিসিয়াল জেনারেটর দিয়ে প্রজেক্ট তৈরি করে, তারপর harness যোগ করে |
+| `npx koder-cli add` | বিদ্যমান প্রজেক্টে harness যোগ করে |
+| `npx koder-cli skills` | আপনাকে ফ্রেমওয়ার্কের অফিসিয়াল স্কিল বেছে নিতে দেয় |
+| `npx koder-cli mcp` | সার্ভিস ও ফ্রেমওয়ার্কের অফিসিয়াল MCP সার্ভার দেখায় এবং আপনার বাছাই করাগুলো যোগ করে |
+| `npx koder-cli doctor` | একটি প্রজেক্ট এজেন্টদের জন্য কতটা প্রস্তুত তা 0 থেকে 100 স্কোরে জানায় |
 
 <details>
 <summary><strong>CI বা ব্যাজে স্কোর ব্যবহার করুন</strong></summary>
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 প্রথম কমান্ড [সম্পূর্ণ রিপোর্ট](../schemas.md) দেখায়, দ্বিতীয়টি 80-এর নিচে হলে ব্যর্থ হয়, এবং তৃতীয়টি আপনার README-এর জন্য একটি ব্যাজ সংরক্ষণ করে। স্কোরটি এজেন্ট বিষয়ে, এটি আপনার কোডের বিচার করে না। [প্রতিটি নিয়ম ও তার গুরুত্ব](../doctor.md) দেখুন।
@@ -492,9 +492,9 @@ npx koder doctor --badge badge.svg
 
 JavaScript প্রজেক্ট যেসব টুল ঘোষণা করে, koder সেগুলোর অফিসিয়াল স্কিলও ইনস্টল করে: TypeScript থাকলে [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright থাকলে [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) এবং Nuxt UI থাকলে [`nuxt/ui`](https://github.com/nuxt/ui)।
 
-Next.js-এর জন্য koder তার মালিক কোম্পানি Vercel-এর স্কিলও দেয়। `npx koder skills` দিয়ে বা `--skills-from project,company,dependency` দিয়ে বেছে না নেওয়া পর্যন্ত সেগুলো বন্ধ থাকে।
+Next.js-এর জন্য koder তার মালিক কোম্পানি Vercel-এর স্কিলও দেয়। `npx koder-cli skills` দিয়ে বা `--skills-from project,company,dependency` দিয়ে বেছে না নেওয়া পর্যন্ত সেগুলো বন্ধ থাকে।
 
-[MCP সার্ভারের ক্যাটালগে](../mcp.md) Supabase, GitHub, Stripe বা Figma-এর মতো সার্ভিসের অফিসিয়াল সার্ভার আছে। `npx koder mcp add` দিয়ে, অথবা `new` ও `add`-এ `--mcp` দিয়ে যোগ করুন। koder নিজে থেকে কোনোটি যোগ করে না এবং কখনো কী চায় না: সাইন ইন করতে বলে আপনার এজেন্ট।
+[MCP সার্ভারের ক্যাটালগে](../mcp.md) Supabase, GitHub, Stripe বা Figma-এর মতো সার্ভিসের অফিসিয়াল সার্ভার আছে। `npx koder-cli mcp add` দিয়ে, অথবা `new` ও `add`-এ `--mcp` দিয়ে যোগ করুন। koder নিজে থেকে কোনোটি যোগ করে না এবং কখনো কী চায় না: সাইন ইন করতে বলে আপনার এজেন্ট।
 
 সমর্থিত ফ্রেমওয়ার্ক না থাকলেও koder Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ও Go প্রজেক্টের আসল কমান্ড খুঁজে পায়।
 

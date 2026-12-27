@@ -2,12 +2,41 @@
 
 ## The name
 
-The project, the npm package and the command are called `koder`, the brand of Koder SpA, which maintains it. The name was free in npm in December 2026.
+The project and the command are called `koder`, the brand of Koder SpA, which maintains it. The npm package is `koder-cli`: see [the npm package](#the-npm-package).
 
 Other projects have a similar name. [aixplain/koder](https://github.com/aixplain/koder) is a coding agent that also installs a command `koder`, and [koder.ai](https://koder.ai) builds apps. We kept the name, and the README and `NOTICE` say that they are not related to this project.
 
-- With both commands installed, `koder` runs the one that comes first in the `PATH`, and both have a `doctor`. `npx koder` avoids the clash: it looks in the project, in the global folder of npm and in the npm registry, and the installer of aixplain/koder uses its own folder. That is why the README always writes `npx koder`.
-- `koder-cli`, `koder-doctor`, `kdoctor` and `agent-ready` were left out. The first two still say Koder, so they would not end the confusion. The other two lose the brand, and [`kdoctor`](https://github.com/Kotlin/kdoctor) is already a tool of Kotlin.
+- With both commands installed, `koder` runs the one that comes first in the `PATH`, and both have a `doctor`. `npx koder-cli` avoids the clash: it looks in the project, in the global folder of npm and in the npm registry, and the installer of aixplain/koder uses its own folder. That is why the README always writes `npx koder-cli`.
+- `koder-cli`, `koder-doctor`, `kdoctor` and `agent-ready` were left out as the name of the project and the command. The first two still say Koder, so they would not end the confusion. The other two lose the brand, and [`kdoctor`](https://github.com/Kotlin/kdoctor) is already a tool of Kotlin.
+
+## The npm package
+
+The package is `koder-cli` since December 27, 2026, and the command that it installs is still `koder`.
+
+- `koder` was the first choice. Nobody has it in npm, but the registry rejected it with E403: "Package name too similar to existing packages code,node,bower".
+- `@koder-spa/koder`, the name that npm suggested, was the first plan after that. The filter does not apply to names with a scope.
+- `koder-cli` is the final choice: it is shorter to type and needs no scope. Nobody has it in npm, but the filter runs only when we publish, so npm can still reject it.
+
+Two things can change the name again:
+
+- **npm rejects `koder-cli`**: use `@koder-spa/koder`. The npm account must own the scope `@koder-spa`. The branch `scoped-name-fallback` has the repository with that name.
+- **npm releases `koder`**: we are asking its support. Then use `koder`.
+
+Each change is one commit:
+
+1. Replace the name in the files, and generate the rest again. `NEW` is `@koder-spa/koder` or `koder`:
+
+   ```bash
+   export NEW='@koder-spa/koder'
+   git grep -lF 'koder-cli' -- ':!docs/decisions.md' ':!CHANGELOG.md' | xargs perl -pi -e 's{koder-cli}{$ENV{NEW}}g'
+   pnpm generate
+   pnpm check
+   ```
+
+   This covers `package.json`, the messages in `src/`, the README with its translations and its banner, the guides, `release.yml`, the issue template, and the tests. `test/unit/package-name.test.ts` fails if an instruction still has another name.
+2. Update this section, the note about the name in [releasing.md](releasing.md), and the changelog.
+3. Publish the first version of the new package by hand and add its trusted publisher, as in releasing.md. The configuration of one package does not move to another.
+4. If `koder-cli` was already published, keep it, and point to the new name with `npm deprecate koder-cli "Renamed to NEW"`.
 
 ## One neutral harness and one adapter per agent
 

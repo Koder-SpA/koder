@@ -105,7 +105,7 @@ function guide(adapter: AgentAdapter): string {
 # ${adapter.name}
 
 \`\`\`bash
-npx koder add --agent ${adapter.id}
+npx koder-cli add --agent ${adapter.id}
 \`\`\`
 
 ${status}

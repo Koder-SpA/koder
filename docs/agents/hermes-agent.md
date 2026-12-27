@@ -3,7 +3,7 @@
 # Hermes Agent
 
 ```bash
-npx koder add --agent hermes-agent
+npx koder-cli add --agent hermes-agent
 ```
 
 **Docs only.** We checked the official documentation, but have not run a generated project in the program.

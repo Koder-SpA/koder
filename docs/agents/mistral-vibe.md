@@ -3,7 +3,7 @@
 # Mistral Vibe
 
 ```bash
-npx koder add --agent mistral-vibe
+npx koder-cli add --agent mistral-vibe
 ```
 
 **Verified.** We opened a generated project with the real program.

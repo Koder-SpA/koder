@@ -109,8 +109,8 @@ describe.each(Object.entries(EXAMPLES))('%s', (_, { files, ecosystem, commands }
   it('never gets advice about npm from doctor', () => {
     const { findings } = diagnose(tempProject({ ...files, 'AGENTS.md': '# x\n' }))
     const text = findings.map(({ message, fix, file }) => `${file} ${message} ${fix}`).join('\n')
-    // "npx koder" and "npx skills" are how koder itself runs.
-    expect(text.replace(/npx (koder|skills)/g, '')).not.toMatch(/npm|npx|package\.json|Vitest|script\b/i)
+    // "npx koder-cli" and "npx skills" are how koder itself runs.
+    expect(text.replaceAll('npx koder-cli', '').replaceAll('npx skills', '')).not.toMatch(/npm|npx|package\.json|Vitest|script\b/i)
     expect(findings.map(({ rule }) => rule)).toContain('instructions/generic')
   })
 })

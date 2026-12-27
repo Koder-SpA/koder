@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="Licença MIT" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Versão no npm" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads no npm" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Versão no npm" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Downloads no npm" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 ou mais recente" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Nota deste repositório no koder doctor" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">Ir para a instalação ↓</a></p>
 
 > [!IMPORTANT]
-> **Somente fontes oficiais.** Instale o koder pelo pacote npm [`koder`](https://www.npmjs.com/package/koder) ou por [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Ninguém revisa cópias ou espelhos em outros lugares, e eles podem conter malware.
+> **Somente fontes oficiais.** Instale o koder pelo pacote npm [`koder-cli`](https://www.npmjs.com/package/koder-cli) ou por [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Ninguém revisa cópias ou espelhos em outros lugares, e eles podem conter malware.
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 Não há nada para instalar. Entre em um projeto e peça a nota dele:
 
 ```bash
-npx koder doctor
+npx koder-cli doctor
 ```
 
 Depois, veja o plano e adicione o que falta:
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 Ou crie um projeto novo com o gerador oficial do framework:
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 Para escolher vários agentes, separe os ids com vírgulas ou espaços depois de `--agent`.
 
-Outro projeto, aixplain/koder, também instala um comando chamado `koder`. Se você tiver os dois, use `npx koder` para executar este.
+Outro projeto, aixplain/koder, também instala um comando chamado `koder`. Se você tiver os dois, use `npx koder-cli` para executar este.
 
 <details>
 <summary><strong>Requisitos</strong></summary>
@@ -151,7 +151,7 @@ O koder precisa do Node.js 22.20 ou mais recente no seu computador, **mesmo quan
 
 ## Antes e depois
 
-Um app novo de Next.js, recém-saído do gerador oficial, e o mesmo app depois de `npx koder add`:
+Um app novo de Next.js, recém-saído do gerador oficial, e o mesmo app depois de `npx koder-cli add`:
 
 <!-- readme:scores -->
 | | Nota | Classificação | Erros | Avisos |
@@ -186,20 +186,20 @@ São arquivos simples no seu repositório. Você pode ler, editar e apagar todos
 
 | Comando | O que faz |
 |---|---|
-| `npx koder` | Abre um menu que olha a pasta atual e sugere o que fazer |
-| `npx koder new` | Cria um projeto com o gerador oficial e depois adiciona o harness |
-| `npx koder add` | Adiciona o harness a um projeto que já existe |
-| `npx koder skills` | Permite escolher as skills oficiais do seu framework |
-| `npx koder mcp` | Mostra os servidores MCP oficiais de serviços e frameworks, e adiciona os que você escolher |
-| `npx koder doctor` | Avalia de 0 a 100 o quanto um projeto está pronto para agentes |
+| `npx koder-cli` | Abre um menu que olha a pasta atual e sugere o que fazer |
+| `npx koder-cli new` | Cria um projeto com o gerador oficial e depois adiciona o harness |
+| `npx koder-cli add` | Adiciona o harness a um projeto que já existe |
+| `npx koder-cli skills` | Permite escolher as skills oficiais do seu framework |
+| `npx koder-cli mcp` | Mostra os servidores MCP oficiais de serviços e frameworks, e adiciona os que você escolher |
+| `npx koder-cli doctor` | Avalia de 0 a 100 o quanto um projeto está pronto para agentes |
 
 <details>
 <summary><strong>Use a nota em CI ou em um selo</strong></summary>
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 O primeiro comando imprime o [relatório completo](../schemas.md), o segundo falha abaixo de 80 e o terceiro salva um selo para o seu README. A nota é sobre agentes e não julga o seu código. Veja [cada regra e o seu peso](../doctor.md).
@@ -492,9 +492,9 @@ Qualquer outro agente do [`npx skills`](https://github.com/vercel-labs/skills) r
 
 O koder também instala skills oficiais sobre as ferramentas que um projeto JavaScript declara: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) com TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) com Playwright e [`nuxt/ui`](https://github.com/nuxt/ui) com Nuxt UI.
 
-Para o Next.js, o koder também oferece skills da Vercel, a empresa dona dele. Elas ficam desativadas até você escolhê-las em `npx koder skills` ou com `--skills-from project,company,dependency`.
+Para o Next.js, o koder também oferece skills da Vercel, a empresa dona dele. Elas ficam desativadas até você escolhê-las em `npx koder-cli skills` ou com `--skills-from project,company,dependency`.
 
-[O catálogo de servidores MCP](../mcp.md) tem os oficiais de serviços como Supabase, GitHub, Stripe ou Figma. Adicione-os com `npx koder mcp add` ou com `--mcp` em `new` e `add`. O koder não adiciona nenhum por conta própria e nunca pede chaves: é o seu agente que pede o login.
+[O catálogo de servidores MCP](../mcp.md) tem os oficiais de serviços como Supabase, GitHub, Stripe ou Figma. Adicione-os com `npx koder-cli mcp add` ou com `--mcp` em `new` e `add`. O koder não adiciona nenhum por conta própria e nunca pede chaves: é o seu agente que pede o login.
 
 Sem um framework compatível, o koder ainda encontra os comandos reais de projetos Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET e Go.
 

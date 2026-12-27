@@ -3,7 +3,7 @@
 # Antigravity CLI
 
 ```bash
-npx koder add --agent antigravity-cli
+npx koder-cli add --agent antigravity-cli
 ```
 
 **Docs only.** We checked the official documentation, but have not run a generated project in the program.

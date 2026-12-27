@@ -3,7 +3,7 @@
 # Claude Code
 
 ```bash
-npx koder add --agent claude-code
+npx koder-cli add --agent claude-code
 ```
 
 **Verified.** We opened a generated project with the real program.

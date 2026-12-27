@@ -3,7 +3,7 @@
 # OpenCode
 
 ```bash
-npx koder add --agent opencode
+npx koder-cli add --agent opencode
 ```
 
 **Verified.** We opened a generated project with the real program.

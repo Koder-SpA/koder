@@ -3,7 +3,7 @@
 # Trae
 
 ```bash
-npx koder add --agent trae
+npx koder-cli add --agent trae
 ```
 
 **Docs only.** We checked the official documentation, but have not run a generated project in the program.

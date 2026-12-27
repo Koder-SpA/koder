@@ -18,7 +18,7 @@ koder writes this file and you commit it. It records the framework, the agents, 
 The report has the score, a count for each severity and every finding. `rule` is one of the [rules of doctor](doctor.md). There is a complete one in [`examples/doctor-before.json`](../examples/doctor-before.json).
 
 ```bash
-npx koder doctor --json | jq -r '.diagnostics[] | select(.severity == "error") | .fix'
+npx koder-cli doctor --json | jq -r '.diagnostics[] | select(.severity == "error") | .fix'
 ```
 
 The exit code is 0 even when there are errors. Add `--min-score` to make it fail. New versions of koder can add rules, so do not depend on a closed list.

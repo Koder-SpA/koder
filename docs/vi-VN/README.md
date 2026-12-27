@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="Giấy phép MIT" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Phiên bản trên npm" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Lượt tải từ npm" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Phiên bản trên npm" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="Lượt tải từ npm" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 trở lên" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Điểm của kho mã này trong koder doctor" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">Đến phần cài đặt ↓</a></p>
 
 > [!IMPORTANT]
-> **Chỉ dùng nguồn chính thức.** Hãy cài koder từ gói npm [`koder`](https://www.npmjs.com/package/koder) hoặc từ [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Không ai kiểm tra các bản sao ở nơi khác, và chúng có thể chứa phần mềm độc hại.
+> **Chỉ dùng nguồn chính thức.** Hãy cài koder từ gói npm [`koder-cli`](https://www.npmjs.com/package/koder-cli) hoặc từ [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). Không ai kiểm tra các bản sao ở nơi khác, và chúng có thể chứa phần mềm độc hại.
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 Không cần cài đặt gì. Vào một dự án và xem điểm của nó:
 
 ```bash
-npx koder doctor
+npx koder-cli doctor
 ```
 
 Sau đó xem kế hoạch và thêm những gì còn thiếu:
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 Hoặc tạo dự án mới bằng trình tạo chính thức của framework:
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 Để chọn nhiều tác nhân, hãy ngăn cách id của chúng bằng dấu phẩy hoặc dấu cách sau `--agent`.
 
-Một dự án khác, aixplain/koder, cũng cài đặt một lệnh tên là `koder`. Nếu bạn có cả hai, hãy dùng `npx koder` để chạy công cụ này.
+Một dự án khác, aixplain/koder, cũng cài đặt một lệnh tên là `koder`. Nếu bạn có cả hai, hãy dùng `npx koder-cli` để chạy công cụ này.
 
 <details>
 <summary><strong>Yêu cầu</strong></summary>
@@ -151,7 +151,7 @@ koder cần Node.js 22.20 trở lên trên máy tính của bạn, **ngay cả k
 
 ## Trước và sau
 
-Một ứng dụng Next.js mới, vừa được trình tạo chính thức tạo ra, và chính ứng dụng đó sau `npx koder add`:
+Một ứng dụng Next.js mới, vừa được trình tạo chính thức tạo ra, và chính ứng dụng đó sau `npx koder-cli add`:
 
 <!-- readme:scores -->
 | | Điểm | Mức | Lỗi | Cảnh báo |
@@ -186,20 +186,20 @@ Biểu ngữ phát lại một phiên khác, tạo ứng dụng bằng menu, và
 
 | Lệnh | Chức năng |
 |---|---|
-| `npx koder` | Mở một menu xem thư mục hiện tại và gợi ý việc cần làm |
-| `npx koder new` | Tạo dự án bằng trình tạo chính thức, rồi thêm harness |
-| `npx koder add` | Thêm harness vào dự án có sẵn |
-| `npx koder skills` | Cho bạn chọn các kỹ năng chính thức của framework |
-| `npx koder mcp` | Hiển thị các máy chủ MCP chính thức của dịch vụ và framework, và thêm những cái bạn chọn |
-| `npx koder doctor` | Chấm từ 0 đến 100 mức sẵn sàng của dự án cho tác nhân |
+| `npx koder-cli` | Mở một menu xem thư mục hiện tại và gợi ý việc cần làm |
+| `npx koder-cli new` | Tạo dự án bằng trình tạo chính thức, rồi thêm harness |
+| `npx koder-cli add` | Thêm harness vào dự án có sẵn |
+| `npx koder-cli skills` | Cho bạn chọn các kỹ năng chính thức của framework |
+| `npx koder-cli mcp` | Hiển thị các máy chủ MCP chính thức của dịch vụ và framework, và thêm những cái bạn chọn |
+| `npx koder-cli doctor` | Chấm từ 0 đến 100 mức sẵn sàng của dự án cho tác nhân |
 
 <details>
 <summary><strong>Dùng điểm trong CI hoặc trong huy hiệu</strong></summary>
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 Lệnh đầu tiên in [báo cáo đầy đủ](../schemas.md), lệnh thứ hai thất bại khi dưới 80, và lệnh thứ ba lưu một huy hiệu cho README của bạn. Điểm nói về tác nhân và không đánh giá mã của bạn. Xem [từng quy tắc và trọng số](../doctor.md).
@@ -492,9 +492,9 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 
 koder cũng cài các kỹ năng chính thức về những công cụ mà dự án JavaScript khai báo: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) với TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) với Playwright và [`nuxt/ui`](https://github.com/nuxt/ui) với Nuxt UI.
 
-Với Next.js, koder còn cung cấp kỹ năng của Vercel, công ty sở hữu nó. Chúng tắt cho đến khi bạn chọn trong `npx koder skills` hoặc bằng `--skills-from project,company,dependency`.
+Với Next.js, koder còn cung cấp kỹ năng của Vercel, công ty sở hữu nó. Chúng tắt cho đến khi bạn chọn trong `npx koder-cli skills` hoặc bằng `--skills-from project,company,dependency`.
 
-[Danh mục máy chủ MCP](../mcp.md) có các máy chủ chính thức của những dịch vụ như Supabase, GitHub, Stripe hay Figma. Thêm chúng bằng `npx koder mcp add` hoặc `--mcp` trong `new` và `add`. koder không tự thêm máy chủ nào và không bao giờ hỏi khóa: tác nhân của bạn sẽ yêu cầu bạn đăng nhập.
+[Danh mục máy chủ MCP](../mcp.md) có các máy chủ chính thức của những dịch vụ như Supabase, GitHub, Stripe hay Figma. Thêm chúng bằng `npx koder-cli mcp add` hoặc `--mcp` trong `new` và `add`. koder không tự thêm máy chủ nào và không bao giờ hỏi khóa: tác nhân của bạn sẽ yêu cầu bạn đăng nhập.
 
 Khi không có framework được hỗ trợ, koder vẫn tìm được các lệnh thật của dự án Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET và Go.
 
