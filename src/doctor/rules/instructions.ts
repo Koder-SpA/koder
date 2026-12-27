@@ -53,10 +53,14 @@ export function checkInstructions({ project, preset, instructions, agents }: Doc
   const findings: Finding[] = []
   if (!main) {
     findings.push(finding('instructions/no-agents-md', 'AGENTS.md', `Only ${instructions[0]!.path} exists. Most agents read AGENTS.md instead.`, 'Move the shared instructions to AGENTS.md and import it with "@AGENTS.md".'))
-  } else {
-    if (meaningful(main.text).length < MIN_CHARACTERS && imports(main).length === 0) {
-      findings.push(finding('instructions/empty', 'AGENTS.md', 'AGENTS.md has almost no content.', 'Describe the project, its commands, its conventions and what agents must not do.'))
-    }
+  }
+  // Without AGENTS.md, one file of another agent with real content is enough.
+  const says = (file: TextFile): boolean => meaningful(file.text).length >= MIN_CHARACTERS || imports(file).length > 0
+  if (main ? !says(main) : !instructions.some(says)) {
+    const { path } = main ?? instructions[0]!
+    findings.push(finding('instructions/empty', path, `${path} has almost no content.`, 'Describe the project, its commands, its conventions and what agents must not do.'))
+  }
+  if (main) {
     const bytes = Buffer.byteLength(main.text)
     if (bytes > CODEX_LIMIT) {
       findings.push(finding('instructions/truncated', 'AGENTS.md', `AGENTS.md has ${Math.round(bytes / 1024)} KiB. Codex stops reading at 32 KiB by default.`, 'Move details to skills or to files that agents open only when needed.'))

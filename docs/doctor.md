@@ -1,6 +1,6 @@
 # koder doctor rules
 
-The score starts at 100. The first finding of a rule subtracts its points. More findings of the same rule subtract more, but never over twice the points. A project with a credential in its agent configuration gets 40 at most.
+The score starts at 100. The first finding of a rule subtracts its points. More findings of the same rule subtract more, but never over twice the points. A project with a credential in its agent configuration gets 40 at most, and one without instructions for agents also gets 40 at most, because nothing else that it has tells them how to work.
 
 | Score | Label |
 |---|---|
@@ -11,8 +11,8 @@ The score starts at 100. The first finding of a rule subtracts its points. More 
 
 | Rule | Severity | Points | What it means |
 |---|---|--:|---|
-| `instructions/missing` | error | 35 | The project has no instructions for agents. |
-| `instructions/empty` | error | 25 | AGENTS.md says almost nothing. |
+| `instructions/missing` | error | 60 | The project has no instructions for agents. |
+| `instructions/empty` | error | 45 | The instructions say almost nothing. |
 | `instructions/no-agents-md` | warning | 10 | Instructions exist, but only for one agent. |
 | `instructions/not-imported` | error | 12 | CLAUDE.md or CODEBUDDY.md exists but does not import AGENTS.md, so its agent never reads it. |
 | `instructions/not-loaded` | error | 8 | Gemini CLI is configured but does not load AGENTS.md. |

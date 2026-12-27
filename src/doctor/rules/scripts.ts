@@ -9,7 +9,11 @@ const KINDS: CheckKind[] = ['test', 'lint', 'typecheck']
 
 export function checkScripts({ project, preset, instructions }: DoctorContext): Finding[] {
   const ecosystem = ecosystemOf(project, preset)
-  if (!ecosystem) return []
+  if (!ecosystem) {
+    // koder does not know every language, so instructions that exist can already name the commands of this one.
+    if (instructions.length > 0) return []
+    return (['test', 'lint'] as const).map((kind) => finding(MISSING[kind], null, `Nothing here says how to run a ${kind} command: koder found no file that declares the project, and there are no instructions.`, 'Create the project first, or write its commands in AGENTS.md.'))
+  }
   const tasks = projectTasks(project, preset)
   const expected = ecosystem.expects(project, preset)
   const text = instructions.map((file) => file.text).join('\n')

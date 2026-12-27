@@ -5,10 +5,11 @@ export type RuleInfo = { severity: Severity; penalty: number; summary: string }
 /**
  * Every rule in one place. The score starts at 100. The first finding of a rule
  * subtracts its penalty, and all the others together subtract it once more at most.
+ * Without instructions there is nothing to check in them, so that costs more than any problem inside them.
  */
 export const RULES = {
-  'instructions/missing': { severity: 'error', penalty: 35, summary: 'The project has no instructions for agents.' },
-  'instructions/empty': { severity: 'error', penalty: 25, summary: 'AGENTS.md says almost nothing.' },
+  'instructions/missing': { severity: 'error', penalty: 60, summary: 'The project has no instructions for agents.' },
+  'instructions/empty': { severity: 'error', penalty: 45, summary: 'The instructions say almost nothing.' },
   'instructions/no-agents-md': { severity: 'warning', penalty: 10, summary: 'Instructions exist, but only for one agent.' },
   'instructions/not-imported': { severity: 'error', penalty: 12, summary: 'CLAUDE.md or CODEBUDDY.md exists but does not import AGENTS.md, so its agent never reads it.' },
   'instructions/not-loaded': { severity: 'error', penalty: 8, summary: 'Gemini CLI is configured but does not load AGENTS.md.' },
