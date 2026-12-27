@@ -1,12 +1,12 @@
 {
   "koder": "0.1.0",
   "reports": {
-    "before": "\n  \u001b[1mkoder doctor\u001b[22m  \u001b[2mmy-app\u001b[22m\n\n  \u001b[1m\u001b[33m65/100\u001b[39m\u001b[22m  \u001b[33m█████████████\u001b[39m\u001b[2m░░░░░░░\u001b[22m  Needs work\n  \u001b[2mAgents found: none. Framework: nextjs.\u001b[22m\n\n  \u001b[33m▲\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mskills/none\u001b[22m\n    No skills are installed.\n    \u001b[2mFix:\u001b[22m Run \"npx skills add vercel/next.js\", the official skills of Next.js. This project can also use the ones of microsoft/typescript-skills. \"koder add\" installs what koder recommends from all of them. Vercel has more in vercel-labs/agent-skills, only if you choose them with \"koder skills\".\n\n  \u001b[33m▲\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mworkflow/none\u001b[22m\n    There are no subagents, commands or workflows, so each person prompts in their own way.\n    \u001b[2mFix:\u001b[22m Run \"npx koder add\" to install a feature and a hotfix workflow.\n\n  \u001b[33m▲\u001b[39m \u001b[1mAGENTS.md\u001b[22m  \u001b[2minstructions/generic\u001b[22m\n    The instructions do not name any command of this project.\n    \u001b[2mFix:\u001b[22m List the real commands, for example `npm run dev`.\n\n  \u001b[33m▲\u001b[39m \u001b[1mpackage.json\u001b[22m  \u001b[2mscripts/no-test\u001b[22m\n    There is no \"test\" script, so an agent cannot prove that a change works.\n    \u001b[2mFix:\u001b[22m Add a test runner such as Vitest and a \"test\" script that runs once and exits.\n\n  \u001b[33m▲\u001b[39m \u001b[1mpackage.json\u001b[22m  \u001b[2mscripts/no-typecheck\u001b[22m\n    There is no \"typecheck\" script, so type errors show up only in the build.\n    \u001b[2mFix:\u001b[22m Add \"typecheck\": \"next typegen && tsc --noEmit\" to package.json.\n\n  \u001b[33m▲\u001b[39m \u001b[1mAGENTS.md\u001b[22m  \u001b[2mscripts/undocumented\u001b[22m\n    The instructions do not mention `npm run lint`.\n    \u001b[2mFix:\u001b[22m Add it to the list of commands in AGENTS.md.\n\n  \u001b[34m●\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mharness/not-installed\u001b[22m\n    This project does not use the koder harness.\n\n  0 errors, 6 warnings, 1 note\n\n\u001b[2m  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-65%2F100-dfb317)\u001b[22m\n\u001b[2m  This score is about agents, not code. For the health of your React code, run \"npx react-doctor@latest\".\u001b[22m\n\n",
+    "before": "\n  \u001b[1mkoder doctor\u001b[22m  \u001b[2mmy-app\u001b[22m\n\n  \u001b[1m\u001b[33m65/100\u001b[39m\u001b[22m  \u001b[33m█████████████\u001b[39m\u001b[2m░░░░░░░\u001b[22m  Needs work\n  \u001b[2mAgents found: none. Framework: nextjs.\u001b[22m\n\n  \u001b[33m▲\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mskills/none\u001b[22m\n    No skills are installed.\n    \u001b[2mFix:\u001b[22m Run \"npx skills add vercel/next.js\", the official skills of Next.js. This project can also use the ones of microsoft/typescript-skills. \"koder add\" installs what koder recommends from all of them. Vercel has more in vercel-labs/agent-skills, only if you choose them with \"koder skills\".\n\n  \u001b[33m▲\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mworkflow/none\u001b[22m\n    There are no subagents, commands or workflows, so each person prompts in their own way.\n    \u001b[2mFix:\u001b[22m Run \"npx @koder-spa/koder add\" to install a feature and a hotfix workflow.\n\n  \u001b[33m▲\u001b[39m \u001b[1mAGENTS.md\u001b[22m  \u001b[2minstructions/generic\u001b[22m\n    The instructions do not name any command of this project.\n    \u001b[2mFix:\u001b[22m List the real commands, for example `npm run dev`.\n\n  \u001b[33m▲\u001b[39m \u001b[1mpackage.json\u001b[22m  \u001b[2mscripts/no-test\u001b[22m\n    There is no \"test\" script, so an agent cannot prove that a change works.\n    \u001b[2mFix:\u001b[22m Add a test runner such as Vitest and a \"test\" script that runs once and exits.\n\n  \u001b[33m▲\u001b[39m \u001b[1mpackage.json\u001b[22m  \u001b[2mscripts/no-typecheck\u001b[22m\n    There is no \"typecheck\" script, so type errors show up only in the build.\n    \u001b[2mFix:\u001b[22m Add \"typecheck\": \"next typegen && tsc --noEmit\" to package.json.\n\n  \u001b[33m▲\u001b[39m \u001b[1mAGENTS.md\u001b[22m  \u001b[2mscripts/undocumented\u001b[22m\n    The instructions do not mention `npm run lint`.\n    \u001b[2mFix:\u001b[22m Add it to the list of commands in AGENTS.md.\n\n  \u001b[34m●\u001b[39m \u001b[1mproject\u001b[22m  \u001b[2mharness/not-installed\u001b[22m\n    This project does not use the koder harness.\n\n  0 errors, 6 warnings, 1 note\n\n\u001b[2m  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-65%2F100-dfb317)\u001b[22m\n\u001b[2m  This score is about agents, not code. For the health of your React code, run \"npx react-doctor@latest\".\u001b[22m\n\n",
     "after": "\n  \u001b[1mkoder doctor\u001b[22m  \u001b[2mmy-app\u001b[22m\n\n  \u001b[1m\u001b[32m94/100\u001b[39m\u001b[22m  \u001b[32m███████████████████\u001b[39m\u001b[2m░\u001b[22m  Ready\n  \u001b[2mAgents found: claude-code, codex. Framework: nextjs.\u001b[22m\n\n  \u001b[33m▲\u001b[39m \u001b[1mpackage.json\u001b[22m  \u001b[2mscripts/no-test\u001b[22m\n    There is no \"test\" script, so an agent cannot prove that a change works.\n    \u001b[2mFix:\u001b[22m Add a test runner such as Vitest and a \"test\" script that runs once and exits.\n\n  0 errors, 1 warning, 0 notes\n\n\u001b[2m  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-94%2F100-4c1)\u001b[22m\n\u001b[2m  This score is about agents, not code. For the health of your React code, run \"npx react-doctor@latest\".\u001b[22m\n\n"
   },
   "steps": [
     {
-      "command": "npx koder",
+      "command": "npx @koder-spa/koder",
       "frames": [
         {
           "key": "",
@@ -109,12 +109,12 @@
         },
         {
           "key": "",
-          "output": "\n\u001b[32mDone. 29 files written.\u001b[39m\n\u001b[2mNote: Codex reads .codex/ only in projects you have marked as trusted. Start a workflow with $feature or $hotfix.\u001b[22m\n\nNext steps\n  cd my-app\n  Describe the project in AGENTS.md\n  npx koder doctor\n"
+          "output": "\n\u001b[32mDone. 29 files written.\u001b[39m\n\u001b[2mNote: Codex reads .codex/ only in projects you have marked as trusted. Start a workflow with $feature or $hotfix.\u001b[22m\n\nNext steps\n  cd my-app\n  Describe the project in AGENTS.md\n  npx @koder-spa/koder doctor\n"
         }
       ]
     },
     {
-      "command": "cd my-app && npx koder skills",
+      "command": "cd my-app && npx @koder-spa/koder skills",
       "frames": [
         {
           "key": "",
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "command": "npx koder doctor",
+      "command": "npx @koder-spa/koder doctor",
       "frames": [
         {
           "key": "",

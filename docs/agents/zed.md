@@ -3,7 +3,7 @@
 # Zed
 
 ```bash
-npx koder add --agent zed
+npx @koder-spa/koder add --agent zed
 ```
 
 **Docs only.** We checked the official documentation, but have not run a generated project in the program.

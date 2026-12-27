@@ -17,7 +17,7 @@
       "file": "AGENTS.md",
       "line": null,
       "message": "There is no AGENTS.md, so every session starts without knowing the project.",
-      "fix": "Run \"npx koder add\", or write an AGENTS.md with the commands, conventions and limits of the project."
+      "fix": "Run \"npx @koder-spa/koder add\", or write an AGENTS.md with the commands, conventions and limits of the project."
     },
     {
       "rule": "workflow/none",
@@ -25,7 +25,7 @@
       "file": null,
       "line": null,
       "message": "There are no subagents, commands or workflows, so each person prompts in their own way.",
-      "fix": "Run \"npx koder add\" to install a feature and a hotfix workflow."
+      "fix": "Run \"npx @koder-spa/koder add\" to install a feature and a hotfix workflow."
     },
     {
       "rule": "scripts/no-test",
@@ -57,7 +57,7 @@
       "file": null,
       "line": null,
       "message": "This project does not use the koder harness.",
-      "fix": "Optional: run \"npx koder add --dry-run\" to see what it would add."
+      "fix": "Optional: run \"npx @koder-spa/koder add --dry-run\" to see what it would add."
     }
   ],
   "badge": "https://img.shields.io/badge/agent%20ready-42%2F100-e05d44"

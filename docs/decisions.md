@@ -2,12 +2,31 @@
 
 ## The name
 
-The project, the npm package and the command are called `koder`, the brand of Koder SpA, which maintains it. The name was free in npm in December 2026.
+The project and the command are called `koder`, the brand of Koder SpA, which maintains it. The npm package is `@koder-spa/koder`: see [the npm package](#the-npm-package).
 
 Other projects have a similar name. [aixplain/koder](https://github.com/aixplain/koder) is a coding agent that also installs a command `koder`, and [koder.ai](https://koder.ai) builds apps. We kept the name, and the README and `NOTICE` say that they are not related to this project.
 
-- With both commands installed, `koder` runs the one that comes first in the `PATH`, and both have a `doctor`. `npx koder` avoids the clash: it looks in the project, in the global folder of npm and in the npm registry, and the installer of aixplain/koder uses its own folder. That is why the README always writes `npx koder`.
+- With both commands installed, `koder` runs the one that comes first in the `PATH`, and both have a `doctor`. `npx @koder-spa/koder` avoids the clash: it looks in the project, in the global folder of npm and in the npm registry, and the installer of aixplain/koder uses its own folder. That is why the README always writes `npx @koder-spa/koder`.
 - `koder-cli`, `koder-doctor`, `kdoctor` and `agent-ready` were left out. The first two still say Koder, so they would not end the confusion. The other two lose the brand, and [`kdoctor`](https://github.com/Kotlin/kdoctor) is already a tool of Kotlin.
+
+## The npm package
+
+The package is `@koder-spa/koder` since December 27, 2026, and the command that it installs is still `koder`. Nobody has `koder` in npm, but the registry rejected it with E403: "Package name too similar to existing packages code,node,bower". That filter does not apply to names with a scope.
+
+We are asking the support of npm to release `koder`. If they do, one commit moves everything to the short name:
+
+1. Replace the name in the files, and generate the rest again:
+
+   ```bash
+   git grep -lF '@koder-spa/koder' -- ':!docs/decisions.md' ':!CHANGELOG.md' | xargs perl -pi -e 's{\@koder-spa/koder}{koder}g'
+   pnpm generate
+   pnpm check
+   ```
+
+   This covers `package.json`, the messages in `src/`, the README with its translations and its banner, the guides, `release.yml`, the issue template, and the tests. `test/unit/package-name.test.ts` fails if an instruction still has the other name.
+2. Update this section, and the note about the scope in [releasing.md](releasing.md).
+3. Publish the first version of `koder` by hand and add its trusted publisher, as in releasing.md. The configuration of `@koder-spa/koder` does not move to the new package.
+4. Keep `@koder-spa/koder` published, and point to the new name with `npm deprecate @koder-spa/koder "Renamed to koder"`.
 
 ## One neutral harness and one adapter per agent
 

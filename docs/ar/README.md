@@ -49,8 +49,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="رخصة MIT" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="الإصدار على npm" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="التنزيلات من npm" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="الإصدار على npm" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="التنزيلات من npm" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="‏Node.js 22.20 أو أحدث" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="درجة هذا المستودع في koder doctor" /></a>
 </p>
@@ -96,7 +96,7 @@
 </div>
 
 > [!IMPORTANT]
-> **المصادر الرسمية فقط.** ثبّت koder من حزمة npm [`koder`](https://www.npmjs.com/package/koder) أو من [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). لا أحد يراجع النسخ أو المرايا في أماكن أخرى، وقد تحتوي على برمجيات خبيثة.
+> **المصادر الرسمية فقط.** ثبّت koder من حزمة npm [<code dir="ltr">@koder-spa/koder</code>](https://www.npmjs.com/package/@koder-spa/koder) أو من [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder). لا أحد يراجع النسخ أو المرايا في أماكن أخرى، وقد تحتوي على برمجيات خبيثة.
 
 <div dir="rtl">
 
@@ -140,7 +140,7 @@ new -> add -> doctor
 <div dir="ltr">
 
 ```bash
-npx koder doctor
+npx @koder-spa/koder doctor
 ```
 
 </div>
@@ -150,8 +150,8 @@ npx koder doctor
 <div dir="ltr">
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx @koder-spa/koder add --dry-run
+npx @koder-spa/koder add
 ```
 
 </div>
@@ -161,14 +161,14 @@ npx koder add
 <div dir="ltr">
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
 ```
 
 </div>
 
 لاختيار عدة وكلاء، افصل بين معرّفاتهم بفواصل أو مسافات بعد <code dir="ltr">--agent</code>.
 
-يثبّت مشروع آخر، هو aixplain/koder، أمرًا باسم `koder` أيضًا. إذا كان لديك الاثنان، فاستخدم `npx koder` لتشغيل هذه الأداة.
+يثبّت مشروع آخر، هو aixplain/koder، أمرًا باسم `koder` أيضًا. إذا كان لديك الاثنان، فاستخدم `npx @koder-spa/koder` لتشغيل هذه الأداة.
 
 <details>
 <summary><strong>المتطلبات</strong></summary>
@@ -181,7 +181,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 ## قبل وبعد
 
-تطبيق Next.js جديد خرج لتوه من مولّده الرسمي، والتطبيق نفسه بعد `npx koder add`:
+تطبيق Next.js جديد خرج لتوه من مولّده الرسمي، والتطبيق نفسه بعد `npx @koder-spa/koder add`:
 
 <!-- readme:scores -->
 | | الدرجة | التصنيف | الأخطاء | التحذيرات |
@@ -216,12 +216,12 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 | الأمر | ما يفعله |
 |---|---|
-| `npx koder` | يفتح قائمة تفحص المجلد الحالي وتقترح ما يمكن فعله |
-| `npx koder new` | ينشئ مشروعًا بالمولّد الرسمي ثم يضيف الـ harness |
-| `npx koder add` | يضيف الـ harness إلى مشروع موجود |
-| `npx koder skills` | يتيح لك اختيار المهارات الرسمية لإطار عملك |
-| `npx koder mcp` | يعرض خوادم MCP الرسمية للخدمات وأطر العمل، ويضيف ما تختاره منها |
-| `npx koder doctor` | يقيّم من 0 إلى 100 مدى جاهزية المشروع للوكلاء |
+| `npx @koder-spa/koder` | يفتح قائمة تفحص المجلد الحالي وتقترح ما يمكن فعله |
+| `npx @koder-spa/koder new` | ينشئ مشروعًا بالمولّد الرسمي ثم يضيف الـ harness |
+| `npx @koder-spa/koder add` | يضيف الـ harness إلى مشروع موجود |
+| `npx @koder-spa/koder skills` | يتيح لك اختيار المهارات الرسمية لإطار عملك |
+| `npx @koder-spa/koder mcp` | يعرض خوادم MCP الرسمية للخدمات وأطر العمل، ويضيف ما تختاره منها |
+| `npx @koder-spa/koder doctor` | يقيّم من 0 إلى 100 مدى جاهزية المشروع للوكلاء |
 
 <details>
 <summary><strong>استخدم الدرجة في CI أو في شارة</strong></summary>
@@ -229,9 +229,9 @@ npx koder new nextjs my-app --agent claude-code,codex
 <div dir="ltr">
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx @koder-spa/koder doctor --json
+npx @koder-spa/koder doctor --min-score 80
+npx @koder-spa/koder doctor --badge badge.svg
 ```
 
 </div>
@@ -526,9 +526,9 @@ npx koder doctor --badge badge.svg
 
 ‏يثبّت koder أيضًا مهارات رسمية للأدوات التي يصرّح بها مشروع JavaScript: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) مع TypeScript، و[`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) مع Playwright، و[`nuxt/ui`](https://github.com/nuxt/ui) مع Nuxt UI.
 
-بالنسبة إلى Next.js، يعرض koder أيضًا مهارات من Vercel، الشركة المالكة له. وهي معطّلة إلى أن تختارها في `npx koder skills` أو باستخدام <code dir="ltr">--skills-from project,company,dependency</code>.
+بالنسبة إلى Next.js، يعرض koder أيضًا مهارات من Vercel، الشركة المالكة له. وهي معطّلة إلى أن تختارها في `npx @koder-spa/koder skills` أو باستخدام <code dir="ltr">--skills-from project,company,dependency</code>.
 
-[كتالوج خوادم MCP](../mcp.md) يضم الخوادم الرسمية لخدمات مثل Supabase وGitHub وStripe وFigma. أضفها باستخدام `npx koder mcp add` أو <code dir="ltr">--mcp</code> في `new` و`add`. لا يضيف koder أيًا منها من تلقاء نفسه، ولا يطلب مفاتيح أبدًا: وكيلك هو من يطلب منك تسجيل الدخول.
+[كتالوج خوادم MCP](../mcp.md) يضم الخوادم الرسمية لخدمات مثل Supabase وGitHub وStripe وFigma. أضفها باستخدام `npx @koder-spa/koder mcp add` أو <code dir="ltr">--mcp</code> في `new` و`add`. لا يضيف koder أيًا منها من تلقاء نفسه، ولا يطلب مفاتيح أبدًا: وكيلك هو من يطلب منك تسجيل الدخول.
 
 حتى من دون إطار عمل مدعوم، يجد koder الأوامر الحقيقية لمشاريع Node.js وPython وPHP وRuby وJava وKotlin وDart وSwift و.NET وGo.
 

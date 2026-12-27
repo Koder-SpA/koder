@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="สัญญาอนุญาต MIT" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="เวอร์ชันบน npm" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="ยอดดาวน์โหลดจาก npm" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="เวอร์ชันบน npm" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="ยอดดาวน์โหลดจาก npm" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 ขึ้นไป" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="คะแนนของที่เก็บนี้ใน koder doctor" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">ไปที่การติดตั้ง ↓</a></p>
 
 > [!IMPORTANT]
-> **แหล่งที่มาทางการเท่านั้น** ติดตั้ง koder จากแพ็กเกจ npm [`koder`](https://www.npmjs.com/package/koder) หรือจาก [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) ไม่มีใครตรวจสอบสำเนาในที่อื่น และสำเนาเหล่านั้นอาจมีมัลแวร์
+> **แหล่งที่มาทางการเท่านั้น** ติดตั้ง koder จากแพ็กเกจ npm [`@koder-spa/koder`](https://www.npmjs.com/package/@koder-spa/koder) หรือจาก [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) ไม่มีใครตรวจสอบสำเนาในที่อื่น และสำเนาเหล่านั้นอาจมีมัลแวร์
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 ไม่ต้องติดตั้งอะไร เข้าไปในโปรเจกต์แล้วดูคะแนน:
 
 ```bash
-npx koder doctor
+npx @koder-spa/koder doctor
 ```
 
 จากนั้นดูแผน แล้วเพิ่มสิ่งที่ขาด:
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx @koder-spa/koder add --dry-run
+npx @koder-spa/koder add
 ```
 
 หรือเริ่มโปรเจกต์ใหม่ด้วยตัวสร้างทางการของเฟรมเวิร์ก:
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
 ```
 
 หากต้องการเลือกหลายเอเจนต์ ให้คั่น id ด้วยเครื่องหมายจุลภาคหรือช่องว่างหลัง `--agent`
 
-อีกโปรเจกต์หนึ่งคือ aixplain/koder ก็ติดตั้งคำสั่งชื่อ `koder` เช่นกัน หากคุณมีทั้งสองตัว ให้ใช้ `npx koder` เพื่อรันเครื่องมือนี้
+อีกโปรเจกต์หนึ่งคือ aixplain/koder ก็ติดตั้งคำสั่งชื่อ `koder` เช่นกัน หากคุณมีทั้งสองตัว ให้ใช้ `npx @koder-spa/koder` เพื่อรันเครื่องมือนี้
 
 <details>
 <summary><strong>ข้อกำหนด</strong></summary>
@@ -151,7 +151,7 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 
 ## ก่อนและหลัง
 
-แอป Next.js ใหม่ที่เพิ่งสร้างจากตัวสร้างทางการ และแอปเดียวกันหลังจาก `npx koder add`:
+แอป Next.js ใหม่ที่เพิ่งสร้างจากตัวสร้างทางการ และแอปเดียวกันหลังจาก `npx @koder-spa/koder add`:
 
 <!-- readme:scores -->
 | | คะแนน | ระดับ | ข้อผิดพลาด | คำเตือน |
@@ -186,20 +186,20 @@ koder ต้องใช้ Node.js 22.20 ขึ้นไปบนคอมพ�
 
 | คำสั่ง | หน้าที่ |
 |---|---|
-| `npx koder` | เปิดเมนูที่ตรวจดูโฟลเดอร์ปัจจุบันและแนะนำสิ่งที่ควรทำ |
-| `npx koder new` | สร้างโปรเจกต์ด้วยตัวสร้างทางการ แล้วเพิ่ม harness |
-| `npx koder add` | เพิ่ม harness ลงในโปรเจกต์ที่มีอยู่ |
-| `npx koder skills` | ให้คุณเลือกสกิลทางการของเฟรมเวิร์ก |
-| `npx koder mcp` | แสดงเซิร์ฟเวอร์ MCP ทางการของบริการและเฟรมเวิร์ก และเพิ่มตัวที่คุณเลือก |
-| `npx koder doctor` | ให้คะแนน 0 ถึง 100 ว่าโปรเจกต์พร้อมสำหรับเอเจนต์แค่ไหน |
+| `npx @koder-spa/koder` | เปิดเมนูที่ตรวจดูโฟลเดอร์ปัจจุบันและแนะนำสิ่งที่ควรทำ |
+| `npx @koder-spa/koder new` | สร้างโปรเจกต์ด้วยตัวสร้างทางการ แล้วเพิ่ม harness |
+| `npx @koder-spa/koder add` | เพิ่ม harness ลงในโปรเจกต์ที่มีอยู่ |
+| `npx @koder-spa/koder skills` | ให้คุณเลือกสกิลทางการของเฟรมเวิร์ก |
+| `npx @koder-spa/koder mcp` | แสดงเซิร์ฟเวอร์ MCP ทางการของบริการและเฟรมเวิร์ก และเพิ่มตัวที่คุณเลือก |
+| `npx @koder-spa/koder doctor` | ให้คะแนน 0 ถึง 100 ว่าโปรเจกต์พร้อมสำหรับเอเจนต์แค่ไหน |
 
 <details>
 <summary><strong>ใช้คะแนนใน CI หรือในป้าย</strong></summary>
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx @koder-spa/koder doctor --json
+npx @koder-spa/koder doctor --min-score 80
+npx @koder-spa/koder doctor --badge badge.svg
 ```
 
 คำสั่งแรกแสดง[รายงานฉบับเต็ม](../schemas.md) คำสั่งที่สองล้มเหลวเมื่อต่ำกว่า 80 และคำสั่งที่สามบันทึกป้ายสำหรับ README ของคุณ คะแนนเป็นเรื่องของเอเจนต์ และไม่ได้ตัดสินโค้ดของคุณ ดู[กฎทุกข้อและน้ำหนักของกฎ](../doctor.md)
@@ -492,9 +492,9 @@ npx koder doctor --badge badge.svg
 
 koder ยังติดตั้งสกิลทางการของเครื่องมือที่โปรเจกต์ JavaScript ประกาศไว้ด้วย: [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills) เมื่อใช้ TypeScript, [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) เมื่อใช้ Playwright และ [`nuxt/ui`](https://github.com/nuxt/ui) เมื่อใช้ Nuxt UI
 
-สำหรับ Next.js koder ยังมีสกิลของ Vercel ซึ่งเป็นบริษัทเจ้าของด้วย สกิลเหล่านี้จะปิดอยู่จนกว่าคุณจะเลือกใน `npx koder skills` หรือด้วย `--skills-from project,company,dependency`
+สำหรับ Next.js koder ยังมีสกิลของ Vercel ซึ่งเป็นบริษัทเจ้าของด้วย สกิลเหล่านี้จะปิดอยู่จนกว่าคุณจะเลือกใน `npx @koder-spa/koder skills` หรือด้วย `--skills-from project,company,dependency`
 
-[แคตตาล็อกเซิร์ฟเวอร์ MCP](../mcp.md) มีเซิร์ฟเวอร์ทางการของบริการอย่าง Supabase, GitHub, Stripe หรือ Figma เพิ่มได้ด้วย `npx koder mcp add` หรือ `--mcp` ใน `new` และ `add` koder จะไม่เพิ่มตัวใดเองและไม่เคยขอคีย์ เอเจนต์ของคุณจะเป็นผู้ขอให้คุณลงชื่อเข้าใช้
+[แคตตาล็อกเซิร์ฟเวอร์ MCP](../mcp.md) มีเซิร์ฟเวอร์ทางการของบริการอย่าง Supabase, GitHub, Stripe หรือ Figma เพิ่มได้ด้วย `npx @koder-spa/koder mcp add` หรือ `--mcp` ใน `new` และ `add` koder จะไม่เพิ่มตัวใดเองและไม่เคยขอคีย์ เอเจนต์ของคุณจะเป็นผู้ขอให้คุณลงชื่อเข้าใช้
 
 แม้ไม่มีเฟรมเวิร์กที่รองรับ koder ก็ยังหาคำสั่งจริงของโปรเจกต์ Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET และ Go ได้
 

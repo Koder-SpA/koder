@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT ライセンス" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/v/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のバージョン" /></a>
-<a href="https://www.npmjs.com/package/koder"><img src="https://img.shields.io/npm/dm/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のダウンロード数" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のバージョン" /></a>
+<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm のダウンロード数" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 以降" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="koder doctor によるこのリポジトリのスコア" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">インストールへ ↓</a></p>
 
 > [!IMPORTANT]
-> **公式の入手元のみ。** koder は npm パッケージ [`koder`](https://www.npmjs.com/package/koder) または [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) からインストールしてください。ほかの場所にあるコピーやミラーは誰も確認しておらず、マルウェアを含む可能性があります。
+> **公式の入手元のみ。** koder は npm パッケージ [`@koder-spa/koder`](https://www.npmjs.com/package/@koder-spa/koder) または [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) からインストールしてください。ほかの場所にあるコピーやミラーは誰も確認しておらず、マルウェアを含む可能性があります。
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 インストールは不要です。プロジェクトに移動して、スコアを確認します。
 
 ```bash
-npx koder doctor
+npx @koder-spa/koder doctor
 ```
 
 次に計画を確認し、足りないものを追加します。
 
 ```bash
-npx koder add --dry-run
-npx koder add
+npx @koder-spa/koder add --dry-run
+npx @koder-spa/koder add
 ```
 
 または、フレームワークの公式ジェネレーターで新しいプロジェクトを始めます。
 
 ```bash
-npx koder new nextjs my-app --agent claude-code,codex
+npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
 ```
 
 複数のエージェントを選ぶには、`--agent` の後に id をカンマまたはスペースで区切って指定します。
 
-別のプロジェクト aixplain/koder も `koder` という名前のコマンドをインストールします。両方を使っている場合、本ツールは `npx koder` で実行してください。
+別のプロジェクト aixplain/koder も `koder` という名前のコマンドをインストールします。両方を使っている場合、本ツールは `npx @koder-spa/koder` で実行してください。
 
 <details>
 <summary><strong>必要なもの</strong></summary>
@@ -151,7 +151,7 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 ## 導入前と導入後
 
-公式ジェネレーターで作成した直後の Next.js アプリと、`npx koder add` を実行した後の同じアプリです。
+公式ジェネレーターで作成した直後の Next.js アプリと、`npx @koder-spa/koder add` を実行した後の同じアプリです。
 
 <!-- readme:scores -->
 | | スコア | 評価 | エラー | 警告 |
@@ -186,20 +186,20 @@ npx koder new nextjs my-app --agent claude-code,codex
 
 | コマンド | 動作 |
 |---|---|
-| `npx koder` | 現在のフォルダーを調べ、次にすることを提案するメニューを開きます |
-| `npx koder new` | 公式ジェネレーターでプロジェクトを作成し、ハーネスを追加します |
-| `npx koder add` | 既存のプロジェクトにハーネスを追加します |
-| `npx koder skills` | フレームワークの公式スキルを選べます |
-| `npx koder mcp` | サービスとフレームワークの公式 MCP サーバーを表示し、選んだものを追加します |
-| `npx koder doctor` | プロジェクトがエージェント向けにどれだけ準備できているかを 0 から 100 で採点します |
+| `npx @koder-spa/koder` | 現在のフォルダーを調べ、次にすることを提案するメニューを開きます |
+| `npx @koder-spa/koder new` | 公式ジェネレーターでプロジェクトを作成し、ハーネスを追加します |
+| `npx @koder-spa/koder add` | 既存のプロジェクトにハーネスを追加します |
+| `npx @koder-spa/koder skills` | フレームワークの公式スキルを選べます |
+| `npx @koder-spa/koder mcp` | サービスとフレームワークの公式 MCP サーバーを表示し、選んだものを追加します |
+| `npx @koder-spa/koder doctor` | プロジェクトがエージェント向けにどれだけ準備できているかを 0 から 100 で採点します |
 
 <details>
 <summary><strong>スコアを CI やバッジで使う</strong></summary>
 
 ```bash
-npx koder doctor --json
-npx koder doctor --min-score 80
-npx koder doctor --badge badge.svg
+npx @koder-spa/koder doctor --json
+npx @koder-spa/koder doctor --min-score 80
+npx @koder-spa/koder doctor --badge badge.svg
 ```
 
 1 つ目のコマンドは[完全なレポート](../schemas.md)を出力し、2 つ目は 80 未満で失敗し、3 つ目は README 用のバッジを保存します。スコアはエージェントに関するもので、コードの良し悪しは判断しません。[すべてのルールとその重み](../doctor.md)を参照してください。
@@ -492,9 +492,9 @@ npx koder doctor --badge badge.svg
 
 koder は、JavaScript プロジェクトが宣言しているツールの公式スキルもインストールします。TypeScript なら [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)、Playwright なら [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)、Nuxt UI なら [`nuxt/ui`](https://github.com/nuxt/ui) です。
 
-Next.js では、koder は所有企業である Vercel のスキルも提供します。`npx koder skills` または `--skills-from project,company,dependency` で選ぶまでは無効です。
+Next.js では、koder は所有企業である Vercel のスキルも提供します。`npx @koder-spa/koder skills` または `--skills-from project,company,dependency` で選ぶまでは無効です。
 
-[MCP サーバーのカタログ](../mcp.md)には、Supabase、GitHub、Stripe、Figma などのサービスの公式サーバーがあります。`npx koder mcp add`、または `new` と `add` の `--mcp` で追加します。koder が自動で追加することはなく、キーを求めることもありません。サインインはエージェントが求めます。
+[MCP サーバーのカタログ](../mcp.md)には、Supabase、GitHub、Stripe、Figma などのサービスの公式サーバーがあります。`npx @koder-spa/koder mcp add`、または `new` と `add` の `--mcp` で追加します。koder が自動で追加することはなく、キーを求めることもありません。サインインはエージェントが求めます。
 
 対応フレームワークがなくても、koder は Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET、Go のプロジェクトの実際のコマンドを見つけます。
 

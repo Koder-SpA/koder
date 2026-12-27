@@ -155,5 +155,5 @@ export async function create(options: NewCommandOptions): Promise<void> {
   // pnpm writes this question when a dependency wants to run a script. Allowing it is up to the user.
   const project = readProject(root)
   const approve = project.read('pnpm-workspace.yaml')?.includes('set this to true or false') ? '  pnpm approve-builds\n' : ''
-  print(`\nNext steps\n  cd ${name}\n${install}${approve}  Describe the project in AGENTS.md\n  ${project.blocksNpm ? RUNNERS[project.packageManager] : 'npx'} koder doctor`)
+  print(`\nNext steps\n  cd ${name}\n${install}${approve}  Describe the project in AGENTS.md\n  ${project.blocksNpm ? RUNNERS[project.packageManager] : 'npx'} @koder-spa/koder doctor`)
 }

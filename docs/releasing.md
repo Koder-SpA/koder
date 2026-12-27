@@ -5,7 +5,7 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
 ## Before the first release
 
 1. **Launch the repository** with `scripts/launch.sh`. First follow ["Before the launch"](maintainers.md#before-the-launch-remove-personal-addresses-from-the-history). The environment `npm` and its reviewer must exist before any tag: GitHub creates a missing environment by itself, without protection. Provenance also needs a public repository.
-2. **Reserve the name.** npm configures a trusted publisher only in a package that exists. Turn on two-factor authentication in the npm account, and publish a first version by hand from a clean `main`:
+2. **Publish the first version by hand.** npm configures a trusted publisher only in a package that exists. Turn on two-factor authentication in the npm account, and publish from a clean `main`:
 
    ```bash
    npm login
@@ -13,6 +13,8 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
    npm publish --access public
    npm logout
    ```
+
+   The package is `@koder-spa/koder`, so the account must own the scope `@koder-spa` or belong to that organization of npm. A package with a scope is private by default, and `publishConfig.access` in `package.json` makes it public. [The design decisions](decisions.md#the-npm-package) explain the name.
 
    That version has no provenance. The first one from GitHub Actions needs a higher number.
 3. **Add the trusted publisher** in npmjs.com, in the settings of the package:
@@ -42,12 +44,12 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
 
 3. Wait for the checks in the Actions tab. The workflow stops if the tag is not the version of `package.json`, or if its commit is not in `main`.
 4. Open the artifact `package` of the run and look at its files. Then select "Review deployments" and approve `npm`.
-5. Check the result: `npm view koder version`, and the provenance on the page of the package.
+5. Check the result: `npm view @koder-spa/koder version`, and the provenance on the page of the package.
 
-A version with a hyphen, such as `1.0.0-beta.1`, is published with the tag `next`, so `npx koder` does not install it.
+A version with a hyphen, such as `1.0.0-beta.1`, is published with the tag `next`, so `npx @koder-spa/koder` does not install it.
 
 ## When something fails
 
 - **Before the approval**: nothing was published. Reject the job, delete the tag, fix the problem in `main` and create the tag again.
 - **`npm publish` says 404 or that you must log in**: the trusted publisher does not match, or it expired. Compare each field with the table above.
-- **A bad version is published**: publish a fixed one, and run `npm deprecate koder@VERSION "Use NEXT"`. A version number can never be used twice.
+- **A bad version is published**: publish a fixed one, and run `npm deprecate @koder-spa/koder@VERSION "Use NEXT"`. A version number can never be used twice.

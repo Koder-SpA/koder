@@ -3,7 +3,7 @@
 # Gemini CLI
 
 ```bash
-npx koder add --agent gemini-cli
+npx @koder-spa/koder add --agent gemini-cli
 ```
 
 **Verified.** We opened a generated project with the real program.

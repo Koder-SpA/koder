@@ -46,7 +46,7 @@ export function checkInstructions({ project, preset, instructions, agents }: Doc
   const find = (path: string): TextFile | undefined => instructions.find((file) => file.path === path)
   const main = find('AGENTS.md')
   if (!main && instructions.length === 0) {
-    return [finding('instructions/missing', 'AGENTS.md', 'There is no AGENTS.md, so every session starts without knowing the project.', 'Run "npx koder add", or write an AGENTS.md with the commands, conventions and limits of the project.')]
+    return [finding('instructions/missing', 'AGENTS.md', 'There is no AGENTS.md, so every session starts without knowing the project.', 'Run "npx @koder-spa/koder add", or write an AGENTS.md with the commands, conventions and limits of the project.')]
   }
 
   const findings: Finding[] = []
