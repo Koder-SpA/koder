@@ -253,6 +253,13 @@ async function main([command, ...args]: string[]): Promise<void> {
 /** A problem of the disk, such as a full one, is not a bug of koder, and its message already names the file. */
 const isSystemError = (error: unknown): error is NodeJS.ErrnoException => error instanceof Error && 'syscall' in error && 'code' in error
 
+// `koder doctor | head` closes the output early. That is not a failure: koder finishes its work and prints nothing more.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code !== 'EPIPE') throw error
+  })
+}
+
 main(process.argv.slice(2)).catch((failure: unknown) => {
   const error = isSystemError(failure) ? new KoderError(failure.message) : failure
   const expected = error instanceof KoderError
