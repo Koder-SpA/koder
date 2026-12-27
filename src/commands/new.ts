@@ -1,5 +1,5 @@
 import { confirm, intro, select, text } from '@clack/prompts'
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findEcosystem, manifestOf } from '../ecosystems/index.js'
 import { planSkills, sourceLabel, type SkillKind } from '../harness/skills.js'
@@ -7,6 +7,7 @@ import { KoderError } from '../lib/errors.js'
 import { formatCommand, INTERRUPTED, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
 import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
+import { writeFile } from '../lib/write.js'
 import { presets, type Preset } from '../presets/index.js'
 import { add } from './add.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
@@ -139,7 +140,7 @@ export async function create(options: NewCommandOptions): Promise<void> {
   for (const [file, content] of Object.entries(preset.starter ?? {})) {
     if (existsSync(join(root, file))) continue
     print(paint('dim', `+ ${name}/${file}`))
-    writeFileSync(join(root, file), content)
+    writeFile(join(root, file), content)
   }
 
   await add({ path: root, agents, framework: preset.id, yes: true, dryRun: false, skills: options.skills, ...(chosen ? { chosenSkills: chosen } : {}), ...(mcp.length > 0 ? { mcp } : {}), seedOverview: true, ...(ecosystem.id === 'node' ? { packageManager } : {}), run })

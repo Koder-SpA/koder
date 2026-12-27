@@ -11,6 +11,7 @@ import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js
 import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
+import { finishWriting } from '../lib/write.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
 import { parseServers, printServers } from './mcp.js'
 import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected, skillsOfKinds } from './skills.js'
@@ -134,7 +135,7 @@ export async function add(options: AddOptions): Promise<void> {
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
-  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions)
+  const result = await finishWriting(() => applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions))
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
   await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')

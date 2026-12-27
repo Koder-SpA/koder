@@ -10,6 +10,7 @@ import { isObject } from '../lib/json.js'
 import { readProject, type Project } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
+import { finishWriting } from '../lib/write.js'
 import { addressOf, CATALOG, CATEGORIES, findEntry, transportOf, type CatalogEntry, type Category } from '../mcp/catalog.js'
 import { findPreset, type Preset } from '../presets/index.js'
 import { answer, askAgents, interactive, parseAgents } from './ask.js'
@@ -156,7 +157,10 @@ export async function addServers(options: McpOptions): Promise<void> {
   if (options.dryRun) return print('Dry run: nothing was changed.')
   const pending = plan.some(({ action }) => action !== 'unchanged')
   if (ask && pending && !answer(await confirm({ message: 'Add them?' }))) return print('Nothing was changed.')
-  const written = applyAdditions(project, plan)
-  if (manifest) saveManifest(project, { ...manifest, mcp: [...new Set([...(manifest.mcp ?? []), ...ids])].sort() })
+  const written = await finishWriting(() => {
+    const paths = applyAdditions(project, plan)
+    if (manifest) saveManifest(project, { ...manifest, mcp: [...new Set([...(manifest.mcp ?? []), ...ids])].sort() })
+    return paths
+  })
   print(written.length > 0 ? paint('green', `Done. Changed ${written.join(', ')}.`) : 'Everything is up to date.')
 }

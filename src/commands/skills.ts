@@ -7,6 +7,7 @@ import { KoderError } from '../lib/errors.js'
 import { captureCommand, formatCommand, INTERRUPTED, runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
 import { readProject, type Project } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
+import { finishWriting } from '../lib/write.js'
 import type { Preset, SkillSource } from '../presets/index.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
 
@@ -193,13 +194,13 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
   if (ask && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
   const recorded = manifest?.agents ?? []
   // An agent of the harness has files. One that only gets skills must not look like it lost them.
-  const { manifest: saved } = applyPlan(
+  const { manifest: saved } = await finishWriting(() => applyPlan(
     project,
     [],
     manifest,
     { preset: preset.id, agents: hasHarness(manifest) ? manifest.agents : [...new Set([...recorded, ...agents])], ...(manifest?.packageManager ? { packageManager: manifest.packageManager } : {}), ...(chosen ? { chosen } : {}) },
     new Map(),
-  )
+  ))
   await installSkills(project, saved, plan, agents, options.run ?? runCommand, 'Your choice is saved. Run "koder skills" again to retry.')
   print(paint('green', 'Done. Your choice is saved in .koder/harness.json.'))
   printUnselected(project, manifest, agents, chosen)
