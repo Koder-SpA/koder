@@ -46,7 +46,8 @@ Options for new
 Options for add
       --framework <id>  One of the frameworks below, or generic, instead of detecting it
       --keep            On conflict, keep your file
-      --force           On conflict, replace your file and save a backup in .koder/backup
+      --force           Replace every harness file that you edited or kept, and save a backup
+                        in .koder/backup. It cannot be used with --keep
 
 Options for skills
   -a, --agent, --framework, --dry-run, --skills-from and --yes, as above

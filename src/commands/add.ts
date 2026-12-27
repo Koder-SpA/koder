@@ -110,7 +110,10 @@ export async function add(options: AddOptions): Promise<void> {
   print(`${paint('bold', 'Agents')}     ${agents.join(', ')}\n`)
 
   const packageManager = options.packageManager ?? manifest?.packageManager
-  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}), mcp })
+  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}), mcp }).map(
+    // Asking for the official files also covers the ones that an earlier --keep, or an edit, made yours.
+    (change): Change => (options.onConflict === 'overwrite' && change.action === 'customized' ? { ...change, action: 'conflict' } : change),
+  )
   const sources = activeSources(project, preset)
   const before = chosenSkills(preset, manifest)
   const picked = options.chosenSkills ?? (options.kinds ? skillsOfKinds(preset, options.kinds) : options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
