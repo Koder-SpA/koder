@@ -138,7 +138,9 @@ export async function installSkills(project: Project, manifest: Manifest, steps:
     if (code === INTERRUPTED) break
   }
   // The agents count only when every source worked. Otherwise the next run would skip the ones without a known folder.
-  saveManifest(project, { ...manifest, skills: { ...manifest.skills, names: [...names].sort(), agents: failed.length > 0 ? manifest.skills.agents : agents } })
+  // One that was left out of this command keeps its place only while there is no skill that it lacks.
+  const others = names.size === manifest.skills.names.length ? manifest.skills.agents.filter((id) => !agents.includes(id)) : []
+  saveManifest(project, { ...manifest, skills: { ...manifest.skills, names: [...names].sort(), agents: failed.length > 0 ? manifest.skills.agents : [...agents, ...others] } })
   if (failed.length === 0) return
   const list = failed.map(({ source, code }) => `${source} (exit code ${code})`).join(', ')
   throw new KoderError(`Installing the skills failed: ${list}. ${retry}`, failed.some(({ code }) => code === INTERRUPTED) ? INTERRUPTED : 1)
@@ -169,7 +171,8 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
   const sources = activeSources(project, preset)
   if (sources.length === 0) return nothingToChoose(preset)
 
-  const known = parseAgents([...(manifest?.agents ?? []), ...(hasHarness(manifest) ? [] : detectAgents(project)), ...(options.agents ?? [])])
+  // The ones in the command are the whole answer, even when the project has more.
+  const known = parseAgents(options.agents ?? [...(manifest?.agents ?? []), ...(hasHarness(manifest) ? [] : detectAgents(project))])
   const agents = known.length > 0 ? known : ask ? await askAgents(['claude-code']) : ['claude-code']
   if (agents.length === 0) throw new KoderError('Choose at least one agent.', 2)
 
@@ -188,12 +191,13 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
     return print('Everything is up to date.')
   }
   if (ask && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
+  const recorded = manifest?.agents ?? []
   // An agent of the harness has files. One that only gets skills must not look like it lost them.
   const { manifest: saved } = applyPlan(
     project,
     [],
     manifest,
-    { preset: preset.id, agents: hasHarness(manifest) ? manifest.agents : agents, ...(manifest?.packageManager ? { packageManager: manifest.packageManager } : {}), ...(chosen ? { chosen } : {}) },
+    { preset: preset.id, agents: hasHarness(manifest) ? manifest.agents : [...new Set([...recorded, ...agents])], ...(manifest?.packageManager ? { packageManager: manifest.packageManager } : {}), ...(chosen ? { chosen } : {}) },
     new Map(),
   )
   await installSkills(project, saved, plan, agents, options.run ?? runCommand, 'Your choice is saved. Run "koder skills" again to retry.')

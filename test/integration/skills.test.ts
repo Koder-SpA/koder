@@ -353,6 +353,23 @@ describe('kinds of skills', () => {
     expect(presets.find((preset) => preset.id === id)!.skills.filter(({ company }) => company)).toEqual([])
   })
 
+  it('installs only for the agents of --agent, even when the project has more', async () => {
+    const root = tempProject(NEST)
+    await runAdd(root, { agents: ['claude-code', 'codex'] })
+    const agents = (): string => commands.at(-1)!.args.join(' ').replace(/.*--agent (.*?) --.*/, '$1')
+    await chooseSkills({ path: root, agents: ['claude-code'], dryRun: false, kinds: ['project'], yes: true, run: runIn(root) })
+    expect(agents()).toBe('claude-code')
+    expect(JSON.parse(read(root, '.koder/harness.json')).agents).toEqual(['claude-code', 'codex'])
+
+    // Without the flag, it still covers all of them.
+    writeFiles(root, { '.koder/harness.json': read(root, '.koder/harness.json').replace('"codex"\n  ]', '"codex",\n    "windsurf"\n  ]') })
+    await chooseSkills({ path: root, dryRun: false, kinds: ['project'], yes: true, run: runIn(root) })
+    expect(agents()).toBe('windsurf')
+    const recorded = manifest(root)
+    await chooseSkills({ path: root, agents: ['codex'], dryRun: false, kinds: ['project'], yes: true, run: runIn(root) })
+    expect(manifest(root)).toEqual(recorded)
+  })
+
   it('needs no terminal in koder skills when the kinds and --yes are given', async () => {
     terminal(false)
     const root = tempProject(NEXT)
