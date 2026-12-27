@@ -7,13 +7,13 @@ import { create } from './commands/new.js'
 import { chooseSkills, parseKinds } from './commands/skills.js'
 import { takeWords } from './commands/words.js'
 import { KoderError } from './lib/errors.js'
-import { koderVersion, nodeProblem } from './lib/package-info.js'
+import { koderCommand, koderVersion, nodeProblem } from './lib/package-info.js'
 import { print } from './lib/ui.js'
 import { presets } from './presets/index.js'
 
 const HELP = `koder: create, equip and audit projects so coding agents can work in them.
 
-Usage
+Usage${koderCommand() === 'koder' ? '' : `\n  koder is not installed, so write "${koderCommand()}" instead of "koder"`}
   koder                          Open a menu with everything below
   koder new [framework] [name]   Create a project with the official generator, then add the harness
   koder add [path]               Add the harness to an existing project
@@ -36,7 +36,8 @@ Options for new and add
                         framework itself), company (its owner, such as Vercel for Next.js)
                         and dependency (tools in package.json). By default: project,dependency
       --mcp <names>     MCP servers of the catalog, separated by commas or spaces, such as
-                        supabase,github. See them with "koder mcp list"
+                        supabase,github. See them with
+                        "${koderCommand('mcp list')}"
 
 Options for new
       --pm <name>       npm, pnpm, yarn or bun, for JavaScript frameworks
@@ -90,12 +91,12 @@ function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[]
     return parsed
   } catch (error) {
     if (error instanceof KoderError) throw error
-    throw new KoderError(`${(error as Error).message.split('. ')[0]}. Run "koder --help".`, 2)
+    throw new KoderError(`${(error as Error).message.split('. ')[0]}. Run "${koderCommand('--help')}".`, 2)
   }
 }
 
 function checkCount(positionals: string[], max: number): void {
-  if (positionals.length > max) throw new KoderError(`Unexpected argument "${positionals[max]}". Run "koder --help".`, 2)
+  if (positionals.length > max) throw new KoderError(`Unexpected argument "${positionals[max]}". Run "${koderCommand('--help')}".`, 2)
 }
 
 /** Like `parse`, for the commands with `--agent` or `--mcp`. Their ids can also go with spaces. */
@@ -184,7 +185,7 @@ async function runMcp([action, ...args]: string[]): Promise<void> {
     return listServers({ path: '.', words, ...(values.account ? { account: true } : values['no-account'] ? { account: false } : {}) })
   }
   const adds = action === 'add'
-  if (!adds && action !== undefined && !action.startsWith('-')) throw new KoderError(`Unknown action "${action}". Use "koder mcp list" or "koder mcp add <name...>".`, 2)
+  if (!adds && action !== undefined && !action.startsWith('-')) throw new KoderError(`Unknown action "${action}". Use "${koderCommand('mcp list')}" or "${koderCommand('mcp add <name...>')}".`, 2)
   const options = { help, agent, yes, 'dry-run': dryRun } as const
   // The words after `--agent` are agents, and any other word is a server.
   const { values, positionals, agents } = parseWithLists(adds ? args : [action, ...args].filter((word) => word !== undefined), options, adds ? Infinity : 0, 'servers')
@@ -245,7 +246,7 @@ async function main([command, ...args]: string[]): Promise<void> {
     case '--help':
       return print(HELP)
     default:
-      throw new KoderError(`Unknown command "${command}". Run "koder --help".`, 2)
+      throw new KoderError(`Unknown command "${command}". Run "${koderCommand('--help')}".`, 2)
   }
 }
 

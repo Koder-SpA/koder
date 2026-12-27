@@ -5,6 +5,7 @@ import { hasHarness, manifestPreset, readManifest, type Manifest } from '../harn
 import { activeSources, chosenSkills, kindOf, listCommand, listSkills, namesOfKinds, planSkills, recommendedNames, SKILL_KINDS, sourceLabel, sourceOf, type SkillInfo, type SkillKind, type SkillStep } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { captureCommand, formatCommand, INTERRUPTED, runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
+import { koderCommand } from '../lib/package-info.js'
 import { readProject, type Project } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
 import { finishWriting } from '../lib/write.js'
@@ -24,7 +25,7 @@ export type SkillsOptions = {
 }
 
 export const PICK_NEEDS_TERMINAL =
-  'Choosing skills needs a terminal, and it cannot be used with --yes. Without it, "koder add --yes" installs the skills that koder recommends, and "--skills-from" takes them by kind.'
+  `Choosing skills needs a terminal, and it cannot be used with --yes. Without it, "${koderCommand('add --yes')}" installs the skills that koder recommends, and "--skills-from" takes them by kind.`
 
 /** Keeps each option on one line. The rest of the line is the checkbox and the name. */
 function shorten(text: string, name: string): string {
@@ -167,7 +168,7 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
   const manifest = readManifest(project)
   const preset = options.framework ? resolvePreset(options.framework) : manifestPreset(project, manifest)
   if (hasHarness(manifest) && manifest.preset !== preset.id) {
-    throw new KoderError(`The harness of this project is for "${manifest.preset}". Run "koder add --framework ${preset.id}" to change it first.`, 2)
+    throw new KoderError(`The harness of this project is for "${manifest.preset}". Run "${koderCommand(`add --framework ${preset.id}`)}" to change it first.`, 2)
   }
   const sources = activeSources(project, preset)
   if (sources.length === 0) return nothingToChoose(preset)
@@ -201,7 +202,7 @@ export async function chooseSkills(options: SkillsOptions): Promise<void> {
     { preset: preset.id, agents: hasHarness(manifest) ? manifest.agents : [...new Set([...recorded, ...agents])], ...(manifest?.packageManager ? { packageManager: manifest.packageManager } : {}), ...(chosen ? { chosen } : {}) },
     new Map(),
   ))
-  await installSkills(project, saved, plan, agents, options.run ?? runCommand, 'Your choice is saved. Run "koder skills" again to retry.')
+  await installSkills(project, saved, plan, agents, options.run ?? runCommand, `Your choice is saved. Run "${koderCommand('skills')}" again to retry.`)
   print(paint('green', 'Done. Your choice is saved in .koder/harness.json.'))
   printUnselected(project, manifest, agents, chosen)
 }

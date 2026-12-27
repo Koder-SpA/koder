@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { findAdapter } from '../agents/index.js'
 import { KoderError } from '../lib/errors.js'
+import { koderCommand } from '../lib/package-info.js'
 import { findEntry } from '../mcp/catalog.js'
 
 /** The part of a token of `parseArgs` that matters here. */
@@ -28,7 +29,7 @@ const LISTS: Record<'agent' | 'mcp', ListOption> = {
     known: (id) => findEntry(id) !== undefined,
     noun: 'an MCP server',
     example: 'supabase,github',
-    unknown: (word) => `There is no folder "${word}", and koder has no MCP server with that name. See all of them with "koder mcp list".`,
+    unknown: (word) => `There is no folder "${word}", and koder has no MCP server with that name. See all of them with "${koderCommand('mcp list')}".`,
   },
 }
 type ListName = keyof typeof LISTS

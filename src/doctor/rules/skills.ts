@@ -2,6 +2,7 @@ import { existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { activeSources, frameworkSource, kindOf } from '../../harness/skills.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
+import { koderCommand } from '../../lib/package-info.js'
 import { isInside } from '../../lib/paths.js'
 import { presets } from '../../presets/index.js'
 import { AGENT_DIRS, type DoctorContext } from '../context.js'
@@ -71,8 +72,8 @@ export function checkSkills({ project, preset, chosenSkills }: DoctorContext): F
     const { source, pattern } = framework
     const active = activeSources(project, preset)
     const others = active.filter((item) => kindOf(item) === 'dependency').map((item) => item.source)
-    const optional = active.flatMap(({ source: other, company }) => (company ? ` ${company.name} has more in ${other}, only if you choose them with "koder skills".` : '')).join('')
-    const more = others.length > 0 ? ` This project can also use the ones of ${others.join(' and ')}. "koder add" installs what koder recommends from all of them.` : ''
+    const optional = active.flatMap(({ source: other, company }) => (company ? ` ${company.name} has more in ${other}, only if you choose them with "${koderCommand('skills')}".` : '')).join('')
+    const more = others.length > 0 ? ` This project can also use the ones of ${others.join(' and ')}. "${koderCommand('add')}" installs what koder recommends from all of them.` : ''
     const install = `Run "npx skills add ${source}", the official skills of ${preset.name}.${more}${optional}`
     if (knowledge.length === 0) {
       findings.push(finding('skills/none', null, 'No skills are installed.', install))

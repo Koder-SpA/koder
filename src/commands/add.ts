@@ -8,6 +8,7 @@ import { buildPlan, type Action, type Change } from '../harness/plan.js'
 import { activeSources, chosenSkills, planSkills, type SkillKind } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
+import { koderCommand } from '../lib/package-info.js'
 import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
@@ -138,7 +139,7 @@ export async function add(options: AddOptions): Promise<void> {
   const result = await finishWriting(() => applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions))
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
-  await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')
+  await installSkills(project, result.manifest, skills, agents, run, `The harness is in place. Run "${koderCommand('add')}" again to retry only that step.`)
 
   print(pending ? paint('green', `Done. ${result.written.length} files written.`) : 'Everything is up to date.')
   const notes = agents.flatMap((id) => {

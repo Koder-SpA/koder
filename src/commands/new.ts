@@ -5,6 +5,7 @@ import { findEcosystem, manifestOf } from '../ecosystems/index.js'
 import { planSkills, sourceLabel, type SkillKind } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { formatCommand, INTERRUPTED, probe, runCommand, type CaptureCommand, type Command, type Probe, type RunCommand } from '../lib/exec.js'
+import { koderCommand } from '../lib/package-info.js'
 import { PACKAGE_MANAGERS, readProject, type PackageManager } from '../lib/project.js'
 import { paint, print } from '../lib/ui.js'
 import { writeFile } from '../lib/write.js'
@@ -43,7 +44,7 @@ function nameProblem(name: string, cwd: string): string | undefined {
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(name)) return 'Use lowercase letters, numbers, dots, dashes and underscores.'
   const target = join(cwd, name)
   if (existsSync(target) && !statSync(target).isDirectory()) return `${name} already exists and is not a folder.`
-  if (existsSync(target) && readdirSync(target).length > 0) return `${name} already exists and is not empty. Use "koder add" inside it.`
+  if (existsSync(target) && readdirSync(target).length > 0) return `${name} already exists and is not empty. Use "${koderCommand('add')}" inside it.`
   return undefined
 }
 
@@ -84,17 +85,17 @@ export async function create(options: NewCommandOptions): Promise<void> {
   if (ask) intro('koder new')
 
   const available = presets.filter((preset) => preset.generator)
-  if (!options.framework && !ask) throw new KoderError('Choose a framework, for example "koder new nextjs my-app --yes".', 2)
+  if (!options.framework && !ask) throw new KoderError(`Choose a framework, for example "${koderCommand('new nextjs my-app --yes')}".`, 2)
   const frameworkId =
     options.framework ??
     answer(await select({ message: 'Which framework?', options: available.map((preset) => ({ value: preset.id, label: preset.name })) }))
   const preset = resolvePreset(frameworkId)
   if (!preset.generator) {
-    const how = preset.manual ? `${preset.manual}\nThen run "koder add" inside it.` : 'Use "koder add" in an existing one.'
+    const how = preset.manual ? `${preset.manual}\nThen run "${koderCommand('add')}" inside it.` : `Use "${koderCommand('add')}" in an existing one.`
     throw new KoderError(`koder cannot create projects for "${preset.id}". ${how}`, 2)
   }
 
-  if (!options.name && !ask) throw new KoderError(`Give the project a name, for example "koder new ${preset.id} my-app --yes".`, 2)
+  if (!options.name && !ask) throw new KoderError(`Give the project a name, for example "${koderCommand(`new ${preset.id} my-app --yes`)}".`, 2)
   const name =
     options.name ?? answer(await text({ message: 'Project name', placeholder: 'my-app', validate: (value) => nameProblem(value ?? '', options.cwd) }))
   const problem = nameProblem(name, options.cwd)
@@ -156,5 +157,5 @@ export async function create(options: NewCommandOptions): Promise<void> {
   // pnpm writes this question when a dependency wants to run a script. Allowing it is up to the user.
   const project = readProject(root)
   const approve = project.read('pnpm-workspace.yaml')?.includes('set this to true or false') ? '  pnpm approve-builds\n' : ''
-  print(`\nNext steps\n  cd ${name}\n${install}${approve}  Describe the project in AGENTS.md\n  ${project.blocksNpm ? RUNNERS[project.packageManager] : 'npx'} koder-cli doctor`)
+  print(`\nNext steps\n  cd ${name}\n${install}${approve}  Describe the project in AGENTS.md\n  ${project.blocksNpm ? koderCommand('doctor').replace(/^npx/, RUNNERS[project.packageManager]) : koderCommand('doctor')}`)
 }

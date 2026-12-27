@@ -5,6 +5,7 @@ import { mentionsScript } from '../../ecosystems/node.js'
 import { TODO_MARKER } from '../../harness/content.js'
 import { isObject, parseJsonc } from '../../lib/json.js'
 import { formatArgs } from '../../lib/exec.js'
+import { koderCommand } from '../../lib/package-info.js'
 import { runScript } from '../../lib/project.js'
 import type { DoctorContext, TextFile } from '../context.js'
 import { finding, type Finding } from '../rules.js'
@@ -46,7 +47,7 @@ export function checkInstructions({ project, preset, instructions, agents }: Doc
   const find = (path: string): TextFile | undefined => instructions.find((file) => file.path === path)
   const main = find('AGENTS.md')
   if (!main && instructions.length === 0) {
-    return [finding('instructions/missing', 'AGENTS.md', 'There is no AGENTS.md, so every session starts without knowing the project.', 'Run "npx koder-cli add", or write an AGENTS.md with the commands, conventions and limits of the project.')]
+    return [finding('instructions/missing', 'AGENTS.md', 'There is no AGENTS.md, so every session starts without knowing the project.', `Run "${koderCommand('add')}", or write an AGENTS.md with the commands, conventions and limits of the project.`)]
   }
 
   const findings: Finding[] = []
