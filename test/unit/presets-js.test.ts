@@ -203,3 +203,28 @@ describe('package manager without a lockfile', () => {
     expect(readProject(locked).packageManager).toBe('yarn')
   })
 })
+
+describe('the package manager of a workspace', () => {
+  const inside = (files: Record<string, string>): string => readProject(join(tempProject({ 'apps/web/package.json': '{"name":"web"}', ...files }), 'apps/web')).packageManager
+
+  it.each<[string, Record<string, string>, string]>([
+    ['pnpm-workspace.yaml', { 'pnpm-workspace.yaml': 'packages: [apps/*]\n' }, 'pnpm'],
+    ['the lockfile of the root', { 'package.json': '{"workspaces":["apps/*"]}', 'yarn.lock': '' }, 'yarn'],
+    ['the packageManager field of the root', { 'package.json': '{"workspaces":["apps/*"],"packageManager":"bun@1.3.0"}' }, 'bun'],
+    ['a lockfile in the same repository', { '.git/HEAD': '', 'pnpm-lock.yaml': '' }, 'pnpm'],
+    ['its own lockfile first', { 'pnpm-workspace.yaml': '', 'apps/web/package-lock.json': '{}' }, 'npm'],
+    ['nothing outside its repository', { 'pnpm-workspace.yaml': '', 'apps/web/.git/HEAD': '' }, 'npm'],
+    ['nothing from a stray lockfile', { 'pnpm-lock.yaml': '' }, 'npm'],
+  ])('comes from %s', (_, files, expected) => {
+    expect(inside(files)).toBe(expected)
+  })
+
+  it('is the one in AGENTS.md', async () => {
+    const root = tempProject({ 'package.json': '{"packageManager":"pnpm@11.9.0"}', 'pnpm-workspace.yaml': 'packages: [apps/*]\n', 'pnpm-lock.yaml': '', 'apps/web/package.json': '{"scripts":{"test":"vitest run"}}' })
+    await runAdd(join(root, 'apps/web'))
+    const text = read(root, 'apps/web/AGENTS.md')
+    expect(text).toContain('| Install | `pnpm install` |')
+    expect(text).toContain('Use pnpm only')
+    expect(text).not.toContain('`npm install`')
+  })
+})
