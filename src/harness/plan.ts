@@ -78,7 +78,7 @@ function collectOutputs(project: Project, { preset, agents, manifest, seedOvervi
       path: 'AGENTS.md',
       style: 'markdown',
       content: agentsBlock(documented, preset),
-      ...(seedOverview || !project.exists('AGENTS.md') ? { intro: overview() } : {}),
+      ...(seedOverview || !project.read('AGENTS.md')?.trim() ? { intro: overview() } : {}),
     },
     ...(preset.frontend ? [{ kind: 'seed' as const, path: 'DESIGN.md', content: designFile() }] : []),
     { kind: 'block', path: '.gitignore', style: 'hash', content: gitignoreLines(agents, preset) },
@@ -110,6 +110,7 @@ function planOutput(project: Project, output: Output, manifest: Manifest | null)
   const before = project.read(path)
   if (stat && before === null) throw new KoderError(`${path} exists but is not a file.`)
   const text = before ?? ''
+  const blank = text.trim() === ''
   const accepted = manifest?.files[path]
   const merged = (after: string): Change => ({
     path,
@@ -122,17 +123,18 @@ function planOutput(project: Project, output: Output, manifest: Manifest | null)
     case 'file': {
       const content = `${normalize(output.content).trim()}\n`
       const official = hash(content.trim())
-      if (before === null) return { path, action: 'create', before, after: content, official }
+      // An empty file that koder never recorded is what an interrupted write leaves, not work of the user.
+      if (before === null || (blank && accepted === undefined)) return { path, action: 'create', before, after: content, official }
       const action = decide(text.trim(), content.trim(), accepted)
       return { path, action, before, after: action === 'unchanged' ? before : matchEol(content, before), official }
     }
     case 'seed':
-      return { path, action: before === null ? 'create' : 'unchanged', before, after: before ?? output.content }
+      return blank && (before === null || manifest === null) ? { path, action: 'create', before, after: output.content } : { path, action: 'unchanged', before, after: text }
     case 'block': {
       const official = hash(output.content.trim())
       const current = readBlock(text, output.style, path)
       if (current === null) {
-        const title = before === null && output.intro ? `# ${project.name}\n` : text
+        const title = blank && output.intro ? `# ${project.name}\n` : text
         const base = output.intro ? `${title.replace(/\s*$/, '')}\n\n${output.intro}\n` : title
         const after = writeBlock(matchEol(base, text), output.content, output.style, path)
         return { path, action: before === null ? 'create' : 'merge', before, after, official }

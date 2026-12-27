@@ -43,7 +43,10 @@ export function safePath(root: string, path: string): string {
 export function checkWritable(root: string, paths: string[]): void {
   for (const path of paths) {
     try {
-      accessSync(closest(safePath(root, path), path), constants.W_OK)
+      const existing = closest(safePath(root, path), path)
+      accessSync(existing, constants.W_OK)
+      // A file is written next to the old one and then renamed, so its folder counts too.
+      if (statSync(existing).isFile()) accessSync(dirname(realpathSync(existing)), constants.W_OK)
     } catch (error) {
       if (error instanceof KoderError) throw error
       throw new KoderError(`There is no permission to write ${path}. Nothing was changed.`)

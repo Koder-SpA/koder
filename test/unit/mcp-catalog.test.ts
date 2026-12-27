@@ -71,7 +71,7 @@ describe('koder mcp list', () => {
 describe('the names of --mcp', () => {
   it('are checked, with a suggestion', () => {
     expect(parseServers(['supabase, GitHub', 'supabase'])).toEqual(['supabase', 'github'])
-    expect(() => parseServers(['supabse'])).toThrow('koder has no MCP server called "supabse". Did you mean supabase? See all of them with "koder mcp list".')
+    expect(() => parseServers(['supabse'])).toThrow('koder has no MCP server called "supabse". Did you mean supabase? See all of them with "npx koder-cli mcp list".')
     expect(() => parseServers(['devtools'])).toThrow('Did you mean next-devtools or chrome-devtools?')
     expect(() => parseServers(['zzz'])).toThrow(/called "zzz"\. See all/)
     expect(() => parseServers([','])).toThrow(/Give the name/)

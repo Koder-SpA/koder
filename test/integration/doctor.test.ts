@@ -119,7 +119,11 @@ describe('a bad project', () => {
 
 describe('false positives', () => {
   it('has nothing to say about an empty folder except the basics', () => {
-    expect(rules(tempProject()).sort()).toEqual(['harness/not-installed', 'instructions/missing', 'workflow/none'])
+    expect(rules(tempProject()).sort()).toEqual(['harness/not-installed', 'instructions/missing', 'scripts/no-lint', 'scripts/no-test', 'workflow/none'])
+  })
+
+  it('does not ask for commands that the instructions of an unknown language can name', () => {
+    expect(rules(tempProject({ 'Cargo.toml': '', 'AGENTS.md': 'Run `cargo test`.\n' })).filter((rule) => rule.startsWith('scripts/'))).toEqual([])
   })
 
   it('ignores example credentials and example paths', () => {
@@ -198,6 +202,23 @@ describe('score', () => {
     expect(diagnose(root).findings.find(({ rule }) => rule === 'mcp/unpinned')?.fix).toBe(`Pin it, for example ${name}@1.2.3.`)
   })
 
+  // Nothing to check is not the same as nothing wrong.
+  it.each<[string, Record<string, string>]>([
+    ['an empty folder', {}],
+    ['a folder with only a package.json', { 'package.json': '{"name":"x"}' }],
+    ['a small monorepo', { 'package.json': '{"name":"x"}', 'pnpm-workspace.yaml': 'packages: [apps/*]\n', 'apps/web/package.json': '{}' }],
+    ['a title in AGENTS.md', { 'package.json': '{"name":"x"}', 'AGENTS.md': '# x\n' }],
+    ['an empty CLAUDE.md', { 'package.json': '{"name":"x"}', 'CLAUDE.md': '' }],
+  ])('is far from half for %s', (_, files) => {
+    expect(diagnose(tempProject(files)).score).toBeLessThan(35)
+  })
+
+  it('is under 50 for a healthy project without instructions, and higher than for an empty folder', () => {
+    const healthy = diagnose(tempProject({ 'package.json': JSON.stringify({ ...PACKAGE, dependencies: {} }), '.gitignore': '.env*\n' })).score
+    expect(healthy).toBeLessThan(50)
+    expect(healthy).toBeGreaterThan(diagnose(tempProject()).score)
+  })
+
   it('limits how much one rule can subtract', () => {
     const { penalty } = RULES['skills/invalid']
     expect(score(many('skills/invalid', 1))).toBe(100 - penalty)
@@ -218,7 +239,7 @@ describe('koder doctor', () => {
   it('--json prints valid JSON without local paths', async () => {
     const root = tempProject()
     await doctor({ path: root, format: 'json', codeHealth: false })
-    expect(JSON.parse(output)).toMatchObject({ label: 'Needs work', summary: { errors: 1 }, diagnostics: expect.any(Array) })
+    expect(JSON.parse(output)).toMatchObject({ label: 'Not ready', summary: { errors: 1 }, diagnostics: expect.any(Array) })
     expect(output).not.toContain(join(root, '..'))
   })
 

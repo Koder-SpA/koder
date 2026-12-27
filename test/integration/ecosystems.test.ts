@@ -22,12 +22,12 @@ const EXAMPLES: Record<string, Example> = {
   'Python with uv': {
     files: { 'pyproject.toml': '[project]\nname = "x"\ndependencies = ["httpx>=0.27"]\n[dependency-groups]\ndev = ["pytest>=8", "ruff", "mypy"]\n', 'uv.lock': '' },
     ecosystem: 'python',
-    commands: ['uv sync', 'uv run ruff check .', 'uv run mypy .', 'uv run pytest'],
+    commands: ['uv sync', 'uv run ruff check', 'uv run pytest'],
   },
   'Python with Poetry': {
     files: { 'pyproject.toml': '[tool.poetry.dependencies]\npython = "^3.12"\n[tool.poetry.group.dev.dependencies]\npytest = "^8"\nruff = "*"\n' },
     ecosystem: 'python',
-    commands: ['poetry install', 'poetry run ruff check .', 'poetry run pytest'],
+    commands: ['poetry install', 'poetry run ruff check', 'poetry run pytest'],
   },
   'Python with pip': {
     files: { 'requirements.txt': 'httpx==0.27 # client\n', 'requirements-dev.txt': '-r requirements.txt\nflake8\n', 'tests/test_x.py': '' },

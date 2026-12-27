@@ -1,7 +1,7 @@
 
   koder doctor  my-app
 
-  42/100  ████████░░░░░░░░░░░░  Not ready
+  17/100  ███░░░░░░░░░░░░░░░░░  Not ready
   Agents found: none. Framework: react.
 
   ✖ AGENTS.md  instructions/missing
@@ -29,6 +29,6 @@
 
   1 error, 4 warnings, 1 note
 
-  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-42%2F100-e05d44)
+  Badge: ![agent ready](https://img.shields.io/badge/agent%20ready-17%2F100-e05d44)
   This score is about agents, not code. For the health of your React code, run "npx react-doctor@latest".
 

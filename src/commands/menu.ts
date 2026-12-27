@@ -6,7 +6,7 @@ import { detectEcosystem } from '../ecosystems/index.js'
 import { hasHarness, MANIFEST_PATH, manifestPreset, readManifest } from '../harness/manifest.js'
 import { activeSources, sourceLabel } from '../harness/skills.js'
 import { Cancelled, KoderError } from '../lib/errors.js'
-import { koderVersion } from '../lib/package-info.js'
+import { koderCommand, koderVersion } from '../lib/package-info.js'
 import { readProject } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { print } from '../lib/ui.js'
@@ -79,11 +79,11 @@ export function buildMenu(situation: Situation | null): Menu {
       `Score      ${situation.score}/100, ${situation.label}`,
     ],
     options: [
-      { value: 'new', label: 'Create a new project', hint: 'koder new' },
-      { value: 'add', label: situation?.harness ? 'Update the harness of this project' : 'Add the harness to this project', hint: 'koder add' },
-      { value: 'doctor', label: 'Check how ready this project is for agents', hint: 'koder doctor' },
-      { value: 'skills', label: 'Choose skills', hint: `koder skills · ${skillsHint}` },
-      { value: 'mcp', label: 'Add MCP servers', hint: 'koder mcp · official ones, of services and frameworks' },
+      { value: 'new', label: 'Create a new project', hint: koderCommand('new') },
+      { value: 'add', label: situation?.harness ? 'Update the harness of this project' : 'Add the harness to this project', hint: koderCommand('add') },
+      { value: 'doctor', label: 'Check how ready this project is for agents', hint: koderCommand('doctor') },
+      { value: 'skills', label: 'Choose skills', hint: `${koderCommand('skills')} · ${skillsHint}` },
+      { value: 'mcp', label: 'Add MCP servers', hint: `${koderCommand('mcp')} · official ones, of services and frameworks` },
       { value: 'supported', label: 'See the supported agents and frameworks' },
       { value: 'help', label: 'Help' },
       { value: 'exit', label: 'Exit' },

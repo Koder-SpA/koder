@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { isObject, parseJsonc } from './json.js'
 
 export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
@@ -23,14 +23,48 @@ export type Project = {
 
 const TYPECHECK_NAMES = ['typecheck', 'type-check', 'check-types', 'types:check', 'tsc']
 
-function detectPackageManager(exists: Project['exists'], read: Project['read'], declared: PackageManager | undefined): PackageManager {
-  if (declared) return declared
-  if (exists('pnpm-lock.yaml')) return 'pnpm'
-  if (exists('yarn.lock')) return 'yarn'
-  if (exists('bun.lock') || exists('bun.lockb')) return 'bun'
+const LOCKFILES: [string, PackageManager][] = [
+  ['pnpm-lock.yaml', 'pnpm'],
+  ['yarn.lock', 'yarn'],
+  ['bun.lock', 'bun'],
+  ['bun.lockb', 'bun'],
+  ['package-lock.json', 'npm'],
+  ['npm-shrinkwrap.json', 'npm'],
+]
+
+const readObject = (path: string): Record<string, unknown> => {
+  const value = statSync(path, { throwIfNoEntry: false })?.isFile() ? parseJsonc(readFileSync(path, 'utf8')).value : undefined
+  return isObject(value) ? value : {}
+}
+
+/** What the files of one folder say, or undefined when they say nothing. */
+function managerOf(folder: string, pkg: Record<string, unknown>): PackageManager | undefined {
+  return declaredManager(pkg) ?? LOCKFILES.find(([file]) => existsSync(join(folder, file)))?.[1]
+}
+
+/**
+ * The manager of the workspace that contains a package, which has no lockfile of its own. A folder above counts
+ * when it declares a workspace or is in the same Git repository, so a stray lockfile in the home folder does not.
+ */
+function workspaceManager(root: string): PackageManager | undefined {
+  let nearest: PackageManager | undefined
+  for (let folder = root; ; folder = dirname(folder)) {
+    if (folder !== root) {
+      const pkg = readObject(join(folder, 'package.json'))
+      const pnpm = existsSync(join(folder, 'pnpm-workspace.yaml'))
+      const found = managerOf(folder, pkg) ?? (pnpm ? 'pnpm' : undefined)
+      if (pnpm || pkg.workspaces !== undefined) return found ?? nearest
+      nearest ??= found
+    }
+    if (existsSync(join(folder, '.git'))) return nearest
+    if (dirname(folder) === folder) return undefined
+  }
+}
+
+function detectPackageManager(root: string, pkg: Record<string, unknown>): PackageManager {
   // `koder new` records the choice, because a project without an install has no lockfile yet.
-  const recorded = parseJsonc(read('.koder/harness.json') ?? '{}').value
-  return PACKAGE_MANAGERS.find((manager) => isObject(recorded) && manager === recorded.packageManager) ?? 'npm'
+  const recorded = knownManager(readObject(join(root, '.koder/harness.json')).packageManager)
+  return managerOf(root, pkg) ?? workspaceManager(root) ?? recorded ?? 'npm'
 }
 
 const knownManager = (name: unknown): PackageManager | undefined => PACKAGE_MANAGERS.find((manager) => manager === name)
@@ -39,6 +73,10 @@ const knownManager = (name: unknown): PackageManager | undefined => PACKAGE_MANA
 function engineManagers(pkg: Record<string, unknown>): unknown[] {
   const engines = isObject(pkg.devEngines) ? pkg.devEngines.packageManager : undefined
   return [engines].flat().flatMap((engine) => (isObject(engine) ? [engine.name] : []))
+}
+
+function declaredManager(pkg: Record<string, unknown>): PackageManager | undefined {
+  return knownManager(typeof pkg.packageManager === 'string' ? pkg.packageManager.split('@')[0] : engineManagers(pkg)[0])
 }
 
 export function readProject(path: string): Project {
@@ -61,14 +99,13 @@ export function readProject(path: string): Project {
     ? Object.fromEntries(Object.entries(pkg.scripts).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
     : {}
   const engines = engineManagers(pkg)
-  const declared = knownManager(typeof pkg.packageManager === 'string' ? pkg.packageManager.split('@')[0] : engines[0])
   return {
     root,
     name: typeof pkg.name === 'string' && pkg.name ? pkg.name : basename(root),
     hasPackageJson: text !== null,
     dependencies: new Set(dependencies),
     scripts,
-    packageManager: detectPackageManager(exists, read, declared),
+    packageManager: detectPackageManager(root, pkg),
     blocksNpm: engines.length > 0 && !engines.includes('npm'),
     exists,
     read,

@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adapters } from '../../src/agents/index.js'
 import type { Command } from '../../src/lib/exec.js'
 import { parseFrontmatter } from '../../src/lib/frontmatter.js'
+import { koderResult } from '../../scripts/generated.js'
 import { fakeSkills, read, runAdd, snapshot, tempDir, tempProject, writeFiles } from '../helpers.js'
 
 const ALL = adapters.map((adapter) => adapter.id)
@@ -120,6 +121,33 @@ describe('files that belong to the user', () => {
     const [backup] = readdirSync(join(root, '.koder/backup/.claude/agents'))
     expect(read(root, `.koder/backup/.claude/agents/${backup}`)).toBe(mine)
     expect(read(root, '.gitignore')).toContain('.koder/backup/')
+  })
+
+  it('--force also replaces what an earlier --keep left alone, and saves a backup', async () => {
+    const root = tempProject(conflicting)
+    await runAdd(root, { onConflict: 'keep' })
+    await runAdd(root, { onConflict: 'overwrite' })
+    expect(read(root, '.claude/agents/reviewer.md')).not.toBe(mine)
+    const [backup] = readdirSync(join(root, '.koder/backup/.claude/agents'))
+    expect(read(root, `.koder/backup/.claude/agents/${backup}`)).toBe(mine)
+    const before = snapshot(root)
+    await runAdd(root, { onConflict: 'overwrite' })
+    expect(snapshot(root)).toEqual(before)
+  })
+
+  it('--force replaces an edited block, but not the text around it', async () => {
+    const root = tempProject()
+    await runAdd(root)
+    const official = read(root, 'AGENTS.md')
+    writeFiles(root, { 'AGENTS.md': `${official.replace('### Limits', '### Our limits')}\nOur notes.\n` })
+    await runAdd(root, { onConflict: 'overwrite' })
+    expect(read(root, 'AGENTS.md')).toBe(`${official}\nOur notes.\n`)
+  })
+
+  it('--keep and --force together are an error', () => {
+    const { status, stderr } = koderResult(['add', '--yes', '--keep', '--force'], tempProject())
+    expect(status).toBe(2)
+    expect(stderr).toContain('Use --keep or --force, not both.')
   })
 
   it('keeps later edits to koder files', async () => {

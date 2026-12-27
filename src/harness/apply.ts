@@ -1,18 +1,15 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
 import { koderVersion } from '../lib/package-info.js'
 import { checkWritable, safePath } from '../lib/paths.js'
 import type { Project } from '../lib/project.js'
 import { hash } from '../lib/text.js'
+import { writeFile } from '../lib/write.js'
 import { formatManifest, MANIFEST_PATH, type Manifest } from './manifest.js'
 import type { Change } from './plan.js'
 
 export type Resolution = 'keep' | 'overwrite'
 
 function write(root: string, path: string, content: string): void {
-  const target = safePath(root, path)
-  mkdirSync(dirname(target), { recursive: true })
-  writeFileSync(target, content)
+  writeFile(safePath(root, path), content)
 }
 
 /** Writes a plan. Returns the paths that changed, without the manifest. */

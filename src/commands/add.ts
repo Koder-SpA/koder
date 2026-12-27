@@ -8,9 +8,11 @@ import { buildPlan, type Action, type Change } from '../harness/plan.js'
 import { activeSources, chosenSkills, planSkills, type SkillKind } from '../harness/skills.js'
 import { KoderError } from '../lib/errors.js'
 import { runCommand, type CaptureCommand, type RunCommand } from '../lib/exec.js'
+import { koderCommand } from '../lib/package-info.js'
 import { readProject, type PackageManager } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
+import { finishWriting } from '../lib/write.js'
 import { answer, askAgents, interactive, parseAgents, resolvePreset } from './ask.js'
 import { parseServers, printServers } from './mcp.js'
 import { installSkills, PICK_NEEDS_TERMINAL, pickSkills, printSkillsPlan, printUnselected, skillsOfKinds } from './skills.js'
@@ -110,7 +112,10 @@ export async function add(options: AddOptions): Promise<void> {
   print(`${paint('bold', 'Agents')}     ${agents.join(', ')}\n`)
 
   const packageManager = options.packageManager ?? manifest?.packageManager
-  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}), mcp })
+  const plan = buildPlan(project, { preset, agents, manifest, ...(options.seedOverview ? { seedOverview: true } : {}), mcp }).map(
+    // Asking for the official files also covers the ones that an earlier --keep, or an edit, made yours.
+    (change): Change => (options.onConflict === 'overwrite' && change.action === 'customized' ? { ...change, action: 'conflict' } : change),
+  )
   const sources = activeSources(project, preset)
   const before = chosenSkills(preset, manifest)
   const picked = options.chosenSkills ?? (options.kinds ? skillsOfKinds(preset, options.kinds) : options.pickSkills ? await pickSkills(project, preset, sources, before, options.capture) : undefined)
@@ -131,10 +136,10 @@ export async function add(options: AddOptions): Promise<void> {
   if (ask && pending && !answer(await confirm({ message: 'Apply this plan?' }))) return print('Nothing was changed.')
 
   const resolutions = await resolveConflicts(plan.filter((change) => change.action === 'conflict'), options, ask)
-  const result = applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions)
+  const result = await finishWriting(() => applyPlan(project, plan, manifest, { preset: preset.id, agents, ...(packageManager ? { packageManager } : {}), ...(chosen ? { chosen } : {}), mcp }, resolutions))
   for (const backup of result.backups) print(paint('dim', `  Backup saved in ${backup}`))
 
-  await installSkills(project, result.manifest, skills, agents, run, 'The harness is in place. Run "koder add" again to retry only that step.')
+  await installSkills(project, result.manifest, skills, agents, run, `The harness is in place. Run "${koderCommand('add')}" again to retry only that step.`)
 
   print(pending ? paint('green', `Done. ${result.written.length} files written.`) : 'Everything is up to date.')
   const notes = agents.flatMap((id) => {

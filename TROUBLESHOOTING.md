@@ -41,7 +41,7 @@ The rest of the harness is written, so nothing is lost. Run `koder add` again to
 You have files with the names that koder uses, and there is no terminal to ask you about each one. Nothing was changed. See the plan with `koder add --dry-run`, and then choose:
 
 - `koder add --keep` leaves your files as they are, and does not ask about them again until koder has a new version of them.
-- `koder add --force` replaces them, and saves your version first.
+- `koder add --force` replaces them, and saves your version first. It also replaces the ones that you kept or edited before.
 
 The choice applies to every file in conflict. To decide one by one, run `koder add` in a terminal without `--yes`.
 

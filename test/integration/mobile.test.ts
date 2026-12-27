@@ -146,12 +146,12 @@ describe('koder new', () => {
 
   it('says how to create the project when there is no official generator', async () => {
     const run = vi.fn<(command: Command) => Promise<number>>()
-    await expect(create({ ...base, cwd: tempDir(), framework: 'kmp', run })).rejects.toThrow(/kmp\.jetbrains\.com[\s\S]*koder add/)
+    await expect(create({ ...base, cwd: tempDir(), framework: 'kmp', run })).rejects.toThrow(/kmp\.jetbrains\.com[\s\S]*npx koder-cli add/)
     expect(run).not.toHaveBeenCalled()
   })
 
   it('points to Xcode for an app of iOS', async () => {
-    await expect(create({ ...base, cwd: tempDir(), framework: 'ios' })).rejects.toThrow(/File > New > Project[\s\S]*koder add/)
+    await expect(create({ ...base, cwd: tempDir(), framework: 'ios' })).rejects.toThrow(/File > New > Project[\s\S]*npx koder-cli add/)
   })
 
   it('does not take the old tool of the Android SDK for the Android CLI', async () => {

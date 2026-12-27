@@ -1,6 +1,7 @@
 import { parse, type TomlTable } from 'smol-toml'
 import { isObject } from '../lib/json.js'
 import type { Project } from '../lib/project.js'
+import { normalize } from '../lib/text.js'
 import { makeTasks, task } from './task.js'
 import type { Ecosystem, Task, TaskKind } from './types.js'
 
@@ -77,15 +78,52 @@ export function usesPytest(project: Project, { dependencies, tools }: Python): b
   return configured || tools.has('pytest') || [...dependencies].some((name) => /^pytest(-|$)/.test(name))
 }
 
+/** Files where a Python project writes the commands that it runs. */
+const COMMAND_FILES = ['tox.ini', 'tox.toml', 'noxfile.py', 'pyproject.toml', 'setup.cfg', 'Makefile', 'justfile', 'Justfile']
+const COMMAND_START = /^(?:-\s+)?(?:run:|commands\s*=|cmd\s*=|lint\s*=|typecheck\s*=|typing\s*=|session\.run\()?[\s@["'{]*(?:(?:uv|poetry|pdm|pipenv|hatch) run\s+)?(?:python3? -m\s+)?/
+
+/**
+ * How the project itself runs a tool on some of its paths, such as `mypy src`, or null. Only simple arguments count,
+ * and each path must exist, because a name after the tool can also be something else, such as a package to install.
+ */
+function declaredCommand(project: Project, tool: string): string[] | null {
+  const workflows = project.list('.github/workflows').filter((file) => /\.ya?ml$/.test(file)).map((file) => `.github/workflows/${file}`)
+  for (const file of [...COMMAND_FILES, ...workflows]) {
+    for (const line of (project.read(file) ?? '').split('\n')) {
+      // A list such as ["mypy", "src"] reads like the command.
+      const text = line.trim().replace(/["']\s*,\s*["']/g, ' ')
+      const [, args] = new RegExp(`^${tool}((?:\\s+[\\w./=-]+)+)["'\\])},]*$`).exec(text.replace(COMMAND_START, '')) ?? []
+      const words = args?.trim().split(/\s+/) ?? []
+      const paths = words.filter((word) => !word.startsWith('-'))
+      if (paths.length > 0 && paths.every((path) => project.exists(path))) return [tool, ...words]
+    }
+  }
+  return null
+}
+
+/** True when the settings of mypy say what to check, so that it runs without arguments. */
+function mypyHasTargets(project: Project): boolean {
+  const settings = table(table(readToml(project.read('pyproject.toml')), 'tool'), 'mypy')
+  if (['files', 'packages', 'modules'].some((key) => key in settings)) return true
+  return ['mypy.ini', '.mypy.ini', 'setup.cfg'].some((file) => {
+    const section = /^\[mypy\][^\n]*\n((?:(?!\[).*(?:\n|$))*)/m.exec(normalize(project.read(file) ?? ''))
+    return /^(?:files|packages|modules)\s*=/m.test(section?.[1] ?? '')
+  })
+}
+
 function tasks(project: Project): Task[] {
   const info = readPython(project)
   const { dependencies, tools, install, prefix } = info
   const uses = (name: string, ...files: string[]): boolean => dependencies.has(name) || tools.has(name) || files.some((file) => project.exists(file))
   const run = (kind: TaskKind, ...command: string[]): Task[] => [task(kind, [...prefix, ...command])]
 
-  const lint = uses('ruff', 'ruff.toml', '.ruff.toml') ? run('lint', 'ruff', 'check', '.') : uses('flake8', '.flake8') ? run('lint', 'flake8') : []
+  // Without a target, mypy fails, and with one that the project does not use, it can report errors that the team never sees.
+  const mypy = mypyHasTargets(project) ? ['mypy'] : declaredCommand(project, 'mypy')
+  const lint = uses('ruff', 'ruff.toml', '.ruff.toml') ? run('lint', 'ruff', 'check') : uses('flake8', '.flake8') ? run('lint', 'flake8') : []
   const typecheck = uses('mypy', 'mypy.ini', '.mypy.ini')
-    ? run('typecheck', 'mypy', '.')
+    ? mypy
+      ? run('typecheck', ...mypy)
+      : []
     : uses('pyright', 'pyrightconfig.json')
       ? run('typecheck', 'pyright')
       : uses('ty', 'ty.toml')

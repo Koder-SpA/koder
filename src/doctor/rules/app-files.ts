@@ -1,3 +1,4 @@
+import { koderCommand } from '../../lib/package-info.js'
 import { findFiles } from '../../lib/project.js'
 import { privateFiles, type MobilePlatform } from '../../presets/mobile.js'
 import type { DoctorContext } from '../context.js'
@@ -37,7 +38,7 @@ export function checkAppFiles({ project, preset, isIgnored }: DoctorContext): Fi
   const exposed = preset.signs.flatMap((platform) => samples(platform, project.exists)).filter((path) => !isIgnored(path))
   if (exposed.length > 0) {
     const lines = privateFiles(preset.signs)
-    findings.push(finding('gitignore/app-files', '.gitignore', 'Git does not ignore all the files that sign the app or belong to one computer.', `Run "koder add", or add these lines to .gitignore: ${lines.join(', ')}.`))
+    findings.push(finding('gitignore/app-files', '.gitignore', 'Git does not ignore all the files that sign the app or belong to one computer.', `Run "${koderCommand('add')}", or add these lines to .gitignore: ${lines.join(', ')}.`))
   }
   return findings
 }

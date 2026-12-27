@@ -2,7 +2,7 @@ import { explainIgnored, ignoredHarness } from '../../harness/ignored.js'
 import { hasHarness, readManifest } from '../../harness/manifest.js'
 import { buildPlan } from '../../harness/plan.js'
 import { KoderError } from '../../lib/errors.js'
-import { koderVersion } from '../../lib/package-info.js'
+import { koderCommand, koderVersion } from '../../lib/package-info.js'
 import { findPreset } from '../../presets/index.js'
 import type { DoctorContext } from '../context.js'
 import { finding, type Finding } from '../rules.js'
@@ -19,7 +19,7 @@ export function checkHarness({ project, preset }: DoctorContext): Finding[] {
   try {
     const manifest = readManifest(project)
     if (!hasHarness(manifest)) {
-      return [finding('harness/not-installed', null, 'This project does not use the koder harness.', 'Optional: run "npx koder-cli add --dry-run" to see what it would add.')]
+      return [finding('harness/not-installed', null, 'This project does not use the koder harness.', `Optional: run "${koderCommand('add --dry-run')}" to see what it would add.`)]
     }
     if (isNewer(manifest.koder, koderVersion())) {
       return [finding('harness/customized', '.koder/harness.json', `The harness was written by koder ${manifest.koder}, which is newer than this one.`, 'Run "npx koder-cli@latest doctor" to compare it.')]
@@ -32,16 +32,16 @@ export function checkHarness({ project, preset }: DoctorContext): Finding[] {
     const drift = plan.flatMap((change): Finding[] => {
       switch (change.action) {
         case 'create':
-          return [finding('harness/missing', change.path, 'This harness file no longer exists.', 'Run "npx koder-cli add" to restore it.')]
+          return [finding('harness/missing', change.path, 'This harness file no longer exists.', `Run "${koderCommand('add')}" to restore it.`)]
         case 'update':
-          return [finding('harness/outdated', change.path, 'koder has a newer version of this file, and nobody edited yours.', 'Run "npx koder-cli add" to update it.')]
+          return [finding('harness/outdated', change.path, 'koder has a newer version of this file, and nobody edited yours.', `Run "${koderCommand('add')}" to update it.`)]
         case 'conflict':
-          return [finding('harness/diverged', change.path, 'Your team edited this file, and koder changed it too.', 'Run "npx koder-cli add" to choose which one to keep.')]
+          return [finding('harness/diverged', change.path, 'Your team edited this file, and koder changed it too.', `Run "${koderCommand('add')}" to choose which one to keep.`)]
         case 'customized':
           return [finding('harness/customized', change.path, 'Your team edited this file. koder will keep your version.', 'Nothing to do.')]
         case 'merge':
           // Only files with an official hash are tracked. Removing an MCP server is a valid choice.
-          return change.official ? [finding('harness/missing', change.path, 'The koder block was removed from this file.', 'Run "npx koder-cli add" to restore it.')] : []
+          return change.official ? [finding('harness/missing', change.path, 'The koder block was removed from this file.', `Run "${koderCommand('add')}" to restore it.`)] : []
         case 'unchanged':
           return []
       }
@@ -49,6 +49,6 @@ export function checkHarness({ project, preset }: DoctorContext): Finding[] {
     return [...ignored, ...drift]
   } catch (error) {
     if (!(error instanceof KoderError)) throw error
-    return [finding('harness/broken', null, error.message, 'Fix the file, then run "npx koder-cli add".')]
+    return [finding('harness/broken', null, error.message, `Fix the file, then run "${koderCommand('add')}".`)]
   }
 }

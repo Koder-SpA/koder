@@ -2,6 +2,7 @@ import { parse as parseToml } from 'smol-toml'
 import { adapters, type AgentAdapter } from '../../agents/index.js'
 import type { PieceFormat } from '../../agents/types.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
+import { koderCommand } from '../../lib/package-info.js'
 import { AGENT_DIRS, type DoctorContext, type TextFile } from '../context.js'
 import { finding, type Finding } from '../rules.js'
 import { QUOTE_FIX, WORKFLOW_SKILLS } from './skills.js'
@@ -46,7 +47,7 @@ export function checkWorkflow({ project, files }: DoctorContext): Finding[] {
   }
 
   if (count === 0) {
-    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', 'Run "npx koder-cli add" to install a feature and a hotfix workflow.'))
+    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', `Run "${koderCommand('add')}" to install a feature and a hotfix workflow.`))
   }
   return findings
 }

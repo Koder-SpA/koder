@@ -7,9 +7,11 @@ import { manifestPreset, readManifest } from '../harness/manifest.js'
 import { planServers } from '../harness/plan.js'
 import { KoderError } from '../lib/errors.js'
 import { isObject } from '../lib/json.js'
+import { koderCommand } from '../lib/package-info.js'
 import { readProject, type Project } from '../lib/project.js'
 import { printable } from '../lib/text.js'
 import { paint, print } from '../lib/ui.js'
+import { finishWriting } from '../lib/write.js'
 import { addressOf, CATALOG, CATEGORIES, findEntry, transportOf, type CatalogEntry, type Category } from '../mcp/catalog.js'
 import { findPreset, type Preset } from '../presets/index.js'
 import { answer, askAgents, interactive, parseAgents } from './ask.js'
@@ -20,11 +22,11 @@ export type ListOptions = { path: string; words: string[]; account?: boolean }
 /** Checks the names of `--mcp` before anything runs. */
 export function parseServers(names: string[]): string[] {
   const ids = [...new Set(names.flatMap((name) => name.split(',')).map((name) => name.trim().toLowerCase()).filter(Boolean))]
-  if (ids.length === 0) throw new KoderError('Give the name of an MCP server. See all of them with "koder mcp list".', 2)
+  if (ids.length === 0) throw new KoderError(`Give the name of an MCP server. See all of them with "${koderCommand('mcp list')}".`, 2)
   const unknown = ids.find((id) => !findEntry(id))
   if (unknown === undefined) return ids
   const similar = CATALOG.filter(({ id }) => id.includes(unknown) || unknown.includes(id) || (unknown.length > 3 && id.startsWith(unknown.slice(0, 4)))).map(({ id }) => id)
-  throw new KoderError(`koder has no MCP server called "${printable(unknown)}".${similar.length > 0 ? ` Did you mean ${similar.join(' or ')}?` : ''} See all of them with "koder mcp list".`, 2)
+  throw new KoderError(`koder has no MCP server called "${printable(unknown)}".${similar.length > 0 ? ` Did you mean ${similar.join(' or ')}?` : ''} See all of them with "${koderCommand('mcp list')}".`, 2)
 }
 
 /** The servers that each MCP file of these agents already has, by path. A broken file counts as empty: the plan explains it. */
@@ -89,7 +91,7 @@ export function listServers({ path, words, account }: ListOptions): void {
   const project = readProject(path)
   const present = new Set([...presentServers(project, detectAgents(project)).values()].flat())
   const entries = filterCatalog(words, account)
-  if (entries.length === 0) throw new KoderError(`No MCP server of the catalog matches ${words.map((word) => `"${printable(word)}"`).join(' or ') || 'that'}. Use "koder mcp list" to see all of them.`, 2)
+  if (entries.length === 0) throw new KoderError(`No MCP server of the catalog matches ${words.map((word) => `"${printable(word)}"`).join(' or ') || 'that'}. Use "${koderCommand('mcp list')}" to see all of them.`, 2)
   for (const [title, group] of byCategory(entries)) {
     print(`\n${paint('bold', title)}`)
     for (const entry of group) {
@@ -99,7 +101,7 @@ export function listServers({ path, words, account }: ListOptions): void {
       if (entry.note) print(paint('dim', `    ${''.padEnd(27)} ${entry.note}`))
     }
   }
-  print(`\n${entries.length} official MCP servers.${present.size > 0 ? ' ✓ is already in this project.' : ''} To add some: koder mcp add <name...>`)
+  print(`\n${entries.length} official MCP servers.${present.size > 0 ? ' ✓ is already in this project.' : ''} To add some: ${koderCommand('mcp add <name...>')}`)
 }
 
 /** A list with the ones about this framework first, and without the ones that every agent already has. */
@@ -133,7 +135,7 @@ export async function addServers(options: McpOptions): Promise<void> {
   const project = readProject(options.path)
   if (!project.exists('.')) throw new KoderError(`${options.path} does not exist.`, 2)
   const ask = interactive(options.yes)
-  if (!requested && !ask) throw new KoderError('Choosing MCP servers needs a terminal. Use "koder mcp add <name...>" with the names of "koder mcp list".', 2)
+  if (!requested && !ask) throw new KoderError(`Choosing MCP servers needs a terminal. Use "${koderCommand('mcp add <name...>')}" with the names of "${koderCommand('mcp list')}".`, 2)
   if (!ask && !options.yes && !options.dryRun) throw new KoderError('There is no terminal to ask questions in. Use --yes to accept the plan, or --dry-run to see it.', 2)
   const manifest = readManifest(project)
   const preset = manifestPreset(project, manifest)
@@ -141,7 +143,7 @@ export async function addServers(options: McpOptions): Promise<void> {
 
   const found = options.agents ? parseAgents(options.agents) : parseAgents([...(manifest?.agents ?? []), ...detectAgents(project)])
   const agents = found.length > 0 ? found : ask ? await askAgents(['claude-code']) : []
-  if (agents.length === 0) throw new KoderError('koder found no agent in this project. Say which one with --agent, for example "--agent claude-code", or run "koder add" first.', 2)
+  if (agents.length === 0) throw new KoderError(`koder found no agent in this project. Say which one with --agent, for example "--agent claude-code", or run "${koderCommand('add')}" first.`, 2)
   if (!agents.some((id) => findAdapter(id)?.mcp)) throw new KoderError(`${agents.join(', ')} has no MCP file in the project that koder knows. Add the server in its own settings.`, 2)
 
   const ids = requested ?? (await pickServers(project, preset, agents))
@@ -156,7 +158,10 @@ export async function addServers(options: McpOptions): Promise<void> {
   if (options.dryRun) return print('Dry run: nothing was changed.')
   const pending = plan.some(({ action }) => action !== 'unchanged')
   if (ask && pending && !answer(await confirm({ message: 'Add them?' }))) return print('Nothing was changed.')
-  const written = applyAdditions(project, plan)
-  if (manifest) saveManifest(project, { ...manifest, mcp: [...new Set([...(manifest.mcp ?? []), ...ids])].sort() })
+  const written = await finishWriting(() => {
+    const paths = applyAdditions(project, plan)
+    if (manifest) saveManifest(project, { ...manifest, mcp: [...new Set([...(manifest.mcp ?? []), ...ids])].sort() })
+    return paths
+  })
   print(written.length > 0 ? paint('green', `Done. Changed ${written.join(', ')}.`) : 'Everything is up to date.')
 }

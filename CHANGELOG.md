@@ -2,6 +2,23 @@
 
 Every notable change of koder is in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- In a package of a workspace, `AGENTS.md` now names the package manager of the workspace. It said npm.
+- In a Python project, `AGENTS.md` has the `mypy` command that the project itself uses, and none when koder cannot tell. It said `mypy .`, which can fail where the project passes.
+- `koder add --force` also replaces the files that an earlier `--keep` left alone, or that you edited, and saves a backup of each one.
+- `koder skills --agent` installs only for those agents, also when the project has more.
+- Ctrl+C while koder writes no longer leaves an empty file or half of the plan, and `koder add` repairs what an interrupted 0.1.0 left.
+- Messages name a command that you can run: `npx koder-cli add` when you use npx, and `koder add` when koder is installed.
+- `koder doctor | head`, and any other command with a closed output, ends without an error.
+- The Swift harness links to the current documentation of Swift Package Manager.
+
+### Changed
+
+- `koder doctor` gives much less to a project without instructions for agents, or with almost empty ones. An empty folder gets 22 instead of 57, and one with only a `package.json` gets 17 instead of 42. The score after `koder add` is the same.
+
 ## [0.1.0] - Unreleased
 
 The first version. The npm package is `koder-cli`, and the command that it installs is `koder`.

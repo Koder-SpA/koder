@@ -24,7 +24,7 @@ function doctorDocs(): string {
   const rows = Object.entries<RuleInfo>(RULES).map(([id, rule]) => `| \`${id}\` | ${rule.severity} | ${rule.penalty} | ${rule.summary} |`)
   return `# koder doctor rules
 
-The score starts at 100. The first finding of a rule subtracts its points. More findings of the same rule subtract more, but never over twice the points. A project with a credential in its agent configuration gets 40 at most.
+The score starts at 100. The first finding of a rule subtracts its points. More findings of the same rule subtract more, but never over twice the points. A project with a credential in its agent configuration gets 40 at most, and one without instructions for agents also gets 40 at most, because nothing else that it has tells them how to work.
 
 | Score | Label |
 |---|---|
