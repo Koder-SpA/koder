@@ -17,7 +17,7 @@ describe('detection', () => {
   it('finds FastAPI and its commands', () => {
     expect(inspect({ 'pyproject.toml': uvProject(['fastapi[standard]>=0.1'], ['pytest', 'ruff']) })).toEqual({
       id: 'fastapi',
-      commands: ['uv sync', 'uv run fastapi dev', 'uv run ruff check .', 'uv run pytest'],
+      commands: ['uv sync', 'uv run fastapi dev', 'uv run ruff check', 'uv run pytest'],
     })
     // Without the "standard" extra there is no `fastapi` command.
     expect(inspect({ 'requirements.txt': 'fastapi==0.1\nuvicorn\n' })).toEqual({ id: 'fastapi', commands: ['pip install -r requirements.txt'] })
@@ -35,6 +35,18 @@ describe('detection', () => {
       'pytest',
     ])
     expect(inspect({ 'pyproject.toml': uvProject(['django'], ['pytest']) }).commands).toEqual(['uv sync', 'uv run pytest'])
+  })
+
+  it.each<[string, Record<string, string>, string | undefined]>([
+    ['its settings in pyproject.toml', { 'pyproject.toml': `${uvProject([], ['mypy'])}[tool.mypy]\nfiles = ["src"]\n` }, 'uv run mypy'],
+    ['its settings in mypy.ini', { 'pyproject.toml': uvProject([], ['mypy']), 'mypy.ini': '[mypy]\nstrict = true\nfiles = src\n' }, 'uv run mypy'],
+    ['tox.ini', { 'pyproject.toml': uvProject([], ['mypy']), 'tox.ini': '[testenv:types]\ndeps =\n  mypy\ncommands = mypy --strict src\n' }, 'uv run mypy --strict src'],
+    ['noxfile.py', { 'pyproject.toml': uvProject([], ['mypy']), 'noxfile.py': '    session.run("mypy", "src")\n' }, 'uv run mypy src'],
+    ['a workflow', { 'pyproject.toml': uvProject([], ['mypy']), '.github/workflows/ci.yml': '      - name: mypy src\n      - run: uv run mypy src\n' }, 'uv run mypy src'],
+    ['nothing, when the project does not say it', { 'pyproject.toml': uvProject([], ['mypy']), '.github/workflows/ci.yml': '      - run: pip install mypy pytest\n      - run: mypy ${{ matrix.path }}\n' }, undefined],
+    ['nothing, when only another section has files', { 'pyproject.toml': uvProject([], ['mypy']), 'setup.cfg': '[mypy]\nstrict = true\n[options]\npackages = find:\n' }, undefined],
+  ])('takes the arguments of mypy from %s', (_, files, expected) => {
+    expect(inspect({ 'src/x.py': '', ...files }).commands.find((command) => command.includes('mypy'))).toBe(expected)
   })
 
   it('does not confuse them with other projects', () => {
