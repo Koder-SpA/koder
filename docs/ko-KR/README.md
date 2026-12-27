@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT 라이선스" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 버전" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 다운로드 수" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 버전" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 다운로드 수" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 이상" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="koder doctor로 측정한 이 저장소의 점수" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">설치로 이동 ↓</a></p>
 
 > [!IMPORTANT]
-> **공식 출처만 사용하세요.** koder는 npm 패키지 [`@koder-spa/koder`](https://www.npmjs.com/package/@koder-spa/koder) 또는 [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder)에서 설치하세요. 다른 곳의 복사본이나 미러는 아무도 검토하지 않으며 악성 코드가 들어 있을 수 있습니다.
+> **공식 출처만 사용하세요.** koder는 npm 패키지 [`koder-cli`](https://www.npmjs.com/package/koder-cli) 또는 [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder)에서 설치하세요. 다른 곳의 복사본이나 미러는 아무도 검토하지 않으며 악성 코드가 들어 있을 수 있습니다.
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 설치할 것은 없습니다. 프로젝트로 이동해 점수를 확인하세요.
 
 ```bash
-npx @koder-spa/koder doctor
+npx koder-cli doctor
 ```
 
 그런 다음 계획을 살펴보고 빠진 것을 추가하세요.
 
 ```bash
-npx @koder-spa/koder add --dry-run
-npx @koder-spa/koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 또는 프레임워크의 공식 생성기로 새 프로젝트를 시작하세요.
 
 ```bash
-npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 여러 에이전트를 선택하려면 `--agent` 뒤에 id를 쉼표나 공백으로 구분해 적으세요.
 
-다른 프로젝트인 aixplain/koder도 `koder`라는 이름의 명령을 설치합니다. 둘 다 설치되어 있다면 `npx @koder-spa/koder`로 이 도구를 실행하세요.
+다른 프로젝트인 aixplain/koder도 `koder`라는 이름의 명령을 설치합니다. 둘 다 설치되어 있다면 `npx koder-cli`로 이 도구를 실행하세요.
 
 <details>
 <summary><strong>요구 사항</strong></summary>
@@ -151,7 +151,7 @@ npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
 
 ## 적용 전과 후
 
-공식 생성기로 막 만든 Next.js 앱과 `npx @koder-spa/koder add`를 실행한 뒤의 같은 앱입니다.
+공식 생성기로 막 만든 Next.js 앱과 `npx koder-cli add`를 실행한 뒤의 같은 앱입니다.
 
 <!-- readme:scores -->
 | | 점수 | 등급 | 오류 | 경고 |
@@ -186,20 +186,20 @@ npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
 
 | 명령 | 하는 일 |
 |---|---|
-| `npx @koder-spa/koder` | 현재 폴더를 살펴보고 할 일을 제안하는 메뉴를 엽니다 |
-| `npx @koder-spa/koder new` | 공식 생성기로 프로젝트를 만든 다음 하네스를 추가합니다 |
-| `npx @koder-spa/koder add` | 기존 프로젝트에 하네스를 추가합니다 |
-| `npx @koder-spa/koder skills` | 프레임워크의 공식 스킬을 선택할 수 있습니다 |
-| `npx @koder-spa/koder mcp` | 서비스와 프레임워크의 공식 MCP 서버를 보여 주고, 선택한 것을 추가합니다 |
-| `npx @koder-spa/koder doctor` | 프로젝트가 에이전트를 위해 얼마나 준비되었는지 0에서 100까지 채점합니다 |
+| `npx koder-cli` | 현재 폴더를 살펴보고 할 일을 제안하는 메뉴를 엽니다 |
+| `npx koder-cli new` | 공식 생성기로 프로젝트를 만든 다음 하네스를 추가합니다 |
+| `npx koder-cli add` | 기존 프로젝트에 하네스를 추가합니다 |
+| `npx koder-cli skills` | 프레임워크의 공식 스킬을 선택할 수 있습니다 |
+| `npx koder-cli mcp` | 서비스와 프레임워크의 공식 MCP 서버를 보여 주고, 선택한 것을 추가합니다 |
+| `npx koder-cli doctor` | 프로젝트가 에이전트를 위해 얼마나 준비되었는지 0에서 100까지 채점합니다 |
 
 <details>
 <summary><strong>CI나 배지에서 점수 사용하기</strong></summary>
 
 ```bash
-npx @koder-spa/koder doctor --json
-npx @koder-spa/koder doctor --min-score 80
-npx @koder-spa/koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 첫 번째 명령은 [전체 보고서](../schemas.md)를 출력하고, 두 번째는 80점 미만이면 실패하며, 세 번째는 README용 배지를 저장합니다. 점수는 에이전트에 관한 것이며 코드를 평가하지 않습니다. [모든 규칙과 가중치](../doctor.md)를 확인하세요.
@@ -492,9 +492,9 @@ npx @koder-spa/koder doctor --badge badge.svg
 
 koder는 JavaScript 프로젝트가 선언한 도구의 공식 스킬도 설치합니다. TypeScript가 있으면 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright가 있으면 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli), Nuxt UI가 있으면 [`nuxt/ui`](https://github.com/nuxt/ui)입니다.
 
-Next.js의 경우 koder는 소유 회사인 Vercel의 스킬도 제공합니다. `npx @koder-spa/koder skills` 또는 `--skills-from project,company,dependency`(으)로 선택하기 전까지는 꺼져 있습니다.
+Next.js의 경우 koder는 소유 회사인 Vercel의 스킬도 제공합니다. `npx koder-cli skills` 또는 `--skills-from project,company,dependency`(으)로 선택하기 전까지는 꺼져 있습니다.
 
-[MCP 서버 카탈로그](../mcp.md)에는 Supabase, GitHub, Stripe, Figma 같은 서비스의 공식 서버가 있습니다. `npx @koder-spa/koder mcp add` 또는 `new`와 `add`의 `--mcp`로 추가하세요. koder는 스스로 추가하지 않으며 키를 요구하지도 않습니다. 로그인은 에이전트가 요청합니다.
+[MCP 서버 카탈로그](../mcp.md)에는 Supabase, GitHub, Stripe, Figma 같은 서비스의 공식 서버가 있습니다. `npx koder-cli mcp add` 또는 `new`와 `add`의 `--mcp`로 추가하세요. koder는 스스로 추가하지 않으며 키를 요구하지도 않습니다. 로그인은 에이전트가 요청합니다.
 
 지원되는 프레임워크가 없어도 koder는 Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET, Go 프로젝트의 실제 명령을 찾습니다.
 

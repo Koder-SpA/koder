@@ -4,7 +4,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ## [0.1.0] - Unreleased
 
-The first version. The npm package is `@koder-spa/koder`, and the command that it installs is `koder`.
+The first version. The npm package is `koder-cli`, and the command that it installs is `koder`.
 
 ### Added
 

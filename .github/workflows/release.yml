@@ -65,7 +65,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: npm
-      url: https://www.npmjs.com/package/@koder-spa/koder
+      url: https://www.npmjs.com/package/koder-cli
     permissions:
       contents: read
       id-token: write

@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT 许可证" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 上的版本" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 下载量" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 上的版本" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm 下载量" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 或更高版本" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="本仓库在 koder doctor 中的分数" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">跳到安装 ↓</a></p>
 
 > [!IMPORTANT]
-> **仅限官方来源。** 请从 npm 包 [`@koder-spa/koder`](https://www.npmjs.com/package/@koder-spa/koder) 或 [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) 安装 koder。其他地方的副本或镜像没有人审查，可能包含恶意软件。
+> **仅限官方来源。** 请从 npm 包 [`koder-cli`](https://www.npmjs.com/package/koder-cli) 或 [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) 安装 koder。其他地方的副本或镜像没有人审查，可能包含恶意软件。
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 无需安装任何东西。进入一个项目，查看它的分数：
 
 ```bash
-npx @koder-spa/koder doctor
+npx koder-cli doctor
 ```
 
 然后查看计划，并补上缺少的内容：
 
 ```bash
-npx @koder-spa/koder add --dry-run
-npx @koder-spa/koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 或者用框架的官方生成器创建新项目：
 
 ```bash
-npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 要选择多个智能体，请在 `--agent` 后用逗号或空格分隔它们的 id。
 
-另一个项目 aixplain/koder 也会安装名为 `koder` 的命令。如果你两者都有，请用 `npx @koder-spa/koder` 运行本工具。
+另一个项目 aixplain/koder 也会安装名为 `koder` 的命令。如果你两者都有，请用 `npx koder-cli` 运行本工具。
 
 <details>
 <summary><strong>要求</strong></summary>
@@ -151,7 +151,7 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 
 ## 之前与之后
 
-一个由官方生成器刚创建的 Next.js 应用，以及运行 `npx @koder-spa/koder add` 之后的同一个应用：
+一个由官方生成器刚创建的 Next.js 应用，以及运行 `npx koder-cli add` 之后的同一个应用：
 
 <!-- readme:scores -->
 | | 分数 | 等级 | 错误 | 警告 |
@@ -186,20 +186,20 @@ koder 需要你的电脑上有 Node.js 22.20 或更高版本，**即使项目不
 
 | 命令 | 作用 |
 |---|---|
-| `npx @koder-spa/koder` | 打开菜单，查看当前文件夹并建议下一步 |
-| `npx @koder-spa/koder new` | 用官方生成器创建项目，然后添加 harness |
-| `npx @koder-spa/koder add` | 为现有项目添加 harness |
-| `npx @koder-spa/koder skills` | 让你选择框架的官方技能 |
-| `npx @koder-spa/koder mcp` | 显示服务和框架的官方 MCP 服务器，并添加你选择的那些 |
-| `npx @koder-spa/koder doctor` | 从 0 到 100 评估项目为智能体做好了多少准备 |
+| `npx koder-cli` | 打开菜单，查看当前文件夹并建议下一步 |
+| `npx koder-cli new` | 用官方生成器创建项目，然后添加 harness |
+| `npx koder-cli add` | 为现有项目添加 harness |
+| `npx koder-cli skills` | 让你选择框架的官方技能 |
+| `npx koder-cli mcp` | 显示服务和框架的官方 MCP 服务器，并添加你选择的那些 |
+| `npx koder-cli doctor` | 从 0 到 100 评估项目为智能体做好了多少准备 |
 
 <details>
 <summary><strong>在 CI 或徽章中使用分数</strong></summary>
 
 ```bash
-npx @koder-spa/koder doctor --json
-npx @koder-spa/koder doctor --min-score 80
-npx @koder-spa/koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 第一条命令输出[完整报告](../schemas.md)，第二条在低于 80 分时失败，第三条为你的 README 保存一个徽章。分数只针对智能体，不评判你的代码。请查看[每条规则及其权重](../doctor.md)。
@@ -492,9 +492,9 @@ npx @koder-spa/koder doctor --badge badge.svg
 
 koder 还会为 JavaScript 项目声明的工具安装官方技能：使用 TypeScript 时安装 [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills)，使用 Playwright 时安装 [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli)，使用 Nuxt UI 时安装 [`nuxt/ui`](https://github.com/nuxt/ui)。
 
-对于 Next.js，koder 还提供其所属公司 Vercel 的技能。在你通过 `npx @koder-spa/koder skills` 或 `--skills-from project,company,dependency` 选择之前，它们默认关闭。
+对于 Next.js，koder 还提供其所属公司 Vercel 的技能。在你通过 `npx koder-cli skills` 或 `--skills-from project,company,dependency` 选择之前，它们默认关闭。
 
-[MCP 服务器目录](../mcp.md)收录了 Supabase、GitHub、Stripe、Figma 等服务的官方服务器。用 `npx @koder-spa/koder mcp add` 添加，或在 `new` 和 `add` 中使用 `--mcp`。koder 不会自行添加任何一个，也从不索要密钥：由你的智能体请你登录。
+[MCP 服务器目录](../mcp.md)收录了 Supabase、GitHub、Stripe、Figma 等服务的官方服务器。用 `npx koder-cli mcp add` 添加，或在 `new` 和 `add` 中使用 `--mcp`。koder 不会自行添加任何一个，也从不索要密钥：由你的智能体请你登录。
 
 即使没有受支持的框架，koder 也能找到 Node.js、Python、PHP、Ruby、Java、Kotlin、Dart、Swift、.NET 和 Go 项目的真实命令。
 

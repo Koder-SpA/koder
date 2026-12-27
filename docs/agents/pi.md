@@ -3,7 +3,7 @@
 # Pi
 
 ```bash
-npx @koder-spa/koder add --agent pi
+npx koder-cli add --agent pi
 ```
 
 **Verified.** We opened a generated project with the real program.

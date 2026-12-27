@@ -24,7 +24,7 @@ type Press = [key: string, until: string]
 const down = (label: string): Press => ['down', `● ${label}`]
 const SCRIPT: { command: string; folder: string; args: string[]; ready: string; presses: Press[] }[] = [
   {
-    command: 'npx @koder-spa/koder',
+    command: 'npx koder-cli',
     folder: '',
     args: [],
     ready: 'to navigate',
@@ -43,7 +43,7 @@ const SCRIPT: { command: string; folder: string; args: string[]; ready: string; 
     ],
   },
   {
-    command: 'cd my-app && npx @koder-spa/koder skills',
+    command: 'cd my-app && npx koder-cli skills',
     folder: 'my-app',
     args: ['skills'],
     ready: 'to navigate',
@@ -58,7 +58,7 @@ const SCRIPT: { command: string; folder: string; args: string[]; ready: string; 
       ['enter', ''],
     ],
   },
-  { command: 'npx @koder-spa/koder doctor', folder: 'my-app', args: ['doctor'], ready: '', presses: [] },
+  { command: 'npx koder-cli doctor', folder: 'my-app', args: ['doctor'], ready: '', presses: [] },
 ]
 
 // CI and NO_COLOR change what koder prints. The user agent is the one of a person who runs npx.

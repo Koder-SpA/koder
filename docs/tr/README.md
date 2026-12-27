@@ -41,8 +41,8 @@
 <!-- readme:badges -->
 <p align="center">
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat&amp;labelColor=3f3f46" alt="MIT lisansı" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/v/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm sürümü" /></a>
-<a href="https://www.npmjs.com/package/@koder-spa/koder"><img src="https://img.shields.io/npm/dm/@koder-spa/koder?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm indirmeleri" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/v/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm sürümü" /></a>
+<a href="https://www.npmjs.com/package/koder-cli"><img src="https://img.shields.io/npm/dm/koder-cli?color=2563eb&amp;style=flat&amp;labelColor=3f3f46" alt="npm indirmeleri" /></a>
 <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-2563eb?style=flat&amp;labelColor=3f3f46" alt="Node.js 22.20 veya üstü" /></a>
 <a href="../doctor.md"><img src="../../assets/badges/doctor.svg" alt="Bu deponun koder doctor puanı" /></a>
 </p>
@@ -85,7 +85,7 @@
 <p align="center"><a href="#install">Kuruluma git ↓</a></p>
 
 > [!IMPORTANT]
-> **Yalnızca resmi kaynaklar.** koder'ı [`@koder-spa/koder`](https://www.npmjs.com/package/@koder-spa/koder) npm paketinden veya [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) adresinden kur. Başka yerlerdeki kopyaları veya yansıları kimse incelemez ve zararlı yazılım içerebilirler.
+> **Yalnızca resmi kaynaklar.** koder'ı [`koder-cli`](https://www.npmjs.com/package/koder-cli) npm paketinden veya [github.com/Koder-SpA/koder](https://github.com/Koder-SpA/koder) adresinden kur. Başka yerlerdeki kopyaları veya yansıları kimse incelemez ve zararlı yazılım içerebilirler.
 
 <!-- readme:cards -->
 <div align="center">
@@ -120,25 +120,25 @@ new -> add -> doctor
 Kurulacak bir şey yok. Bir projeye git ve puanını sor:
 
 ```bash
-npx @koder-spa/koder doctor
+npx koder-cli doctor
 ```
 
 Sonra plana bak ve eksikleri ekle:
 
 ```bash
-npx @koder-spa/koder add --dry-run
-npx @koder-spa/koder add
+npx koder-cli add --dry-run
+npx koder-cli add
 ```
 
 Ya da çatının resmi oluşturucusuyla yeni bir proje başlat:
 
 ```bash
-npx @koder-spa/koder new nextjs my-app --agent claude-code,codex
+npx koder-cli new nextjs my-app --agent claude-code,codex
 ```
 
 Birden fazla ajan seçmek için kimliklerini `--agent` sonrasında virgül veya boşlukla ayır.
 
-Başka bir proje olan aixplain/koder de `koder` adlı bir komut kurar. İkisi de sende varsa bu aracı çalıştırmak için `npx @koder-spa/koder` kullan.
+Başka bir proje olan aixplain/koder de `koder` adlı bir komut kurar. İkisi de sende varsa bu aracı çalıştırmak için `npx koder-cli` kullan.
 
 <details>
 <summary><strong>Gereksinimler</strong></summary>
@@ -151,7 +151,7 @@ koder, **proje JavaScript olmasa bile** bilgisayarında Node.js 22.20 veya üst�
 
 ## Önce ve sonra
 
-Resmi oluşturucusundan yeni çıkmış bir Next.js uygulaması ve aynı uygulamanın `npx @koder-spa/koder add` sonrası hali:
+Resmi oluşturucusundan yeni çıkmış bir Next.js uygulaması ve aynı uygulamanın `npx koder-cli add` sonrası hali:
 
 <!-- readme:scores -->
 | | Puan | Düzey | Hatalar | Uyarılar |
@@ -186,20 +186,20 @@ Bunlar deponda duran düz dosyalardır. Hepsini okuyabilir, düzenleyebilir ve s
 
 | Komut | Ne yapar |
 |---|---|
-| `npx @koder-spa/koder` | Geçerli klasöre bakıp ne yapılacağını öneren bir menü açar |
-| `npx @koder-spa/koder new` | Resmi oluşturucuyla bir proje oluşturur ve ardından harness'ı ekler |
-| `npx @koder-spa/koder add` | Var olan bir projeye harness'ı ekler |
-| `npx @koder-spa/koder skills` | Çatının resmi becerilerini seçmeni sağlar |
-| `npx @koder-spa/koder mcp` | Hizmetlerin ve çatıların resmi MCP sunucularını gösterir ve seçtiklerini ekler |
-| `npx @koder-spa/koder doctor` | Bir projenin ajanlar için ne kadar hazır olduğunu 0 ile 100 arasında puanlar |
+| `npx koder-cli` | Geçerli klasöre bakıp ne yapılacağını öneren bir menü açar |
+| `npx koder-cli new` | Resmi oluşturucuyla bir proje oluşturur ve ardından harness'ı ekler |
+| `npx koder-cli add` | Var olan bir projeye harness'ı ekler |
+| `npx koder-cli skills` | Çatının resmi becerilerini seçmeni sağlar |
+| `npx koder-cli mcp` | Hizmetlerin ve çatıların resmi MCP sunucularını gösterir ve seçtiklerini ekler |
+| `npx koder-cli doctor` | Bir projenin ajanlar için ne kadar hazır olduğunu 0 ile 100 arasında puanlar |
 
 <details>
 <summary><strong>Puanı CI'da veya bir rozette kullan</strong></summary>
 
 ```bash
-npx @koder-spa/koder doctor --json
-npx @koder-spa/koder doctor --min-score 80
-npx @koder-spa/koder doctor --badge badge.svg
+npx koder-cli doctor --json
+npx koder-cli doctor --min-score 80
+npx koder-cli doctor --badge badge.svg
 ```
 
 İlk komut [tam raporu](../schemas.md) yazdırır, ikincisi 80'in altında başarısız olur, üçüncüsü ise README dosyan için bir rozet kaydeder. Puan ajanlarla ilgilidir ve kodunu yargılamaz. [Her kurala ve ağırlığına](../doctor.md) bak.
@@ -492,9 +492,9 @@ npx @koder-spa/koder doctor --badge badge.svg
 
 koder, bir JavaScript projesinin bildirdiği araçlar için de resmi beceriler kurar: TypeScript ile [`microsoft/typescript-skills`](https://github.com/microsoft/typescript-skills), Playwright ile [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) ve Nuxt UI ile [`nuxt/ui`](https://github.com/nuxt/ui).
 
-Next.js için koder, sahibi olan Vercel şirketinin becerilerini de sunar. `npx @koder-spa/koder skills` içinde veya `--skills-from project,company,dependency` ile seçene kadar kapalıdırlar.
+Next.js için koder, sahibi olan Vercel şirketinin becerilerini de sunar. `npx koder-cli skills` içinde veya `--skills-from project,company,dependency` ile seçene kadar kapalıdırlar.
 
-[MCP sunucuları kataloğunda](../mcp.md) Supabase, GitHub, Stripe veya Figma gibi hizmetlerin resmi sunucuları vardır. Bunları `npx @koder-spa/koder mcp add` ile ya da `new` ve `add` içinde `--mcp` ile ekle. koder hiçbirini kendiliğinden eklemez ve asla anahtar istemez: oturum açmanı aracın ister.
+[MCP sunucuları kataloğunda](../mcp.md) Supabase, GitHub, Stripe veya Figma gibi hizmetlerin resmi sunucuları vardır. Bunları `npx koder-cli mcp add` ile ya da `new` ve `add` içinde `--mcp` ile ekle. koder hiçbirini kendiliğinden eklemez ve asla anahtar istemez: oturum açmanı aracın ister.
 
 Desteklenen bir çatı olmasa da koder; Node.js, Python, PHP, Ruby, Java, Kotlin, Dart, Swift, .NET ve Go projelerinin gerçek komutlarını bulur.
 

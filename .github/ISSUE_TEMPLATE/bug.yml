@@ -24,7 +24,7 @@ body:
     id: version
     attributes:
       label: Versions
-      description: koder (`npx @koder-spa/koder --version`), Node.js and operating system
+      description: koder (`npx koder-cli --version`), Node.js and operating system
     validations:
       required: true
   - type: input

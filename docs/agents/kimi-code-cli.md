@@ -3,7 +3,7 @@
 # Kimi Code
 
 ```bash
-npx @koder-spa/koder add --agent kimi-code-cli
+npx koder-cli add --agent kimi-code-cli
 ```
 
 **Verified.** We opened a generated project with the real program.

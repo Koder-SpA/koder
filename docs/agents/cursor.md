@@ -3,7 +3,7 @@
 # Cursor
 
 ```bash
-npx @koder-spa/koder add --agent cursor
+npx koder-cli add --agent cursor
 ```
 
 **Docs only.** We checked the official documentation, but have not run a generated project in the program.

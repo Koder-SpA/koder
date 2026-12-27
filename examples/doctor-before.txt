@@ -6,11 +6,11 @@
 
   ✖ AGENTS.md  instructions/missing
     There is no AGENTS.md, so every session starts without knowing the project.
-    Fix: Run "npx @koder-spa/koder add", or write an AGENTS.md with the commands, conventions and limits of the project.
+    Fix: Run "npx koder-cli add", or write an AGENTS.md with the commands, conventions and limits of the project.
 
   ▲ project  workflow/none
     There are no subagents, commands or workflows, so each person prompts in their own way.
-    Fix: Run "npx @koder-spa/koder add" to install a feature and a hotfix workflow.
+    Fix: Run "npx koder-cli add" to install a feature and a hotfix workflow.
 
   ▲ package.json  scripts/no-test
     There is no "test" script, so an agent cannot prove that a change works.

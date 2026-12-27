@@ -3,7 +3,7 @@
 # Codex
 
 ```bash
-npx @koder-spa/koder add --agent codex
+npx koder-cli add --agent codex
 ```
 
 **Verified.** We opened a generated project with the real program.

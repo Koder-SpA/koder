@@ -3,7 +3,7 @@
 # Qwen Code
 
 ```bash
-npx @koder-spa/koder add --agent qwen-code
+npx koder-cli add --agent qwen-code
 ```
 
 **Verified.** We opened a generated project with the real program.

@@ -5,12 +5,12 @@
 These 50 servers are official: the project or the company that each one is about publishes it. By default, koder adds only Context7 and the ones of your framework. The rest are up to you.
 
 ```bash
-npx @koder-spa/koder mcp                              # choose from a list
-npx @koder-spa/koder mcp list nextjs                  # what matches a framework, a service or a type
-npx @koder-spa/koder mcp list --no-account            # only the ones without an account
-npx @koder-spa/koder mcp add supabase github          # add them to the agents of this project
-npx @koder-spa/koder add --mcp supabase,github        # the same, together with the harness
-npx @koder-spa/koder new nextjs my-app --mcp vercel
+npx koder-cli mcp                              # choose from a list
+npx koder-cli mcp list nextjs                  # what matches a framework, a service or a type
+npx koder-cli mcp list --no-account            # only the ones without an account
+npx koder-cli mcp add supabase github          # add them to the agents of this project
+npx koder-cli add --mcp supabase,github        # the same, together with the harness
+npx koder-cli new nextjs my-app --mcp vercel
 ```
 
 - koder shows what it is going to write, and in which file of each agent. It never changes a server that you already have.

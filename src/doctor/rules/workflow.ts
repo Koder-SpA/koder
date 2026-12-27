@@ -46,7 +46,7 @@ export function checkWorkflow({ project, files }: DoctorContext): Finding[] {
   }
 
   if (count === 0) {
-    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', 'Run "npx @koder-spa/koder add" to install a feature and a hotfix workflow.'))
+    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', 'Run "npx koder-cli add" to install a feature and a hotfix workflow.'))
   }
   return findings
 }

@@ -14,7 +14,7 @@ Your Node.js is older than 20.12, too old even to show the message above. The so
 
 ### `EBADDEVENGINES`
 
-The project accepts only one package manager, in `devEngines` of its `package.json`, and npm refuses to run there, even as `npx`. Use the package manager of the project, for example `pnpm dlx @koder-spa/koder doctor`.
+The project accepts only one package manager, in `devEngines` of its `package.json`, and npm refuses to run there, even as `npx`. Use the package manager of the project, for example `pnpm dlx koder-cli doctor`.
 
 ## Creating a project
 
@@ -73,7 +73,7 @@ The record of koder is broken, usually by a merge conflict. Restore it with `git
 
 ### `This harness was written by a newer version of koder`
 
-Someone in the team used a newer version. Run `npx @koder-spa/koder@latest`.
+Someone in the team used a newer version. Run `npx koder-cli@latest`.
 
 ### `points outside the project, so koder will not write to it`
 

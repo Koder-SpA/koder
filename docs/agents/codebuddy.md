@@ -3,7 +3,7 @@
 # CodeBuddy
 
 ```bash
-npx @koder-spa/koder add --agent codebuddy
+npx koder-cli add --agent codebuddy
 ```
 
 **Verified.** We opened a generated project with the real program.

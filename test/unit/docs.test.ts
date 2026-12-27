@@ -165,18 +165,18 @@ describe('the README', () => {
   })
 
   it('moves the links of a translation and keeps the same structure', () => {
-    const page = '# Title\n\nSee [this](docs/doctor.md) and `code`.\n\n```bash\nnpx @koder-spa/koder\n```\n'
+    const page = '# Title\n\nSee [this](docs/doctor.md) and `code`.\n\n```bash\nnpx koder-cli\n```\n'
     const result = translated(page, 'es', { Title: 'Título', 'See [this](docs/doctor.md) and `code`.': 'Mira [esto](docs/doctor.md) y `code`.' })
     expect(result).toContain('# Título')
     expect(result).toContain('[esto](../doctor.md)')
     expect(structure(result, 'docs/es')).toEqual(structure(page))
-    expect(structure(result.replace('npx @koder-spa/koder', 'npx other'), 'docs/es')).not.toEqual(structure(page))
+    expect(structure(result.replace('npx koder-cli', 'npx other'), 'docs/es')).not.toEqual(structure(page))
   })
 
   it('writes Arabic from right to left, except the code and the alerts', () => {
-    const page = 'Use `one`, `two` and `.koder/backup`.\n\n> [!NOTE]\n> Text\n\n```bash\nnpx @koder-spa/koder\n```\n'
+    const page = 'Use `one`, `two` and `.koder/backup`.\n\n> [!NOTE]\n> Text\n\n```bash\nnpx koder-cli\n```\n'
     expect(translated(page, 'ar', {}, true)).toContain(
-      '<div dir="rtl">\n\nUse `one`, `two` and <code dir="ltr">.koder/backup</code>.\n\n\n</div>\n\n> [!NOTE]\n> Text\n\n<div dir="rtl">\n\n\n<div dir="ltr">\n\n```bash\nnpx @koder-spa/koder\n```\n\n</div>',
+      '<div dir="rtl">\n\nUse `one`, `two` and <code dir="ltr">.koder/backup</code>.\n\n\n</div>\n\n> [!NOTE]\n> Text\n\n<div dir="rtl">\n\n\n<div dir="ltr">\n\n```bash\nnpx koder-cli\n```\n\n</div>',
     )
   })
 
@@ -190,7 +190,7 @@ describe('the README', () => {
     const session = {
       koder: '0.0.0',
       reports: { before: '', after: '' },
-      steps: ['doctor', 'add', 'doctor'].map((name) => ({ command: `npx @koder-spa/koder ${name}`, frames: [{ key: '', output: output(name) }] })),
+      steps: ['doctor', 'add', 'doctor'].map((name) => ({ command: `npx koder-cli ${name}`, frames: [{ key: '', output: output(name) }] })),
     }
     const image = hero('dark', 'Tagline', session)
     expect(image).toMatch(/<tspan x="[\d.]+" font-weight="700">add<\/tspan><tspan x="[\d.]+">&lt;ok&gt;<\/tspan>/)
