@@ -3,7 +3,7 @@
   "project": "my-app",
   "framework": "react",
   "agents": [],
-  "score": 42,
+  "score": 17,
   "label": "Not ready",
   "summary": {
     "errors": 1,
@@ -60,5 +60,5 @@
       "fix": "Optional: run \"npx koder-cli add --dry-run\" to see what it would add."
     }
   ],
-  "badge": "https://img.shields.io/badge/agent%20ready-42%2F100-e05d44"
+  "badge": "https://img.shields.io/badge/agent%20ready-17%2F100-e05d44"
 }
