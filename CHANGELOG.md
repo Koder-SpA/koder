@@ -19,7 +19,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 - `koder doctor` gives much less to a project without instructions for agents, or with almost empty ones. An empty folder gets 22 instead of 57, and one with only a `package.json` gets 17 instead of 42. The score after `koder add` is the same.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-27
 
 The first version. The npm package is `koder-cli`, and the command that it installs is `koder`.
 
@@ -45,4 +45,5 @@ The first version. The npm package is `koder-cli`, and the command that it insta
 - koder has no telemetry and makes no network requests of its own. It runs only the official generators and `npx skills add`, and shows each command first.
 - `koder doctor` looks for credentials in the configuration of the agents and never prints them. In a mobile app, it also looks for signing keys, certificates and environment files that Git does not ignore, and reports only their names.
 
-[0.1.0]: https://github.com/Koder-SpA/koder/commits/main
+[Unreleased]: https://github.com/Koder-SpA/koder/compare/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a...main
+[0.1.0]: https://github.com/Koder-SpA/koder/commits/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a

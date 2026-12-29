@@ -15,12 +15,12 @@ The package is `koder-cli` since December 27, 2026, and the command that it inst
 
 - `koder` was the first choice. Nobody has it in npm, but the registry rejected it with E403: "Package name too similar to existing packages code,node,bower".
 - `@koder-spa/koder`, the name that npm suggested, was the first plan after that. The filter does not apply to names with a scope.
-- `koder-cli` is the final choice: it is shorter to type and needs no scope. Nobody has it in npm, but the filter runs only when we publish, so npm can still reject it.
+- `koder-cli` is the final choice: it is shorter to type and needs no scope. npm accepted it, and 0.1.0 was published on December 27, 2026. Later versions come from the release workflow, with provenance and the approval of the environment `npm`: see [releasing.md](releasing.md).
 
-Two things can change the name again:
+The name can still change:
 
-- **npm rejects `koder-cli`**: use `@koder-spa/koder`. The npm account must own the scope `@koder-spa`. The branch `scoped-name-fallback` has the repository with that name.
 - **npm releases `koder`**: we are asking its support. Then use `koder`.
+- **The package needs a scope**: use `@koder-spa/koder`. The npm account must own the scope `@koder-spa`. The branch `scoped-name-fallback` has the repository with that name.
 
 Each change is one commit:
 
@@ -36,7 +36,7 @@ Each change is one commit:
    This covers `package.json`, the messages in `src/`, the README with its translations and its banner, the guides, `release.yml`, the issue template, and the tests. `test/unit/package-name.test.ts` fails if an instruction still has another name.
 2. Update this section, the note about the name in [releasing.md](releasing.md), and the changelog.
 3. Publish the first version of the new package by hand and add its trusted publisher, as in releasing.md. The configuration of one package does not move to another.
-4. If `koder-cli` was already published, keep it, and point to the new name with `npm deprecate koder-cli "Renamed to NEW"`.
+4. Keep `koder-cli` in npm, and point to the new name with `npm deprecate koder-cli "Renamed to NEW"`.
 
 ## One neutral harness and one adapter per agent
 
