@@ -90,7 +90,7 @@ if git clone --quiet --mirror "$(git remote get-url origin)" "$work/mirror.git";
   if [[ -z "$found" ]]; then ok "no known credential formats in the history of any branch or pull request"; else bad "possible credentials in these commits: $found"; fi
   # Only the number is printed: the output of this script can end up in a log.
   personal="$(git -C "$work/mirror.git" log --all --format='%H %ae%n%H %ce' | grep -viE '@users\.noreply\.github\.com$|^[0-9a-f]+ noreply@github\.com$' | cut -d' ' -f1 | sort -u | grep -c . || true)"
-  if [[ "$personal" == 0 ]]; then ok "no personal addresses in the commits of any branch or pull request"; else bad "$personal commits have a personal address. See \"Before the launch\" in docs/maintainers.md"; fi
+  if [[ "$personal" == 0 ]]; then ok "no personal addresses in the commits of any branch or pull request"; else bad "$personal commits have a personal address. See \"Personal addresses in the history\" in docs/maintainers.md"; fi
 else
   bad "cannot clone the history to search it"
 fi

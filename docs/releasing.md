@@ -2,21 +2,12 @@
 
 A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every check, packs the project, and waits until the owner approves the job `publish`. Then it publishes to npm with a short-lived identity of GitHub Actions. There is no npm token anywhere.
 
-## Before the first release
+## Before the first release from GitHub Actions
 
-1. **Launch the repository** with `scripts/launch.sh`. First follow ["Before the launch"](maintainers.md#before-the-launch-remove-personal-addresses-from-the-history). The environment `npm` and its reviewer must exist before any tag: GitHub creates a missing environment by itself, without protection. Provenance also needs a public repository.
-2. **Publish the first version by hand.** npm configures a trusted publisher only in a package that exists. Turn on two-factor authentication in the npm account, and publish from a clean `main`:
+`koder-cli` 0.1.0 is in npm. It was published by hand, because npm configures a trusted publisher only in a package that exists, so it has no provenance. Every later version comes from the release workflow, with provenance, and needs a higher number.
 
-   ```bash
-   npm login
-   pnpm install --frozen-lockfile
-   npm publish --access public
-   npm logout
-   ```
-
-   The package is `koder-cli`, and the command that it installs is `koder`. If npm rejects the name with E403 because it is too similar to others, nothing was published: change to the fallback in [the design decisions](decisions.md#the-npm-package), and publish again.
-
-   That version has no provenance. The first one from GitHub Actions needs a higher number.
+1. **Launch the repository** with `scripts/launch.sh`. The environment `npm` and its reviewer must exist before any tag: GitHub creates a missing environment by itself, without protection. Provenance also needs a public repository.
+2. **Turn on two-factor authentication** in the npm account, if it is not on yet.
 3. **Add the trusted publisher** in npmjs.com, in the settings of the package:
 
    | Field | Value |
@@ -30,6 +21,17 @@ A tag `v*` starts [release.yml](../.github/workflows/release.yml). It runs every
 
    Do it when the next release is ready. The configuration [expires if nothing is published within 2 days](https://docs.npmjs.com/trusted-publishers), and then you must delete it and create it again.
 4. **Publish a version** with the steps below. When it works, select "Require two-factor authentication and disallow tokens" in the publishing access of the package, and revoke old tokens.
+
+## A package with a new name
+
+Publish its first version by hand, from a clean `main`, and then add its trusted publisher. See [the design decisions](decisions.md#the-npm-package).
+
+```bash
+npm login
+pnpm install --frozen-lockfile
+npm publish --access public
+npm logout
+```
 
 ## Each release
 
