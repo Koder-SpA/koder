@@ -4,9 +4,11 @@ import { parse as parseToml } from 'smol-toml'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adapters, detectAgents, findAdapter } from '../../src/agents/index.js'
 import { diagnose } from '../../src/doctor/index.js'
+import { agentsBlock } from '../../src/harness/content.js'
 import type { Command } from '../../src/lib/exec.js'
 import { parseFrontmatter } from '../../src/lib/frontmatter.js'
 import { readProject } from '../../src/lib/project.js'
+import { presets } from '../../src/presets/index.js'
 import { fakeSkills, read, runAdd, snapshot, tempProject } from '../helpers.js'
 
 // A Next.js project gets every kind of piece: roles, workflows, path rules and both types of MCP server.
@@ -63,6 +65,42 @@ describe('an agent without an adapter', () => {
     await runAdd(root, { skills: true, run })
     expect(snapshot(root)).toEqual(before)
     expect(commands).toHaveLength(1)
+  })
+
+  it('does not read about workflows or MCP servers that it does not get', async () => {
+    const root = tempProject(NEXT)
+    await runAdd(root, { agents: ['github-copilot'] })
+    expect(read(root, 'AGENTS.md')).not.toMatch(/`feature`|`leader`|workflow|MCP server/)
+    expect(read(root, 'AGENTS.md')).toContain('Small changes need the checks above too.')
+
+    // Hermes gets the workflows and has no MCP file.
+    await runAdd(root, { agents: ['hermes-agent'] })
+    expect(read(root, 'AGENTS.md')).toContain('Two workflows are installed')
+    expect(read(root, 'AGENTS.md')).not.toContain('MCP server')
+
+    // With an agent that has everything, the text is the usual one.
+    await runAdd(root, { agents: ['codex'] })
+    expect(read(root, 'AGENTS.md')).toContain('The `context7` MCP server can fetch it.')
+    const before = snapshot(root)
+    await runAdd(root)
+    expect(snapshot(root)).toEqual(before)
+  })
+
+  it.each(presets.map((preset) => [preset.id, preset] as const))('leaves whole sentences in the instructions of %s', (_, preset) => {
+    const project = readProject(tempProject())
+    const lines = (mcp: boolean): string[] => agentsBlock(project, preset, { workflows: true, mcp }).split('\n')
+    const full = lines(true)
+    const short = lines(false)
+    expect(short).toHaveLength(full.length)
+    expect(short.join('\n')).not.toMatch(/The `[^`]+` MCP server/)
+    for (const line of short.slice(short.indexOf('### Documentation') + 2)) expect(line).toMatch(/^- .*[.]$/)
+    // What is left was already there, in the same order.
+    const words = full.join(' ').split(' ')
+    let from = 0
+    for (const word of short.join(' ').split(' ')) {
+      from = words.indexOf(word, from) + 1
+      expect(from).toBeGreaterThan(0)
+    }
   })
 })
 
