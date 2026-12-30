@@ -118,7 +118,7 @@ koder used to assume npm scripts. Now each language is one file in `src/ecosyste
 
 A skill is text that an agent follows with full permissions, so koder installs only the ones published by the organization of the framework or language. Next.js, NestJS, Angular, SvelteKit, Expo, FastAPI, Laravel, Flutter, Android, Kotlin and .NET publish theirs. React, Nuxt, Astro, Django, Go and Rails do not, the ones of Apple come inside Xcode, and the ones of Spring Boot, React Native and Ionic do not fit, so koder installs none for them. Their conventions still come with the harness, and `koder doctor` does not ask for skills in a project whose framework has none in koder.
 
-Every source was read again on December 26, 2026, with `npx skills add <source> --list --full-depth` and in the repositories of each organization:
+Every source was read again on December 26, 2026, with `npx skills add <source> --list --full-depth` and in the repositories of each organization. The sources that koder uses were listed again on December 30, 2026, and all of them still publish what it recommends. `test/unit/skill-sources.test.ts` has the organization of each source, so a new one needs a decision:
 
 - **Next.js**: the skills to adopt or optimize Cache Components and Partial Prefetching are left out, because they need a decision of the team first. `vercel-labs/next-skills` is empty now and points to `vercel/next.js`.
 - **Angular**: `angular-new-app` creates an application, which `koder new` already does.
@@ -129,6 +129,7 @@ Every source was read again on December 26, 2026, with `npx skills add <source> 
 - **Astro**: `withastro/skills` exists, but it is empty.
 - **React and Django**: their organizations only have skills to maintain their own repositories.
 - **Nuxt**: only some modules have one, such as Nuxt UI, and an application may not use them.
+- **Rails**: `modernize-rails-app` is in `basecamp/house-skills`. 37signals publishes it, not the `rails` organization, so koder does not install it.
 
 `vercel-labs/agent-skills` has skills for React and React Native. Vercel publishes them, not the React team, so koder offers three of them only in Next.js, which is of Vercel. The ones of uv, Ruff, ty and Gradle come from their own authors, and nobody has decided yet if koder should recommend them.
 
