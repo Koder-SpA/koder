@@ -50,6 +50,18 @@ describe.each(adapters.map((adapter) => adapter.id))('%s', (id) => {
 })
 
 describe('an agent without an adapter', () => {
+  it('koder doctor names it, and does not send the user to a command that changes nothing', async () => {
+    const root = tempProject(NEXT)
+    await runAdd(root, { agents: ['github-copilot'] })
+    const fix = (): string | undefined => diagnose(root).findings.find(({ rule }) => rule === 'workflow/none')?.fix
+    expect(diagnose(root).agents).toEqual(['github-copilot'])
+    expect(fix()).toContain('koder has no workflows for github-copilot')
+
+    await runAdd(root, { agents: ['codex'] })
+    expect(diagnose(root).agents.sort()).toEqual(['codex', 'github-copilot'])
+    expect(fix()).toBeUndefined()
+  })
+
   // Continue had one until its project was abandoned. See docs/decisions.md.
   it.each(['continue', 'windsurf'])('%s gets AGENTS.md and the official skills', async (id) => {
     expect(findAdapter(id)).toBeUndefined()
