@@ -7,6 +7,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 ### Fixed
 
 - In a package of a workspace, `AGENTS.md` now names the package manager of the workspace. It said npm.
+- `koder new angular` writes the official rules of Angular in `AGENTS.md` for every agent. With only Claude Code or Gemini CLI they went to a file of that agent, and with others, such as OpenCode, nowhere.
 - In a Python project, `AGENTS.md` has the `mypy` command that the project itself uses, and none when koder cannot tell. It said `mypy .`, which can fail where the project passes.
 - `koder add --force` also replaces the files that an earlier `--keep` left alone, or that you edited, and saves a backup of each one.
 - `koder skills --agent` installs only for those agents, also when the project has more.
