@@ -3,16 +3,14 @@ import { NODE_SKILLS } from './skill-sources.js'
 import type { Preset } from './types.js'
 
 /**
- * Values of `--ai-config` for the chosen agents. The CLI writes the same text once per agent:
- * AGENTS.md for Codex and Cursor, CLAUDE.md for Claude Code and GEMINI.md for Gemini CLI.
- * koder makes the last two load AGENTS.md, so they only get their own copy when there is no AGENTS.md.
+ * Values of `--ai-config` for the chosen agents. koder needs the official rules in AGENTS.md, which every agent loads,
+ * and only three values write them there. Each one also adds the MCP server to a file of its program, so the ones of
+ * Codex and Cursor are only for who chose them. The one of VS Code adds it to `.vscode/`, a folder that Angular always creates.
  */
 function aiConfig(agents: string[]): string[] {
-  const pick = (values: Record<string, string>): string[] => agents.flatMap((id) => values[id] ?? [])
-  const shared = pick({ codex: 'open-ai-codex', cursor: 'cursor' })
-  if (shared.length) return shared
-  const own = pick({ 'claude-code': 'claude-code', 'gemini-cli': 'gemini-cli' })
-  return own.length ? own : ['none']
+  const values: Record<string, string> = { codex: 'open-ai-codex', cursor: 'cursor' }
+  const chosen = agents.flatMap((id) => values[id] ?? [])
+  return chosen.length ? chosen : ['vscode']
 }
 
 export const angular: Preset = {

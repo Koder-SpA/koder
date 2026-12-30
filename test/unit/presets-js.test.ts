@@ -56,10 +56,15 @@ describe('detection', () => {
 })
 
 describe('Angular', () => {
-  it('asks its CLI for one copy of the official rules', () => {
-    expect(command('angular', 'npm', ['claude-code', 'codex', 'cursor'])).toContain('--ai-config open-ai-codex cursor --skip-install')
-    expect(command('angular', 'npm', ['claude-code', 'gemini-cli'])).toContain('--ai-config claude-code gemini-cli --skip-install')
-    expect(command('angular', 'npm', ['opencode'])).toContain('--ai-config none --skip-install')
+  it.each([
+    [['claude-code'], 'vscode'],
+    [['gemini-cli'], 'vscode'],
+    [['opencode'], 'vscode'],
+    [['claude-code', 'opencode'], 'vscode'],
+    [['claude-code', 'codex'], 'open-ai-codex'],
+    [['claude-code', 'codex', 'cursor'], 'open-ai-codex cursor'],
+  ])('asks its CLI for the official rules in AGENTS.md for %j', (agents, value) => {
+    expect(command('angular', 'npm', agents)).toContain(`--ai-config ${value} --skip-install`)
   })
 
   it('adds a typecheck script only when its files exist', async () => {

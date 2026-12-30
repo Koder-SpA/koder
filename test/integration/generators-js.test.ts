@@ -19,7 +19,7 @@ const CASES: Case[] = [
   { framework: 'react', agents: ['claude-code', 'codex'], scripts: { typecheck: 'tsc -b --noEmit', lint: 'oxlint' } },
   {
     framework: 'angular',
-    agents: ['claude-code', 'codex'],
+    agents: ['claude-code', 'opencode'],
     scripts: { typecheck: 'ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit', test: 'ng test' },
     official: '## Angular Best Practices',
   },
@@ -60,6 +60,8 @@ describe.skipIf(process.env.KODER_OFFLINE).concurrent('official generators of th
 
     const errors = diagnose(root).findings.filter(({ severity, rule }) => severity === 'error' || rule === 'mcp/unpinned')
     expect(errors).toEqual([])
+    // The generator leaves nothing of an agent that nobody chose.
+    expect(diagnose(root).agents.sort()).toEqual([...agents].sort())
     const before = snapshot(root)
     await runAdd(root)
     expect(snapshot(root)).toEqual(before)
