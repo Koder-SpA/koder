@@ -86,9 +86,18 @@ function commandsSection(project: Project, preset: Preset): string {
   return `### Commands\n\n${list}${closing}${checks.length ? missing : ''} ${ecosystem.note(project)}`
 }
 
-export function agentsBlock(project: Project, preset: Preset): string {
-  const [conventions = '', documentation = ''] = readContent(`presets/${preset.id}.md`).split('\n---\n')
-  return readContent('AGENTS.block.md')
+/** The sentences about a server that koder adds, such as "The `context7` MCP server can fetch it." */
+const SERVER_SENTENCE = / The `[^`]+` MCP server .*?\.(?=\s|$)/g
+const WORKFLOWS_LINE = /^- Two workflows are installed: .*\n/m
+const WORKFLOWS_REFERENCE = 'Small, clear changes do not need a workflow. They still need the checks above.'
+
+/** `has` says which pieces the chosen agents get. AGENTS.md must not send an agent to something that is not there. */
+export function agentsBlock(project: Project, preset: Preset, has: { workflows: boolean; mcp: boolean }): string {
+  const [conventions = '', official = ''] = readContent(`presets/${preset.id}.md`).split('\n---\n')
+  const documentation = has.mcp ? official : official.replace(SERVER_SENTENCE, '')
+  const block = readContent('AGENTS.block.md')
+  const template = has.workflows ? block : block.replace(WORKFLOWS_LINE, '').replace(WORKFLOWS_REFERENCE, 'Small changes need the checks above too.')
+  return template
     .replace('{{commands}}', () => commandsSection(project, preset))
     .replace('{{conventions}}', () => conventions.trim())
     .replace('{{documentation}}', () => documentation.trim())

@@ -77,7 +77,11 @@ function collectOutputs(project: Project, { preset, agents, manifest, seedOvervi
       kind: 'block',
       path: 'AGENTS.md',
       style: 'markdown',
-      content: agentsBlock(documented, preset),
+      content: agentsBlock(documented, preset, {
+        // Without an adapter, an agent gets only AGENTS.md and the skills.
+        workflows: agents.some((id) => findAdapter(id)),
+        mcp: agents.some((id) => findAdapter(id)?.mcp),
+      }),
       ...(seedOverview || !project.read('AGENTS.md')?.trim() ? { intro: overview() } : {}),
     },
     ...(preset.frontend ? [{ kind: 'seed' as const, path: 'DESIGN.md', content: designFile() }] : []),

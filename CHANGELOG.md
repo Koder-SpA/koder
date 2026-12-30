@@ -9,6 +9,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 - In a package of a workspace, `AGENTS.md` now names the package manager of the workspace. It said npm.
 - In a Python project, `AGENTS.md` has the `mypy` command that the project itself uses, and none when koder cannot tell. It said `mypy .`, which can fail where the project passes.
 - `koder add --force` also replaces the files that an earlier `--keep` left alone, or that you edited, and saves a backup of each one.
+- `AGENTS.md` no longer mentions the workflows, the roles or the MCP servers when no chosen agent gets them, as with only GitHub Copilot.
 - `koder skills --agent` installs only for those agents, also when the project has more.
 - Ctrl+C while koder writes no longer leaves an empty file or half of the plan, and `koder add` repairs what an interrupted 0.1.0 left.
 - Messages name a command that you can run: `npx koder-cli add` when you use npx, and `koder add` when koder is installed.
