@@ -13,6 +13,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 - Ctrl+C while koder writes no longer leaves an empty file or half of the plan, and `koder add` repairs what an interrupted 0.1.0 left.
 - Messages name a command that you can run: `npx koder-cli add` when you use npx, and `koder add` when koder is installed.
 - `koder doctor | head`, and any other command with a closed output, ends without an error.
+- `koder doctor` names every agent that you chose, also the ones without an adapter, such as GitHub Copilot. It said "Agents found: none", and its advice was to run `koder add` again, which changed nothing.
 - The Swift harness links to the current documentation of Swift Package Manager.
 
 ### Changed

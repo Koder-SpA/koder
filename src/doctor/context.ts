@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
-import { detectAgents, findAdapter } from '../agents/index.js'
+import { detectAgents } from '../agents/index.js'
 import { readManifest, type Manifest } from '../harness/manifest.js'
 import { KoderError } from '../lib/errors.js'
 import { readGitignore } from '../lib/gitignore.js'
@@ -13,7 +13,7 @@ export type TextFile = { path: string; text: string }
 export type DoctorContext = {
   project: Project
   preset: Preset
-  /** Agents with files in the project. */
+  /** Agents with files in the project, and the ones in the manifest. */
   agents: string[]
   /** What the team picked with `koder skills`. An empty list means that it wants none. */
   chosenSkills?: string[]
@@ -71,8 +71,8 @@ function manifestOrNull(project: Project): Manifest | null {
 export function createContext(path: string): DoctorContext {
   const project = readProject(path)
   const manifest = manifestOrNull(project)
-  // Some agents, such as Hermes, leave no folder of their own.
-  const recorded = (manifest?.agents ?? []).filter((id) => findAdapter(id))
+  // Some agents leave no folder of their own, such as Hermes and the ones without an adapter.
+  const recorded = (manifest?.agents ?? []).filter((id) => /^[a-z0-9][a-z0-9-]*$/.test(id))
   const ignoredBy = readGitignore(project.root)
   const paths = [...INSTRUCTION_FILES, ...CONFIG_FILES, ...AGENT_DIRS.flatMap((dir) => listFiles(project.root, dir))]
   return {

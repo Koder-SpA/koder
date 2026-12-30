@@ -1,5 +1,5 @@
 import { parse as parseToml } from 'smol-toml'
-import { adapters, type AgentAdapter } from '../../agents/index.js'
+import { adapters, findAdapter, type AgentAdapter } from '../../agents/index.js'
 import type { PieceFormat } from '../../agents/types.js'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { koderCommand } from '../../lib/package-info.js'
@@ -19,7 +19,7 @@ function parsePiece(file: TextFile, format: PieceFormat): { data: Record<string,
   return { data: data ?? {}, error: error ? `its frontmatter is not valid YAML: ${error}` : null, ...(loose ? { loose } : {}) }
 }
 
-export function checkWorkflow({ project, files }: DoctorContext): Finding[] {
+export function checkWorkflow({ project, files, agents }: DoctorContext): Finding[] {
   const findings: Finding[] = []
   let count = WORKFLOW_SKILLS.filter((name) => AGENT_DIRS.some((dir) => project.exists(`${dir}/skills/${name}/SKILL.md`))).length
 
@@ -47,7 +47,12 @@ export function checkWorkflow({ project, files }: DoctorContext): Finding[] {
   }
 
   if (count === 0) {
-    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', `Run "${koderCommand('add')}" to install a feature and a hotfix workflow.`))
+    // For an agent without an adapter, running "koder add" again changes nothing.
+    const without = agents.length > 0 && !agents.some((id) => findAdapter(id))
+    const fix = without
+      ? `koder has no workflows for ${agents.join(', ')}. Write them in the format of that agent, or run "${koderCommand('add --agent <id>')}" to add one of the agents in "${koderCommand('--help')}".`
+      : `Run "${koderCommand('add')}" to install a feature and a hotfix workflow.`
+    findings.push(finding('workflow/none', null, 'There are no subagents, commands or workflows, so each person prompts in their own way.', fix))
   }
   return findings
 }
