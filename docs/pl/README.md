@@ -167,7 +167,7 @@ Baner odtwarza inną sesję, która tworzy aplikację za pomocą menu, a cały j
 <!-- readme:counts -->
 | Zawartość | Liczba | Co ci to daje |
 |---|--:|---|
-| Agenci | 15 | Instrukcje, role, przepływy pracy i serwery MCP w formacie każdego z nich |
+| Agenci | 16 | Instrukcje, role, przepływy pracy i serwery MCP w formacie każdego z nich |
 | Frameworki | 22 | Oficjalny generator, konwencje i prawdziwe polecenia |
 | Języki | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Reguły `koder doctor` | 41 | Każdy problem mówi dokładnie, co zmienić |
@@ -212,81 +212,88 @@ Pierwsze polecenie wypisuje [pełny raport](../schemas.md), drugie kończy się 
 <div align="center">
 <table>
 <tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>GitHub Copilot</strong><br />
+<sub>Tylko dokumentacja</sub>
+</td>
+<td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
 <sub>Sprawdzone</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
 <sub>Tylko dokumentacja</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
 <sub>Sprawdzone</sub>
@@ -308,6 +315,7 @@ Pierwsze polecenie wypisuje [pełny raport](../schemas.md), drugie kończy się 
 | Codex | `codex` | ✓ | `$feature` |  | ✓ | [Sprawdzone](../agents/codex.md) |
 | OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Sprawdzone](../agents/opencode.md) |
 | Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Tylko dokumentacja](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Tylko dokumentacja](../agents/github-copilot.md) |
 | Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Sprawdzone](../agents/gemini-cli.md) |
 | Pi | `pi` | ✓ | `/feature` |  | ✓ | [Sprawdzone](../agents/pi.md) |
 | Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Tylko dokumentacja](../agents/hermes-agent.md) |
@@ -324,6 +332,7 @@ Pierwsze polecenie wypisuje [pełny raport](../schemas.md), drugie kończy się 
 Każdy inny agent z [`npx skills`](https://github.com/vercel-labs/skills) dostaje `AGENTS.md` i umiejętności.
 
 - Role w Pi wymagają jego oficjalnego rozszerzenia dla subagentów.
+- GitHub Copilot czyta `AGENTS.md` w VS Code, w swoim CLI i w swoim agencie w chmurze, ale nie w czatach Visual Studio, JetBrains ani Xcode.
 - Hermes Agent trzyma serwery MCP w twoim folderze domowym, którego koder nigdy nie rusza.
 - Trae wymaga włączenia kilku opcji w ustawieniach. koder wypisuje je po `koder add`.
 

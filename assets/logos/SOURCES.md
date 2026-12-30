@@ -90,17 +90,25 @@ If the owner of a brand asks for it, do it the same day:
 | Codex | `codex-light.svg`, `codex-dark.svg` | 177 |
 | OpenCode | `opencode-light.svg`, `opencode-dark.svg` | 183 |
 | Cursor | `cursor-light.svg`, `cursor-dark.svg` | 189 |
-| Gemini CLI | `gemini-cli-light.png`, `gemini-cli-dark.png` | 195 |
-| Pi | `pi-light.svg`, `pi-dark.svg` | 201 |
-| Hermes Agent | `hermes-agent-light.svg`, `hermes-agent-dark.svg` | 207 |
-| Antigravity CLI | `antigravity-cli-light.svg`, `antigravity-cli-dark.svg` | 213 |
-| Kiro | `kiro-cli-light.svg`, `kiro-cli-dark.svg` | 219 |
-| Qwen Code | `qwen-code-light.svg`, `qwen-code-dark.svg` | 225 |
-| Zed | `zed-light.svg`, `zed-dark.svg` | 231 |
-| Mistral Vibe | `mistral-vibe-light.svg`, `mistral-vibe-dark.svg` | 237 |
-| Kimi Code | `kimi-code-cli-light.svg`, `kimi-code-cli-dark.svg` | 243 |
-| Trae | `trae-light.png`, `trae-dark.png` | 249 |
-| CodeBuddy | `codebuddy-light.svg`, `codebuddy-dark.svg` | 255 |
+| Gemini CLI | `gemini-cli-light.png`, `gemini-cli-dark.png` | 200 |
+| Pi | `pi-light.svg`, `pi-dark.svg` | 206 |
+| Hermes Agent | `hermes-agent-light.svg`, `hermes-agent-dark.svg` | 212 |
+| Antigravity CLI | `antigravity-cli-light.svg`, `antigravity-cli-dark.svg` | 218 |
+| Kiro | `kiro-cli-light.svg`, `kiro-cli-dark.svg` | 224 |
+| Qwen Code | `qwen-code-light.svg`, `qwen-code-dark.svg` | 230 |
+| Zed | `zed-light.svg`, `zed-dark.svg` | 236 |
+| Mistral Vibe | `mistral-vibe-light.svg`, `mistral-vibe-dark.svg` | 242 |
+| Kimi Code | `kimi-code-cli-light.svg`, `kimi-code-cli-dark.svg` | 248 |
+| Trae | `trae-light.png`, `trae-dark.png` | 254 |
+| CodeBuddy | `codebuddy-light.svg`, `codebuddy-dark.svg` | 260 |
+
+## Names in text
+
+These have no logo in the README.
+
+| Name | Id | Rules of the brand | Reason |
+|---|---|---|---|
+| GitHub Copilot | `github-copilot` | <https://brand.github.com/foundations/logo> | The page explains how GitHub uses its logos and does not mention compatibility, so the owner of koder has to decide first. |
 
 ## Add a logo
 

@@ -52,13 +52,13 @@ describe.each(adapters.map((adapter) => adapter.id))('%s', (id) => {
 describe('an agent without an adapter', () => {
   it('koder doctor names it, and does not send the user to a command that changes nothing', async () => {
     const root = tempProject(NEXT)
-    await runAdd(root, { agents: ['github-copilot'] })
+    await runAdd(root, { agents: ['windsurf'] })
     const fix = (): string | undefined => diagnose(root).findings.find(({ rule }) => rule === 'workflow/none')?.fix
-    expect(diagnose(root).agents).toEqual(['github-copilot'])
-    expect(fix()).toContain('koder has no workflows for github-copilot')
+    expect(diagnose(root).agents).toEqual(['windsurf'])
+    expect(fix()).toContain('koder has no workflows for windsurf')
 
     await runAdd(root, { agents: ['codex'] })
-    expect(diagnose(root).agents.sort()).toEqual(['codex', 'github-copilot'])
+    expect(diagnose(root).agents.sort()).toEqual(['codex', 'windsurf'])
     expect(fix()).toBeUndefined()
   })
 
@@ -81,7 +81,7 @@ describe('an agent without an adapter', () => {
 
   it('does not read about workflows or MCP servers that it does not get', async () => {
     const root = tempProject(NEXT)
-    await runAdd(root, { agents: ['github-copilot'] })
+    await runAdd(root, { agents: ['windsurf'] })
     expect(read(root, 'AGENTS.md')).not.toMatch(/`feature`|`leader`|workflow|MCP server/)
     expect(read(root, 'AGENTS.md')).toContain('Small changes need the checks above too.')
 
@@ -126,6 +126,75 @@ describe('formats', () => {
     expect(json(root, '.agents/mcp_config.json').mcpServers.context7).toEqual({ serverUrl: CONTEXT7 })
     // Skills in .agents belong to many agents.
     expect(detected({ '.agents/skills/x/SKILL.md': 'x' })).toEqual([])
+  })
+
+  it('github-copilot', async () => {
+    const root = await equip('github-copilot')
+    const own = Object.keys(snapshot(root)).filter((path) => path !== 'package.json')
+    expect(own.sort()).toEqual([
+      '.agents/skills/feature/SKILL.md',
+      '.agents/skills/hotfix/SKILL.md',
+      '.github/agents/implementer.agent.md',
+      '.github/agents/leader.agent.md',
+      '.github/agents/reviewer.agent.md',
+      '.github/agents/spec-author.agent.md',
+      '.github/instructions/components.instructions.md',
+      '.github/instructions/testing.instructions.md',
+      '.gitignore',
+      '.koder/harness.json',
+      '.mcp.json',
+      'AGENTS.md',
+      'DESIGN.md',
+    ])
+    expect(read(root, 'AGENTS.md')).toContain('Two workflows are installed')
+    expect(read(root, 'AGENTS.md')).toContain('The `context7` MCP server can fetch it.')
+    expect(frontmatter(root, '.github/agents/spec-author.agent.md')).toMatchObject({ name: 'spec-author', tools: ['read', 'search', 'web'], 'include-custom-instructions': true })
+    expect(frontmatter(root, '.github/agents/reviewer.agent.md')?.tools).toEqual(['read', 'search', 'web', 'execute'])
+    expect(frontmatter(root, '.github/agents/implementer.agent.md')).not.toHaveProperty('tools')
+    expect(frontmatter(root, '.github/instructions/testing.instructions.md')?.applyTo).toContain('**/*.test.*,')
+    expect(json(root, '.mcp.json').mcpServers.context7).toEqual({ type: 'http', url: CONTEXT7 })
+    expect(read(root, '.gitignore')).toContain('.github/copilot/settings.local.json')
+    const report = diagnose(root)
+    expect(report.agents).toEqual(['github-copilot'])
+    expect(report.findings.filter(({ rule }) => rule.startsWith('workflow/'))).toEqual([])
+  })
+
+  it('github-copilot is detected by its own files, and koder doctor checks them', () => {
+    expect(detected({ '.github/workflows/ci.yml': 'x', '.github/CODEOWNERS': 'x' })).toEqual([])
+    expect(detected({ '.github/copilot-instructions.md': 'x' })).toEqual(['github-copilot'])
+    const root = tempProject({
+      '.github/agents/mine.agent.md': '---\nname: mine\n---\n\nText\n',
+      '.github/skills/broken/SKILL.md': 'No frontmatter\n',
+      '.github/workflows/agents.md': 'Not an agent\n',
+    })
+    const files = diagnose(root).findings.filter(({ rule }) => /^workflow|skills\/invalid/.test(rule)).map(({ rule, file }) => [rule, file])
+    expect(files.sort()).toEqual([['skills/invalid', '.github/skills/broken/SKILL.md'], ['workflow/invalid-agent', '.github/agents/mine.agent.md']])
+  })
+
+  it('github-copilot shares files with Claude Code and with every other agent', async () => {
+    const files = async (agents: string[], skills = true): Promise<Record<string, string>> => {
+      const root = tempProject(NEXT)
+      const run = async (command: Command): Promise<number> => (fakeSkills(root, command.args), 0)
+      await runAdd(root, { agents, skills, run })
+      const before = snapshot(root)
+      await runAdd(root, { skills, run })
+      expect(snapshot(root)).toEqual(before)
+      expect(diagnose(root).agents.sort()).toEqual([...agents].sort())
+      return Object.fromEntries(Object.keys(before).map((path) => [path, read(root, path)]))
+    }
+    const claude = await files(['claude-code'])
+    const copilot = await files(['github-copilot'])
+    const both = await files(['claude-code', 'github-copilot'])
+    for (const shared of ['AGENTS.md', '.mcp.json']) expect([claude[shared], copilot[shared]]).toEqual([both[shared], both[shared]])
+    expect(Object.keys(claude).filter((path) => path.startsWith('.github/'))).toEqual([])
+    expect(Object.keys(copilot).filter((path) => path.startsWith('.claude/') || path === 'CLAUDE.md')).toEqual([])
+    expect(Object.keys(both).sort()).toEqual([...new Set([...Object.keys(claude), ...Object.keys(copilot)])].sort())
+
+    // The stand-in for `npx skills` does not link the folders of Trae and CodeBuddy.
+    const all = await files(adapters.map(({ id }) => id), false)
+    expect(all['AGENTS.md']).toBe(copilot['AGENTS.md'])
+    for (const [path, text] of Object.entries(copilot)) if (path.startsWith('.github/')) expect(all[path]).toBe(text)
+    expect(Object.keys(all).filter((path) => /^\.github\/(skills|prompts|copilot-instructions)/.test(path))).toEqual([])
   })
 
   it('kiro-cli', async () => {

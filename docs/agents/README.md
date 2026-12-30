@@ -10,6 +10,7 @@ Each guide says where koder writes every piece, what it leaves out and which off
 | [Codex](codex.md) | `codex` | ✓ | ✓ |  | ✓ | Verified |
 | [OpenCode](opencode.md) | `opencode` | ✓ | ✓ |  | ✓ | Verified |
 | [Cursor](cursor.md) | `cursor` | ✓ | ✓ | ✓ | ✓ | Docs only |
+| [GitHub Copilot](github-copilot.md) | `github-copilot` | ✓ | ✓ | ✓ | ✓ | Docs only |
 | [Gemini CLI](gemini-cli.md) | `gemini-cli` | ✓ | ✓ |  | ✓ | Verified |
 | [Pi](pi.md) | `pi` | ✓ | ✓ |  | ✓ | Verified |
 | [Hermes Agent](hermes-agent.md) | `hermes-agent` |  | ✓ |  |  | Docs only |

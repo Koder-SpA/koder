@@ -5,6 +5,7 @@ import { codebuddy } from './codebuddy.js'
 import { codex } from './codex.js'
 import { cursor } from './cursor.js'
 import { geminiCli } from './gemini-cli.js'
+import { githubCopilot } from './github-copilot.js'
 import { hermesAgent } from './hermes-agent.js'
 import { kimiCodeCli } from './kimi-code-cli.js'
 import { kiroCli } from './kiro-cli.js'
@@ -24,6 +25,7 @@ export const adapters: AgentAdapter[] = [
   codex,
   opencode,
   cursor,
+  githubCopilot,
   geminiCli,
   pi,
   hermesAgent,

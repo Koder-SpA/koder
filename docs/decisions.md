@@ -84,6 +84,17 @@ Some of these programs accept any model server. For them we used a local server 
 - CodeBuddy ignores `AGENTS.md` when there is a `CODEBUDDY.md`. koder adds the import only in that case and never creates the file. CodeBuddy and Claude Code share `.mcp.json`, with the same format.
 - **Trae** is an editor, so it was not run. Its documentation shows no placeholder for the text after a command, so the workflow refers to the message of the user.
 
+### GitHub Copilot
+
+Its formats come from the documentation of GitHub and VS Code, read on December 30, 2026. No program of Copilot was run.
+
+- **No `.github/copilot-instructions.md`.** VS Code, Copilot CLI, the cloud agent and code review read `AGENTS.md`, and they add both files together, so a second one would repeat the rules. Zed would also stop reading `AGENTS.md`, because it loads only the first file of its list. The chats of GitHub.com, Visual Studio, JetBrains IDEs, Eclipse and Xcode do not read `AGENTS.md`, and the guide of the agent says so.
+- **Workflows are skills, not prompt files.** `.github/prompts` works only in the Local mode of VS Code, which will be removed by February 2027, and Copilot CLI does not read it. `.agents/skills` is one of the three project folders that GitHub documents, and other agents share it.
+- **MCP servers go in `.mcp.json`.** Copilot CLI and the Copilot mode of VS Code read it, with the same format as Claude Code. `.vscode/mcp.json` belongs to the same deprecated mode, and Copilot CLI ignores it. The cloud agent takes its servers from the settings of the repository, which no file can change.
+- The roles use the tool aliases that GitHub documents. A role with a list of tools gets no MCP tools, because Copilot has no alias for all the servers. `include-custom-instructions` gives `AGENTS.md` to a role that Copilot CLI starts as a subagent.
+- Copilot CLI also reads `CLAUDE.md`, `.claude/agents` and `.claude/rules`. With Claude Code in the same project, the roles of `.github/agents` win, but the CLI can load a path rule twice. koder writes both, because the other programs of Copilot read only `.github/instructions`.
+- koder writes no hooks for any agent, and Copilot is not an exception.
+
 ### Agents that left the catalog
 
 **Continue** had an adapter that worked with its CLI 1.5. The README of its repository says that it is no longer maintained and is read-only, and the last version of the CLI is from June 2026. Nobody fixes the formats that koder would write, so an adapter would only get older. `--agent continue` still works like any other id of `npx skills`: the project gets `AGENTS.md` and the skills. The adapter can come back if the project does.

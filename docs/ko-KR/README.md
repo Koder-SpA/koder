@@ -167,7 +167,7 @@ npx koder-cli new nextjs my-app --agent claude-code,codex
 <!-- readme:counts -->
 | 항목 | 개수 | 설명 |
 |---|--:|---|
-| 에이전트 | 15 | 각 형식에 맞춘 지침, 역할, 워크플로, MCP 서버 |
+| 에이전트 | 16 | 각 형식에 맞춘 지침, 역할, 워크플로, MCP 서버 |
 | 프레임워크 | 22 | 공식 생성기, 규칙, 실제 명령 |
 | 언어 | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`의 규칙 | 41 | 문제마다 무엇을 바꿔야 하는지 정확히 알려 줍니다 |
@@ -212,81 +212,88 @@ npx koder-cli doctor --badge badge.svg
 <div align="center">
 <table>
 <tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>GitHub Copilot</strong><br />
+<sub>문서만 확인</sub>
+</td>
+<td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
 <sub>검증됨</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
 <sub>검증됨</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
 <sub>검증됨</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
 <sub>문서만 확인</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
 <sub>검증됨</sub>
@@ -308,6 +315,7 @@ npx koder-cli doctor --badge badge.svg
 | Codex | `codex` | ✓ | `$feature` |  | ✓ | [검증됨](../agents/codex.md) |
 | OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [검증됨](../agents/opencode.md) |
 | Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [문서만 확인](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [문서만 확인](../agents/github-copilot.md) |
 | Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [검증됨](../agents/gemini-cli.md) |
 | Pi | `pi` | ✓ | `/feature` |  | ✓ | [검증됨](../agents/pi.md) |
 | Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [문서만 확인](../agents/hermes-agent.md) |
@@ -324,6 +332,7 @@ npx koder-cli doctor --badge badge.svg
 [`npx skills`](https://github.com/vercel-labs/skills)의 다른 모든 에이전트는 `AGENTS.md`와 스킬을 받습니다.
 
 - Pi의 역할에는 공식 하위 에이전트 확장이 필요합니다.
+- GitHub Copilot은 VS Code, CLI, 클라우드 에이전트에서는 `AGENTS.md`를 읽지만 Visual Studio, JetBrains, Xcode의 채팅에서는 읽지 않습니다.
 - Hermes Agent는 MCP 서버를 홈 폴더에 보관하며, koder는 그곳을 절대 건드리지 않습니다.
 - Trae는 설정에서 몇 가지 스위치를 켜야 합니다. koder가 `koder add` 후에 목록을 보여 줍니다.
 

@@ -167,7 +167,7 @@ Il banner riproduce un'altra sessione, che crea un'app con il menu, e tutto il s
 <!-- readme:counts -->
 | Incluso | Quantità | Che cosa ti offre |
 |---|--:|---|
-| Agenti | 15 | Istruzioni, ruoli, flussi di lavoro e server MCP nel formato di ciascuno |
+| Agenti | 16 | Istruzioni, ruoli, flussi di lavoro e server MCP nel formato di ciascuno |
 | Framework | 22 | Il generatore ufficiale, le convenzioni e i comandi reali |
 | Linguaggi | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Regole di `koder doctor` | 41 | Ogni problema dice esattamente che cosa cambiare |
@@ -212,81 +212,88 @@ Il primo comando stampa il [report completo](../schemas.md), il secondo fallisce
 <div align="center">
 <table>
 <tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>GitHub Copilot</strong><br />
+<sub>Solo documentazione</sub>
+</td>
+<td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
 <sub>Verificato</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
 <sub>Verificato</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
 <sub>Verificato</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
 <sub>Solo documentazione</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
 <sub>Verificato</sub>
@@ -308,6 +315,7 @@ Il primo comando stampa il [report completo](../schemas.md), il secondo fallisce
 | Codex | `codex` | ✓ | `$feature` |  | ✓ | [Verificato](../agents/codex.md) |
 | OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Verificato](../agents/opencode.md) |
 | Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Solo documentazione](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Solo documentazione](../agents/github-copilot.md) |
 | Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Verificato](../agents/gemini-cli.md) |
 | Pi | `pi` | ✓ | `/feature` |  | ✓ | [Verificato](../agents/pi.md) |
 | Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Solo documentazione](../agents/hermes-agent.md) |
@@ -324,6 +332,7 @@ Il primo comando stampa il [report completo](../schemas.md), il secondo fallisce
 Qualsiasi altro agente di [`npx skills`](https://github.com/vercel-labs/skills) riceve `AGENTS.md` e le skill.
 
 - I ruoli di Pi hanno bisogno della sua estensione ufficiale per i subagenti.
+- GitHub Copilot legge `AGENTS.md` in VS Code, nella sua CLI e nel suo agente cloud, ma non nelle chat di Visual Studio, JetBrains o Xcode.
 - Hermes Agent tiene i suoi server MCP nella tua cartella personale, che koder non tocca mai.
 - Trae richiede di attivare alcune opzioni nelle impostazioni. koder le elenca dopo `koder add`.
 

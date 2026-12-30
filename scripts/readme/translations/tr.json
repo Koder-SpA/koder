@@ -78,6 +78,7 @@
   "Guide": "Kılavuz",
   "Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `AGENTS.md` and the skills.": "[`npx skills`](https://github.com/vercel-labs/skills) içindeki diğer tüm ajanlar `AGENTS.md` ve becerileri alır.",
   "The roles of Pi need its official subagent extension.": "Pi rolleri, onun resmi alt ajan eklentisini gerektirir.",
+  "GitHub Copilot reads `AGENTS.md` in VS Code, in its CLI and in its cloud agent, but not in the chats of Visual Studio, JetBrains or Xcode.": "GitHub Copilot, `AGENTS.md` dosyasını VS Code'da, CLI'sinde ve bulut ajanında okur, ancak Visual Studio, JetBrains veya Xcode sohbetlerinde okumaz.",
   "Hermes Agent keeps its MCP servers in your home folder, which koder never touches.": "Hermes Agent, MCP sunucularını ev klasöründe tutar ve koder oraya asla dokunmaz.",
   "Trae needs some switches in its settings. koder lists them after `koder add`.": "Trae ayarlarında birkaç seçeneğin açılması gerekir. koder bunları `koder add` sonrasında listeler.",
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**Doğrulandı**, bir testin resmi oluşturucuyla proje oluşturup ona harness'ı eklediği anlamına gelir.",

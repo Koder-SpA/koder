@@ -5,7 +5,7 @@ import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { koderCommand } from '../../lib/package-info.js'
 import { isInside } from '../../lib/paths.js'
 import { presets } from '../../presets/index.js'
-import { AGENT_DIRS, type DoctorContext } from '../context.js'
+import { SKILL_DIRS, type DoctorContext } from '../context.js'
 import { finding, type Finding } from '../rules.js'
 
 /** Workflows that koder writes as skills. They are not knowledge about the project. */
@@ -18,7 +18,7 @@ type Skill = { name: string; path: string }
 function listSkills(root: string): { skills: Skill[]; broken: string[] } {
   const skills = new Map<string, Skill>()
   const broken: string[] = []
-  for (const dir of AGENT_DIRS.map((agentDir) => `${agentDir}/skills`)) {
+  for (const dir of SKILL_DIRS) {
     if (!existsSync(join(root, dir)) || !lstatSync(join(root, dir)).isDirectory()) continue
     for (const name of readdirSync(join(root, dir)).sort()) {
       const path = `${dir}/${name}`
