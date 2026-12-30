@@ -190,6 +190,11 @@ export const BRANDS: Record<string, Brand> = {
     guide: 'https://cursor.com/brand',
     notes: 'The page offers the files to represent Cursor and sets no limits for this use.',
   },
+  'github-copilot': {
+    url: 'https://github.com/features/copilot',
+    guide: 'https://brand.github.com/foundations/logo',
+    notes: 'The page explains how GitHub uses its logos and does not mention compatibility, so the owner of koder has to decide first.',
+  },
   'gemini-cli': {
     url: 'https://geminicli.com',
     logo: { source: 'https://geminicli.com/icon.png', license: 'Trademark of Google. The repository google-gemini/gemini-cli is Apache-2.0, which does not cover trademarks', png: true, withoutApproval: true },

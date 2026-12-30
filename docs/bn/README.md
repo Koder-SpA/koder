@@ -167,7 +167,7 @@ koder-এর জন্য আপনার কম্পিউটারে Node.js
 <!-- readme:counts -->
 | অন্তর্ভুক্ত | সংখ্যা | এটি আপনাকে যা দেয় |
 |---|--:|---|
-| এজেন্ট | 15 | প্রত্যেকের নিজস্ব ফরম্যাটে নির্দেশনা, ভূমিকা, ওয়ার্কফ্লো ও MCP সার্ভার |
+| এজেন্ট | 16 | প্রত্যেকের নিজস্ব ফরম্যাটে নির্দেশনা, ভূমিকা, ওয়ার্কফ্লো ও MCP সার্ভার |
 | ফ্রেমওয়ার্ক | 22 | অফিসিয়াল জেনারেটর, রীতি ও আসল কমান্ড |
 | ভাষা | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | `koder doctor`-এর নিয়ম | 41 | প্রতিটি সমস্যা ঠিক কী বদলাতে হবে তা বলে |
@@ -212,81 +212,88 @@ npx koder-cli doctor --badge badge.svg
 <div align="center">
 <table>
 <tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>GitHub Copilot</strong><br />
+<sub>শুধু ডকুমেন্টেশন</sub>
+</td>
+<td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
 <sub>যাচাইকৃত</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
 <sub>শুধু ডকুমেন্টেশন</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
 <sub>যাচাইকৃত</sub>
@@ -308,6 +315,7 @@ npx koder-cli doctor --badge badge.svg
 | Codex | `codex` | ✓ | `$feature` |  | ✓ | [যাচাইকৃত](../agents/codex.md) |
 | OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [যাচাইকৃত](../agents/opencode.md) |
 | Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [শুধু ডকুমেন্টেশন](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [শুধু ডকুমেন্টেশন](../agents/github-copilot.md) |
 | Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [যাচাইকৃত](../agents/gemini-cli.md) |
 | Pi | `pi` | ✓ | `/feature` |  | ✓ | [যাচাইকৃত](../agents/pi.md) |
 | Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [শুধু ডকুমেন্টেশন](../agents/hermes-agent.md) |
@@ -324,6 +332,7 @@ npx koder-cli doctor --badge badge.svg
 [`npx skills`](https://github.com/vercel-labs/skills)-এর অন্য যেকোনো এজেন্ট `AGENTS.md` ও স্কিলগুলো পায়।
 
 - Pi-এর ভূমিকাগুলোর জন্য তার অফিসিয়াল সাবএজেন্ট এক্সটেনশন লাগে।
+- GitHub Copilot VS Code, তার CLI এবং তার ক্লাউড এজেন্টে `AGENTS.md` পড়ে, কিন্তু Visual Studio, JetBrains বা Xcode-এর চ্যাটে পড়ে না।
 - Hermes Agent তার MCP সার্ভার আপনার হোম ফোল্ডারে রাখে, যা koder কখনো স্পর্শ করে না।
 - Trae-এর সেটিংসে কয়েকটি সুইচ চালু করতে হয়। `koder add`-এর পরে koder সেগুলোর তালিকা দেখায়।
 

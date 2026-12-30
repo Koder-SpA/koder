@@ -167,7 +167,7 @@ koder потребує Node.js 22.20 або новішого на вашому �
 <!-- readme:counts -->
 | Включено | Кількість | Що це дає |
 |---|--:|---|
-| Агенти | 15 | Інструкції, ролі, робочі процеси та сервери MCP у форматі кожного з них |
+| Агенти | 16 | Інструкції, ролі, робочі процеси та сервери MCP у форматі кожного з них |
 | Фреймворки | 22 | Офіційний генератор, домовленості та справжні команди |
 | Мови | 10 | Node.js, Python, PHP, Ruby, Kotlin, Java, Go, Dart, Swift, .NET |
 | Правила `koder doctor` | 41 | Кожна проблема точно вказує, що змінити |
@@ -212,81 +212,88 @@ npx koder-cli doctor --badge badge.svg
 <div align="center">
 <table>
 <tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
+<strong>GitHub Copilot</strong><br />
+<sub>Лише документація</sub>
+</td>
+<td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
 <sub>Перевірено</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
 <sub>Перевірено</sub>
 </td>
-</tr>
-<tr>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+</tr>
+<tr>
+<td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
 <sub>Перевірено</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
 <sub>Лише документація</sub>
 </td>
-<td align="center" width="20%">
+<td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
 <sub>Перевірено</sub>
@@ -308,6 +315,7 @@ npx koder-cli doctor --badge badge.svg
 | Codex | `codex` | ✓ | `$feature` |  | ✓ | [Перевірено](../agents/codex.md) |
 | OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Перевірено](../agents/opencode.md) |
 | Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Лише документація](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Лише документація](../agents/github-copilot.md) |
 | Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Перевірено](../agents/gemini-cli.md) |
 | Pi | `pi` | ✓ | `/feature` |  | ✓ | [Перевірено](../agents/pi.md) |
 | Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Лише документація](../agents/hermes-agent.md) |
@@ -324,6 +332,7 @@ npx koder-cli doctor --badge badge.svg
 Будь-який інший агент із [`npx skills`](https://github.com/vercel-labs/skills) отримує `AGENTS.md` і навички.
 
 - Ролям Pi потрібне його офіційне розширення для субагентів.
+- GitHub Copilot читає `AGENTS.md` у VS Code, у своєму CLI та в хмарному агенті, але не в чатах Visual Studio, JetBrains чи Xcode.
 - Hermes Agent зберігає сервери MCP у вашій домашній теці, якої koder ніколи не торкається.
 - У налаштуваннях Trae потрібно ввімкнути кілька перемикачів. koder перелічить їх після `koder add`.
 

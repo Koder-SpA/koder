@@ -90,7 +90,8 @@ describe('koder add', () => {
   it('never installs CI', async () => {
     const root = tempProject(NEXT)
     await runAdd(root, { agents: ALL })
-    expect(existsSync(join(root, '.github'))).toBe(false)
+    // Only the folders of GitHub Copilot.
+    expect(readdirSync(join(root, '.github')).sort()).toEqual(['agents', 'instructions'])
   })
 })
 

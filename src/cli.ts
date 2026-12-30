@@ -25,8 +25,8 @@ Usage${koderCommand() === 'koder' ? '' : `\n  koder is not installed, so write "
 
 Options for new and add
   -a, --agent <ids>     Agents, separated by commas or spaces: claude-code,codex,opencode,
-                        cursor,gemini-cli,pi,hermes-agent. For any other id of "npx skills",
-                        use commas
+                        cursor,github-copilot,gemini-cli,pi,hermes-agent. For any other
+                        id of "npx skills", use commas
   -y, --yes             Accept the plan without questions
       --dry-run         Show what would happen and change nothing
       --no-skills       Do not run "npx skills add"

@@ -78,6 +78,7 @@
   "Guide": "가이드",
   "Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `AGENTS.md` and the skills.": "[`npx skills`](https://github.com/vercel-labs/skills)의 다른 모든 에이전트는 `AGENTS.md`와 스킬을 받습니다.",
   "The roles of Pi need its official subagent extension.": "Pi의 역할에는 공식 하위 에이전트 확장이 필요합니다.",
+  "GitHub Copilot reads `AGENTS.md` in VS Code, in its CLI and in its cloud agent, but not in the chats of Visual Studio, JetBrains or Xcode.": "GitHub Copilot은 VS Code, CLI, 클라우드 에이전트에서는 `AGENTS.md`를 읽지만 Visual Studio, JetBrains, Xcode의 채팅에서는 읽지 않습니다.",
   "Hermes Agent keeps its MCP servers in your home folder, which koder never touches.": "Hermes Agent는 MCP 서버를 홈 폴더에 보관하며, koder는 그곳을 절대 건드리지 않습니다.",
   "Trae needs some switches in its settings. koder lists them after `koder add`.": "Trae는 설정에서 몇 가지 스위치를 켜야 합니다. koder가 `koder add` 후에 목록을 보여 줍니다.",
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**검증됨**은 테스트가 공식 생성기로 프로젝트를 만들고 하네스를 추가한다는 뜻입니다.",

@@ -110,7 +110,7 @@ function grid(items: { id: string; name: string; status: string }[], columns: nu
   return table(cells, columns)
 }
 
-const agentGrid = (): string => grid(adapters.map(({ id, name, verified }) => ({ id, name, status: verified === 'cli' ? VERIFIED : DOCS_ONLY })), 5)
+const agentGrid = (): string => grid(adapters.map(({ id, name, verified }) => ({ id, name, status: verified === 'cli' ? VERIFIED : DOCS_ONLY })), 4)
 const frameworkGrid = (): string => grid(frameworks.map(({ id, name }) => ({ id, name, status: TESTED.has(id) ? VERIFIED : DOCS_ONLY })), 5)
 
 const mark = (value: unknown): string => (value ? '✓' : '')

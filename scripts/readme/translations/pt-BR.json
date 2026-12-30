@@ -78,6 +78,7 @@
   "Guide": "Guia",
   "Any other agent of [`npx skills`](https://github.com/vercel-labs/skills) gets `AGENTS.md` and the skills.": "Qualquer outro agente do [`npx skills`](https://github.com/vercel-labs/skills) recebe `AGENTS.md` e as skills.",
   "The roles of Pi need its official subagent extension.": "Os papéis do Pi precisam da extensão oficial de subagentes.",
+  "GitHub Copilot reads `AGENTS.md` in VS Code, in its CLI and in its cloud agent, but not in the chats of Visual Studio, JetBrains or Xcode.": "O GitHub Copilot lê `AGENTS.md` no VS Code, na sua CLI e no seu agente na nuvem, mas não nos chats do Visual Studio, JetBrains ou Xcode.",
   "Hermes Agent keeps its MCP servers in your home folder, which koder never touches.": "O Hermes Agent guarda os servidores MCP na sua pasta pessoal, na qual o koder nunca mexe.",
   "Trae needs some switches in its settings. koder lists them after `koder add`.": "O Trae precisa de algumas opções ativadas nas configurações. O koder as lista depois de `koder add`.",
   "**Verified** means that a test creates a project with the official generator and adds the harness to it.": "**Verificado** significa que um teste cria um projeto com o gerador oficial e adiciona o harness a ele.",
