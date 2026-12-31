@@ -4,10 +4,6 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ## [Unreleased]
 
-### Changed
-
-- The README and the guides say "Documented" for every agent, instead of "Verified" or "Docs only". It means that the file paths and formats follow the official documentation of the agent. koder does not run the agents, and we have not tested how they behave with these files.
-
 ## [0.1.1] - 2026-12-30
 
 ### Added
@@ -34,6 +30,7 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 - `koder doctor` also reports almost empty instructions when they are only in the file of one agent, such as `CLAUDE.md`, and missing test and lint commands in a folder without a project or instructions.
 - A test now accepts skills only from the organization of the framework, of the company that owns it or of the tool. Every source of 0.1.0 already was, so the skills that koder installs are the same.
 - The guides for releases and maintainers describe a package that is already in npm.
+- The README and the guides say "Documented" for every agent, instead of "Verified" or "Docs only". It means that the file paths and formats follow the official documentation of the agent. koder does not run the agents, and we have not tested how they behave with these files.
 
 ## [0.1.0] - 2026-12-27
 
