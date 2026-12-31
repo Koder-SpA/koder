@@ -4,6 +4,8 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
 ### Added
 
 - GitHub Copilot is the 16th agent with its own format: the four roles in `.github/agents`, path rules in `.github/instructions`, MCP servers in `.mcp.json`, and the workflows and official skills in `.agents/skills`. It reads `AGENTS.md`, so koder writes no `.github/copilot-instructions.md`. `koder doctor` checks those files too.
@@ -24,7 +26,10 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ### Changed
 
-- `koder doctor` gives much less to a project without instructions for agents, or with almost empty ones. An empty folder gets 22 instead of 57, and one with only a `package.json` gets 17 instead of 42. The score after `koder add` is the same.
+- `koder doctor` gives much less to a project without instructions for agents, or with almost empty ones. Missing instructions subtract 60 points instead of 35, and almost empty ones 45 instead of 25. An empty folder gets 22 instead of 57, and one with only a `package.json` gets 17 instead of 42. The score after `koder add` is the same.
+- `koder doctor` also reports almost empty instructions when they are only in the file of one agent, such as `CLAUDE.md`, and missing test and lint commands in a folder without a project or instructions.
+- A test now accepts skills only from the organization of the framework, of the company that owns it or of the tool. Every source of 0.1.0 already was, so the skills that koder installs are the same.
+- The guides for releases and maintainers describe a package that is already in npm.
 
 ## [0.1.0] - 2026-12-27
 
@@ -52,5 +57,6 @@ The first version. The npm package is `koder-cli`, and the command that it insta
 - koder has no telemetry and makes no network requests of its own. It runs only the official generators and `npx skills add`, and shows each command first.
 - `koder doctor` looks for credentials in the configuration of the agents and never prints them. In a mobile app, it also looks for signing keys, certificates and environment files that Git does not ignore, and reports only their names.
 
-[Unreleased]: https://github.com/Koder-SpA/koder/compare/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a...main
+[Unreleased]: https://github.com/Koder-SpA/koder/compare/v0.1.1...main
+[0.1.1]: https://github.com/Koder-SpA/koder/compare/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a...v0.1.1
 [0.1.0]: https://github.com/Koder-SpA/koder/commits/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a
