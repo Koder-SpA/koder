@@ -215,95 +215,95 @@ Lệnh đầu tiên in [báo cáo đầy đủ](../schemas.md), lệnh thứ hai
 <td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
 <strong>GitHub Copilot</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
-<sub>Chỉ tài liệu</sub>
+<sub>Theo tài liệu</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
-<sub>Đã kiểm chứng</sub>
+<sub>Theo tài liệu</sub>
 </td>
 </tr>
 </table>
 </div>
 <!-- /readme:agent-grid -->
 
-**Đã kiểm chứng** nghĩa là chúng tôi đã mở một dự án được tạo bằng chương trình thật. **Chỉ tài liệu** nghĩa là chúng tôi đã đối chiếu tài liệu chính thức nhưng chưa chạy chương trình.
+**Theo tài liệu** nghĩa là đường dẫn và định dạng tệp tuân theo tài liệu chính thức của tác nhân, được liên kết trong hướng dẫn của tác nhân đó. koder không chạy các tác nhân, và chúng tôi chưa kiểm thử cách chúng hoạt động với các tệp này.
 
 <details>
 <summary><strong>koder ghi gì cho từng tác nhân</strong></summary>
@@ -311,22 +311,22 @@ Lệnh đầu tiên in [báo cáo đầy đủ](../schemas.md), lệnh thứ hai
 <!-- readme:agent-table -->
 | Tác nhân | Id | Vai trò | Quy trình | Quy tắc theo đường dẫn | MCP | Hướng dẫn |
 |---|---|:-:|---|:-:|:-:|---|
-| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Đã kiểm chứng](../agents/claude-code.md) |
-| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Đã kiểm chứng](../agents/codex.md) |
-| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Đã kiểm chứng](../agents/opencode.md) |
-| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Chỉ tài liệu](../agents/cursor.md) |
-| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Chỉ tài liệu](../agents/github-copilot.md) |
-| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Đã kiểm chứng](../agents/gemini-cli.md) |
-| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Đã kiểm chứng](../agents/pi.md) |
-| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Chỉ tài liệu](../agents/hermes-agent.md) |
-| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Chỉ tài liệu](../agents/antigravity-cli.md) |
-| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Chỉ tài liệu](../agents/kiro-cli.md) |
-| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Đã kiểm chứng](../agents/qwen-code.md) |
-| Zed | `zed` |  | `/feature` |  | ✓ | [Chỉ tài liệu](../agents/zed.md) |
-| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Đã kiểm chứng](../agents/mistral-vibe.md) |
-| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Đã kiểm chứng](../agents/kimi-code-cli.md) |
-| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Chỉ tài liệu](../agents/trae.md) |
-| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Đã kiểm chứng](../agents/codebuddy.md) |
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Theo tài liệu](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Theo tài liệu](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/github-copilot.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Theo tài liệu](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Theo tài liệu](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Theo tài liệu](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [Theo tài liệu](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Theo tài liệu](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Theo tài liệu](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Theo tài liệu](../agents/codebuddy.md) |
 <!-- /readme:agent-table -->
 
 Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skills) đều nhận `AGENTS.md` và các kỹ năng.
@@ -467,7 +467,7 @@ Mọi tác nhân khác của [`npx skills`](https://github.com/vercel-labs/skill
 </div>
 <!-- /readme:framework-grid -->
 
-**Đã kiểm chứng** nghĩa là có một bài kiểm thử tạo dự án bằng trình tạo chính thức và thêm harness vào đó.
+**Đã kiểm chứng** nghĩa là có một bài kiểm thử tạo dự án bằng trình tạo chính thức và thêm harness vào đó. **Chỉ tài liệu** nghĩa là chúng tôi đã đối chiếu tài liệu chính thức, nhưng không có bài kiểm thử như vậy.
 
 <details>
 <summary><strong>Kỹ năng và máy chủ MCP của từng framework</strong></summary>

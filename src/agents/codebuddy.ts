@@ -16,7 +16,6 @@ export const codebuddy: AgentAdapter = {
     'https://www.codebuddy.ai/docs/cli/mcp',
     'https://www.codebuddy.ai/docs/cli/skills',
   ],
-  verified: 'cli',
   startsFeature: '/feature',
   detect: ['.codebuddy', 'CODEBUDDY.md', 'CODEBUDDY.local.md'],
   skillsDir: '.codebuddy/skills',

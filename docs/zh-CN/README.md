@@ -215,95 +215,95 @@ npx koder-cli doctor --badge badge.svg
 <td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
 <strong>GitHub Copilot</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
-<sub>仅查阅文档</sub>
+<sub>依据文档</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
-<sub>已验证</sub>
+<sub>依据文档</sub>
 </td>
 </tr>
 </table>
 </div>
 <!-- /readme:agent-grid -->
 
-**已验证**表示我们用真实程序打开过生成的项目。**仅查阅文档**表示我们核对了官方文档，但没有运行过该程序。
+**依据文档**表示文件路径和格式遵循该智能体的官方文档，其指南中附有链接。koder 不会运行这些智能体，我们也没有测试过它们使用这些文件时的实际行为。
 
 <details>
 <summary><strong>koder 为每个智能体写入的内容</strong></summary>
@@ -311,22 +311,22 @@ npx koder-cli doctor --badge badge.svg
 <!-- readme:agent-table -->
 | 智能体 | Id | 角色 | 工作流 | 路径规则 | MCP | 指南 |
 |---|---|:-:|---|:-:|:-:|---|
-| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [已验证](../agents/claude-code.md) |
-| Codex | `codex` | ✓ | `$feature` |  | ✓ | [已验证](../agents/codex.md) |
-| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [已验证](../agents/opencode.md) |
-| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [仅查阅文档](../agents/cursor.md) |
-| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [仅查阅文档](../agents/github-copilot.md) |
-| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [已验证](../agents/gemini-cli.md) |
-| Pi | `pi` | ✓ | `/feature` |  | ✓ | [已验证](../agents/pi.md) |
-| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [仅查阅文档](../agents/hermes-agent.md) |
-| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [仅查阅文档](../agents/antigravity-cli.md) |
-| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [仅查阅文档](../agents/kiro-cli.md) |
-| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [已验证](../agents/qwen-code.md) |
-| Zed | `zed` |  | `/feature` |  | ✓ | [仅查阅文档](../agents/zed.md) |
-| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [已验证](../agents/mistral-vibe.md) |
-| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [已验证](../agents/kimi-code-cli.md) |
-| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [仅查阅文档](../agents/trae.md) |
-| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [已验证](../agents/codebuddy.md) |
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [依据文档](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [依据文档](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/github-copilot.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [依据文档](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [依据文档](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [依据文档](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [依据文档](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [依据文档](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [依据文档](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [依据文档](../agents/codebuddy.md) |
 <!-- /readme:agent-table -->
 
 [`npx skills`](https://github.com/vercel-labs/skills) 支持的其他任何智能体都会得到 `AGENTS.md` 和技能。
@@ -467,7 +467,7 @@ npx koder-cli doctor --badge badge.svg
 </div>
 <!-- /readme:framework-grid -->
 
-**已验证**表示有测试用官方生成器创建项目，并为其添加 harness。
+**已验证**表示有测试用官方生成器创建项目，并为其添加 harness。**仅查阅文档**表示我们核对了官方文档，但没有这样的测试。
 
 <details>
 <summary><strong>每个框架的技能和 MCP 服务器</strong></summary>

@@ -6,7 +6,7 @@
 npx koder-cli add --agent gemini-cli
 ```
 
-**Verified.** We opened a generated project with the real program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of Gemini CLI. koder does not run the agents, and we have not tested how Gemini CLI behaves with these files.
 
 ## What koder writes
 

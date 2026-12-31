@@ -13,7 +13,6 @@ export const kimiCodeCli: AgentAdapter = {
     'https://moonshotai.github.io/kimi-code/en/customization/skills.html',
     'https://moonshotai.github.io/kimi-code/en/customization/mcp.html',
   ],
-  verified: 'cli',
   startsFeature: '/skill:feature',
   detect: ['.kimi-code'],
   skillsDir: '.agents/skills',

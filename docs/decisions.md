@@ -52,11 +52,13 @@ koder does not keep a list of every agent that can install skills. It passes the
 
 A future `koder update` can use the same manifest and the same plan.
 
-## What we learned from the real CLIs
+## What we learned about the formats of the agents
 
-Formats were checked in the official documentation in December 2026. Codex 0.180, OpenCode 1.19, Gemini CLI 0.74, Pi 1.12 and Claude Code 2.1 were also run on a generated project. Cursor and Hermes Agent were checked only in their documentation.
+Formats were checked in the official documentation in December 2026, and that is what "Documented" means in the README. koder does not run the agents, and we do not claim to have tested how they behave.
 
-- OpenCode documents a `permissions` list for agents. Version 1.19 ignores it without a warning, so a read-only role could edit files. The older `permission` field works, and koder writes that one.
+Earlier versions of this page said that some of the programs were run on a generated project. We have no logs that prove it. The notes below about what a program does, or about one of its versions, explain why koder writes some formats, but they are not test results.
+
+- OpenCode documents a `permissions` list for agents. Version 1.19 ignores it without a warning, so a read-only role could edit files. The older `permission` field works, and koder writes that one. It is in the [documentation of V1](https://opencode.ai/v1/docs/agents/).
 - Codex agent files cannot restrict the sandbox. The limits of each role are only text there.
 - Codex and Cursor use skills instead of project commands. For them, and for Hermes, workflows are skills in `.agents/skills`.
 - Claude Code reads `AGENTS.md` by itself only when there is no `CLAUDE.md`. koder writes the import so that both cases work.
@@ -65,24 +67,21 @@ Formats were checked in the official documentation in December 2026. Codex 0.180
 
 ### Third wave of agents
 
-Agent discovery was guided by the public [ECC](https://github.com/affaan-m/ECC) repository (MIT); formats were verified against each agent's official documentation.
+Agent discovery was guided by the public [ECC](https://github.com/affaan-m/ECC) repository (MIT); formats follow each agent's official documentation. The notes about versions have the same limit as the ones above.
 
-Some of these programs accept any model server. For them we used a local server that records each request, so we could see which instructions, roles, tools and rules reach the model. "Real CLI" in the README has that meaning here.
-
-- **Qwen Code 0.31** was checked that way: `AGENTS.md`, the roles and the tools each one can use, `/feature`, the path rules and the MCP servers. It reads `AGENTS.md` next to `QWEN.md` by default.
+- **Qwen Code** reads `AGENTS.md` next to `QWEN.md` by default.
 - **Antigravity CLI 1.6 and Kiro CLI 3.14** start, but they load nothing from a project before you sign in. Their formats come from the documentation only.
 - Antigravity warns that an unknown tool name can hang a subagent. The roles list only the tool names that its page about subagents shows, so `spec-author` can read files but has no search tool.
 - Antigravity shares `.agents/` with other agents. koder detects it by its own files, such as `.agents/mcp_config.json`, and not by the folder.
 - Kiro CLI also reads `.agents/skills`, but the documentation of Kiro IDE and Kiro Web names only `.kiro/skills`. The workflows go there so that all of them find `/feature`.
-- **Mistral Vibe 3.2** was checked with the recording server: `AGENTS.md`, the list of roles, `/feature` and the MCP servers. The tools of each role were checked with the parser of Vibe itself, not in a running subagent.
-- **Zed** is an editor, so it was not run. Its formats come from its documentation, and its source confirms that `context_servers` works in project settings.
+- **Zed** is an editor. Its formats come from its documentation, and its source confirms that `context_servers` works in project settings.
 - Zed is detected by the `agent` or `context_servers` keys in `.zed/settings.json`. Many teams keep only editor settings there.
 - Vibe declares MCP servers as a list, `[[mcp_servers]]`, so the TOML merge compares the `name` of each entry.
-- **Kimi Code 2.11** and **CodeBuddy Code 2.192** were checked with the recording server: `AGENTS.md`, the roles and the tools each one can use, the workflows and the MCP servers. The path rules were checked in CodeBuddy. Kimi Code has none.
+- koder writes path rules for **CodeBuddy**. **Kimi Code** has none.
 - The documentation of Kimi Code says that a custom agent receives `AGENTS.md` on its own. Version 2.11 does not send it, unless the file of the agent contains `${base_prompt}`, so koder writes that variable.
 - Kimi Code also reads `.agents/agents`, where Antigravity keeps its roles. With both installed, the files in `.kimi-code/agents` win.
 - CodeBuddy ignores `AGENTS.md` when there is a `CODEBUDDY.md`. koder adds the import only in that case and never creates the file. CodeBuddy and Claude Code share `.mcp.json`, with the same format.
-- **Trae** is an editor, so it was not run. Its documentation shows no placeholder for the text after a command, so the workflow refers to the message of the user.
+- **Trae** is an editor. Its documentation shows no placeholder for the text after a command, so the workflow refers to the message of the user.
 
 ### GitHub Copilot
 
@@ -97,7 +96,7 @@ Its formats come from the documentation of GitHub and VS Code, read on December 
 
 ### Agents that left the catalog
 
-**Continue** had an adapter that worked with its CLI 1.5. The README of its repository says that it is no longer maintained and is read-only, and the last version of the CLI is from June 2026. Nobody fixes the formats that koder would write, so an adapter would only get older. `--agent continue` still works like any other id of `npx skills`: the project gets `AGENTS.md` and the skills. The adapter can come back if the project does.
+**Continue** had an adapter for its CLI 1.5. The README of its repository says that it is no longer maintained and is read-only, and the last version of the CLI is from June 2026. Nobody fixes the formats that koder would write, so an adapter would only get older. `--agent continue` still works like any other id of `npx skills`: the project gets `AGENTS.md` and the skills. The adapter can come back if the project does.
 
 ## Languages
 

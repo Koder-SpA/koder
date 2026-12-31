@@ -6,7 +6,7 @@
 npx koder-cli add --agent claude-code
 ```
 
-**Verified.** We opened a generated project with the real program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of Claude Code. koder does not run the agents, and we have not tested how Claude Code behaves with these files.
 
 ## What koder writes
 

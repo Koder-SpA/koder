@@ -28,11 +28,12 @@ export const opencode: AgentAdapter = {
   name: 'OpenCode',
   docs: [
     'https://opencode.ai/docs/agents/',
+    // The field `permission` below is in the documentation of V1.
+    'https://opencode.ai/v1/docs/agents/',
     'https://opencode.ai/docs/commands/',
     'https://opencode.ai/docs/mcp-servers/',
     'https://opencode.ai/config.json',
   ],
-  verified: 'cli',
   startsFeature: '/feature',
   detect: ['.opencode', 'opencode.json', 'opencode.jsonc'],
   skillsDir: '.agents/skills',

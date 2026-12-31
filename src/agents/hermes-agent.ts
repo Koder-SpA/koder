@@ -9,7 +9,6 @@ export const hermesAgent: AgentAdapter = {
     'https://hermesagent.com/docs/user-guide/features/skills',
     'https://hermesagent.com/docs/user-guide/features/mcp',
   ],
-  verified: 'docs',
   startsFeature: '/feature',
   detect: ['.hermes', '.hermes.md', 'HERMES.md'],
   skillsDir: '.agents/skills',

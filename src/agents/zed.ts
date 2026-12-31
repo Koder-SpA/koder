@@ -14,7 +14,6 @@ export const zed: AgentAdapter = {
     'https://zed.dev/docs/ai/mcp',
     'https://zed.dev/docs/reference/all-settings#context-servers',
   ],
-  verified: 'docs',
   startsFeature: '/feature',
   detect: [],
   // Many teams keep only editor settings in .zed, which says nothing about the agent.

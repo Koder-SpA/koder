@@ -18,7 +18,6 @@ export const githubCopilot: AgentAdapter = {
     'https://code.visualstudio.com/docs/agent-customization/custom-instructions',
     'https://code.visualstudio.com/docs/agents/reference/mcp-configuration',
   ],
-  verified: 'docs',
   startsFeature: '/feature',
   // `.github` itself says nothing about the agent.
   detect: ['.github/copilot-instructions.md', '.github/instructions', '.github/agents', '.github/prompts', '.github/skills', '.github/copilot'],

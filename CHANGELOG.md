@@ -4,6 +4,10 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- The README and the guides say "Documented" for every agent, instead of "Verified" or "Docs only". It means that the file paths and formats follow the official documentation of the agent. koder does not run the agents, and we have not tested how they behave with these files.
+
 ## [0.1.1] - 2026-12-30
 
 ### Added

@@ -6,7 +6,7 @@
 npx koder-cli add --agent trae
 ```
 
-**Docs only.** We checked the official documentation, but have not run a generated project in the program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of Trae. koder does not run the agents, and we have not tested how Trae behaves with these files.
 
 ## What koder writes
 
