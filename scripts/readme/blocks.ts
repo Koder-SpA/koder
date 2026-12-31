@@ -30,6 +30,9 @@ export const frameworks = presets.filter(({ id }) => id !== 'generic').sort((a, 
 /** Names of products, which stay the same in every language. */
 export const NAMES = new Set([...frameworks, ...adapters, ...ecosystems].map(({ name }) => name))
 
+/** Agents: the formats follow the official documentation. koder does not run the agents. */
+const DOCUMENTED = 'Documented'
+/** Frameworks: a test runs the official generator. */
 const VERIFIED = 'Verified'
 const DOCS_ONLY = 'Docs only'
 
@@ -110,7 +113,7 @@ function grid(items: { id: string; name: string; status: string }[], columns: nu
   return table(cells, columns)
 }
 
-const agentGrid = (): string => grid(adapters.map(({ id, name, verified }) => ({ id, name, status: verified === 'cli' ? VERIFIED : DOCS_ONLY })), 4)
+const agentGrid = (): string => grid(adapters.map(({ id, name }) => ({ id, name, status: DOCUMENTED })), 4)
 const frameworkGrid = (): string => grid(frameworks.map(({ id, name }) => ({ id, name, status: TESTED.has(id) ? VERIFIED : DOCS_ONLY })), 5)
 
 const mark = (value: unknown): string => (value ? '✓' : '')
@@ -118,7 +121,7 @@ const mark = (value: unknown): string => (value ? '✓' : '')
 function agentTable(): string {
   const rows = adapters.map((adapter) => {
     const { roles, rules, mcp } = describePieces(adapter)
-    return `| ${adapter.name} | \`${adapter.id}\` | ${mark(roles)} | \`${adapter.startsFeature}\` | ${mark(rules)} | ${mark(mcp)} | [${adapter.verified === 'cli' ? VERIFIED : DOCS_ONLY}](docs/agents/${adapter.id}.md) |`
+    return `| ${adapter.name} | \`${adapter.id}\` | ${mark(roles)} | \`${adapter.startsFeature}\` | ${mark(rules)} | ${mark(mcp)} | [${DOCUMENTED}](docs/agents/${adapter.id}.md) |`
   })
   return `| Agent | Id | Roles | Workflow | Path rules | MCP | Guide |\n|---|---|:-:|---|:-:|:-:|---|\n${rows.join('\n')}`
 }

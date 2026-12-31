@@ -10,7 +10,7 @@ const HARNESS = loadHarness(resolvePreset('nextjs'))
 const WORKFLOWS = HARNESS.workflows.map(({ name }) => name)
 const LIST = new Intl.ListFormat('en', { type: 'conjunction', style: 'long' })
 const OR = new Intl.ListFormat('en', { type: 'disjunction', style: 'long' })
-const STATUS = { cli: 'Verified', docs: 'Docs only' }
+const STATUS = 'Documented'
 
 const project = (exists: Project['exists']): Project => ({
   root: '/project',
@@ -94,10 +94,7 @@ const LABELS: [keyof Pieces, string][] = [
 function guide(adapter: AgentAdapter): string {
   const pieces = describePieces(adapter)
   const missing = LABELS.filter(([key]) => !pieces[key]).map(([, label]) => (label === 'MCP servers' ? label : label.toLowerCase()))
-  const status =
-    adapter.verified === 'cli'
-      ? '**Verified.** We opened a generated project with the real program.'
-      : '**Docs only.** We checked the official documentation, but have not run a generated project in the program.'
+  const status = `**${STATUS}.** The file paths and formats follow the [official documentation](#official-documentation) of ${adapter.name}. koder does not run the agents, and we have not tested how ${adapter.name} behaves with these files.`
   const personal = adapter.localFiles.length ? `\n\nkoder also adds the personal files of ${adapter.name} to \`.gitignore\`: ${adapter.localFiles.map(code).join(', ')}.` : ''
   const notes = adapter.notes?.length ? `\n## Good to know\n\n${adapter.notes.map((note) => `- ${note}`).join('\n')}\n` : ''
   return `${NOTICE}
@@ -132,7 +129,7 @@ function index(): string {
   const mark = (value: string): string => (value ? '✓' : '')
   const rows = adapters.map((adapter) => {
     const { roles, workflows, rules, mcp } = describePieces(adapter)
-    return `| [${adapter.name}](${adapter.id}.md) | \`${adapter.id}\` | ${mark(roles)} | ${mark(workflows)} | ${mark(rules)} | ${mark(mcp)} | ${STATUS[adapter.verified]} |`
+    return `| [${adapter.name}](${adapter.id}.md) | \`${adapter.id}\` | ${mark(roles)} | ${mark(workflows)} | ${mark(rules)} | ${mark(mcp)} | ${STATUS} |`
   })
   return `${NOTICE}
 
@@ -144,7 +141,7 @@ Each guide says where koder writes every piece, what it leaves out and which off
 |---|---|:-:|:-:|:-:|:-:|---|
 ${rows.join('\n')}
 
-"Verified" means that we opened a generated project with the real program. "Docs only" means that we checked the official documentation but have not run it.
+"${STATUS}" means that the file paths and formats follow the official documentation of the agent, which its guide links to. koder does not run the agents, and we have not tested how they behave with these files.
 
 Any other id of [\`npx skills\`](https://github.com/vercel-labs/skills) also works. That agent gets \`AGENTS.md\` and the skills, and nothing else.
 `

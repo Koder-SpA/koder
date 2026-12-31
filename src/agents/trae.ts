@@ -15,7 +15,6 @@ export const trae: AgentAdapter = {
     'https://docs.trae.ai/ide/add-mcp-servers',
     'https://docs.trae.ai/ide/skills',
   ],
-  verified: 'docs',
   startsFeature: '/feature',
   detect: ['.trae'],
   skillsDir: '.trae/skills',

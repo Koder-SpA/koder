@@ -6,7 +6,7 @@
 npx koder-cli add --agent qwen-code
 ```
 
-**Verified.** We opened a generated project with the real program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of Qwen Code. koder does not run the agents, and we have not tested how Qwen Code behaves with these files.
 
 ## What koder writes
 

@@ -21,7 +21,6 @@ export const mistralVibe: AgentAdapter = {
     'https://docs.mistral.ai/vibe/code/cli/mcp-servers',
     'https://docs.mistral.ai/vibe/code/cli/configuration-reference',
   ],
-  verified: 'cli',
   startsFeature: '/feature',
   detect: ['.vibe'],
   skillsDir: '.agents/skills',

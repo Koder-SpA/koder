@@ -18,7 +18,6 @@ export const antigravityCli: AgentAdapter = {
     'https://antigravity.google/docs/skills',
     'https://antigravity.google/docs/mcp',
   ],
-  verified: 'docs',
   startsFeature: '/feature',
   // Other agents also use .agents/, so only the files that Antigravity alone reads count.
   detect: ['.agents/mcp_config.json', '.agents/agents.json', '.agents/rules.json'],

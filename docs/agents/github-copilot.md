@@ -6,7 +6,7 @@
 npx koder-cli add --agent github-copilot
 ```
 
-**Docs only.** We checked the official documentation, but have not run a generated project in the program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of GitHub Copilot. koder does not run the agents, and we have not tested how GitHub Copilot behaves with these files.
 
 ## What koder writes
 

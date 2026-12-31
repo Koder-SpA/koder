@@ -215,95 +215,95 @@ Der erste Befehl gibt den [vollständigen Bericht](../schemas.md) aus, der zweit
 <td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
 <strong>GitHub Copilot</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
-<sub>Nur Dokumentation</sub>
+<sub>Dokumentiert</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
-<sub>Geprüft</sub>
+<sub>Dokumentiert</sub>
 </td>
 </tr>
 </table>
 </div>
 <!-- /readme:agent-grid -->
 
-**Geprüft** heißt, dass wir ein erzeugtes Projekt mit dem echten Programm geöffnet haben. **Nur Dokumentation** heißt, dass wir die offizielle Dokumentation geprüft, das Programm aber nicht ausgeführt haben.
+**Dokumentiert** heißt, dass die Pfade und Formate der Dateien der offiziellen Dokumentation des Agenten folgen, die in seiner Anleitung verlinkt ist. koder führt die Agenten nicht aus, und wir haben nicht getestet, wie sie sich mit diesen Dateien verhalten.
 
 <details>
 <summary><strong>Was koder für jeden Agenten schreibt</strong></summary>
@@ -311,22 +311,22 @@ Der erste Befehl gibt den [vollständigen Bericht](../schemas.md) aus, der zweit
 <!-- readme:agent-table -->
 | Agent | Id | Rollen | Workflow | Pfadregeln | MCP | Anleitung |
 |---|---|:-:|---|:-:|:-:|---|
-| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/claude-code.md) |
-| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Geprüft](../agents/codex.md) |
-| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/opencode.md) |
-| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/cursor.md) |
-| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/github-copilot.md) |
-| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/gemini-cli.md) |
-| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/pi.md) |
-| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Nur Dokumentation](../agents/hermes-agent.md) |
-| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/antigravity-cli.md) |
-| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/kiro-cli.md) |
-| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/qwen-code.md) |
-| Zed | `zed` |  | `/feature` |  | ✓ | [Nur Dokumentation](../agents/zed.md) |
-| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Geprüft](../agents/mistral-vibe.md) |
-| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Geprüft](../agents/kimi-code-cli.md) |
-| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Nur Dokumentation](../agents/trae.md) |
-| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Geprüft](../agents/codebuddy.md) |
+| Claude Code | `claude-code` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | `$feature` |  | ✓ | [Dokumentiert](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | `/feature` |  | ✓ | [Dokumentiert](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/github-copilot.md) |
+| Gemini CLI | `gemini-cli` | ✓ | `/feature` |  | ✓ | [Dokumentiert](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | `/feature` |  | ✓ | [Dokumentiert](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | `/feature` |  |  | [Dokumentiert](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/qwen-code.md) |
+| Zed | `zed` |  | `/feature` |  | ✓ | [Dokumentiert](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | `/feature` |  | ✓ | [Dokumentiert](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | `/skill:feature` |  | ✓ | [Dokumentiert](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | `/feature` | ✓ | ✓ | [Dokumentiert](../agents/codebuddy.md) |
 <!-- /readme:agent-table -->
 
 Jeder andere Agent von [`npx skills`](https://github.com/vercel-labs/skills) bekommt `AGENTS.md` und die Skills.
@@ -467,7 +467,7 @@ Jeder andere Agent von [`npx skills`](https://github.com/vercel-labs/skills) bek
 </div>
 <!-- /readme:framework-grid -->
 
-**Geprüft** heißt, dass ein Test ein Projekt mit dem offiziellen Generator erstellt und das Harness hinzufügt.
+**Geprüft** heißt, dass ein Test ein Projekt mit dem offiziellen Generator erstellt und das Harness hinzufügt. **Nur Dokumentation** heißt, dass wir die offizielle Dokumentation geprüft haben, es aber keinen solchen Test gibt.
 
 <details>
 <summary><strong>Skills und MCP-Server jedes Frameworks</strong></summary>

@@ -13,10 +13,8 @@ export type AgentAdapter = {
   /** The id used by `npx skills add --agent`. */
   id: string
   name: string
-  /** Official pages used to verify the formats below. */
+  /** Official pages that document the paths and formats below. koder does not run the agents. */
   docs: string[]
-  /** `cli`: a generated project was opened with the real program. `docs`: only the documentation was checked. */
-  verified: 'cli' | 'docs'
   /** What the user types to start the feature workflow. */
   startsFeature: string
   /** Any of these paths means the project already uses the agent. */

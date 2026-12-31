@@ -6,7 +6,7 @@
 npx koder-cli add --agent opencode
 ```
 
-**Verified.** We opened a generated project with the real program.
+**Documented.** The file paths and formats follow the [official documentation](#official-documentation) of OpenCode. koder does not run the agents, and we have not tested how OpenCode behaves with these files.
 
 ## What koder writes
 
@@ -28,6 +28,7 @@ koder does not write path rules for OpenCode.
 ## Official documentation
 
 - <https://opencode.ai/docs/agents/>
+- <https://opencode.ai/v1/docs/agents/>
 - <https://opencode.ai/docs/commands/>
 - <https://opencode.ai/docs/mcp-servers/>
 - <https://opencode.ai/config.json>

@@ -249,95 +249,95 @@ npx koder-cli doctor --badge badge.svg
 <td align="center" width="25%">
 <a href="https://code.claude.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/claude-code-dark.svg" /><img src="../../assets/logos/claude-code-light.svg" width="124" height="40" alt="Claude Code" /></picture></a><br /><br />
 <strong>Claude Code</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://developers.openai.com/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codex-dark.svg" /><img src="../../assets/logos/codex-light.svg" height="40" alt="Codex" /></picture></a><br /><br />
 <strong>Codex</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/opencode-dark.svg" /><img src="../../assets/logos/opencode-light.svg" height="40" alt="OpenCode" /></picture></a><br /><br />
 <strong>OpenCode</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://cursor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/cursor-dark.svg" /><img src="../../assets/logos/cursor-light.svg" height="40" alt="Cursor" /></picture></a><br /><br />
 <strong>Cursor</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://github.com/features/copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/terminal-dark.svg" /><img src="../../assets/icons/terminal-light.svg" height="40" alt="" /></picture></a><br /><br />
 <strong>GitHub Copilot</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://geminicli.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/gemini-cli-dark.png" /><img src="../../assets/logos/gemini-cli-light.png" height="40" alt="Gemini CLI" /></picture></a><br /><br />
 <strong>Gemini CLI</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://pi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/pi-dark.svg" /><img src="../../assets/logos/pi-light.svg" height="40" alt="Pi" /></picture></a><br /><br />
 <strong>Pi</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://hermes-agent.nousresearch.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/hermes-agent-dark.svg" /><img src="../../assets/logos/hermes-agent-light.svg" height="40" alt="Hermes Agent" /></picture></a><br /><br />
 <strong>Hermes Agent</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://antigravity.google"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/antigravity-cli-dark.svg" /><img src="../../assets/logos/antigravity-cli-light.svg" height="40" alt="Antigravity CLI" /></picture></a><br /><br />
 <strong>Antigravity CLI</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://kiro.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kiro-cli-dark.svg" /><img src="../../assets/logos/kiro-cli-light.svg" height="40" alt="Kiro" /></picture></a><br /><br />
 <strong>Kiro</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/QwenLM/qwen-code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/qwen-code-dark.svg" /><img src="../../assets/logos/qwen-code-light.svg" height="40" alt="Qwen Code" /></picture></a><br /><br />
 <strong>Qwen Code</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://zed.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/zed-dark.svg" /><img src="../../assets/logos/zed-light.svg" height="40" alt="Zed" /></picture></a><br /><br />
 <strong>Zed</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="25%">
 <a href="https://mistral.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/mistral-vibe-dark.svg" /><img src="../../assets/logos/mistral-vibe-light.svg" height="40" alt="Mistral Vibe" /></picture></a><br /><br />
 <strong>Mistral Vibe</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.kimi.com/code"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/kimi-code-cli-dark.svg" /><img src="../../assets/logos/kimi-code-cli-light.svg" height="40" alt="Kimi Code" /></picture></a><br /><br />
 <strong>Kimi Code</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.trae.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/trae-dark.png" /><img src="../../assets/logos/trae-light.png" height="40" alt="Trae" /></picture></a><br /><br />
 <strong>Trae</strong><br />
-<sub>التوثيق فقط</sub>
+<sub>وفق التوثيق</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://www.codebuddy.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/logos/codebuddy-dark.svg" /><img src="../../assets/logos/codebuddy-light.svg" height="40" alt="CodeBuddy" /></picture></a><br /><br />
 <strong>CodeBuddy</strong><br />
-<sub>تم التحقق</sub>
+<sub>وفق التوثيق</sub>
 </td>
 </tr>
 </table>
 </div>
 <!-- /readme:agent-grid -->
 
-**تم التحقق** تعني أننا فتحنا مشروعًا مولّدًا بالبرنامج الحقيقي. **التوثيق فقط** تعني أننا راجعنا التوثيق الرسمي لكننا لم نشغّل البرنامج.
+**وفق التوثيق** تعني أن مسارات الملفات وصيغها تتبع التوثيق الرسمي للوكيل، ورابطه موجود في دليله. لا يشغّل koder الوكلاء، ولم نختبر كيف يتصرفون مع هذه الملفات.
 
 <details>
 <summary><strong>ما يكتبه koder لكل وكيل</strong></summary>
@@ -345,22 +345,22 @@ npx koder-cli doctor --badge badge.svg
 <!-- readme:agent-table -->
 | الوكيل | Id | الأدوار | مسار العمل | قواعد المسارات | MCP | الدليل |
 |---|---|:-:|---|:-:|:-:|---|
-| Claude Code | `claude-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/claude-code.md) |
-| Codex | `codex` | ✓ | <code dir="ltr">$feature</code> |  | ✓ | [تم التحقق](../agents/codex.md) |
-| OpenCode | `opencode` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/opencode.md) |
-| Cursor | `cursor` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/cursor.md) |
-| GitHub Copilot | `github-copilot` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/github-copilot.md) |
-| Gemini CLI | `gemini-cli` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/gemini-cli.md) |
-| Pi | `pi` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/pi.md) |
-| Hermes Agent | `hermes-agent` |  | <code dir="ltr">/feature</code> |  |  | [التوثيق فقط](../agents/hermes-agent.md) |
-| Antigravity CLI | `antigravity-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/antigravity-cli.md) |
-| Kiro | `kiro-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/kiro-cli.md) |
-| Qwen Code | `qwen-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/qwen-code.md) |
-| Zed | `zed` |  | <code dir="ltr">/feature</code> |  | ✓ | [التوثيق فقط](../agents/zed.md) |
-| Mistral Vibe | `mistral-vibe` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [تم التحقق](../agents/mistral-vibe.md) |
-| Kimi Code | `kimi-code-cli` | ✓ | <code dir="ltr">/skill:feature</code> |  | ✓ | [تم التحقق](../agents/kimi-code-cli.md) |
-| Trae | `trae` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [التوثيق فقط](../agents/trae.md) |
-| CodeBuddy | `codebuddy` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [تم التحقق](../agents/codebuddy.md) |
+| Claude Code | `claude-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/claude-code.md) |
+| Codex | `codex` | ✓ | <code dir="ltr">$feature</code> |  | ✓ | [وفق التوثيق](../agents/codex.md) |
+| OpenCode | `opencode` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [وفق التوثيق](../agents/opencode.md) |
+| Cursor | `cursor` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/cursor.md) |
+| GitHub Copilot | `github-copilot` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/github-copilot.md) |
+| Gemini CLI | `gemini-cli` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [وفق التوثيق](../agents/gemini-cli.md) |
+| Pi | `pi` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [وفق التوثيق](../agents/pi.md) |
+| Hermes Agent | `hermes-agent` |  | <code dir="ltr">/feature</code> |  |  | [وفق التوثيق](../agents/hermes-agent.md) |
+| Antigravity CLI | `antigravity-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/antigravity-cli.md) |
+| Kiro | `kiro-cli` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/kiro-cli.md) |
+| Qwen Code | `qwen-code` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/qwen-code.md) |
+| Zed | `zed` |  | <code dir="ltr">/feature</code> |  | ✓ | [وفق التوثيق](../agents/zed.md) |
+| Mistral Vibe | `mistral-vibe` | ✓ | <code dir="ltr">/feature</code> |  | ✓ | [وفق التوثيق](../agents/mistral-vibe.md) |
+| Kimi Code | `kimi-code-cli` | ✓ | <code dir="ltr">/skill:feature</code> |  | ✓ | [وفق التوثيق](../agents/kimi-code-cli.md) |
+| Trae | `trae` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/trae.md) |
+| CodeBuddy | `codebuddy` | ✓ | <code dir="ltr">/feature</code> | ✓ | ✓ | [وفق التوثيق](../agents/codebuddy.md) |
 <!-- /readme:agent-table -->
 
 أي وكيل آخر في [`npx skills`](https://github.com/vercel-labs/skills) يحصل على `AGENTS.md` والمهارات.
@@ -501,7 +501,7 @@ npx koder-cli doctor --badge badge.svg
 </div>
 <!-- /readme:framework-grid -->
 
-**تم التحقق** تعني أن اختبارًا ينشئ مشروعًا بالمولّد الرسمي ويضيف إليه الـ harness.
+**تم التحقق** تعني أن اختبارًا ينشئ مشروعًا بالمولّد الرسمي ويضيف إليه الـ harness. **التوثيق فقط** تعني أننا راجعنا التوثيق الرسمي، لكن لا يوجد اختبار كهذا.
 
 <details>
 <summary><strong>مهارات كل إطار عمل وخوادم MCP الخاصة به</strong></summary>
