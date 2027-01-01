@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, readFileSync, symlinkSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as parseToml } from 'smol-toml'
@@ -9,7 +10,8 @@ import { parseFrontmatter, withFrontmatter } from '../../src/lib/frontmatter.js'
 import { mergeJson, parseJsonc } from '../../src/lib/json.js'
 import { nodeProblem, packageRoot } from '../../src/lib/package-info.js'
 import { safePath } from '../../src/lib/paths.js'
-import { hash } from '../../src/lib/text.js'
+import { readTextFile } from '../../src/lib/read.js'
+import { hash, withoutComments } from '../../src/lib/text.js'
 import { mergeTomlTables } from '../../src/lib/toml.js'
 
 describe('managed block', () => {
@@ -115,6 +117,34 @@ describe('safePath', () => {
     expect(() => safePath(root, 'escape/x')).toThrow(/outside the project/)
     expect(() => safePath(root, 'broken')).toThrow(/broken symlink/)
   })
+})
+
+describe('readTextFile', () => {
+  const root = mkdtempSync(join(tmpdir(), 'koder-read-'))
+  writeFileSync(join(root, 'file.md'), 'text')
+
+  it('reads a file, also through a link', () => {
+    symlinkSync(join(root, 'file.md'), join(root, 'link.md'))
+    expect([readTextFile(join(root, 'file.md')), readTextFile(join(root, 'link.md'))]).toEqual(['text', 'text'])
+  })
+
+  it('answers null for what is not a file, or is too big', () => {
+    mkdirSync(join(root, 'folder'))
+    for (const path of ['missing.md', 'missing/file.md', 'file.md/inside.md', 'folder']) expect(readTextFile(join(root, path)), path).toBeNull()
+    expect([readTextFile(join(root, 'file.md'), 4), readTextFile(join(root, 'file.md'), 3)]).toEqual(['text', null])
+  })
+
+  // Windows has no named pipes in folders.
+  it.skipIf(process.platform === 'win32')('does not wait for a named pipe', () => {
+    execFileSync('mkfifo', [join(root, 'pipe.md')])
+    expect(readTextFile(join(root, 'pipe.md'))).toBeNull()
+  })
+})
+
+it('removes every comment, also one that appears when another is removed', () => {
+  expect(withoutComments('a <!-- b\nc --> d')).toBe('a  d')
+  expect(withoutComments('a <!-<!-- b -->- c --> d')).toBe('a  d')
+  expect(withoutComments('a <!-- never closed')).toBe('a <!-- never closed')
 })
 
 it('explains that Node.js is too old', () => {

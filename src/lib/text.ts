@@ -15,6 +15,17 @@ export function matchEol(text: string, like: string): string {
   return like.includes('\r\n') ? lf.replace(/\n/g, '\r\n') : lf
 }
 
+/** Removes the HTML comments of a Markdown text. Removing one can join the two halves of another, so it repeats until none is left. */
+export function withoutComments(text: string): string {
+  let before: string
+  let after = text
+  do {
+    before = after
+    after = before.replace(/<!--[\s\S]*?-->/g, '')
+  } while (after !== before)
+  return after
+}
+
 /** Replaces control characters, so a scanned project cannot send escape codes to the terminal. */
 export function printable(text: string): string {
   // oxlint-disable-next-line no-control-regex

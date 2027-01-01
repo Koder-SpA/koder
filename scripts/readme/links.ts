@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { packageRoot } from '../../src/lib/package-info.js'
+import { withoutComments } from '../../src/lib/text.js'
 
 /** The anchor that GitHub gives to a heading. */
 const slug = (heading: string): string =>
@@ -10,7 +11,7 @@ const slug = (heading: string): string =>
     .replaceAll(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '')
     .replaceAll(' ', '-')
 
-const withoutCode = (markdown: string): string => markdown.replaceAll(/^```[\s\S]*?^```$/gm, '').replaceAll(/<!--[\s\S]*?-->/g, '')
+const withoutCode = (markdown: string): string => withoutComments(markdown.replaceAll(/^```[\s\S]*?^```$/gm, ''))
 
 function anchors(markdown: string): Set<string> {
   const page = withoutCode(markdown)

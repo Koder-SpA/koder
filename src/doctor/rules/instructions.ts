@@ -7,6 +7,7 @@ import { isObject, parseJsonc } from '../../lib/json.js'
 import { formatArgs } from '../../lib/exec.js'
 import { koderCommand } from '../../lib/package-info.js'
 import { runScript } from '../../lib/project.js'
+import { withoutComments } from '../../lib/text.js'
 import type { DoctorContext, TextFile } from '../context.js'
 import { finding, type Finding } from '../rules.js'
 
@@ -40,7 +41,7 @@ function importsAgents({ path, text }: TextFile): boolean {
 }
 
 function meaningful(text: string): string {
-  return withoutCode(text).replace(/<!--[\s\S]*?-->/g, '').replace(/^#+.*$/gm, '').replace(/\s+/g, ' ').trim()
+  return withoutComments(withoutCode(text)).replace(/^#+.*$/gm, '').replace(/\s+/g, ' ').trim()
 }
 
 export function checkInstructions({ project, preset, instructions, agents }: DoctorContext): Finding[] {
