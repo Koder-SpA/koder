@@ -99,9 +99,9 @@ In CI or in a script, koder cannot ask. Pass `--yes` to accept the plan, or `--d
 
 ## Windows
 
-koder is tested on Linux in CI and used on macOS. **It is not tested on Windows**, so these are facts about the code and not a promise:
+CI tests koder on Linux, macOS and Windows. On Windows and macOS, with Node.js 22.20.0 and 24, it runs the tests that need no generator, and then the published files: `koder new react`, `koder add` and `koder doctor`. **The generators of the other frameworks are tested only on Linux.** On Windows:
 
 - It starts `npx` and the generators through the Windows shell. If a program works in your terminal and koder cannot find it, open a new terminal and try again.
 - It keeps the line endings of the files that you already have, and ignores the difference between CRLF and LF when it compares them.
 
-If something fails, [WSL](https://learn.microsoft.com/windows/wsl/) gives you the environment that we test. Please open an issue too.
+If something fails, [WSL](https://learn.microsoft.com/windows/wsl/) gives you the Linux environment, where we test the most. Please open an issue too.
