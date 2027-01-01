@@ -29,7 +29,7 @@ beforeEach(() => void vi.spyOn(process.stdout, 'write').mockReturnValue(true))
 describe.each(adapters.map((adapter) => adapter.id))('%s', (id) => {
   it('passes its own doctor, is detected later and does not change on a second run', async () => {
     const root = await equip(id)
-    const broken = diagnose(root).findings.filter(({ rule }) => /^(workflow|config|mcp|secrets|gitignore)\/|not-(imported|loaded)|skills\/invalid/.test(rule))
+    const broken = diagnose(root).findings.filter(({ rule }) => /^(?:(?:workflow|config|mcp|secrets|gitignore)\/.+|instructions\/not-(?:imported|loaded)|skills\/invalid)$/.test(rule))
     expect(broken).toEqual([])
     // Hermes is the only one that leaves no files of its own.
     if (id !== 'hermes-agent') expect(detectAgents(readProject(root))).toContain(id)
@@ -167,7 +167,7 @@ describe('formats', () => {
       '.github/skills/broken/SKILL.md': 'No frontmatter\n',
       '.github/workflows/agents.md': 'Not an agent\n',
     })
-    const files = diagnose(root).findings.filter(({ rule }) => /^workflow|skills\/invalid/.test(rule)).map(({ rule, file }) => [rule, file])
+    const files = diagnose(root).findings.filter(({ rule }) => /^(?:workflow\/.+|skills\/invalid)$/.test(rule)).map(({ rule, file }) => [rule, file])
     expect(files.sort()).toEqual([['skills/invalid', '.github/skills/broken/SKILL.md'], ['workflow/invalid-agent', '.github/agents/mine.agent.md']])
   })
 

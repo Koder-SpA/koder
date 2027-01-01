@@ -1,10 +1,11 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { detectAgents } from '../agents/index.js'
 import { readManifest, type Manifest } from '../harness/manifest.js'
 import { KoderError } from '../lib/errors.js'
 import { readGitignore } from '../lib/gitignore.js'
 import { readProject, type Project } from '../lib/project.js'
+import { readTextFile } from '../lib/read.js'
 import { normalize } from '../lib/text.js'
 import { detectPreset, type Preset } from '../presets/index.js'
 
@@ -53,11 +54,8 @@ export function listFiles(root: string, dir: string): string[] {
 }
 
 function readText(root: string, path: string): TextFile[] {
-  const target = join(root, path)
-  const stat = statSync(target, { throwIfNoEntry: false })
-  if (!stat?.isFile() || stat.size > MAX_BYTES) return []
-  const text = readFileSync(target, 'utf8')
-  return text.includes('\0') ? [] : [{ path, text: normalize(text) }]
+  const text = readTextFile(join(root, path), MAX_BYTES)
+  return text === null || text.includes('\0') ? [] : [{ path, text: normalize(text) }]
 }
 
 /** The manifest, or null when it is missing or broken. checkHarness reports a broken one. */

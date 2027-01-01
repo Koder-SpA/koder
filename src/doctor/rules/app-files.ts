@@ -16,7 +16,7 @@ function samples(platform: MobilePlatform, exists: (path: string) => boolean): s
   const folder = exists(platform) ? `${platform}/` : ''
   return privateFiles([platform])
     .filter((pattern) => !pattern.startsWith('!'))
-    .map((pattern) => `${folder}${pattern.replace('*', 'release')}`)
+    .map((pattern) => `${folder}${pattern.replaceAll('*', 'release')}`)
 }
 
 /** Files that a mobile app must not share. Only their names appear in the report. */

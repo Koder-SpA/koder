@@ -4,7 +4,22 @@ Every notable change of koder is in this file. The format follows [Keep a Change
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-30
+## [0.1.2] - 2027-01-01
+
+### Fixed
+
+- On Windows, koder quotes the arguments of the commands that it starts, so one with a space or a symbol such as `&` arrives whole. With Node.js 24, those commands no longer print the deprecation warning `DEP0190`.
+
+### Changed
+
+- Every pull request now also runs the tests on Windows and macOS, with Node.js 22.20.0 and 24. There, koder also creates a React project, adds the harness to an existing one and scores both. The tests that need the generators of other frameworks still run only on Linux. [TROUBLESHOOTING.md](TROUBLESHOOTING.md#windows) says what that covers.
+
+### Security
+
+- koder opens each file of your project once, and checks and reads that same file. Before, another program could replace it between the two steps.
+- `koder doctor` ignores an HTML comment in the instructions also when it only appears after removing another one. No score changes, except in a file written to hide text that way.
+
+## [0.1.1] - 2026-12-31
 
 ### Added
 
@@ -58,6 +73,7 @@ The first version. The npm package is `koder-cli`, and the command that it insta
 - koder has no telemetry and makes no network requests of its own. It runs only the official generators and `npx skills add`, and shows each command first.
 - `koder doctor` looks for credentials in the configuration of the agents and never prints them. In a mobile app, it also looks for signing keys, certificates and environment files that Git does not ignore, and reports only their names.
 
-[Unreleased]: https://github.com/Koder-SpA/koder/compare/v0.1.1...main
+[Unreleased]: https://github.com/Koder-SpA/koder/compare/v0.1.2...main
+[0.1.2]: https://github.com/Koder-SpA/koder/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Koder-SpA/koder/compare/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a...v0.1.1
 [0.1.0]: https://github.com/Koder-SpA/koder/commits/c2b24d156b6bdcc2814e20342c8ffaf9a75d347a

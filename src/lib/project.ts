@@ -1,6 +1,7 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { isObject, parseJsonc } from './json.js'
+import { readTextFile } from './read.js'
 
 export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
 export const PACKAGE_MANAGERS: PackageManager[] = ['npm', 'pnpm', 'yarn', 'bun']
@@ -33,7 +34,8 @@ const LOCKFILES: [string, PackageManager][] = [
 ]
 
 const readObject = (path: string): Record<string, unknown> => {
-  const value = statSync(path, { throwIfNoEntry: false })?.isFile() ? parseJsonc(readFileSync(path, 'utf8')).value : undefined
+  const text = readTextFile(path)
+  const value = text === null ? undefined : parseJsonc(text).value
   return isObject(value) ? value : {}
 }
 
@@ -82,10 +84,7 @@ function declaredManager(pkg: Record<string, unknown>): PackageManager | undefin
 export function readProject(path: string): Project {
   const root = resolve(path)
   const exists = (file: string): boolean => existsSync(join(root, file))
-  const read = (file: string): string | null => {
-    const target = join(root, file)
-    return statSync(target, { throwIfNoEntry: false })?.isFile() ? readFileSync(target, 'utf8') : null
-  }
+  const read = (file: string): string | null => readTextFile(join(root, file))
   const list = (folder: string): string[] => {
     const target = join(root, folder)
     if (!statSync(target, { throwIfNoEntry: false })?.isDirectory()) return []

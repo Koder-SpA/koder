@@ -1,6 +1,6 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { closeSync, cpSync, existsSync, fstatSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join, relative, sep } from 'node:path'
 import { add, type AddOptions } from '../src/commands/add.js'
 
 export function tempDir(): string {
@@ -24,6 +24,15 @@ export const read = (root: string, path: string): string => readFileSync(join(ro
 
 const DEPENDENCIES = new Set(['node_modules', '.venv', 'vendor', '.gradle', '.git'])
 
+function stamped(path: string): string {
+  const file = openSync(path, 'r')
+  try {
+    return `${fstatSync(file).mtimeMs}\n${readFileSync(file, 'utf8')}`
+  } finally {
+    closeSync(file)
+  }
+}
+
 /** Path to content and modification time, so a rewrite with equal bytes is also noticed. */
 export function snapshot(root: string): Record<string, string> {
   const files: Record<string, string> = {}
@@ -32,7 +41,7 @@ export function snapshot(root: string): Record<string, string> {
       const path = join(dir, entry.name)
       // Installed dependencies are thousands of files that koder never touches.
       if (entry.isDirectory() && !DEPENDENCIES.has(entry.name)) visit(path)
-      if (entry.isFile()) files[relative(root, path)] = `${statSync(path).mtimeMs}\n${readFileSync(path, 'utf8')}`
+      if (entry.isFile()) files[relative(root, path).split(sep).join('/')] = stamped(path)
     }
   }
   visit(root)
