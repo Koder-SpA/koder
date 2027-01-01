@@ -53,7 +53,9 @@ describe('commands joined with a pipe', () => {
     expect(await runCommand({ ...base, args: node('process.stdout.write("hi")'), pipeTo: ['node', ...node(check)] })).toBe(0)
     expect(await runCommand({ ...base, args: node('process.stdout.write("no")'), pipeTo: ['node', ...node(check)] })).toBe(4)
     expect(await runCommand({ ...base, args: node('process.stdout.write("hi");process.exitCode=3'), pipeTo: ['node', ...node(check)] })).toBe(3)
-    await expect(runCommand({ ...base, args: node(''), pipeTo: ['koder-no-such-program'] })).rejects.toThrow(/ENOENT/)
+    // On Windows the shell starts, says that the program does not exist and fails.
+    const missing = runCommand({ ...base, args: node(''), pipeTo: ['koder-no-such-program'] })
+    await (process.platform === 'win32' ? expect(missing).resolves.toBe(1) : expect(missing).rejects.toThrow(/ENOENT/))
     expect(formatCommand({ command: 'curl', args: ['-d', 'a=b', 'https://x.dev'], pipeTo: ['tar', '-xzf', '-'] })).toBe('curl -d a=b https://x.dev | tar -xzf -')
   })
 })
