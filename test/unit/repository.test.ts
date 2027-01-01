@@ -40,13 +40,16 @@ describe('rulesets', () => {
     expect(rule('required_status_checks').parameters.strict_required_status_checks_policy).toBe(true)
   })
 
+  // Jobs that run in every pull request and do not block it. To require one, add it to the ruleset and remove it here.
+  const OPTIONAL = ['systems']
+
   it('requires checks that exist and run in every pull request', () => {
     // A workflow with a filter of paths does not run in every pull request, so requiring it would block the others.
     const always = ({ on }: Workflow): boolean => 'pull_request' in on && !Object.hasOwn(on.pull_request ?? {}, 'paths')
     const jobs = workflowFiles.map(workflow).filter(always).flatMap(({ jobs }) => Object.entries(jobs))
     const names = jobs.map(([id, job]) => job.name ?? id)
     const required = rule('required_status_checks').parameters.required_status_checks
-    expect(required.map((check: { context: string }) => check.context).sort()).toEqual(names.sort())
+    expect([...required.map((check: { context: string }) => check.context), ...OPTIONAL].sort()).toEqual(names.sort())
     // 15368 is GitHub Actions, so another app cannot report a check with the same name.
     for (const check of required) expect(check.integration_id).toBe(15368)
   })

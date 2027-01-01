@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { parse as parseToml } from 'smol-toml'
 import { describe, expect, it } from 'vitest'
 import { readBlock, withoutBlock, writeBlock } from '../../src/lib/block.js'
-import { formatCommand } from '../../src/lib/exec.js'
+import { captureCommand, formatCommand, invocation } from '../../src/lib/exec.js'
 import { parseFrontmatter, withFrontmatter } from '../../src/lib/frontmatter.js'
 import { mergeJson, parseJsonc } from '../../src/lib/json.js'
 import { nodeProblem, packageRoot } from '../../src/lib/package-info.js'
@@ -151,6 +151,18 @@ it('explains that Node.js is too old', () => {
   const minimum = JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')).engines.node.slice(2)
   for (const version of ['20.12.0', '20.20.2', '22.9.0']) expect(nodeProblem(version)).toContain(`Node.js ${minimum} or newer is required, and this is ${version}`)
   for (const version of [minimum, '22.100.0', '24.0.0', '26.13.0']) expect(nodeProblem(version)).toBeNull()
+})
+
+it('quotes the arguments for the shell of Windows, which gets one line', () => {
+  expect(invocation('npx', ['--yes', 'a b'], false)).toEqual(['npx', ['--yes', 'a b']])
+  expect(invocation('npx', ['--yes', 'skills@1', '--type=x', 'a b', 'x&y', ''], true)).toEqual(['npx --yes skills@1 --type=x "a b" "x&y" ""', []])
+  expect(invocation('C:\\Program Files\\tool.exe', ['a b\\', 'say "hi" now'], true)).toEqual(['"C:\\Program Files\\tool.exe" "a b\\\\" "say ""hi"" now"', []])
+})
+
+it('passes each argument as it is, on every system', async () => {
+  const args = ['plain', '--type=x', 'a b', 'x&y', 'a|b', 'a>b', '^1.0', 'a b\\', '']
+  const { code, output } = await captureCommand({ command: process.execPath, args: ['-e', 'console.log(JSON.stringify(process.argv.slice(1)))', '--', ...args], cwd: tmpdir() })
+  expect([code, JSON.parse(output)]).toEqual([0, args])
 })
 
 it('formats commands so they can be copied', () => {

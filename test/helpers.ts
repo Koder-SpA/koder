@@ -1,6 +1,6 @@
 import { closeSync, cpSync, existsSync, fstatSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join, relative, sep } from 'node:path'
 import { add, type AddOptions } from '../src/commands/add.js'
 
 export function tempDir(): string {
@@ -41,7 +41,7 @@ export function snapshot(root: string): Record<string, string> {
       const path = join(dir, entry.name)
       // Installed dependencies are thousands of files that koder never touches.
       if (entry.isDirectory() && !DEPENDENCIES.has(entry.name)) visit(path)
-      if (entry.isFile()) files[relative(root, path)] = stamped(path)
+      if (entry.isFile()) files[relative(root, path).split(sep).join('/')] = stamped(path)
     }
   }
   visit(root)
